@@ -1,0 +1,225 @@
+{
+  "sketch": "physic",
+  "constraints": [
+    {
+      "id": "c0",
+      "kind": "inside_canvas",
+      "objects": [
+        "box"
+      ],
+      "window": null,
+      "hardness": "soft",
+      "weight": 1.0,
+      "params": {
+        "margin_px": 0.0
+      },
+      "provenance": "universal",
+      "source_phase": null
+    },
+    {
+      "id": "c1",
+      "kind": "inside_canvas",
+      "objects": [
+        "ball"
+      ],
+      "window": null,
+      "hardness": "soft",
+      "weight": 1.0,
+      "params": {
+        "margin_px": 0.0
+      },
+      "provenance": "universal",
+      "source_phase": null
+    },
+    {
+      "id": "c2",
+      "kind": "on_surface",
+      "objects": [
+        "box"
+      ],
+      "window": null,
+      "hardness": "hard",
+      "weight": 1.0,
+      "params": {
+        "p0": [
+          145.82671251802344,
+          181.0183062139472
+        ],
+        "p1": [
+          253.4170289549603,
+          179.07878517314793
+        ],
+        "normal": [
+          -0.018023982447516775,
+          -0.9998375548341497
+        ],
+        "downhill": [
+          -0.9998375548341497,
+          0.018023982447516775
+        ],
+        "incline_deg": 1.0327540468337009,
+        "surface_id": "surf_1"
+      },
+      "provenance": "surface",
+      "source_phase": null
+    },
+    {
+      "id": "c3",
+      "kind": "on_surface",
+      "objects": [
+        "ball"
+      ],
+      "window": null,
+      "hardness": "hard",
+      "weight": 1.0,
+      "params": {
+        "p0": [
+          1.3115249913483211,
+          1.6500692512921518
+        ],
+        "p1": [
+          143.98223328615848,
+          180.83309807750794
+        ],
+        "normal": [
+          0.7823058317029206,
+          -0.6228945221171892
+        ],
+        "downhill": [
+          0.6228945221171892,
+          0.7823058317029206
+        ],
+        "incline_deg": 51.4721827085587,
+        "surface_id": "surf_0"
+      },
+      "provenance": "surface",
+      "source_phase": null
+    },
+    {
+      "id": "c4",
+      "kind": "rail",
+      "objects": [
+        "ball"
+      ],
+      "window": null,
+      "hardness": "hard",
+      "weight": 1.0,
+      "params": {
+        "p0": [
+          1.3115249913483211,
+          1.6500692512921518
+        ],
+        "p1": [
+          143.98223328615848,
+          180.83309807750794
+        ],
+        "normal": [
+          0.7823058317029206,
+          -0.6228945221171892
+        ],
+        "downhill": [
+          0.6228945221171892,
+          0.7823058317029206
+        ],
+        "incline_deg": 51.4721827085587,
+        "surface_id": "surf_0"
+      },
+      "provenance": "surface",
+      "source_phase": "ball#0"
+    },
+    {
+      "id": "c5",
+      "kind": "rail",
+      "objects": [
+        "ball"
+      ],
+      "window": null,
+      "hardness": "hard",
+      "weight": 1.0,
+      "params": {
+        "p0": [
+          1.3115249913483211,
+          1.6500692512921518
+        ],
+        "p1": [
+          143.98223328615848,
+          180.83309807750794
+        ],
+        "normal": [
+          0.7823058317029206,
+          -0.6228945221171892
+        ],
+        "downhill": [
+          0.6228945221171892,
+          0.7823058317029206
+        ],
+        "incline_deg": 51.4721827085587,
+        "surface_id": "surf_0"
+      },
+      "provenance": "surface",
+      "source_phase": "ball#2"
+    },
+    {
+      "id": "c6",
+      "kind": "rail",
+      "objects": [
+        "box"
+      ],
+      "window": null,
+      "hardness": "hard",
+      "weight": 1.0,
+      "params": {
+        "p0": [
+          145.82671251802344,
+          181.0183062139472
+        ],
+        "p1": [
+          253.4170289549603,
+          179.07878517314793
+        ],
+        "normal": [
+          -0.018023982447516775,
+          -0.9998375548341497
+        ],
+        "downhill": [
+          -0.9998375548341497,
+          0.018023982447516775
+        ],
+        "incline_deg": 1.0327540468337009,
+        "surface_id": "surf_1"
+      },
+      "provenance": "surface",
+      "source_phase": "box#1"
+    },
+    {
+      "id": "c7",
+      "kind": "contact_at",
+      "objects": [
+        "ball",
+        "box"
+      ],
+      "window": null,
+      "hardness": "soft",
+      "weight": 1.0,
+      "params": {
+        "margin_px": 3.0
+      },
+      "provenance": "program",
+      "source_phase": null
+    }
+  ],
+  "footprints_px": {
+    "box": [
+      33.789,
+      34.3133
+    ],
+    "ball": [
+      29.232,
+      25.9601
+    ]
+  },
+  "mass_proxy": {
+    "box": 1159.4105404289232,
+    "ball": 758.8652675273822
+  }
+}

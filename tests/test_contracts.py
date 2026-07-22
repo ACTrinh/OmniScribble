@@ -69,34 +69,36 @@ def test_traj_format_parse_roundtrip():
     assert mio.parse_traj(mio.format_traj(plan)) == plan
 
 
+LEGACY_TRAJ = BASE / "tests" / "fixtures" / "physic_traj_legacy.txt"
+
+
 def test_real_traj_file_roundtrips_losslessly():
-    """Reading and re-writing the existing physic trajectory preserves every value.
+    """Reading and re-writing a real trajectory preserves every value.
 
     Compared with the trailing newline stripped: the checked-in file has none,
     while our writer emits one. That is a deliberate difference (a text file
     should end in a newline), not data loss.
     """
-    path = BASE / "data" / "physic" / "physic_traj.txt"
-    original = path.read_text(encoding="utf-8")
+    original = LEGACY_TRAJ.read_text(encoding="utf-8")
     reparsed = mio.format_traj(mio.parse_traj(original))
     assert reparsed == original.rstrip("\n")
 
 
-def test_known_bad_physic_traj_is_a_regression_fixture():
-    """physic_traj.txt is the *bad* baseline, and these are the defects.
+def test_legacy_trajectory_is_a_known_bad_regression_fixture():
+    """The old pipeline's output, pinned as the baseline to beat.
 
-    Pinned so Stage 8 can be checked against them later: a validator that scores
-    this file well is broken. The ground line in this sketch sits at y~181.
+    Kept in tests/fixtures rather than data/, because data/<sketch>_traj.txt is
+    an *output* path that the pipeline overwrites. These are the defects Stage 8
+    must detect: a validator that scores this file well is broken. The ground
+    line in this sketch sits at y~181.
     """
-    plan = mio.read_traj_file(BASE / "data" / "physic" / "physic_traj.txt")
+    plan = mio.read_traj_file(LEGACY_TRAJ)
 
-    max_x = max(b[0] + b[2] for b in plan["box"])
-    assert max_x > 256.0, "expected the box to leave the 256px canvas"
+    assert max(b[0] + b[2] for b in plan["box"]) > 256.0, "box leaves the canvas"
+    assert max(b[1] + b[3] for b in plan["ball"]) > 201.0, "ball passes below the ground"
 
-    max_bottom = max(b[1] + b[3] for b in plan["ball"])
-    assert max_bottom > 181.0 + 20.0, "expected the ball to pass well below the ground"
-
-    # Both objects are forced to a uniform 50x50 rather than their true extents.
+    # Both objects are forced to a uniform 50x50 rather than their true extents
+    # (29x26 and 34x34 as measured from the strokes).
     assert {(b[2], b[3]) for b in plan["ball"]} == {(50.0, 50.0)}
 
 

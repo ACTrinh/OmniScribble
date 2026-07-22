@@ -97,8 +97,8 @@ def write_traj(
     path.write_text(format_traj(motion_plan) + "\n", encoding="utf-8")
 
 
-def read_traj_file(path: Path) -> dict[str, list[list[float]]]:
-    return parse_traj(path.read_text(encoding="utf-8"))
+def read_traj_file(path: Path | str) -> dict[str, list[list[float]]]:
+    return parse_traj(Path(path).read_text(encoding="utf-8"))
 
 
 # --------------------------------------------------------------------------- #

@@ -1,0 +1,25 @@
+{
+  "sketch": "physic",
+  "stages": {
+    "scene": {
+      "status": "ok",
+      "seconds": 1.069
+    },
+    "program": {
+      "status": "supplied",
+      "seconds": 0.0
+    },
+    "geometry": {
+      "status": "ok",
+      "seconds": 0.0
+    },
+    "temporal": {
+      "status": "ok",
+      "seconds": 0.001
+    },
+    "initialize": {
+      "status": "ok",
+      "seconds": 0.005
+    }
+  }
+}

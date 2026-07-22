@@ -149,49 +149,86 @@ def point_to_segment_distance(p: np.ndarray, a: np.ndarray, b: np.ndarray) -> tu
     return float(np.linalg.norm(p - (a + t * ab))), t
 
 
+def surface_gap(box: list[float], surface: SupportSurface) -> float:
+    """Clearance between a box and a surface, measured along the surface normal.
+
+    This is the separation of an axis-aligned box from a line: the perpendicular
+    distance from the box centre, less the box's half-extent projected onto the
+    normal. Zero means touching, negative means overlapping.
+
+    Measuring *along the normal* rather than vertically from the box's bottom
+    edge matters as soon as a surface is inclined. A round object resting
+    perfectly on a slope of angle t still shows a vertical bbox gap of about
+    r*(1/cos t - 1) -- on physic's 51.5 degree ramp that is 11 px for the ball,
+    enough for a naive vertical test to call a resting object airborne and deny
+    it the rail it should roll along.
+    """
+    x, y, w, h = box
+    centre = np.array([x + w / 2.0, y + h / 2.0], dtype=np.float64)
+    n = np.asarray(surface.normal_px, dtype=np.float64)
+    p0 = np.asarray(surface.p0_px, dtype=np.float64)
+
+    signed = float((centre - p0) @ n)
+    half_extent = 0.5 * (abs(n[0]) * w + abs(n[1]) * h)
+    return signed - half_extent
+
+
 def find_support(
     box: list[float],
     surfaces: list[SupportSurface],
     *,
-    max_drop_frac: float = 0.35,
+    max_gap_frac: float = 1.2,
     canvas_h: float = 256.0,
-    near_frac: float = 0.15,
     unit_px: float = 40.0,
 ) -> tuple[SupportSurface | None, float]:
-    """Which surface an object rests on, and the gap to it in pixels.
+    """Which surface an object is supported by, and its clearance in pixels.
 
-    Two probes, because one is not enough. A downward ray from the box's
-    bottom-centre finds the floor underneath; but an object sitting on a steep
-    ramp can have the ray miss the segment entirely, so a nearest-perpendicular
-    test runs as well. Both are purely geometric.
+    An object qualifies if it lies on the surface's supporting side, projects
+    onto the segment's extent (so a floor twenty pixels to the left does not
+    claim it), and is close enough for the contact to be plausible. Among the
+    candidates the nearest wins.
+
+    Purely geometric -- no object name or category is consulted.
     """
     x, y, w, h = box
-    bottom = np.array([x + w / 2.0, y + h], dtype=np.float64)
+    centre = np.array([x + w / 2.0, y + h / 2.0], dtype=np.float64)
+    limit = max_gap_frac * unit_px
 
-    best: tuple[SupportSurface | None, float] = (None, float("inf"))
-
-    # Probe 1: straight down.
+    scored: list[tuple[int, float, SupportSurface]] = []
     for s in surfaces:
-        a, b = np.asarray(s.p0_px), np.asarray(s.p1_px)
-        if abs(b[0] - a[0]) < 1e-9:
+        p0, p1 = np.asarray(s.p0_px), np.asarray(s.p1_px)
+        axis = p1 - p0
+        span = float(np.linalg.norm(axis))
+        if span < 1e-9:
             continue
-        t = (bottom[0] - a[0]) / (b[0] - a[0])
-        if not (0.0 <= t <= 1.0):
+
+        gap = surface_gap(box, s)
+        if gap > limit or gap < -0.5 * min(w, h):
+            continue  # too far, or deeply intersecting rather than resting
+
+        t = float((centre - p0) @ (axis / span))
+        overhang = 0.5 * max(w, h)
+        if not (-overhang <= t <= span + overhang):
             continue
-        y_hit = a[1] + t * (b[1] - a[1])
-        drop = y_hit - bottom[1]
-        if 0.0 <= drop <= max_drop_frac * canvas_h and drop < best[1]:
-            best = (s, float(drop))
 
-    if best[0] is not None:
-        return best
+        # Rank on two independent questions, because where surfaces meet they
+        # disagree and nearest-gap alone picks wrong. At the foot of a ramp a
+        # rolling object slightly *penetrates* the ramp while merely *clearing*
+        # the ground; nearest-gap keeps it on the ramp and it carries on down
+        # the slope and off the canvas.
+        #
+        #   supported -- is the object on the surface's free side? You rest on
+        #                something, not inside it, so a small penetration
+        #                tolerance covers hand-drawn overlap and no more.
+        #   contained -- does it sit over the segment, or past its end?
+        supported = gap >= -0.1 * unit_px
+        contained = 0.0 <= t <= span
+        tier = (0 if contained else 2) + (0 if supported else 1)
 
-    # Probe 2: nearest perpendicular, for steep surfaces the ray misses.
-    for s in surfaces:
-        d, _ = point_to_segment_distance(
-            bottom, np.asarray(s.p0_px), np.asarray(s.p1_px)
-        )
-        if d < near_frac * unit_px * 4.0 and d < best[1]:
-            best = (s, float(d))
+        scored.append((tier, abs(gap), s))
 
-    return best if best[0] is not None else (None, float("inf"))
+    if not scored:
+        return None, float("inf")
+
+    _, _, surface = min(scored, key=lambda item: (item[0], item[1]))
+    return surface, surface_gap(box, surface)
