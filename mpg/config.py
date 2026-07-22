@@ -89,8 +89,11 @@ class MPGConfig:
     #: 1 - sigma1/sigma0 of the sampled points' PCA. Validated against real data:
     #: the physic ramp strokes score 0.96-0.99, its ground 0.985.
     linearity_min: float = 0.90
-    #: chord / arclength. Rejects a long arc that is linear in PCA terms.
-    straightness_min: float = 0.85
+    #: RMS perpendicular deviation / length. Retrace-invariant, unlike
+    #: chord/arclength: these sketches are hand-drawn, and a retraced straight
+    #: line scores badly on chord/arclength while staying perfectly straight.
+    #: Measured on real data: structural strokes <=0.022, curved objects >=0.027.
+    flatness_max: float = 0.025
     #: Minimum chord as a fraction of canvas width, to ignore short detail strokes.
     min_segment_frac: float = 0.06
     #: DBSCAN eps in Hough (theta-scaled, rho) space, as a fraction of canvas width.
