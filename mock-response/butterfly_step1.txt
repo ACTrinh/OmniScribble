@@ -1,0 +1,6 @@
+the reasoning process: The sketch contains two butterflies and a flower. The butterflies are flying in the air, and the flower is in the ground.
+instruction: The flower gently sways in a soft breeze, while two butterflies flutter gracefully around it.
+objects: [butterfly, flower, butterfly_2]
+decompose instructions:
+Butterflies hovering above a flower.	butterfly,butterfly_2
+Butterflies gently landing on the bloom.	flower

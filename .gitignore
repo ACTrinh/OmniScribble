@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.env
+Grounded-Segment-Anything/
+CLIPasso/
+diffvg/
+checkpoints/
+*.pth
+*.pt
+outputs/
+.codegraph/

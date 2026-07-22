@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OmniScribble</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Comic+Neue:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/assets/style.css?v=3">
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFD54F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+    </div>
+    Omni<span>Scribble</span>
+  </div>
+  <div class="hsp"></div>
+  <button class="hbtn" onclick="showInstModal()">⚙ AI Instructions</button>
+  <button class="hbtn" onclick="expBBox()">↓ bbox</button>
+  <button class="hbtn" onclick="expSemantic()">↓ semantic</button>
+  <button class="hbtn" onclick="expTraj()">↓ traj</button>
+  <button class="hbtn pri" onclick="saveAll()">✦ Save &amp; Render</button>
+</header>
+
+<div class="ws">
+
+<!-- LEFT -->
+<div class="panel">
+  <div id="skList" style="display:none"></div>
+  <div class="sdiv" style="padding:8px 0">
+    <div class="create-new-btn" onclick="showCreateModal()">
+      <div class="cn-icon">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFD54F" stroke-width="3" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+      </div>
+      <span class="cn-label">Create new sketch</span>
+    </div>
+    <label>
+      <input type="file" id="fl" multiple style="display:none" onchange="handleFileUpload(this.files)">
+      <div class="upzone" onclick="document.getElementById('fl').click()">
+        <strong>↑ Upload existing</strong>
+        <span style="color:var(--yellow-dark)">name.svg</span> + <span style="color:var(--green)">name.png</span>
+      </div>
+    </label>
+  </div>
+  <div style="display:flex;flex-direction:column;flex:1;overflow:hidden;min-height:0">
+    <div class="shdr" style="flex-shrink:0">
+      <span class="stitle">Processed Folders</span>
+      <span class="sbadge" id="preBadge">0</span>
+    </div>
+
+    <div class="pre-gallery" id="preGallery"><div class="pre-empty">Scanning…</div></div>
+  </div>
+  <!-- <div class="sdiv" style="max-height:160px;overflow-y:auto;flex-shrink:0">
+    <div class="shdr"><span class="stitle">Motion Prompts</span><span class="sbadge" id="pcount">0</span></div>
+    <div id="plist"><div class="empty">No prompts yet</div></div>
+  </div> -->
+</div>
+
+<!-- CENTER -->
+<div class="ccol">
+  <div class="prompt-bar">
+    <div class="pb-row">
+      <span class="pb-lbl">Motion Prompt</span>
+      <div class="pb-wrap">
+        <textarea id="aiPrompt" rows="1"
+          placeholder='Describe the motion — e.g. "A butterfly flaps its wings approaching a flower"'
+          oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,90)+'px'"></textarea>
+        <div class="pb-actions">
+          <button class="pb-run" id="runAiBtn" onclick="runAIPipeline()" style="display:none;">✦ Decomp</button>
+          <button class="pb-manual" id="addDecompBtn" onclick="openDecompEditModal()" style="display:none; font-weight:700; color:var(--txt);">+ Add</button>
+        </div>
+      </div>
+    </div>
+    <div class="pb-status">
+      <span class="ai-badge" id="aiBadge" style="display:none">AI Ready</span>
+      <div class="prog-track" id="progTrack"><div class="prog-fill" id="progFill"></div></div>
+      <span class="prog-lbl" id="progLbl"></span>
+    </div>
+  </div>
+
+  <div class="step-bar">
+    <div class="step act" id="step-draw" onclick="goStep('draw')"><div class="snum">1</div>Draw</div>
+    <div class="sarr">›</div>
+    <div class="step" id="step-sketch" onclick="goStep('sketch')"><div class="snum">2</div>Decompose</div>
+    <div class="sarr">›</div>
+    <div class="step" id="step-segment" onclick="goStep('segment')"><div class="snum">3</div>Segment</div>
+    <div class="sarr">›</div>
+    <div class="step" id="step-traj" onclick="goStep('traj')"><div class="snum">4</div>Trajectory</div>
+    <div class="sarr">›</div>
+    <div class="step" id="step-anim" onclick="goStep('anim')"><div class="snum">5</div>Animate</div>
+  </div>
+
+  <div class="draw-area" id="drawArea">
+    <div class="draw-toolbar">
+      <button class="dtbtn act" id="toolPen" onclick="setDrawTool('pen')">✏ Pen</button>
+      <button class="dtbtn" id="toolErase" onclick="setDrawTool('erase')">◻ Erase</button>
+      <button class="dtbtn" onclick="clearDrawCanvas()">✕ Clear</button>
+      <div style="display:flex;align-items:center;gap:6px;font-family:var(--font-hand);font-size:14px;color:var(--txt3)">
+        Size <input type="range" id="brushSize" min="1" max="30" value="5" style="width:70px">
+        <span id="brushSizeVal">5</span>
+      </div>
+      <div style="width:2px;height:28px;background:var(--border);border-radius:2px;flex-shrink:0"></div>
+      <div class="num-strokes-row">
+        CLIPasso strokes:
+        <input type="number" id="numStrokes" value="32" min="4" max="128">
+      </div>
+      <button class="convert-svg-btn" id="convertSvgBtn" onclick="runCLIPasso()" title="Convert your drawing to SVG using CLIPasso">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12 19 12"/><polyline points="13 6 19 12 13 18"/></svg>
+        Convert to SVG
+      </button>
+    </div>
+    <div class="draw-canvas-wrap" style="position:relative">
+      <canvas id="drawCanvas" width="512" height="512"></canvas>
+      <div class="clipasso-overlay" id="clipassoOverlay">
+        <div class="clip-label" style="margin-bottom:8px">This may take a few minutes.</div>
+        <div class="clip-bar-wrap" style="width:220px;height:10px"><div class="clip-bar" id="clipBar"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="canvas-area" id="canvasArea" style="display:none">
+    <div class="canvas-wrap"><canvas id="mc"></canvas></div>
+    <div class="frame-badge" id="frameBadge">Frame 0</div>
+  </div>
+</div>
+
+<!-- RIGHT -->
+<div class="panel right">
+  <div class="tabbar">
+    <button class="tab act" onclick="switchRP('objects')">Objects</button>
+    <button class="tab" onclick="switchRP('trajectory')">Trajectory</button>
+    <button class="tab" onclick="switchRP('strokes')">Strokes</button>
+  </div>
+
+  <div class="tpane act" id="rp-objects">
+    <div class="seg-box">
+      <div class="seg-row"><span class="lblx">Segmentation</span></div>
+      <input class="seg-input" id="segPrompt" type="text" placeholder="butterfly, flower, tree">
+      <div class="seg-actions">
+        <button class="btn sm btn-yellow" id="segRunBtn" onclick="runSegmentation()">✦ Segment</button>
+      </div>
+      <div class="seg-prog" id="segProg">
+        <div class="seg-prog-track"><div class="seg-prog-fill" id="segProgFill"></div></div>
+        <div class="seg-prog-label" id="segProgLabel">0%</div>
+      </div>
+      <div class="seg-preview" id="segPreview">
+        <img id="segPreviewImg" alt="Grounded-SAM output preview">
+        <div class="seg-preview-cap">Grounded-DINO + SAM output preview</div>
+      </div>
+      <div class="seg-status" id="segStatus"></div>
+    </div>
+    <div class="obj-tools">
+      <span class="lblx">Objects</span>
+      <div style="display:flex;gap:5px">
+        <button class="icon-btn" onclick="createObject()" title="New object">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="tscroll"><div id="objList"></div></div>
+  </div>
+
+  <div class="tpane" id="rp-trajectory">
+    <div style="padding:10px 13px;border-bottom:1.5px solid var(--border);flex-shrink:0">
+      <div style="font-family:var(--font-hand);font-size:13px;color:var(--txt3);margin-bottom:2px;text-transform:uppercase;letter-spacing:1px;font-weight:700">Object</div>
+      <select id="trajObjSelect" style="width:100%;padding:8px;border:2px solid var(--border);border-radius:var(--r);font-family:var(--font-hand);font-size:15px;background:var(--bg);color:var(--txt);cursor:pointer;margin-bottom:8px" onchange="selObject(this.value==='__none__'?null:this.value)">
+        <option value="__none__">— select an object —</option>
+      </select>
+    </div>
+    <div class="tscroll" style="flex:1">
+
+      <div style="padding:0 10px 10px" id="tflist"></div>
+    </div>
+    <div class="traj-edit-bottom">
+      <div class="lbl">Edit waypoint</div>
+      <div class="wp-row">
+        <span class="wp-lbl">cx</span><input type="number" id="wpx" style="flex:1;max-width:80px">
+        <span class="wp-lbl">cy</span><input type="number" id="wpy" style="flex:1;max-width:80px">
+        <button class="btn sm btn-gray traj-action-btn" onclick="saveTrajectoryToProcessed()">Save</button>
+        <button class="btn sm btn-gray traj-action-btn" onclick="resetTrajectoryForObject()" title="Reset trajectory" aria-label="Reset trajectory">↺</button>
+      </div>
+      <button class="btn sm btn-green" style="width:100%" onclick="genTraj()">✦ Generate Trajectory</button>
+    </div>
+  </div>
+
+  <div class="tpane" id="rp-strokes">
+    <div class="tscroll" style="padding:10px 13px">
+      <div class="reassign-panel" id="reassignPanel">
+        <div class="lbl">Reassign stroke to</div>
+        <div class="rrow" style="margin-bottom:8px">
+          <select id="rtgt" style="flex:1"></select>
+          <button class="btn sm" onclick="doReassign()">Move</button>
+        </div>
+        <button class="btn sm" style="width:100%" onclick="doMarkBG()">Set as Background</button>
+      </div>
+      <div style="padding:0 0 10px">
+        <button class="btn sm btn-green" style="width:100%" onclick="saveStrokeAssignments()">✦ Save</button>
+      </div>
+      <div class="sgrid" id="sgrid"></div>
+    </div>
+  </div>
+
+  <div class="rp-footer">
+    <button class="play-btn" id="playbtn" onclick="togglePlay()">▶</button>
+    <div class="tlo">
+      <div class="tlticks" id="tlticks"></div>
+      <div class="tlbg"><div class="tlfill" id="tlfill" style="width:0%"></div></div>
+      <input type="range" id="fs" min="0" max="19" value="0" oninput="seekFrame(+this.value)">
+    </div>
+    <div class="fdis" id="fdis">0 / 19</div>
+  </div>
+</div>
+</div>
+
+<!-- ══ SEGMENTATION REVIEW MODAL ══ -->
+<div class="seg-review-overlay" id="segReviewOverlay">
+  <div class="seg-review-modal">
+    <div class="srm-header">
+      <div class="srm-header-left">
+        <div class="srm-title">✦ Review Segmentation</div>
+      </div>
+    </div>
+
+    <div class="srm-body">
+      <!-- Canvas side -->
+      <div class="srm-left">
+        <div class="srm-canvas-area">
+          <canvas id="srmCanvas"></canvas>
+        </div>
+      </div>
+
+      <!-- Object list side -->
+      <div class="srm-right">
+        <div class="srm-right-hdr">
+          <div class="srm-right-label">Objects &amp; stroke counts</div>
+        </div>
+        <div class="srm-obj-scroll" id="srmObjList"></div>
+
+      </div>
+    </div>
+
+    <div class="srm-footer">
+      <div class="srm-footer-info" id="srmStatus">—</div>
+      <div class="srm-footer-actions">
+        <button class="btn" onclick="srmCancel()">Edit</button>
+        <button class="btn btn-green" style="font-size:15px;padding:8px 20px" onclick="srmAccept()">Generate trajectory</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Create modal -->
+<div class="modal-bg" id="createModal">
+  <div class="modal">
+    <h3>✦ Create new sketch</h3>
+    <label>Sketch name</label>
+    <input type="text" id="newSketchName" placeholder="e.g. butterfly_flower" autocomplete="off">
+    <div class="modal-actions">
+      <button class="btn" onclick="hideCreateModal()">Cancel</button>
+      <button class="btn btn-dark" onclick="confirmCreateSketch()">Open drawing canvas →</button>
+    </div>
+  </div>
+</div>
+
+<!-- Trajectory Options Modal -->
+<div class="modal-bg" id="genTrajOptionsModal">
+  <div class="modal" style="width: 500px; max-width: 90vw;">
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 2px solid var(--border); padding-bottom: 12px; margin-bottom: 20px;">
+      <h3 style="margin:0;">✦ Generation Options</h3>
+    </div>
+    
+    <div style="margin-bottom: 16px; font-size: 14px; color: var(--txt2);">
+      You haven't run decomp & segment for this sketch yet.<br><br>
+      Please choose how to proceed:
+    </div>
+
+    <!-- Option 1: Run Pipeline -->
+    <div style="border: 2px solid var(--border); padding: 14px; border-radius: var(--r); margin-bottom: 16px; cursor: pointer; transition: 0.2s" onmouseover="this.style.borderColor='var(--yellow)'" onmouseout="this.style.borderColor='var(--border)'" onclick="chooseGenTrajOption('pipeline')">
+      <div style="font-weight: bold; margin-bottom: 4px; color: var(--txt);">1. Run full AI Pipeline</div>
+      <div style="font-size: 13px; color: var(--txt3);">Perform decomposition and segmentation before generating the trajectory.</div>
+    </div>
+
+    <!-- Option 2: Use Old Variant Fallback -->
+    <div id="gtoFallbackOption" style="border: 2px solid var(--border); padding: 14px; border-radius: var(--r); margin-bottom: 16px; display: none;">
+      <div style="font-weight: bold; margin-bottom: 8px; color: var(--txt);">2. Use existing segmentation</div>
+      <div style="font-size: 13px; color: var(--txt3); margin-bottom: 12px;">Copy bounding boxes and semantics from a previous variant to generate the trajectory directly.</div>
+      <select id="gtoVariantSelect" style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid var(--border); outline: none; margin-bottom: 12px; background: var(--bg2); color: var(--txt);">
+      </select>
+      <button class="btn btn-green" style="width: 100%;" onclick="chooseGenTrajOption('fallback')">Generate Trajectory using Selected</button>
+    </div>
+
+    <div class="modal-actions" style="margin-top: 24px;">
+      <button class="btn" onclick="closeGenTrajOptionsModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Trajectory Preview Modal -->
+<div class="modal-bg" id="trajPreviewModal">
+  <div class="modal" style="width: 600px; max-width: 90vw;">
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 2px solid var(--border); padding-bottom: 12px; margin-bottom: 20px;">
+      <h3 style="margin:0;">✦ Preview Trajectory</h3>
+    </div>
+    
+    <div id="tpSpinner" style="text-align:center; padding: 40px 20px; font-family: var(--font-hand); color: var(--txt3);">
+      <div style="margin: 0 auto 15px; font-size: 24px; animation: spin 1s linear infinite; display:inline-block;">❂</div>
+      <div id="tpSpinnerText">Generating animation preview (this might take a minute)...</div>
+    </div>
+    
+    <div id="tpContent" style="display:none;">
+      <img id="tpGif" src="" style="width: 100%; border-radius: var(--r2); border: 2px solid var(--border); background: #fff;">
+    </div>
+    
+    <div class="modal-actions" style="margin-top: 24px;">
+      <button class="btn" onclick="closePreviewModal()">Edit</button>
+      <button class="btn btn-green" id="tpAcceptBtn" onclick="acceptPreview()" disabled>Continue</button>
+    </div>
+  </div>
+</div>
+<style>
+@keyframes spin { 100% { transform: rotate(360deg); } }
+</style>
+
+
+<!-- Render Arguments Modal -->
+<div class="modal-bg" id="renderArgsModal">
+  <div class="modal" style="width:480px;max-width:92vw">
+    <h3>✦ Render Arguments</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin-bottom:20px">
+      
+      <label>num_iter</label>
+      <input type="number" id="raNumIter" value="500" min="50" max="2000">
+      
+      <label>num_frames</label>
+      <input type="number" id="raNumFrames" value="20" min="1" max="200">
+      
+    </div>
+
+    <!-- Progress bar -->
+    <div id="raProgressWrap" style="margin-bottom:16px; display:none;">
+      <div style="display:none;" id="raProgressLabel"></div>
+      <div style="display:none;" id="raProgressPct"></div>
+      
+      <div style="height:12px;background:var(--bg3);border-radius:6px;overflow:hidden;border:1.5px solid var(--border)">
+        <div id="raProgressFill" style="height:100%;width:0%;background:var(--yellow-dark);border-radius:6px;transition:width 0.4s linear"></div>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn" id="raCancelBtn" onclick="document.getElementById('renderArgsModal').classList.remove('show')">Cancel</button>
+      <button class="btn btn-dark" id="raStartBtn" onclick="confirmRender()">▶ Start Render</button>
+    </div>
+  </div>
+</div>
+
+<!-- Render Celebration Modal -->
+<div class="modal-bg" id="renderCelebrationModal" style="z-index: 9999;">
+  <div class="modal" style="width:520px;max-width:94vw;text-align:center">
+    <h3 style="color:var(--txt);margin-bottom:12px">✦ Final Animation</h3>
+    
+    <div id="celebrationGif" style="margin:20px 0;border:2px solid var(--border);border-radius:8px;background:var(--bg2);min-height:200px;display:flex;align-items:center;justify-content:center">
+      <div style="color:var(--txt3)">Loading animation...</div>
+    </div>
+    
+    <div class="modal-actions" style="display:flex; justify-content:space-between; margin-top: 20px;">
+      <button class="btn" onclick="downloadCelebrationGif()">Save GIF</button>
+      <button class="btn btn-green" onclick="closeCelebration()">Close</button>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- Instructions modal -->
+<div class="modal-bg" id="instModal">
+  <div class="modal" style="width:620px;max-width:90vw">
+    <h3>⚙ AI System Instructions</h3>
+    <label>Decomposition Instruction (Gemini)</label>
+    <textarea id="instDecomp" style="width:100%;height:120px;font-family:var(--font-mono);font-size:13px;margin-bottom:16px;background:var(--bg2);color:var(--txt);border:2px solid var(--border);border-radius:var(--r);padding:10px;outline:none;resize:vertical;transition:border-color .12s" onfocus="this.style.borderColor='var(--yellow-dark)'" onblur="this.style.borderColor='var(--border)'"></textarea>
+    <label>Trajectory Instruction (Gemini)</label>
+    <textarea id="instTraj" style="width:100%;height:120px;font-family:var(--font-mono);font-size:13px;margin-bottom:16px;background:var(--bg2);color:var(--txt);border:2px solid var(--border);border-radius:var(--r);padding:10px;outline:none;resize:vertical;transition:border-color .12s" onfocus="this.style.borderColor='var(--yellow-dark)'" onblur="this.style.borderColor='var(--border)'"></textarea>
+    <div style="font-family:var(--font-hand);font-size:13px;color:var(--txt3);margin-bottom:12px">
+      * Use <code style="background:var(--bg3);padding:1px 5px;border-radius:4px;font-family:var(--font-mono)">{prompt}</code> as a placeholder.
+    </div>
+    <div class="modal-actions">
+      <button class="btn" onclick="hideInstModal()">Cancel</button>
+      <button class="btn btn-dark" onclick="saveInstructions()">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- Object review modal -->
+<div class="modal-bg" id="objReviewModal">
+  <div class="modal" style="width:680px;max-width:94vw">
+    <h3>Review Extracted Objects</h3>
+    <div class="obj-review-note">Gemini extracted these objects from your prompt. Edit before automatic Grounded-DINO + SAM segmentation.</div>
+    <div class="obj-review-wrap">
+      <table class="obj-review-table">
+        <thead><tr><th style="width:56px">#</th><th>Object Name</th><th style="width:90px">Action</th></tr></thead>
+        <tbody id="objReviewBody"></tbody>
+      </table>
+    </div>
+    <button class="btn" onclick="addObjectReviewRow()">+ Add object</button>
+    <div class="modal-actions">
+      <button class="btn" onclick="cancelObjectReview()">Cancel</button>
+      <button class="btn btn-green" onclick="acceptObjectReview()">Accept &amp; Continue</button>
+    </div>
+  </div>
+</div>
+
+<!-- Decomp Edit Prompts Modal -->
+<div class="modal-bg" id="decompEditModal">
+  <div class="modal" style="width: 580px; max-width: 90vw; max-height:85vh; display:flex; flex-direction:column; padding: 24px;">
+    <h3 style="margin-bottom:12px">✦ Decompose Prompts</h3>
+    
+    <div style="background:var(--bg2); border:2px solid var(--border); border-radius:var(--r); padding:10px; margin-bottom:14px; flex-shrink:0;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <span style="font-family:var(--font-hand); font-size:13px; font-weight:700; color:var(--txt3); text-transform:uppercase; letter-spacing:0.5px;">Object Pool</span>
+        <div style="display:flex; gap:6px;">
+          <input type="text" id="newDecompObjInput" placeholder="New object name" style="margin:0; padding:4px 8px; font-size:13px; width:130px; background:var(--bg); border:2px solid var(--border2); color:var(--txt);" onkeydown="if(event.key==='Enter') addToDecompPool()">
+          <button class="btn sm btn-yellow" style="font-weight:900; color:#000;" onclick="addToDecompPool()">+ Add</button>
+        </div>
+      </div>
+      <div id="decompObjectPool" style="display:flex; flex-wrap:wrap; gap:6px; min-height:40px; padding:6px; background:transparent; border:none;"
+           ondragover="decompAllowDrop(event)" ondrop="decompDropInPool(event)">
+      </div>
+    </div>
+
+    <div id="decompPromptList" style="flex:1; overflow-y: auto; margin-bottom:10px; padding-right:4px;">
+    </div>
+    <button class="btn sm" style="width:100%; border-style:dashed; margin-bottom:16px; flex-shrink:0;" onclick="addDecompPromptRow()">+ Add Sentence</button>
+
+    <div class="modal-actions" style="margin-top:0; flex-shrink:0;">
+      <button class="btn" onclick="closeDecompEditModal()">Cancel</button>
+      <button class="btn btn-green" onclick="saveDecompEdit()">Save Decomp</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script id="processedFoldersData" type="application/json">{{ processed_folders | tojson }}</script>
+<script src="/assets/main.js?v=3"></script>
+</body>
+</html>
