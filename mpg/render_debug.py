@@ -13,13 +13,11 @@ from .perception.surfaces import extract_surfaces
 
 _COLORS = [(220, 50, 50), (50, 110, 220), (40, 170, 80), (210, 140, 30), (150, 60, 200)]
 
-
 def _sketch_base(sketch_dir: Path, name: str, canvas: int) -> Image.Image:
     png = sketch_dir / f"{name}.png"
     if png.exists():
         return Image.open(png).convert("RGB").resize((canvas, canvas))
     return Image.new("RGB", (canvas, canvas), (255, 255, 255))
-
 
 def render(cfg: MPGConfig, out_path: Path, scale: int = 2, fps: int = 8) -> Path:
     canvas = int(cfg.canvas[0])
@@ -54,7 +52,6 @@ def render(cfg: MPGConfig, out_path: Path, scale: int = 2, fps: int = 8) -> Path
     imageio.mimsave(out_path, frames, duration=1.0 / fps, loop=0)
     return out_path
 
-
 def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument("--sketch", required=True)
@@ -65,7 +62,6 @@ def main(argv=None):
     out = args.out or (cfg.sketch_dir / "mpg" / f"{args.sketch}_mpg.gif")
     path = render(cfg, out, fps=args.fps)
     print(f"wrote {path}")
-
 
 if __name__ == "__main__":
     main()

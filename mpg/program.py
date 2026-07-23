@@ -1,4 +1,3 @@
-
 from __future__ import annotations
 
 from pydantic import BaseModel, Field
@@ -45,6 +44,21 @@ class _LLMProgram(BaseModel):
     programs: list[_LLMObjectProgram]
     causal_links: list[_LLMCausalLink] = Field(default_factory=list)
     notes: str = ""
+
+class _CriticVerdict(BaseModel):
+    overall_score: float = Field(default=1.0, description="0 (broken) to 1 (physically sound)")
+    is_plausible: bool = True
+    problems: list[str] = Field(default_factory=list)
+    missing_actions: list[str] = Field(default_factory=list)
+
+class _VLMConsistency(BaseModel):
+    overall: float = Field(default=1.0, description="0 to 1: does the sketch support this plan")
+    unsupported: list[str] = Field(default_factory=list)
+
+class _CaptionConsistency(BaseModel):
+    score: float = Field(default=1.0, description="0 to 1: does the motion match the caption")
+    matches: bool = True
+    mismatches: list[str] = Field(default_factory=list)
 
 _SYSTEM = """\
 You are a motion program compiler for a sketch animation system. You reason about \
@@ -267,7 +281,6 @@ def _repair_program(cfg: MPGConfig, scene: SceneGraph, program: MotionProgram,
     if llm is None:
         return None
     return _normalize(llm, scene, cfg, sample_id=99, temperature=0.4, seed=7)
-
 
 def synthesize_program(cfg: MPGConfig, scene: SceneGraph) -> MotionProgram:
     from .config import MOCK_RESPONSE_DIR

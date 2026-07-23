@@ -1,4 +1,3 @@
-
 from __future__ import annotations
 
 import numpy as np
@@ -205,6 +204,49 @@ def _detect_events(plan, program, unit) -> list[EventAnchor]:
                 t_nominal=float(contact), source="detected"))
     return events
 
+def _describe_trajectory(plan, unit) -> str:
+    lines = []
+    for name, frames in plan.items():
+        c = _centres(frames)
+        net = c[-1] - c[0]
+        dist = float(np.linalg.norm(net))
+        if dist < 0.3 * unit:
+            lines.append(f"{name} stays essentially still.")
+            continue
+        hor = "right" if net[0] > 0.3 * unit else "left" if net[0] < -0.3 * unit else ""
+        ver = "down" if net[1] > 0.3 * unit else "up" if net[1] < -0.3 * unit else ""
+        direction = "-".join(d for d in (ver, hor) if d) or "a short distance"
+        speed = np.linalg.norm(np.diff(c, axis=0), axis=1)
+        moved = np.where(speed > 0.1 * unit)[0]
+        onset = int(moved[0]) if len(moved) else 0
+        when = f" starting around frame {onset}" if onset > 2 else ""
+        lines.append(f"{name} moves {direction} about {dist:.0f}px{when}.")
+    return " ".join(lines)
+
+def _caption_consistency(plan, scene, program, unit, cfg, client) -> MetricScore:
+    if client is None or cfg.use_mock or not scene.caption:
+        return MetricScore(name="caption_consistency", score=1.0, raw=1.0, unit="",
+                           threshold=0.5, required=False, passed=True)
+    from .program import _CaptionConsistency
+
+    system = (
+        "You judge whether an animation matches its caption. You are given the caption and "
+        "a plain description of how the objects actually moved. Score 0 to 1 for how well "
+        "the movement realizes the caption, and list any mismatch."
+    )
+    user = f'Caption: "{scene.caption}"\n\nWhat actually happens:\n{_describe_trajectory(plan, unit)}'
+    verdict = client.structured("caption_consistency", system, user, _CaptionConsistency,
+                                temperature=0.0, seed=19, fallback=None)
+    if verdict is None:
+        return MetricScore(name="caption_consistency", score=1.0, raw=1.0, unit="",
+                           threshold=0.5, required=False, passed=True)
+    diags = [Diagnostic(code="caption_mismatch", severity=Severity.WARN, message=m)
+             for m in list(verdict.mismatches)[:5]]
+    score = float(min(max(verdict.score, 0.0), 1.0))
+    return MetricScore(name="caption_consistency", score=score, raw=round(score, 3),
+                       unit="", threshold=0.5, required=False, passed=score >= 0.5,
+                       diagnostics=diags)
+
 def validate(
     cfg: MPGConfig,
     scene: SceneGraph,
@@ -212,6 +254,7 @@ def validate(
     timeline: Timeline,
     geometry: GeometryConstraints,
     proposal: TrajectoryProposal,
+    client: object | None = None,
 ) -> ValidationReport:
 
     plan = proposal.to_motion_plan()
@@ -225,6 +268,7 @@ def validate(
         _spontaneous_motion(plan, scene, program, timeline, unit),
         _temporal(plan, timeline, unit),
         _smoothness(plan, unit),
+        _caption_consistency(plan, scene, program, unit, cfg, client),
     ]
 
     required = [m for m in metrics if m.required]

@@ -1,4 +1,3 @@
-
 from __future__ import annotations
 
 from typing import Callable
@@ -149,7 +148,6 @@ def _caption_coverage(program, scene, cfg, client) -> VerifierScore:
                          weight=cfg.verifier_weights.get("caption_coverage", 0.2),
                          findings=findings)
 
-
 def _verbs_in_text(text: str) -> set[MotionVerb]:
     verbs: set[MotionVerb] = set()
     for token in re.findall(r"[A-Za-z]+", text or ""):
@@ -159,7 +157,6 @@ def _verbs_in_text(text: str) -> set[MotionVerb]:
                 verbs.add(v)
                 break
     return verbs
-
 
 def _morph(token: str) -> list[str]:
     t = token.lower()
@@ -177,7 +174,6 @@ def _morph(token: str) -> list[str]:
         forms.append(t[:-2])
         forms.append(t[:-1])
     return forms
-
 
 @register("temporal_consistency")
 def _temporal(program, scene, cfg, client) -> VerifierScore:
@@ -198,6 +194,91 @@ def _temporal(program, scene, cfg, client) -> VerifierScore:
     return VerifierScore(verifier="temporal_consistency", score=max(0.0, 1.0 - penalty),
                          weight=cfg.verifier_weights.get("temporal_consistency", 0.10),
                          findings=findings)
+
+def _program_prose(program: MotionProgram) -> str:
+    lines = []
+    for name, prog in program.programs.items():
+        steps = []
+        for p in prog.phases:
+            tgt = f" the {p.target}" if p.target else ""
+            steps.append(f"{p.motion_type.value}{tgt}")
+        lines.append(f"  {name}: " + " then ".join(steps))
+    return "\n".join(lines)
+
+def _neutral(name: str, cfg: MPGConfig) -> VerifierScore:
+    return VerifierScore(verifier=name, score=1.0,
+                         weight=cfg.verifier_weights.get(name, 0.15), findings=[])
+
+@register("llm_critic")
+def _llm_critic(program, scene, cfg, client) -> VerifierScore:
+    if client is None or cfg.use_mock:
+        return _neutral("llm_critic", cfg)
+    from .program import _CriticVerdict
+
+    system = (
+        "You are a strict physics critic for a sketch animation plan. You are shown a "
+        "scene and a proposed program of object motions. Find every physical or logical "
+        "flaw: motion with no cause, an effect before its cause, an object passing through "
+        "another, an action the scene cannot support. Be adversarial; assume the plan is "
+        "wrong until it convinces you."
+    )
+    user = (
+        f'Caption: "{scene.caption}"\n\n'
+        f"{_scene_facts(scene)}\n\n"
+        f"Proposed program:\n{_program_prose(program)}\n\n"
+        "Judge it."
+    )
+    verdict = client.structured("critic", system, user, _CriticVerdict,
+                                temperature=0.0, seed=13, fallback=None)
+    if verdict is None:
+        return _neutral("llm_critic", cfg)
+    findings = [
+        _finding("llm_critic", VerdictLevel.WARN, "critic_problem", msg)
+        for msg in list(verdict.problems)[:6]
+    ]
+    return VerifierScore(verifier="llm_critic", score=float(min(max(verdict.overall_score, 0.0), 1.0)),
+                         weight=cfg.verifier_weights.get("llm_critic", 0.15), findings=findings)
+
+@register("vlm_consistency")
+def _vlm_consistency(program, scene, cfg, client) -> VerifierScore:
+    if client is None or cfg.use_mock or not scene.sketch:
+        return _neutral("vlm_consistency", cfg)
+    from .config import MPGConfig as _C
+    from .program import _VLMConsistency
+
+    image = None
+    sketch_png = _C().data_dir / scene.sketch / f"{scene.sketch}.png"
+    if sketch_png.exists():
+        image = str(sketch_png)
+    if image is None:
+        return _neutral("vlm_consistency", cfg)
+
+    system = (
+        "You are shown a sketch and a plan describing how each drawn object will move. "
+        "For the plan as a whole, judge whether the motions are consistent with what is "
+        "actually visible in the sketch: the objects named exist, and the described "
+        "interactions are geometrically possible given where they are drawn."
+    )
+    user = (
+        f'Caption: "{scene.caption}"\n\nProposed program:\n{_program_prose(program)}\n\n'
+        "Rate overall visual consistency from 0 to 1 and list anything the sketch does not support."
+    )
+    verdict = client.structured("vlm", system, user, _VLMConsistency,
+                                image_path=image, temperature=0.0, seed=17, fallback=None)
+    if verdict is None:
+        return _neutral("vlm_consistency", cfg)
+    findings = [
+        _finding("vlm_consistency", VerdictLevel.WARN, "unsupported_by_sketch", msg)
+        for msg in list(verdict.unsupported)[:6]
+    ]
+    return VerifierScore(verifier="vlm_consistency", score=float(min(max(verdict.overall, 0.0), 1.0)),
+                         weight=cfg.verifier_weights.get("vlm_consistency", 0.10), findings=findings)
+
+def _scene_facts(scene: SceneGraph) -> str:
+    obj = ", ".join(scene.objects)
+    surf = "; ".join(f"{s.id} ({s.kind.value}, {s.incline_deg:.0f} deg)" for s in scene.surfaces)
+    rest = "; ".join(f"{r.src} on {r.dst}" for r in scene.relations if r.type == "rests_on")
+    return f"Objects: {obj}.\nSurfaces: {surf or 'none'}.\nSupport: {rest or 'none'}."
 
 def _structural_signature(program: MotionProgram) -> set[tuple]:
     return {

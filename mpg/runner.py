@@ -1,4 +1,3 @@
-
 from __future__ import annotations
 
 import argparse
@@ -153,7 +152,15 @@ def _validate_stage(cfg: MPGConfig, art: Artifacts) -> ValidationReport | None:
         from .validate import validate
     except ImportError:
         return None
-    return validate(cfg, art.scene, art.program, art.timeline, art.geometry, art.proposal)
+    client = None
+    if not cfg.use_mock:
+        from .config import MOCK_RESPONSE_DIR
+        from .llm.cache import ResponseCache
+        from .llm.client import GeminiClient
+        client = GeminiClient(cfg, ResponseCache(MOCK_RESPONSE_DIR, cfg.sketch,
+                                                 read_only=cfg.use_mock))
+    return validate(cfg, art.scene, art.program, art.timeline, art.geometry,
+                    art.proposal, client=client)
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="Motion Program Guided Trajectory generation")

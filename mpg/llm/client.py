@@ -1,4 +1,3 @@
-
 from __future__ import annotations
 
 import json
@@ -102,7 +101,11 @@ class GeminiClient:
         return raw
 
     def _call(self, system, user, schema, image_path, temperature, seed, retries=3):
-        client = self._ensure()
+        try:
+            client = self._ensure()
+        except Exception as exc:
+            print(f"[MPG][WARNING] Gemini unavailable ({type(exc).__name__}): {str(exc)[:120]}")
+            return None
         config_kw = dict(
             system_instruction=system or None,
             temperature=temperature,
