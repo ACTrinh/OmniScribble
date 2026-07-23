@@ -1,0 +1,11 @@
+{
+  "physic": "A ball rolls down the ramp, strikes the box and pushes it along the ground before both stop.",
+  "physic2": "A ball falls onto the skateboard, which then rolls down the ramp carrying it.",
+  "physic3": "A ball falls to the ground while the car drives along beside it.",
+  "physic4": "A ball flies toward the wall, bounces off it and falls back to the ground while the person stands still.",
+  "physic5": "A ball falls from above, lands on the ground and bounces beside the two resting balls.",
+  "physic6": "A ball falls onto one end of the seesaw, tipping it and launching the object resting on the other end.",
+  "physic7": "An airplane flies overhead and releases a bomb, which falls toward the car driving below.",
+  "physic9": "A ball rolls down the steep ramp and continues along the ground.",
+  "newton": "The leftmost ball swings down and strikes the cradle, sending the rightmost ball swinging outward."
+}

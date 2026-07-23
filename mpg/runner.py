@@ -48,7 +48,7 @@ def _log(cfg: MPGConfig, msg: str) -> None:
     print(f"[MPG] {msg}", flush=True)
 
 def _artifact_dir(cfg: MPGConfig) -> Path:
-    return cfg.sketch_dir / "mpg"
+    return cfg.out_dir / "mpg"
 
 def run(cfg: MPGConfig, program: MotionProgram | None = None) -> Artifacts:
 
@@ -119,10 +119,11 @@ def run(cfg: MPGConfig, program: MotionProgram | None = None) -> Artifacts:
 
     if cfg.write:
         required = set(assignment) if assignment else None
+        traj_path = cfg.out_path("_traj.txt")
         mio.write_traj(
-            cfg.path("_traj.txt"), art.proposal.to_motion_plan(), cfg.num_frames, required
+            traj_path, art.proposal.to_motion_plan(), cfg.num_frames, required
         )
-        _log(cfg, f"wrote {cfg.path('_traj.txt')}")
+        _log(cfg, f"wrote {traj_path}")
         mio.dump_json(out / "manifest.json", manifest)
 
     art.manifest = manifest

@@ -1,4 +1,3 @@
-
 from __future__ import annotations
 
 from typing import Callable
@@ -135,10 +134,7 @@ def _hold(ctx: _Ctx) -> np.ndarray:
     return np.repeat(ctx.centre.reshape(1, 2), ctx.span + 1, axis=0)
 
 def _ballistic(ctx: _Ctx) -> np.ndarray:
-
-    t = _t(ctx.span)
-    g = np.array([0.0, ctx.g])
-    return ctx.centre + ctx.velocity * t + 0.5 * g * (t**2)
+    return _integrate_on_surface(ctx, ctx.velocity, ctx.span)
 
 LEVEL_INCLINE_DEG = 5.0
 

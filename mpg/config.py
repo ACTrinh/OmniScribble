@@ -1,4 +1,3 @@
-
 from __future__ import annotations
 
 import os
@@ -22,6 +21,7 @@ class MPGConfig:
     sketch: str = ""
     caption: str = ""
     data_dir: Path = DATA_DIR
+    output_dir: Path | None = None
     num_frames: int = 20
     canvas: tuple[float, float] = (256.0, 256.0)
     seed: int = 0
@@ -127,6 +127,12 @@ class MPGConfig:
     def sketch_dir(self) -> Path:
         return self.data_dir / self.sketch
 
-    def path(self, suffix: str) -> Path:
+    @property
+    def out_dir(self) -> Path:
+        return Path(self.output_dir) / self.sketch if self.output_dir else self.sketch_dir
 
+    def path(self, suffix: str) -> Path:
         return self.sketch_dir / f"{self.sketch}{suffix}"
+
+    def out_path(self, suffix: str) -> Path:
+        return self.out_dir / f"{self.sketch}{suffix}"

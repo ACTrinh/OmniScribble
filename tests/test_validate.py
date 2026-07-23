@@ -67,7 +67,8 @@ def test_diagnostics_are_specific_and_interpretable(art):
     assert any("canvas" in d.message for d in boundary.diagnostics)
 
     geometry = rep.metric("geometry")
-    assert any("into its support" in d.message for d in geometry.diagnostics)
+    assert any("sinks" in d.message for d in geometry.diagnostics)
+    assert geometry.raw > 5.0 and geometry.unit == "px"
 
 def test_validator_is_independent_of_the_optimizer(art):
     plan = art.motion_plan

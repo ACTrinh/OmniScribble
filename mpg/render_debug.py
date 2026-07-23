@@ -19,9 +19,10 @@ def _sketch_base(sketch_dir: Path, name: str, canvas: int) -> Image.Image:
         return Image.open(png).convert("RGB").resize((canvas, canvas))
     return Image.new("RGB", (canvas, canvas), (255, 255, 255))
 
-def render(cfg: MPGConfig, out_path: Path, scale: int = 2, fps: int = 8) -> Path:
+def render(cfg: MPGConfig, out_path: Path, scale: int = 2, fps: int = 8,
+           traj_path: Path | None = None) -> Path:
     canvas = int(cfg.canvas[0])
-    plan = mio.read_traj_file(cfg.path("_traj.txt"))
+    plan = mio.read_traj_file(traj_path or cfg.out_path("_traj.txt"))
     strokes = load_strokes(cfg.sketch_dir / f"{cfg.sketch}.svg", canvas=cfg.canvas)
     sem_path = cfg.path("_semantic.txt")
     sem = mio.parse_semantic(sem_path.read_text()) if sem_path.exists() else {}

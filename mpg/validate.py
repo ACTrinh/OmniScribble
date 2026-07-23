@@ -60,18 +60,27 @@ def _geometry(plan, scene, unit) -> MetricScore:
     for name, frames in plan.items():
         if name not in supported or name not in scene.objects:
             continue
+
+        ref_surface, ref_gap = find_support(
+            scene.objects[name].bbox_px, scene.surfaces, unit_px=unit)
+        if ref_surface is None:
+            continue
+
         depth = 0.0
         worst_t = 0
         for t, box in enumerate(frames):
             surface, gap = find_support(box, scene.surfaces, unit_px=unit)
-            if surface is not None and -gap > depth:
-                depth, worst_t = -gap, t
+            if surface is None:
+                continue
+            sank = ref_gap - gap
+            if sank > depth:
+                depth, worst_t = sank, t
         if depth > worst:
             worst = depth
         if depth > 2.0:
             diags.append(Diagnostic(
                 code="surface_penetration", severity=Severity.ERROR,
-                message=f"{name} sinks {depth:.1f}px into its support",
+                message=f"{name} sinks {depth:.1f}px below where it was drawn resting",
                 object=name, frames=(worst_t, worst_t), observed=round(depth, 2)))
     return MetricScore(
         name="geometry", score=_score(worst, 0.15 * unit), raw=round(worst, 2),
@@ -153,15 +162,32 @@ def _spontaneous_motion(plan, scene, program, timeline, unit) -> MetricScore:
         raw=round(worst, 2), unit="px/frame", threshold=0.5 * unit,
         required=False, passed=worst <= 0.5 * unit, diagnostics=diags)
 
-def _smoothness(plan, unit) -> MetricScore:
+def _event_frames(plan, program, unit) -> set[int]:
+    frames: set[int] = set()
+    for link in program.causal_links:
+        if link.cause_object not in plan or link.effect_object not in plan:
+            continue
+        a = np.asarray(plan[link.cause_object])
+        b = np.asarray(plan[link.effect_object])
+        gaps = [box_gap(list(a[t]), list(b[t])) for t in range(len(a))]
+        hit = next((t for t, g in enumerate(gaps) if g <= 0.05 * unit + 3.0), None)
+        if hit is not None:
+            frames.update({hit - 1, hit, hit + 1})
+    return frames
 
+def _smoothness(plan, program, unit) -> MetricScore:
+    skip = _event_frames(plan, program, unit)
     worst = 0.0
     for name, frames in plan.items():
         c = _centres(frames)
         if c.shape[0] < 4:
             continue
         jerk = np.diff(c, n=3, axis=0)
-        rms = float(np.sqrt((jerk**2).sum(axis=1).mean()))
+        mag = (jerk ** 2).sum(axis=1)
+        keep = [i for i in range(len(mag)) if not any(t in skip for t in (i, i + 1, i + 2, i + 3))]
+        if not keep:
+            continue
+        rms = float(np.sqrt(mag[keep].mean()))
         worst = max(worst, rms)
     return MetricScore(
         name="smoothness", score=_score(worst, 0.5 * unit), raw=round(worst, 2),
@@ -267,7 +293,7 @@ def validate(
         _interaction_ordering(plan, program, unit),
         _spontaneous_motion(plan, scene, program, timeline, unit),
         _temporal(plan, timeline, unit),
-        _smoothness(plan, unit),
+        _smoothness(plan, program, unit),
         _caption_consistency(plan, scene, program, unit, cfg, client),
     ]
 
