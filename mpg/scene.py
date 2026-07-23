@@ -1,19 +1,4 @@
-"""Stage 1 — Scene Understanding.
 
-Purely perceptual. This stage answers "what is in the picture and how is it
-arranged", and nothing else: no time, no physics, no trajectories. Producing a
-box for frame 0 is in scope; producing a box for frame 1 is not.
-
-The stage has a degradation ladder, recorded in ``SceneGraph.provenance`` so a
-reader can always tell which rung produced a given result:
-
-    1. detector      GroundingDINO + SAM2 (Stage M7; opt-in)
-    2. existing      the checked-in _semantic.txt / _bbox.txt assignment
-    3. components    connected components of the stroke adjacency graph
-
-Rung 3 always succeeds, so the pipeline can never fail here. Object identity in
-rungs 2 and 3 is just a key -- nothing downstream may compare it to a literal.
-"""
 from __future__ import annotations
 
 import numpy as np
@@ -31,14 +16,11 @@ from .perception.surfaces import extract_surfaces, find_support
 from .perception.svg_geometry import Strokes, fit_line, load_strokes
 from .types import ObjectCategory
 
-
 def _describe_object(strokes: Strokes, name: str, ids: list[int], depth_rank: int) -> SceneObject:
     box = strokes.bbox(ids)
     cx, cy = strokes.centroid(ids)
     fit = fit_line(strokes.points[ids].reshape(-1, 2), ids)
 
-    # Elongation from the point cloud's PCA, and area from the box scaled by how
-    # much of it the ink actually fills. Both are shape facts, not identity.
     elongation = float(np.clip(fit.linearity, 0.0, 1.0))
     category = (
         ObjectCategory.RIGID_ELONGATED if elongation > 0.75 else ObjectCategory.RIGID_COMPACT
@@ -57,13 +39,8 @@ def _describe_object(strokes: Strokes, name: str, ids: list[int], depth_rank: in
         source="svg_only",
     )
 
-
 def _connected_components(strokes: Strokes, ids: list[int], tol: float) -> list[list[int]]:
-    """Group strokes into objects by endpoint proximity and box overlap.
 
-    The last-resort rung: no detector, no prior assignment. Deliberately simple,
-    because its only job is to keep the pipeline running.
-    """
     parent = {i: i for i in ids}
 
     def find(a: int) -> int:
@@ -88,13 +65,12 @@ def _connected_components(strokes: Strokes, ids: list[int], tol: float) -> list[
         groups.setdefault(find(i), []).append(i)
     return sorted(groups.values(), key=lambda g: -len(g))
 
-
 def build_scene_graph(
     cfg: MPGConfig,
     assignment: dict[str, list[int]] | None = None,
     caption: str = "",
 ) -> SceneGraph:
-    """Build the scene graph for ``cfg.sketch`` from its SVG."""
+
     strokes = load_strokes(
         cfg.sketch_dir / f"{cfg.sketch}.svg", canvas=cfg.canvas, samples=cfg.stroke_samples
     )
@@ -104,8 +80,7 @@ def build_scene_graph(
         provenance["objects"] = "existing_semantic"
     else:
         provenance["objects"] = "connected_components"
-        # Structure strokes would otherwise become spurious objects, so hold back
-        # the long straight ones and let them be surfaces instead.
+
         provisional = extract_surfaces(
             strokes,
             list(range(len(strokes))),
@@ -134,8 +109,6 @@ def build_scene_graph(
     )
     provenance["surfaces"] = f"svg_residual:{len(residual)}->{len(surfaces)}"
 
-    # Depth: lower on the canvas reads as nearer, ties broken by apparent size.
-    # A generic monocular cue, not a per-object rule.
     order = sorted(
         assignment,
         key=lambda n: (-(strokes.bbox(assignment[n])[1] + strokes.bbox(assignment[n])[3]),
@@ -211,7 +184,6 @@ def build_scene_graph(
         provenance=provenance,
     )
 
-
 def _shared_support(relations: list[SceneRelation], a: str, b: str) -> str | None:
     sup = {
         r.src: r.dst for r in relations if r.type in ("rests_on", "above") and r.src in (a, b)
@@ -219,7 +191,6 @@ def _shared_support(relations: list[SceneRelation], a: str, b: str) -> str | Non
     if sup.get(a) and sup.get(a) == sup.get(b):
         return sup[a]
     return None
-
 
 def _attached_pairs(objects: dict[str, SceneObject], iou_min: float) -> list[tuple[str, str]]:
     out: list[tuple[str, str]] = []
@@ -230,7 +201,6 @@ def _attached_pairs(objects: dict[str, SceneObject], iou_min: float) -> list[tup
                 out.append((a, b))
     return out
 
-
 def _iou(a: list[float], b: list[float]) -> float:
     ax, ay, aw, ah = a
     bx, by, bw, bh = b
@@ -240,14 +210,8 @@ def _iou(a: list[float], b: list[float]) -> float:
     union = aw * ah + bw * bh - inter
     return float(inter / union) if union > 0 else 0.0
 
-
 def scene_unit_px(objects: dict[str, SceneObject], canvas: tuple[float, float]) -> float:
-    """Characteristic length of the scene, in pixels.
 
-    Used to normalize every threshold and cost so they transfer between a sketch
-    drawn small and one drawn large. The median object extent is the natural
-    choice: it is robust to one outlier and independent of object count.
-    """
     extents = [float(np.sqrt(o.bbox_px[2] * o.bbox_px[3])) for o in objects.values()]
     extents = [e for e in extents if e > 1e-6]
     if not extents:

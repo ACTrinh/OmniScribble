@@ -1,27 +1,4 @@
-"""Stage 5 — Geometry Grounding.
 
-Supplies spatial constraints and nothing else. This stage never decides what an
-object is *trying* to do; it only says where it may be. The Motion Program says
-a phase needs contact; this stage says where the contact surface is.
-
-Two rules here exist to close exploits found the hard way in an earlier attempt
-at this system (documented in ``Animation/docs/PHYSICS_OPTIMIZATION_METHOD.md``):
-
-* ``footprints_px`` records each object's **frame-0** size, and every spatial
-  constraint is written against that fixed footprint around the current centre.
-  When constraints read the *live* box instead, an optimizer satisfies "stay in
-  the canvas" by shrinking the box until it fits, collapsing objects to
-  sub-pixel width. With a fixed footprint the only way to satisfy them is to move.
-* Contact is **signed by the program**. A pair the program says should collide
-  gets ``CONTACT_AT``; every other pair gets ``NO_PENETRATE``. Blind overlap
-  suppression cannot tell a ball pushing a box from two objects clipping, and
-  pushes the pusher away from what it is supposed to push.
-
-World geometry produced here is **frozen** for the rest of the pipeline. Nothing
-downstream may fit or adjust a ground line, a pivot or a rail: an earlier version
-made the floor a learnable parameter and it slid downward along with the ball it
-was supposed to stop.
-"""
 from __future__ import annotations
 
 import numpy as np
@@ -36,7 +13,6 @@ from .contracts import (
 )
 from .types import ConstraintKind, DynamicType, MotionVerb, SurfaceKind
 
-
 def _surface_params(surface) -> dict:
     return {
         "p0": [float(v) for v in surface.p0_px],
@@ -47,11 +23,10 @@ def _surface_params(surface) -> dict:
         "surface_id": surface.id,
     }
 
-
 def ground_constraints(
     cfg: MPGConfig, scene: SceneGraph, program: MotionProgram
 ) -> GeometryConstraints:
-    """Derive every spatial constraint the trajectory must respect."""
+
     surfaces = {s.id: s for s in scene.surfaces}
     constraints: list[GeometryConstraint] = []
     n = 0
@@ -64,11 +39,9 @@ def ground_constraints(
     footprints = {
         name: [float(o.bbox_px[2]), float(o.bbox_px[3])] for name, o in scene.objects.items()
     }
-    # Ink area is a scale-free stand-in for mass. It gets collision momentum
-    # ratios approximately right without anyone declaring a density.
+
     mass = {name: float(max(o.area_px2, 1.0)) for name, o in scene.objects.items()}
 
-    # --- universal: stay on the canvas -------------------------------------- #
     for name in scene.objects:
         add(
             kind=ConstraintKind.INSIDE_CANVAS,
@@ -79,7 +52,6 @@ def ground_constraints(
             provenance="universal",
         )
 
-    # --- support: what each object rests on ---------------------------------- #
     resting: dict[str, str] = {}
     for rel in scene.relations:
         if rel.type not in ("rests_on", "above") or rel.dst not in surfaces:
@@ -105,7 +77,6 @@ def ground_constraints(
                 provenance="surface",
             )
 
-    # --- program-driven: contact, attachment, constrained manifolds ---------- #
     contact_pairs: set[frozenset[str]] = set()
     for name, prog in program.programs.items():
         for phase in prog.phases:
@@ -132,7 +103,7 @@ def ground_constraints(
     for i, a in enumerate(names):
         for b in names[i + 1 :]:
             if frozenset({a, b}) in contact_pairs:
-                continue  # intended contact is not interpenetration
+                continue
             add(
                 kind=ConstraintKind.NO_PENETRATE,
                 objects=[a, b],
@@ -163,14 +134,8 @@ def ground_constraints(
         mass_proxy=mass,
     )
 
-
 def _add_manifold(add, scene: SceneGraph, surfaces, resting, name: str, phase) -> None:
-    """Attach the manifold a CONSTRAINED phase is confined to.
 
-    Which manifold follows from the phase's motion semantics and the available
-    geometry -- a swing needs a pivot, an orbit needs a centre, a roll needs the
-    surface underfoot. The object's identity plays no part.
-    """
     verb = phase.motion_type
 
     if verb in (MotionVerb.SWING, MotionVerb.ROTATE):
@@ -220,13 +185,8 @@ def _add_manifold(add, scene: SceneGraph, surfaces, resting, name: str, phase) -
             source_phase=f"{name}#{phase.index}",
         )
 
-
 def _nearest_pivot(scene: SceneGraph, name: str) -> np.ndarray | None:
-    """The upper endpoint of the nearest near-vertical surface, if any.
 
-    A hanging thing swings about the top of whatever it hangs from; that is a
-    geometric fact about strings and bars, not a fact about pendulums.
-    """
     centre = np.array(box_centre(scene.objects[name].bbox_px))
     best, best_d = None, float("inf")
     for s in scene.surfaces:

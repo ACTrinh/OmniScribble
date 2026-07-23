@@ -1,20 +1,4 @@
-"""Stage 4 — Temporal Calibration.
 
-Turns a Motion Program's semantics into an executable timeline. It emits no
-coordinates: its outputs are frame windows, a scene scale, and soft event
-anchors saying roughly when things should happen.
-
-Scene scale is **normalization, not measurement**. Pixel space has no metre and
-no second, so a hard-coded gravity constant would be meaningless. Instead
-gravity is solved from the drop the program actually has to cover in the frames
-allotted to it, which makes every downstream weight scale-free.
-
-Anchors are soft on purpose -- the optimizer may move a contact by a frame if
-the geometry demands it. The single exception is causal ordering: an effect must
-not precede its cause, and that is enforced later as a projection rather than a
-penalty, because as a penalty it simply loses to the smoothness term and the
-pushed object creeps forward before it is struck.
-"""
 from __future__ import annotations
 
 import numpy as np
@@ -52,34 +36,27 @@ _OUTCOME_TO_EVENT = {
     ExpectedOutcome.DETACHMENT: EventKind.RELEASE,
 }
 
-
 def _min_frames(verb: MotionVerb) -> int:
     if verb in INSTANTANEOUS_VERBS:
         return 1
     if verb in SECOND_ORDER_VERBS:
-        return 3  # an acceleration needs a second difference to exist
+        return 3
     return 2
-
 
 def allocate_windows(
     phases: list, num_frames: int, obj: str
 ) -> list[PhaseWindow]:
-    """Split ``num_frames - 1`` transitions among phases by relative duration.
 
-    Largest-remainder apportionment, so the frames sum exactly and no phase is
-    starved below the minimum its motion needs to be expressible at all.
-    """
     total = float(sum(p.relative_duration for p in phases)) or 1.0
     budget = max(num_frames - 1, len(phases))
 
     mins = [_min_frames(p.motion_type) for p in phases]
-    if sum(mins) > budget:  # more phases than frames: shrink proportionally
+    if sum(mins) > budget:
         mins = [max(1, int(m * budget / sum(mins))) for m in mins]
 
     exact = [p.relative_duration / total * budget for p in phases]
     counts = [max(m, int(np.floor(e))) for m, e in zip(mins, exact)]
 
-    # Largest-remainder correction so the windows tile the clip exactly.
     while sum(counts) != budget:
         if sum(counts) < budget:
             rema = [e - c for e, c in zip(exact, counts)]
@@ -112,19 +89,13 @@ def allocate_windows(
         windows[-1].t_end = float(num_frames - 1)
     return windows
 
-
 def _solve_gravity(
     cfg: MPGConfig,
     scene: SceneGraph,
     program: MotionProgram,
     windows: dict[str, list[PhaseWindow]],
 ) -> float:
-    """Gravity in px/frame^2, from the largest fall the program has to perform.
 
-    If the program contains no gravity-driven phase this returns a benign default
-    that nothing consumes -- better than asserting a constant the scene would not
-    corroborate.
-    """
     candidates: list[float] = []
     for name, prog in program.programs.items():
         obj = scene.objects.get(name)
@@ -138,7 +109,6 @@ def _solve_gravity(
                 continue
             span = max(window.t1 - window.t0, 1)
 
-            # A free fall must cover the drop beneath it: d = g t^2 / 2.
             if phase.dynamic_type is DynamicType.PASSIVE and phase.motion_type in (
                 MotionVerb.FALL,
                 MotionVerb.LAUNCH,
@@ -148,11 +118,6 @@ def _solve_gravity(
                 if drop > 0:
                     candidates.append(2.0 * drop / float(span * span))
 
-            # Motion down a slope must cover the distance to wherever the
-            # program says it ends up: d = g sin(t) n^2 / 2. Solving for g here
-            # is what keeps the scene self-consistent -- an assumed constant
-            # would leave the object stranded halfway to the contact it is
-            # supposed to make.
             if phase.motion_type in (MotionVerb.ROLL, MotionVerb.SLIDE):
                 reach = _reach_distance(scene, program, windows, name, phase, wins)
                 if reach is not None:
@@ -162,23 +127,15 @@ def _solve_gravity(
                         candidates.append(2.0 * distance / (sin_t * float(frames * frames)))
 
     if candidates:
-        # The largest requirement wins: a smaller g would leave that motion
-        # short of its target, which is a worse failure than arriving early.
-        return float(max(candidates))
-    # Nothing falls: derive a scale-consistent default so any later use is sane.
-    return 2.0 * (cfg.fall_fraction * cfg.canvas[1]) / max((cfg.num_frames - 1) ** 2, 1)
 
+        return float(max(candidates))
+
+    return 2.0 * (cfg.fall_fraction * cfg.canvas[1]) / max((cfg.num_frames - 1) ** 2, 1)
 
 def _reach_distance(
     scene: SceneGraph, program: MotionProgram, windows, name: str, phase, wins
 ) -> tuple[float, int, float] | None:
-    """How far a sliding phase must travel, over how many frames, on what slope.
 
-    Looks ahead to the next phase of the same object that has a positional
-    destination -- typically the contact it is rolling toward. Returns
-    ``(distance_px, frames, incline_deg)``, or ``None`` when nothing downstream
-    pins a destination and the motion is therefore unconstrained.
-    """
     obj = scene.objects.get(name)
     if obj is None:
         return None
@@ -205,7 +162,7 @@ def _reach_distance(
             continue
 
         u = v / dist
-        # Stop where the two footprints touch, not at the target's centre.
+
         ra = 0.5 * (abs(u[0]) * obj.bbox_px[2] + abs(u[1]) * obj.bbox_px[3])
         rb = 0.5 * (abs(u[0]) * other.bbox_px[2] + abs(u[1]) * other.bbox_px[3])
         travel = max(dist - (ra + rb), 0.0)
@@ -218,7 +175,6 @@ def _reach_distance(
         return travel, frames, float(surface.incline_deg)
     return None
 
-
 def _supporting_surface(scene: SceneGraph, name: str):
     for rel in scene.relations:
         if rel.type == "rests_on" and rel.src == name:
@@ -227,9 +183,8 @@ def _supporting_surface(scene: SceneGraph, name: str):
                     return s
     return None
 
-
 def _drop_distance(scene: SceneGraph, obj) -> float:
-    """Vertical distance from an object's bottom to the surface beneath it."""
+
     x, y, w, h = obj.bbox_px
     bottom_x, bottom_y = x + w / 2.0, y + h
     best = 0.0
@@ -243,14 +198,13 @@ def _drop_distance(scene: SceneGraph, obj) -> float:
             best = max(best, float(y_hit - bottom_y))
     return best
 
-
 def calibrate(
     cfg: MPGConfig,
     scene: SceneGraph,
     program: MotionProgram,
     geometry: GeometryConstraints | None = None,
 ) -> Timeline:
-    """Build the timeline for one scene."""
+
     windows: dict[str, list[PhaseWindow]] = {}
     for name, prog in program.programs.items():
         if prog.phases:
@@ -295,8 +249,6 @@ def calibrate(
         bps = sorted({w.t1 for w in windows.get(name, [])} - {cfg.num_frames - 1})
         breakpoints[name] = _sanitize_breakpoints(bps, cfg.num_frames)
 
-    # Causal links get a hard anchor: the projection that enforces "no effect
-    # before its cause" needs a definite frame to key on.
     for link in program.causal_links:
         wins = {w.phase_index: w for w in windows.get(link.cause_object, [])}
         window = wins.get(link.cause_phase)
@@ -324,9 +276,8 @@ def calibrate(
         breakpoints=breakpoints,
     )
 
-
 def _anchor_position(scene: SceneGraph, name: str, phase, kind: EventKind) -> list[float] | None:
-    """Where an event should happen, when geometry determines it."""
+
     obj = scene.objects.get(name)
     if obj is None:
         return None
@@ -338,7 +289,7 @@ def _anchor_position(scene: SceneGraph, name: str, phase, kind: EventKind) -> li
         v = cb - ca
         dist = float(np.linalg.norm(v)) or 1.0
         u = v / dist
-        # Stop where the boxes just touch along the approach axis.
+
         ra = 0.5 * abs(u[0]) * obj.bbox_px[2] + 0.5 * abs(u[1]) * obj.bbox_px[3]
         rb = 0.5 * abs(u[0]) * target.bbox_px[2] + 0.5 * abs(u[1]) * target.bbox_px[3]
         p = cb - u * (ra + rb)
@@ -351,9 +302,8 @@ def _anchor_position(scene: SceneGraph, name: str, phase, kind: EventKind) -> li
             return [float(cx), float(cy + drop)]
     return None
 
-
 def _sanitize_breakpoints(bps: list[int], num_frames: int, min_gap: int = 2) -> list[int]:
-    """Drop breakpoints too close together to carry a distinct segment."""
+
     out: list[int] = []
     for b in sorted(bps):
         if b <= 0 or b >= num_frames - 1:

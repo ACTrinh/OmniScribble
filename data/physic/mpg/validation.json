@@ -1,0 +1,136 @@
+{
+  "sketch": "physic",
+  "metrics": [
+    {
+      "name": "boundary",
+      "score": 1.0,
+      "raw": 0.0,
+      "unit": "px",
+      "threshold": 15.399414243728224,
+      "required": true,
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "name": "geometry",
+      "score": 0.37178301451045775,
+      "raw": 4.57,
+      "unit": "px",
+      "threshold": 9.239648546236934,
+      "required": true,
+      "passed": true,
+      "diagnostics": [
+        {
+          "code": "surface_penetration",
+          "severity": "error",
+          "message": "ball sinks 4.6px into its support",
+          "object": "ball",
+          "frames": [
+            0,
+            0
+          ],
+          "observed": 4.57,
+          "expected": null
+        },
+        {
+          "code": "surface_penetration",
+          "severity": "error",
+          "message": "box sinks 2.2px into its support",
+          "object": "box",
+          "frames": [
+            0,
+            0
+          ],
+          "observed": 2.21,
+          "expected": null
+        }
+      ]
+    },
+    {
+      "name": "interaction_ordering",
+      "score": 1.0,
+      "raw": 0.0,
+      "unit": "count",
+      "threshold": 0.0,
+      "required": true,
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "name": "physical_plausibility",
+      "score": 0.08324045524694597,
+      "raw": 22.97,
+      "unit": "px/frame",
+      "threshold": 15.399414243728224,
+      "required": false,
+      "passed": false,
+      "diagnostics": [
+        {
+          "code": "spontaneous_motion",
+          "severity": "warn",
+          "message": "ball speeds up 23.0px/frame with nothing acting on it",
+          "object": "ball",
+          "frames": [
+            0,
+            7
+          ],
+          "observed": 22.97,
+          "expected": null
+        }
+      ]
+    },
+    {
+      "name": "temporal_consistency",
+      "score": 1.0,
+      "raw": 30.37,
+      "unit": "px",
+      "threshold": 61.597656974912894,
+      "required": false,
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "name": "smoothness",
+      "score": 0.5724880674930622,
+      "raw": 8.59,
+      "unit": "px/frame^3",
+      "threshold": 30.798828487456447,
+      "required": false,
+      "passed": true,
+      "diagnostics": []
+    }
+  ],
+  "final_score": 0.711,
+  "accepted": true,
+  "detected_events": [
+    {
+      "id": "detected:contact:ball->box",
+      "kind": "contact",
+      "objects": [
+        "ball",
+        "box"
+      ],
+      "t_nominal": 7.0,
+      "t_sigma": 1.5,
+      "position_px": null,
+      "position_sigma_px": null,
+      "hardness": "soft",
+      "source": "detected"
+    },
+    {
+      "id": "detected:contact:ball->box",
+      "kind": "contact",
+      "objects": [
+        "ball",
+        "box"
+      ],
+      "t_nominal": 7.0,
+      "t_sigma": 1.5,
+      "position_px": null,
+      "position_sigma_px": null,
+      "hardness": "soft",
+      "source": "detected"
+    }
+  ],
+  "notes": ""
+}

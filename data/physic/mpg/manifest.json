@@ -3,11 +3,11 @@
   "stages": {
     "scene": {
       "status": "ok",
-      "seconds": 1.069
+      "seconds": 1.126
     },
     "program": {
-      "status": "supplied",
-      "seconds": 0.0
+      "status": "ok",
+      "seconds": 1.228
     },
     "geometry": {
       "status": "ok",
@@ -15,11 +15,19 @@
     },
     "temporal": {
       "status": "ok",
-      "seconds": 0.001
+      "seconds": 0.0
     },
     "initialize": {
       "status": "ok",
-      "seconds": 0.005
+      "seconds": 0.002
+    },
+    "optimize": {
+      "status": "ok",
+      "seconds": 3.095
+    },
+    "validate": {
+      "status": "ok",
+      "seconds": 0.003
     }
   }
 }

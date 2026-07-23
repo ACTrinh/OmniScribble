@@ -1,13 +1,4 @@
-"""Environment loading for API credentials.
 
-Hand-rolled rather than using ``python-dotenv``, matching the existing lab
-convention (``PLWM/PhysVidBenchCode/multi_ask.py::load_gemini_api_key`` and
-``PLWM/src/scripts/run_pipeline.py::_load_environment_file`` both do this) and
-avoiding a dependency for twenty lines of parsing.
-
-Values are never logged. ``describe_env`` exists so a caller can report *which*
-credentials are available without ever putting one in a log or a traceback.
-"""
 from __future__ import annotations
 
 import os
@@ -15,15 +6,8 @@ from pathlib import Path
 
 _SEARCH_NAMES = ("GEMINI_API_KEY", "GOOGLE_API_KEY", "HF_TOKEN", "HUGGINGFACE_TOKEN")
 
-
 def load_env(path: Path | str | None = None, override: bool = False) -> list[str]:
-    """Load ``KEY=value`` pairs from a .env file into ``os.environ``.
 
-    Searches the project root and its parent, so the file works whether it sits
-    beside the package or one level up in the workspace.
-
-    Returns the names (never the values) of the keys that were set.
-    """
     candidates: list[Path] = []
     if path is not None:
         candidates.append(Path(path))
@@ -47,17 +31,13 @@ def load_env(path: Path | str | None = None, override: bool = False) -> list[str
             if override or not os.environ.get(key):
                 os.environ[key] = value
                 loaded.append(key)
-        break  # first file found wins
+        break
 
-    # google-genai reads GEMINI_API_KEY natively; deliberately no aliasing to
-    # GOOGLE_API_KEY, which would make the SDK warn that both are set.
     return loaded
 
-
 def describe_env() -> dict[str, bool]:
-    """Which known credentials are present. Booleans only — never values."""
-    return {name: bool(os.environ.get(name)) for name in _SEARCH_NAMES}
 
+    return {name: bool(os.environ.get(name)) for name in _SEARCH_NAMES}
 
 def require(name: str) -> str:
     value = os.environ.get(name)

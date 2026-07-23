@@ -1,6 +1,6 @@
 {
   "sketch": "physic",
-  "caption": "A ball rolls down the ramp, strikes the box at the bottom and pushes it along the ground before both come to rest.",
+  "caption": "A ball rolls down the ramp, strikes the box and pushes it along the ground before both stop.",
   "programs": {
     "ball": {
       "object": "ball",
@@ -8,42 +8,35 @@
         {
           "index": 0,
           "motion_type": "roll",
-          "dynamic_type": "CONSTRAINED",
+          "dynamic_type": "PASSIVE",
           "target": null,
-          "expected_outcome": "displacement",
-          "relative_duration": 0.35,
+          "expected_outcome": "contact",
+          "relative_duration": 3.0,
           "priority": 1,
-          "required_constraints": [
-            "on_surface"
-          ],
-          "rationale": "It rests on an inclined surface with nothing holding it, so gravity drives it down the slope."
+          "required_constraints": [],
+          "rationale": "The ball rolls down the inclined ramp due to gravity, approaching the box."
         },
         {
           "index": 1,
           "motion_type": "collide",
           "dynamic_type": "PASSIVE",
           "target": "box",
-          "expected_outcome": "contact",
-          "relative_duration": 0.05,
+          "expected_outcome": "displacement",
+          "relative_duration": 1.0,
           "priority": 1,
-          "required_constraints": [
-            "contact_at"
-          ],
-          "rationale": "Its downhill path terminates at another object resting at the foot of the slope."
+          "required_constraints": [],
+          "rationale": "The ball collides with the box due to its acquired momentum."
         },
         {
           "index": 2,
-          "motion_type": "push",
-          "dynamic_type": "CONSTRAINED",
+          "motion_type": "slide",
+          "dynamic_type": "PASSIVE",
           "target": "box",
           "expected_outcome": "displacement",
-          "relative_duration": 0.4,
-          "priority": 2,
-          "required_constraints": [
-            "on_surface",
-            "contact_at"
-          ],
-          "rationale": "It retains momentum after contact and stays in contact with the struck object along the level ground."
+          "relative_duration": 3.0,
+          "priority": 1,
+          "required_constraints": [],
+          "rationale": "The ball continues to slide in contact with the box, pushing it along the ground."
         },
         {
           "index": 3,
@@ -51,10 +44,10 @@
           "dynamic_type": "PASSIVE",
           "target": null,
           "expected_outcome": "rest",
-          "relative_duration": 0.2,
-          "priority": 2,
+          "relative_duration": 1.0,
+          "priority": 1,
           "required_constraints": [],
-          "rationale": "Friction removes the remaining momentum."
+          "rationale": "The ball loses its remaining momentum to friction and comes to rest on the ground."
         }
       ]
     },
@@ -67,25 +60,21 @@
           "dynamic_type": "PASSIVE",
           "target": null,
           "expected_outcome": "none",
-          "relative_duration": 0.4,
+          "relative_duration": 3.0,
           "priority": 1,
-          "required_constraints": [
-            "on_surface"
-          ],
-          "rationale": "It is passive and supported, so it cannot move until something acts on it."
+          "required_constraints": [],
+          "rationale": "The box is initially at rest on the flat ground."
         },
         {
           "index": 1,
           "motion_type": "push",
-          "dynamic_type": "CONSTRAINED",
+          "dynamic_type": "PASSIVE",
           "target": null,
           "expected_outcome": "displacement",
-          "relative_duration": 0.4,
-          "priority": 2,
-          "required_constraints": [
-            "on_surface"
-          ],
-          "rationale": "It is driven along its support by the momentum transferred at contact."
+          "relative_duration": 3.0,
+          "priority": 1,
+          "required_constraints": [],
+          "rationale": "The box is set into motion and pushed along the ground by the ball."
         },
         {
           "index": 2,
@@ -93,10 +82,10 @@
           "dynamic_type": "PASSIVE",
           "target": null,
           "expected_outcome": "rest",
-          "relative_duration": 0.2,
-          "priority": 2,
+          "relative_duration": 1.0,
+          "priority": 1,
           "required_constraints": [],
-          "rationale": "Friction brings it to rest."
+          "rationale": "The box loses its momentum due to friction and comes to rest on the ground."
         }
       ]
     }
@@ -107,11 +96,18 @@
       "cause_phase": 1,
       "effect_object": "box",
       "effect_phase": 1,
-      "relation": "transfers_momentum"
+      "relation": "triggers"
+    },
+    {
+      "cause_object": "ball",
+      "cause_phase": 2,
+      "effect_object": "box",
+      "effect_phase": 1,
+      "relation": "triggers"
     }
   ],
-  "sample_id": 0,
-  "temperature": 0.0,
-  "seed": null,
-  "model": "fixture"
+  "sample_id": 2,
+  "temperature": 1.0,
+  "seed": 33,
+  "model": "gemini-2.5-flash"
 }

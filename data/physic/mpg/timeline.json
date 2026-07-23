@@ -4,7 +4,7 @@
   "scale": {
     "unit_px": 30.798828487456447,
     "basis": "median_object_extent",
-    "gravity_px_per_frame2": 4.293313666799311,
+    "gravity_px_per_frame2": 5.607593360717468,
     "confidence": 1.0
   },
   "windows": [
@@ -22,28 +22,28 @@
       "object": "ball",
       "phase_index": 1,
       "t_start": 7.0,
-      "t_end": 8.0,
+      "t_end": 10.0,
       "t0": 7,
-      "t1": 8,
+      "t1": 10,
       "min_frames": 1,
       "fixed": false
     },
     {
       "object": "ball",
       "phase_index": 2,
-      "t_start": 8.0,
-      "t_end": 15.0,
-      "t0": 8,
-      "t1": 15,
-      "min_frames": 2,
+      "t_start": 10.0,
+      "t_end": 17.0,
+      "t0": 10,
+      "t1": 17,
+      "min_frames": 3,
       "fixed": false
     },
     {
       "object": "ball",
       "phase_index": 3,
-      "t_start": 15.0,
+      "t_start": 17.0,
       "t_end": 19.0,
-      "t0": 15,
+      "t0": 17,
       "t1": 19,
       "min_frames": 2,
       "fixed": false
@@ -62,18 +62,18 @@
       "object": "box",
       "phase_index": 1,
       "t_start": 8.0,
-      "t_end": 15.0,
+      "t_end": 16.0,
       "t0": 8,
-      "t1": 15,
+      "t1": 16,
       "min_frames": 2,
       "fixed": false
     },
     {
       "object": "box",
       "phase_index": 2,
-      "t_start": 15.0,
+      "t_start": 16.0,
       "t_end": 19.0,
-      "t0": 15,
+      "t0": 16,
       "t1": 19,
       "min_frames": 2,
       "fixed": false
@@ -81,18 +81,14 @@
   ],
   "anchors": [
     {
-      "id": "ball#1:contact",
+      "id": "ball#0:contact",
       "kind": "contact",
       "objects": [
-        "ball",
-        "box"
+        "ball"
       ],
-      "t_nominal": 8.0,
+      "t_nominal": 7.0,
       "t_sigma": 1.5,
-      "position_px": [
-        138.86084451078784,
-        133.99552473408846
-      ],
+      "position_px": null,
       "position_sigma_px": 7.699707121864112,
       "hardness": "soft",
       "source": "program"
@@ -130,7 +126,21 @@
         "ball",
         "box"
       ],
-      "t_nominal": 8.0,
+      "t_nominal": 10.0,
+      "t_sigma": 1.0,
+      "position_px": null,
+      "position_sigma_px": null,
+      "hardness": "hard",
+      "source": "program"
+    },
+    {
+      "id": "causal:ball#2->box",
+      "kind": "contact",
+      "objects": [
+        "ball",
+        "box"
+      ],
+      "t_nominal": 17.0,
       "t_sigma": 1.0,
       "position_px": null,
       "position_sigma_px": null,
@@ -139,22 +149,23 @@
     }
   ],
   "dynamics_class": {
-    "ball#0": "CONSTRAINED",
+    "ball#0": "PASSIVE",
     "ball#1": "PASSIVE",
-    "ball#2": "CONSTRAINED",
+    "ball#2": "PASSIVE",
     "ball#3": "PASSIVE",
     "box#0": "PASSIVE",
-    "box#1": "CONSTRAINED",
+    "box#1": "PASSIVE",
     "box#2": "PASSIVE"
   },
   "breakpoints": {
     "ball": [
       7,
-      15
+      10,
+      17
     ],
     "box": [
       8,
-      15
+      16
     ]
   }
 }

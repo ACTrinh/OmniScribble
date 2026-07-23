@@ -193,7 +193,7 @@
     "box",
     "ball"
   ],
-  "caption": "A ball rolls down the ramp, strikes the box at the bottom and pushes it along the ground before both come to rest.",
+  "caption": "A ball rolls down the ramp, strikes the box and pushes it along the ground before both stop.",
   "per_object_text": {},
   "provenance": {
     "strokes": "svg:35",

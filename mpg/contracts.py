@@ -1,29 +1,4 @@
-"""Stage-boundary contracts — the single source of truth for the pipeline.
 
-Every stage consumes one contract and produces another. No stage reaches into a
-previous stage's internals, so each is testable in isolation against a frozen
-JSON fixture of its input.
-
-**Why pydantic here when the rest of the lab uses dataclasses.** These models do
-double duty as the JSON schemas handed to Gemini's ``response_schema``. Binding
-the LLM to the same class the pipeline consumes removes an entire bug class: the
-existing code scrapes JSON out of prose with regexes and hand-aliases keys
-(``utils/llm.py::parse_traj_output``, ``_normalize_decomp_output``), which fails
-silently and falls back to static boxes. Everywhere outside this file and the LLM
-boundary, plain dataclasses remain the house style.
-
-Units, stated once and enforced everywhere:
-
-* ``PixelBox = [x, y, w, h]`` with **x, y = TOP-LEFT corner**, in 256x256 image
-  space, y pointing down. This is the external contract (``utils.py::read_traj``
-  recovers the centre by *adding* w/2) and is used for all file I/O.
-* Internally, after Stage 4, position is the object **centre**
-  ``c = (x + w/2, y + h/2)``, and size is carried as ``s = log(sqrt(w*h))`` and
-  ``a = log(w/h)`` so w, h stay positive by construction and the optimizer has no
-  way to express a negative box.
-* Distances normalize by ``SceneScale.unit_px``. Angles are degrees;
-  ``incline_deg`` is unsigned in [0, 90]. Time is a frame index with ``dt = 1``.
-"""
 from __future__ import annotations
 
 from typing import Annotated, Literal
@@ -48,34 +23,18 @@ NUM_FRAMES: int = 20
 Vec2 = Annotated[list[float], Field(min_length=2, max_length=2)]
 PixelBox = Annotated[list[float], Field(min_length=4, max_length=4)]
 
-
 class _Model(BaseModel):
     model_config = ConfigDict(extra="forbid", validate_assignment=True)
 
-
-# --------------------------------------------------------------------------- #
-# Box helpers — the top-left/centre conversion lives in exactly one place.
-# --------------------------------------------------------------------------- #
 def box_centre(box: list[float]) -> tuple[float, float]:
     x, y, w, h = box
     return x + w / 2.0, y + h / 2.0
 
-
 def box_from_centre(cx: float, cy: float, w: float, h: float) -> list[float]:
     return [cx - w / 2.0, cy - h / 2.0, w, h]
 
-
 def box_gap(a: list[float], b: list[float]) -> float:
-    """Signed separation between two axis-aligned boxes, in pixels.
 
-    Positive = a clear gap; zero or negative = overlapping, with the magnitude
-    being the penetration depth along the least-penetrated axis.
-
-    Defined once and shared by Stage 1 (interaction candidates), Stage 7 (contact
-    cost and the causal projection) and Stage 8 (event re-detection). They must
-    agree about what "touching" means, or the validator can contradict the
-    optimizer about an event that did or did not happen.
-    """
     ax, ay, aw, ah = a
     bx, by, bw, bh = b
     dx = max(bx - (ax + aw), ax - (bx + bw))
@@ -84,10 +43,6 @@ def box_gap(a: list[float], b: list[float]) -> float:
         return (dx * dx + dy * dy) ** 0.5
     return max(dx, dy)
 
-
-# --------------------------------------------------------------------------- #
-# Stage 1 — Scene Understanding
-# --------------------------------------------------------------------------- #
 class GeometricPrimitive(_Model):
     kind: Literal["segment", "circle", "polyline", "blob"]
     points: list[Vec2]
@@ -96,7 +51,6 @@ class GeometricPrimitive(_Model):
     length_px: float = 0.0
     residual_px: float = 0.0
     stroke_ids: list[int] = Field(default_factory=list)
-
 
 class SceneObject(_Model):
     name: str
@@ -112,7 +66,6 @@ class SceneObject(_Model):
     detector_confidence: float | None = None
     source: Literal["detector", "svg_only", "llm", "manual"] = "svg_only"
 
-
 class SupportSurface(_Model):
     id: str
     p0_px: Vec2
@@ -125,7 +78,6 @@ class SupportSurface(_Model):
     stroke_ids: list[int] = Field(default_factory=list)
     is_object: str | None = None
 
-
 class SceneRelation(_Model):
     type: Literal[
         "supports", "rests_on", "adjacent_to", "above", "below",
@@ -137,7 +89,6 @@ class SceneRelation(_Model):
     score: float = 1.0
     params: dict[str, float] = Field(default_factory=dict)
 
-
 class InteractionCandidate(_Model):
     a: str
     b: str
@@ -145,7 +96,6 @@ class InteractionCandidate(_Model):
     approach_axis_px: Vec2
     shares_support: str | None = None
     score: float = 0.0
-
 
 class SceneGraph(_Model):
     sketch: str
@@ -160,15 +110,6 @@ class SceneGraph(_Model):
     per_object_text: dict[str, str] = Field(default_factory=dict)
     provenance: dict[str, str] = Field(default_factory=dict)
 
-
-# --------------------------------------------------------------------------- #
-# Stage 2 — Motion Program
-#
-# Note what is absent: there is no field anywhere in this section that can hold a
-# coordinate or a frame number, except `relative_duration`, which is a unitless
-# weight. The schema itself is the primary defence against the LLM reverting to
-# emitting coordinates.
-# --------------------------------------------------------------------------- #
 class MotionPhase(_Model):
     index: int
     motion_type: MotionVerb
@@ -180,7 +121,6 @@ class MotionPhase(_Model):
     required_constraints: list[ConstraintKind] = Field(default_factory=list)
     rationale: str = ""
 
-
 class CausalLink(_Model):
     cause_object: str
     cause_phase: int
@@ -188,11 +128,9 @@ class CausalLink(_Model):
     effect_phase: int
     relation: Literal["triggers", "enables", "blocks", "transfers_momentum", "attaches"]
 
-
 class ObjectProgram(_Model):
     object: str
     phases: list[MotionPhase] = Field(default_factory=list)
-
 
 class MotionProgram(_Model):
     sketch: str = ""
@@ -204,10 +142,6 @@ class MotionProgram(_Model):
     seed: int | None = None
     model: str = ""
 
-
-# --------------------------------------------------------------------------- #
-# Stage 3 — Verification
-# --------------------------------------------------------------------------- #
 class RepairOp(_Model):
     op: Literal[
         "insert_phase", "delete_phase", "reorder_phase",
@@ -216,7 +150,6 @@ class RepairOp(_Model):
     object: str
     phase_index: int | None = None
     payload: dict = Field(default_factory=dict)
-
 
 class Finding(_Model):
     verifier: str
@@ -227,14 +160,12 @@ class Finding(_Model):
     phase_index: int | None = None
     suggested_repair: RepairOp | None = None
 
-
 class VerifierScore(_Model):
     verifier: str
     score: float
     weight: float
     findings: list[Finding] = Field(default_factory=list)
     cost_ms: float = 0.0
-
 
 class CandidateReport(_Model):
     sample_id: int
@@ -243,7 +174,6 @@ class CandidateReport(_Model):
     aggregate: float = 0.0
     repaired: bool = False
     repair_log: list[RepairOp] = Field(default_factory=list)
-
 
 class VerificationReport(_Model):
     sketch: str
@@ -262,24 +192,12 @@ class VerificationReport(_Model):
                 return c.program
         raise ValueError(f"selected sample {self.selected_sample_id} not in candidates")
 
-
-# --------------------------------------------------------------------------- #
-# Stage 4 — Temporal Calibration
-# --------------------------------------------------------------------------- #
 class SceneScale(_Model):
-    """Normalization, not measurement.
-
-    ``unit_px`` exists so weights and thresholds transfer between a sketch drawn
-    small and one drawn large. ``gravity_px_per_frame2`` is *solved for* from the
-    drop the program actually has to cover, never assumed — pixel space has no
-    metric, so a hard-coded g would be meaningless.
-    """
 
     unit_px: float
     basis: Literal["median_object_extent", "support_span", "canvas"] = "median_object_extent"
     gravity_px_per_frame2: float = 0.0
     confidence: float = 1.0
-
 
 class PhaseWindow(_Model):
     object: str
@@ -290,7 +208,6 @@ class PhaseWindow(_Model):
     t1: int
     min_frames: int = 1
     fixed: bool = False
-
 
 class EventAnchor(_Model):
     id: str
@@ -303,7 +220,6 @@ class EventAnchor(_Model):
     hardness: Literal["soft", "hard"] = "soft"
     source: Literal["geometry", "program", "llm", "detected"] = "program"
 
-
 class Timeline(_Model):
     sketch: str
     num_frames: int = NUM_FRAMES
@@ -313,10 +229,6 @@ class Timeline(_Model):
     dynamics_class: dict[str, DynamicType] = Field(default_factory=dict)
     breakpoints: dict[str, list[int]] = Field(default_factory=dict)
 
-
-# --------------------------------------------------------------------------- #
-# Stage 5 — Geometry Grounding
-# --------------------------------------------------------------------------- #
 class GeometryConstraint(_Model):
     id: str
     kind: ConstraintKind
@@ -328,7 +240,6 @@ class GeometryConstraint(_Model):
     provenance: Literal["surface", "program", "anchor", "universal"] = "universal"
     source_phase: str | None = None
 
-
 class GeometryConstraints(_Model):
     sketch: str
     constraints: list[GeometryConstraint] = Field(default_factory=list)
@@ -338,10 +249,6 @@ class GeometryConstraints(_Model):
     def for_object(self, name: str) -> list[GeometryConstraint]:
         return [c for c in self.constraints if name in c.objects]
 
-
-# --------------------------------------------------------------------------- #
-# Stages 6/7 — Trajectory
-# --------------------------------------------------------------------------- #
 class SegmentSpec(_Model):
     object: str
     phase_index: int
@@ -351,7 +258,6 @@ class SegmentSpec(_Model):
     ctrl_px: list[Vec2]
     ctrl_logscale: list[float]
     ctrl_logaspect: list[float]
-
 
 class TrajectoryProposal(_Model):
     sketch: str
@@ -363,13 +269,9 @@ class TrajectoryProposal(_Model):
     meta: dict[str, float] = Field(default_factory=dict)
 
     def to_motion_plan(self) -> dict[str, list[list[float]]]:
-        """The external in-memory contract: {name: [[x, y, w, h], ...]}."""
+
         return {k: [list(b) for b in v] for k, v in self.boxes_px.items()}
 
-
-# --------------------------------------------------------------------------- #
-# Stage 8 — Validation
-# --------------------------------------------------------------------------- #
 class Diagnostic(_Model):
     code: str
     severity: Severity
@@ -378,7 +280,6 @@ class Diagnostic(_Model):
     frames: tuple[int, int] | None = None
     observed: float | None = None
     expected: float | None = None
-
 
 class MetricScore(_Model):
     name: str
@@ -389,7 +290,6 @@ class MetricScore(_Model):
     required: bool = False
     passed: bool = True
     diagnostics: list[Diagnostic] = Field(default_factory=list)
-
 
 class ValidationReport(_Model):
     sketch: str

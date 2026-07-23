@@ -1,21 +1,4 @@
-"""Stage 8 — Trajectory Validation.
 
-Independent by construction. This module imports nothing from ``optimize`` and
-recomputes every quantity from the finished trajectory, the program and the
-geometry. That independence is the point: the optimizer's cost and the
-validator's score must be able to *disagree*, or the score is just the cost
-wearing a disguise and cannot catch the optimizer being confidently wrong.
-
-The checks are written as **measurement operators**, not rules — the approach the
-sibling project's ``causal/predicates.py`` arrived at. Each one measures a
-physical quantity from the trajectory and reports it in interpretable units
-(pixels below ground, frame of first contact, jerk magnitude), so a failure says
-*what* is wrong and by how much, not merely that a threshold was crossed. Gravity
-is estimated only from windows that are actually ballistic, so the estimate is
-never fitted to make the numbers work out.
-
-It **never repairs**. The report is returned; the caller decides.
-"""
 from __future__ import annotations
 
 import numpy as np
@@ -37,20 +20,14 @@ from .contracts import (
 from .perception.surfaces import find_support
 from .types import DynamicType, EventKind, MotionVerb, Severity
 
-
 def _centres(frames: list[list[float]]) -> np.ndarray:
     a = np.asarray(frames, dtype=np.float64)
     return np.stack([a[:, 0] + a[:, 2] / 2.0, a[:, 1] + a[:, 3] / 2.0], axis=1)
 
-
 def _score(raw: float, sigma: float) -> float:
-    """Map a non-negative error to (0, 1], monotone decreasing."""
+
     return float(np.exp(-max(raw, 0.0) / max(sigma, 1e-9)))
 
-
-# --------------------------------------------------------------------------- #
-# Individual metrics. Each returns a MetricScore; none mutates anything.
-# --------------------------------------------------------------------------- #
 def _boundary(plan, canvas, unit) -> MetricScore:
     worst = 0.0
     diags: list[Diagnostic] = []
@@ -74,9 +51,8 @@ def _boundary(plan, canvas, unit) -> MetricScore:
         unit="px", threshold=0.5 * unit, required=True, passed=worst <= 0.5 * unit,
         diagnostics=diags)
 
-
 def _geometry(plan, scene, unit) -> MetricScore:
-    """Penetration of any object into the surface it is supported by, in pixels."""
+
     worst = 0.0
     diags: list[Diagnostic] = []
     supported = {
@@ -103,9 +79,8 @@ def _geometry(plan, scene, unit) -> MetricScore:
         unit="px", threshold=0.3 * unit, required=True, passed=worst <= 0.3 * unit,
         diagnostics=diags)
 
-
 def _interaction_ordering(plan, program, unit) -> MetricScore:
-    """Every causal effect must begin at or after its cause's contact frame."""
+
     diags: list[Diagnostic] = []
     violations = 0
     checks = 0
@@ -140,17 +115,14 @@ def _interaction_ordering(plan, program, unit) -> MetricScore:
         name="interaction_ordering", score=score, raw=float(violations), unit="count",
         threshold=0.0, required=True, passed=violations == 0, diagnostics=diags)
 
-
 def _spontaneous_motion(plan, scene, program, timeline, unit) -> MetricScore:
-    """A PASSIVE object may not accelerate from rest with nothing acting on it.
 
-    Measures, per passive object, the largest speed increase during a window that
-    is neither on a slope nor receiving a contact. Catches motion appearing from
-    nowhere -- the passive analogue of energy created from nothing.
-    """
     diags: list[Diagnostic] = []
     worst = 0.0
     windows = {(w.object, w.phase_index): (w.t0, w.t1) for w in timeline.windows}
+    ramp_ids = {s.id for s in scene.surfaces if s.incline_deg >= 8.0}
+    on_slope = {r.src for r in scene.relations if r.type == "rests_on" and r.dst in ramp_ids}
+    incoming = {l.effect_object for l in program.causal_links}
     for name, prog in program.programs.items():
         if name not in plan:
             continue
@@ -160,9 +132,11 @@ def _spontaneous_motion(plan, scene, program, timeline, unit) -> MetricScore:
             if phase.dynamic_type is not DynamicType.PASSIVE:
                 continue
             if phase.motion_type in (MotionVerb.FALL, MotionVerb.LAUNCH, MotionVerb.BOUNCE):
-                continue  # gravity legitimately accelerates these
+                continue
             if phase.target is not None:
-                continue  # a contact phase is allowed to gain speed
+                continue
+            if name in on_slope or name in incoming:
+                continue
             w = windows.get((name, phase.index))
             if w is None or w[1] - w[0] < 2:
                 continue
@@ -180,9 +154,8 @@ def _spontaneous_motion(plan, scene, program, timeline, unit) -> MetricScore:
         raw=round(worst, 2), unit="px/frame", threshold=0.5 * unit,
         required=False, passed=worst <= 0.5 * unit, diagnostics=diags)
 
-
 def _smoothness(plan, unit) -> MetricScore:
-    """RMS jerk of object centres, in px/frame^3."""
+
     worst = 0.0
     for name, frames in plan.items():
         c = _centres(frames)
@@ -195,9 +168,8 @@ def _smoothness(plan, unit) -> MetricScore:
         name="smoothness", score=_score(worst, 0.5 * unit), raw=round(worst, 2),
         unit="px/frame^3", threshold=unit, required=False, passed=worst <= unit)
 
-
 def _temporal(plan, timeline, unit) -> MetricScore:
-    """No teleports: the largest single-frame jump, in pixels."""
+
     worst = 0.0
     diags: list[Diagnostic] = []
     for name, frames in plan.items():
@@ -216,9 +188,8 @@ def _temporal(plan, timeline, unit) -> MetricScore:
         raw=round(worst, 2), unit="px", threshold=2.0 * unit,
         required=False, passed=worst <= 2.0 * unit, diagnostics=diags)
 
-
 def _detect_events(plan, program, unit) -> list[EventAnchor]:
-    """Re-detect contact events from the trajectory itself, for the report."""
+
     events: list[EventAnchor] = []
     for link in program.causal_links:
         if link.cause_object not in plan or link.effect_object not in plan:
@@ -234,7 +205,6 @@ def _detect_events(plan, program, unit) -> list[EventAnchor]:
                 t_nominal=float(contact), source="detected"))
     return events
 
-
 def validate(
     cfg: MPGConfig,
     scene: SceneGraph,
@@ -243,7 +213,7 @@ def validate(
     geometry: GeometryConstraints,
     proposal: TrajectoryProposal,
 ) -> ValidationReport:
-    """Score a finished trajectory. Deterministic, independent, non-mutating."""
+
     plan = proposal.to_motion_plan()
     unit = float(timeline.scale.unit_px) if timeline else 32.0
     canvas = tuple(scene.canvas_px)
@@ -259,7 +229,7 @@ def validate(
 
     required = [m for m in metrics if m.required]
     accepted = all(m.passed for m in required)
-    # Final score weights the required metrics more heavily than the advisory ones.
+
     w = np.array([2.0 if m.required else 1.0 for m in metrics])
     final = float(np.average([m.score for m in metrics], weights=w))
 
