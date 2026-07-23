@@ -58,26 +58,13 @@
     },
     {
       "name": "physical_plausibility",
-      "score": 0.08324045524694597,
-      "raw": 22.97,
+      "score": 1.0,
+      "raw": 0.0,
       "unit": "px/frame",
       "threshold": 15.399414243728224,
       "required": false,
-      "passed": false,
-      "diagnostics": [
-        {
-          "code": "spontaneous_motion",
-          "severity": "warn",
-          "message": "ball speeds up 23.0px/frame with nothing acting on it",
-          "object": "ball",
-          "frames": [
-            0,
-            7
-          ],
-          "observed": 22.97,
-          "expected": null
-        }
-      ]
+      "passed": true,
+      "diagnostics": []
     },
     {
       "name": "temporal_consistency",
@@ -100,7 +87,7 @@
       "diagnostics": []
     }
   ],
-  "final_score": 0.711,
+  "final_score": 0.8129,
   "accepted": true,
   "detected_events": [
     {
