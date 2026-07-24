@@ -1,0 +1,248 @@
+"""Orchestration for PG-MPO — the forward-model path (Stages 1-5 + projection).
+
+This runs the pipeline up to and including the state rollout and the bounding-box
+projection, dumping every stage boundary as replayable JSON under
+``outputs/<sketch>/pgmpo/``. It preserves the external contract exactly: the
+``<sketch>_traj.txt`` file OmniScribble consumes is written through
+``mpg.io.write_traj``, unchanged.
+
+The closed reasoning loop — verification, constraint-aware optimization and
+adaptive replanning (Stages 6-8) — is deliberately **not** wired here yet; those
+are the next milestones. Until then this orchestrator produces the *unoptimised*
+forward model, which is exactly what is wanted for reviewing the physics core:
+what the compiled constraints and the one dynamics law produce on their own,
+before any optimizer touches them.
+
+CLI::
+
+    python -m pgmpo.pipeline --sketch physic --use_mock --stop_after 6
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+
+from mpg import io as mio
+
+from . import (
+    bbox_projection,
+    constraint_compiler,
+    interaction_graph,
+    motion_graph,
+    motion_planner,
+    scene_graph,
+    state_initializer,
+    state_rollout,
+)
+from .config import PGConfig
+from .constraint_graph import ConstraintGraph
+from .contracts import (
+    MotionGraph,
+    MotionPlan,
+    RolloutResult,
+    Schedule,
+    SceneGraph,
+    TemporalConflict,
+    WorldState,
+)
+
+__all__ = ["Artifacts", "run", "main"]
+
+# Stage numbers, matching the design's data-flow diagram.
+_STAGES = {
+    1: "scene",
+    2: "plan",
+    3: "schedule",
+    4: "compile",
+    5: "initialize",
+    6: "rollout",
+    9: "project",
+}
+
+
+@dataclass
+class Artifacts:
+    """Every stage boundary of one forward-model run, held together.
+
+    Each field is a serialisable contract, so a run can be inspected, replayed
+    from disk, or diffed against another run stage by stage.
+    """
+
+    scene: SceneGraph | None = None
+    graph: MotionGraph | None = None
+    schedule: Schedule | TemporalConflict | None = None
+    constraints: ConstraintGraph | None = None
+    initial: WorldState | None = None
+    rollout: RolloutResult | None = None
+    motion_plan: MotionPlan | None = None
+    manifest: dict | None = None
+
+
+def run(cfg: PGConfig) -> Artifacts:
+    """Run the forward-model pipeline and return every intermediate contract.
+
+    Args:
+        cfg: The run configuration; ``cfg.stop_after`` truncates the pipeline and
+            ``cfg.write`` toggles artifact dumping.
+
+    Returns:
+        The populated :class:`Artifacts`.
+
+    Raises:
+        RuntimeError: If scene extraction fails, since nothing downstream can run
+            without it.
+    """
+    art = Artifacts()
+    manifest: dict = {"sketch": cfg.sketch, "stages": {}, "stop_after": cfg.stop_after}
+
+    def note(stage: int, status: str, **extra: object) -> None:
+        manifest["stages"][_STAGES[stage]] = {"status": status, **extra}
+        print(f"[PG-MPO] stage {stage} ({_STAGES[stage]}): {status}", flush=True)
+
+    # -- Stage 1: scene graph --------------------------------------------
+    sem = cfg.path("_semantic.txt")
+    assignment = mio.parse_semantic(sem.read_text()) if sem.exists() else None
+    art.scene = scene_graph.build(cfg, assignment, caption=cfg.caption)
+    note(1, "ok", objects=len(art.scene.objects), surfaces=len(art.scene.surfaces))
+
+    # -- Stage 2: motion plan (LLM) --------------------------------------
+    if cfg.stop_after >= 2:
+        art.graph, plan_report = motion_planner.plan(cfg, art.scene)
+        note(2, plan_report.source, nodes=len(art.graph.nodes), chosen=plan_report.chosen)
+    else:
+        return _finish(cfg, art, manifest)
+
+    # -- Stage 2b: schedule ----------------------------------------------
+    if cfg.stop_after >= 3:
+        art.schedule = motion_graph.solve_stn(art.graph, art.scene, cfg)
+        if isinstance(art.schedule, TemporalConflict):
+            note(3, "temporal_conflict", cycle=art.schedule.cycle)
+            return _finish(cfg, art, manifest)
+        note(3, "ok", gravity=round(art.schedule.gravity.g_hat, 4))
+    else:
+        return _finish(cfg, art, manifest)
+
+    # -- Stage 3: compile constraints ------------------------------------
+    if cfg.stop_after >= 4:
+        art.constraints = constraint_compiler.compile(
+            art.graph, art.scene, art.schedule, cfg
+        )
+        note(4, "ok", constraints=len(art.constraints),
+             params=art.constraints.parameters.dim)
+    else:
+        return _finish(cfg, art, manifest)
+
+    # -- Stage 4: initial state ------------------------------------------
+    if cfg.stop_after >= 5:
+        art.initial = state_initializer.initialize(
+            art.scene, art.graph, art.schedule, art.constraints, cfg
+        )
+        note(5, "ok")
+    else:
+        return _finish(cfg, art, manifest)
+
+    # -- Stage 5: rollout ------------------------------------------------
+    if cfg.stop_after >= 6:
+        art.rollout = state_rollout.rollout(
+            art.initial, art.graph, art.constraints, None, cfg
+        )
+        note(6, "ok" if art.rollout.ok else "failed",
+             events=len(art.rollout.trajectory.events))
+    else:
+        return _finish(cfg, art, manifest)
+
+    # -- Stage 9: projection (the external contract) ---------------------
+    art.motion_plan = bbox_projection.project(
+        art.rollout.trajectory, art.scene, cfg=cfg
+    )
+    note(9, "ok")
+
+    return _finish(cfg, art, manifest)
+
+
+def _finish(cfg: PGConfig, art: Artifacts, manifest: dict) -> Artifacts:
+    """Dump artifacts and write the external trajectory file, if enabled."""
+    art.manifest = manifest
+    if not cfg.write:
+        return art
+
+    out = cfg.out_dir / "pgmpo"
+    out.mkdir(parents=True, exist_ok=True)
+
+    _dump(out / "scene.json", art.scene)
+    _dump(out / "graph.json", art.graph)
+    _dump(out / "schedule.json", art.schedule)
+    if art.constraints is not None:
+        _dump_constraints(out / "constraints.json", art.constraints)
+    _dump(out / "x0.json", art.initial)
+    if art.rollout is not None:
+        _dump(out / "trajectory.json", art.rollout.trajectory)
+        _dump(out / "interactions.json", art.rollout.interactions)
+
+    if art.motion_plan is not None:
+        required = set(art.scene.objects) if art.scene else None
+        traj_path = cfg.out_path("_traj.txt")
+        mio.write_traj(traj_path, art.motion_plan, cfg.num_frames, required)
+        print(f"[PG-MPO] wrote {traj_path}", flush=True)
+
+    (out / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    return art
+
+
+def _dump(path: Path, model) -> None:
+    """Write a pydantic contract to JSON, skipping ``None``."""
+    if model is None:
+        return
+    path.write_text(model.model_dump_json(indent=2), encoding="utf-8")
+
+
+def _dump_constraints(path: Path, cg: ConstraintGraph) -> None:
+    """Serialise a constraint graph — the constraints and the parameter schema."""
+    payload = {
+        "gravity": cg.gravity,
+        "constraints": [c.model_dump() for c in cg.constraints],
+        "parameters": cg.parameters.model_dump(),
+    }
+    path.write_text(json.dumps(payload, indent=2, default=str), encoding="utf-8")
+
+
+def main(argv: list[str] | None = None) -> int:
+    """CLI entry point for a forward-model run."""
+    p = argparse.ArgumentParser(description="PG-MPO forward-model pipeline")
+    p.add_argument("--sketch", required=True)
+    p.add_argument("--caption", default="")
+    p.add_argument("--num_frames", type=int, default=20)
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--k", type=int, default=3, dest="k_candidates")
+    p.add_argument("--use_mock", action="store_true")
+    p.add_argument("--stop_after", type=int, default=9)
+    p.add_argument("--no_write", action="store_true")
+    p.add_argument("--oriented_bbox", action="store_true")
+    args = p.parse_args(argv)
+
+    from mpg.llm.env import load_env
+
+    load_env()
+
+    cfg = PGConfig(
+        sketch=args.sketch,
+        caption=args.caption,
+        num_frames=args.num_frames,
+        seed=args.seed,
+        k_candidates=args.k_candidates,
+        use_mock=args.use_mock,
+        stop_after=args.stop_after,
+        write=not args.no_write,
+        oriented_bbox=args.oriented_bbox,
+    )
+    art = run(cfg)
+    print(json.dumps(art.manifest, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
