@@ -29,9 +29,11 @@ from pathlib import Path
 from mpg import io as mio
 
 from . import (
+    adaptive_replanner,
     bbox_projection,
     constraint_compiler,
-    interaction_graph,
+    constraint_optimizer,
+    constraint_verifier,
     motion_graph,
     motion_planner,
     scene_graph,
@@ -43,12 +45,16 @@ from .constraint_graph import ConstraintGraph
 from .contracts import (
     MotionGraph,
     MotionPlan,
+    OptimizeResult,
     RolloutResult,
     Schedule,
     SceneGraph,
     TemporalConflict,
+    Verdict,
+    ViolationReport,
     WorldState,
 )
+from .types import VerdictClass
 
 __all__ = ["Artifacts", "run", "main"]
 
@@ -60,6 +66,7 @@ _STAGES = {
     4: "compile",
     5: "initialize",
     6: "rollout",
+    7: "reason",
     9: "project",
 }
 
@@ -78,6 +85,9 @@ class Artifacts:
     constraints: ConstraintGraph | None = None
     initial: WorldState | None = None
     rollout: RolloutResult | None = None
+    report: ViolationReport | None = None
+    verdict: Verdict | None = None
+    optimize: OptimizeResult | None = None
     motion_plan: MotionPlan | None = None
     manifest: dict | None = None
 
@@ -155,13 +165,89 @@ def run(cfg: PGConfig) -> Artifacts:
     else:
         return _finish(cfg, art, manifest)
 
+    # -- Stages 6-8: the closed reasoning loop ---------------------------
+    if cfg.stop_after >= 7:
+        _reason(cfg, art, note)
+    else:
+        art.report = constraint_verifier.verify(
+            art.constraints, art.rollout, art.schedule, cfg
+        )
+
     # -- Stage 9: projection (the external contract) ---------------------
-    art.motion_plan = bbox_projection.project(
-        art.rollout.trajectory, art.scene, cfg=cfg
+    trajectory = (
+        art.optimize.trajectory if art.optimize is not None else art.rollout.trajectory
     )
+    art.motion_plan = bbox_projection.project(trajectory, art.scene, cfg=cfg)
     note(9, "ok")
 
     return _finish(cfg, art, manifest)
+
+
+def _reason(cfg: PGConfig, art: Artifacts, note) -> None:
+    """Run the closed loop: verify, triage, and repair by the matching path.
+
+    This is the fixed-point step the design's outer loop realises. A rollout is
+    verified into a structured report; the report is triaged deterministically;
+    and the verdict selects the repair — projection for geometry, constraint-
+    aware optimization for physics, a bounded surgical LLM patch for a semantic
+    contradiction. A semantic patch re-enters the deterministic stages
+    (schedule, compile, initialize, rollout) so the whole thing is a fixed point,
+    not a one-shot. Every path keeps only what improves the violation report.
+    """
+    art.report = constraint_verifier.verify(
+        art.constraints, art.rollout, art.schedule, cfg
+    )
+    art.verdict = adaptive_replanner.triage(
+        art.report, art.constraints, art.graph, art.schedule
+    )
+    cls = art.verdict.verdict
+    note(7, cls.value, hard_failures=len(art.report.hard_failures()),
+         total_severity=round(art.report.total_severity(), 3))
+
+    if cls is VerdictClass.CLEAN:
+        return
+
+    if cls in (VerdictClass.PHYSICAL, VerdictClass.GEOMETRIC):
+        art.optimize = constraint_optimizer.optimize(
+            art.initial, art.graph, art.constraints, art.schedule, cfg
+        )
+        note(7, "optimized",
+             before=round(art.report.total_severity(), 3),
+             after=round(art.optimize.report.total_severity(), 3))
+        art.report = art.optimize.report
+        return
+
+    # semantic conflict: one bounded surgical replanning round, then re-run the
+    # deterministic stages on the patched plan
+    for attempt in range(1, cfg.max_replans + 1):
+        patched, failure, changed = adaptive_replanner.replan(
+            cfg, art.scene, art.graph, art.report, art.verdict, attempt=attempt
+        )
+        if not changed:
+            break
+        art.graph = patched
+        art.schedule = motion_graph.solve_stn(art.graph, art.scene, cfg)
+        if isinstance(art.schedule, TemporalConflict):
+            break
+        art.constraints = constraint_compiler.compile(
+            art.graph, art.scene, art.schedule, cfg
+        )
+        art.initial = state_initializer.initialize(
+            art.scene, art.graph, art.schedule, art.constraints, cfg
+        )
+        art.rollout = state_rollout.rollout(
+            art.initial, art.graph, art.constraints, None, cfg
+        )
+        art.report = constraint_verifier.verify(
+            art.constraints, art.rollout, art.schedule, cfg
+        )
+        art.verdict = adaptive_replanner.triage(
+            art.report, art.constraints, art.graph, art.schedule
+        )
+        note(7, f"replanned:{attempt}", total_severity=round(art.report.total_severity(), 3))
+        if art.verdict.verdict is not VerdictClass.SEMANTIC_CONFLICT:
+            # the contradiction is resolved; let a later call handle any residual
+            break
 
 
 def _finish(cfg: PGConfig, art: Artifacts, manifest: dict) -> Artifacts:
@@ -182,6 +268,10 @@ def _finish(cfg: PGConfig, art: Artifacts, manifest: dict) -> Artifacts:
     if art.rollout is not None:
         _dump(out / "trajectory.json", art.rollout.trajectory)
         _dump(out / "interactions.json", art.rollout.interactions)
+    _dump(out / "report.json", art.report)
+    _dump(out / "verdict.json", art.verdict)
+    if art.optimize is not None:
+        _dump(out / "optimized.json", art.optimize.trajectory)
 
     if art.motion_plan is not None:
         required = set(art.scene.objects) if art.scene else None

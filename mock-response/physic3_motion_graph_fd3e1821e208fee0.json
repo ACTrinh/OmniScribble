@@ -1,0 +1,7 @@
+{
+  "response": "{\"objects\":[{\"object\":\"car\",\"primitives\":[{\"primitive\":\"roll\",\"target\":\"\",\"interaction\":\"none\",\"velocity_profile\":\"constant\",\"precondition\":[\"supported\"],\"postcondition\":[\"supported\",\"moving\"],\"relative_duration\":1.0,\"priority\":1,\"rationale\":\"The car drives continuously along the ground surface beside the ball.\"}]},{\"object\":\"ball\",\"primitives\":[{\"primitive\":\"fall\",\"target\":\"\",\"interaction\":\"none\",\"velocity_profile\":\"ballistic\",\"precondition\":[\"airborne\"],\"postcondition\":[\"in_contact\"],\"relative_duration\":0.7,\"priority\":1,\"rationale\":\"The ball falls freely under gravity toward the ground.\"},{\"primitive\":\"bounce\",\"target\":\"\",\"interaction\":\"none\",\"velocity_profile\":\"ballistic\",\"precondition\":[\"in_contact\"],\"postcondition\":[\"airborne\"],\"relative_duration\":0.3,\"priority\":2,\"rationale\":\"The ball bounces off the ground surface after impact.\"}]}],\"causal_links\":[],\"notes\":\"The car drives horizontally while the ball falls vertically under gravity independently.\"}",
+  "meta": {
+    "temperature": 0.7,
+    "seed": 22
+  }
+}

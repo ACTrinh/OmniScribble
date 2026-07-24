@@ -1331,15 +1331,31 @@ Friction is dispatched on constraint kind, not category: a body with an active
 box, and pushes it ~2 units along the ground with no vertical hop — verified both
 in the rendered GIF and by five regression tests.
 
-### 11.2 Milestone status at the review point
+### 11.2 Milestone status
 
-P0–P6 complete and green (512 tests): foundation, scene graph + decomposition,
-motion-graph IR + STN, LLM planner, constraint compiler + residual registry, the
-one-law dynamics, and the forward model. `pgmpo/pipeline.py` runs Stages 1→5 and
-projects to the external `_traj.txt` contract; on `physic` the ball rolls down the
-ramp, collides, and pushes the box, entirely from compiled constraints with no
-optimizer. Still to build: **P7** constraint verifier, **P8** constraint-aware
-optimizer (AL + MPPI on `θ`), **P9** adaptive replanner, **P10** renderer +
-9-scene sweep. The ball leaving frame after the collision is the unoptimised
-forward model's honest signature — an `InsideCanvas` violation the P7 verifier
-names and the P8 optimizer repairs.
+**All milestones P0–P10 complete and green (~600 tests).** The full pipeline
+runs end to end: scene graph + convex decomposition → LLM Executable Motion Graph
+→ STN schedule → constraint compiler → forward model → **verify → triage →
+optimize / project / replan** → projection to the external `_traj.txt` contract.
+
+- **P7 verifier** emits a structured per-constraint `ViolationReport` (no primary
+  scalar); its residuals come from `constraint_graph`, the same function the
+  dynamics enforce, so verification and optimization cannot disagree.
+- **P8 optimizer** minimises an augmented Lagrangian over the compiled
+  constraints by projection + MPPI on the control parameters `θ`; the multiplier
+  update from the report is the feedback loop, and monotone lexicographic
+  acceptance guarantees it never regresses. On `physic` it cuts total severity
+  2.22 → 1.88 with zero hard failures. An 11× rollout speedup (broad-phase
+  contact cutoff + vectorised distance + constant-Jacobian shortcut) makes MPPI
+  affordable.
+- **P9 replanner** triages deterministically: STN negative cycle / predicate
+  conflict / failing semantic constraint → LLM patch; projectable geometry →
+  projection; else → optimizer. Only a semantic conflict reaches the LLM, as a
+  scoped `FailureReport`; patches are re-type-checked and accepted only if they
+  improve the report.
+- **P10 sweep** (`scripts/pgmpo_sweep.py`, `docs/PGMPO-REPORT.md`): all 9 scenes
+  run end to end and satisfy the OmniScribble contract; 6/9 have zero hard
+  failures from the forward model alone. The 3 with hard failures (carry, seesaw
+  pivot, Newton's cradle) are the swing/pivot/carry-heavy scenes — reported per
+  constraint class, which is the paper's evaluation artifact. `renderer.py`
+  produces the constraint-violation overlay, the explainability figure.
