@@ -84,16 +84,15 @@
       ],
       "reference": null,
       "frames": [
-        25,
         26,
         27,
         28,
         29
       ],
       "worst_frame": 29,
-      "severity": 0.6981657515351601,
-      "residual": 0.20817689827363628,
-      "residual_px_equivalent": 15.182901873754288,
+      "severity": 0.6710332392601174,
+      "residual": 0.18358387150598454,
+      "residual_px_equivalent": 13.389266195211968,
       "hardness": "hard",
       "projectable": true,
       "provenance": {
@@ -218,9 +217,9 @@
         0
       ],
       "worst_frame": 0,
-      "severity": 0.24441659715642652,
-      "residual": 0.016174031631490685,
-      "residual_px_equivalent": 1.1796156883898585,
+      "severity": 0.2428529041406221,
+      "residual": 0.01603736615175014,
+      "residual_px_equivalent": 1.1696483068713637,
       "hardness": "hard",
       "projectable": true,
       "provenance": {
@@ -257,18 +256,24 @@
     {
       "constraint_id": "c012_pivot",
       "constraint": "pivot",
-      "status": "pass",
+      "status": "fail",
       "scope": [
         "rightmost_ball"
       ],
       "reference": null,
       "frames": [
-        14
+        14,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
       ],
       "worst_frame": 14,
-      "severity": 0.0,
-      "residual": 0.0,
-      "residual_px_equivalent": 0.0,
+      "severity": 0.7507196324866062,
+      "residual": 0.15057736796024865,
+      "residual_px_equivalent": 10.982012995234326,
       "hardness": "hard",
       "projectable": true,
       "provenance": {
@@ -340,11 +345,11 @@
   ],
   "confidence": {
     "leftmost_ball": 0.6,
-    "rightmost_ball": 0.3748721823449041
+    "rightmost_ball": 0.405851497712912
   },
   "derived_aggregate": {
-    "hard_failures": 0.0,
-    "total_severity": 1.8400897336052184,
-    "score": 1.0
+    "hard_failures": 1.0,
+    "total_severity": 2.5621131608009775,
+    "score": 0.24928036751339377
   }
 }

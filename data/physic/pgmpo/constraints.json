@@ -28,7 +28,7 @@
       "projectable": true
     },
     {
-      "id": "c002_non_sliding",
+      "id": "c004_non_sliding",
       "kind": "non_sliding",
       "scope": [
         "ball"
@@ -54,7 +54,7 @@
       "projectable": false
     },
     {
-      "id": "c003_gravity_load",
+      "id": "c002_gravity_load",
       "kind": "gravity_load",
       "scope": [
         "ball"
@@ -80,7 +80,7 @@
       "projectable": false
     },
     {
-      "id": "c004_stay_on_segment",
+      "id": "c003_stay_on_segment",
       "kind": "stay_on_segment",
       "scope": [
         "ball"

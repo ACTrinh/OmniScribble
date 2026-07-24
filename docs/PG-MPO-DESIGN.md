@@ -1384,6 +1384,47 @@ cradle's through-body momentum transfer) remain honest limitations — they need
 object-on-object support and true rigid-body rotation, both beyond the point-mass
 core — but no longer explode: the seesaw is stable and the pendulums swing.
 
+### 11.5 Round-two refinements (from a second visual review)
+
+A close second review found five more errors, each fixed by dispatching on
+*measured geometry* (`SceneObject.elongation`, `[0,1]`, 0 round → 1 elongated),
+never on a category. The threshold `round_elongation_max = 0.5` separates round
+bodies (roll, are knocked) from elongated ones (translate, are scenery).
+
+1. **A vehicle translates level, it does not tumble.** `roll` emitted a
+   `NON_SLIDING` (`v_t = ω r`) row for every body; on an elongated car that
+   spun the whole body and the support projection lifted its centre (orientation
+   ran 0→134°, `y` climbed ~0.6). `NON_SLIDING` and the initial spin are now
+   emitted only for a *round* body; an elongated one keeps its orientation fixed
+   (a "no-tumble" set) and slides level. A driven (`constant`-profile) body also
+   holds its cruise velocity so a slight adverse incline cannot stall or reverse
+   it — the engine, modelled minimally.
+2. **A carried body that is later released drops mid-flight.** The STN schedules
+   the carry-then-fall release at the very end, leaving the fall one frame. The
+   attachment now lets go at `carry_release_frac` (~45%) of the clip when a fall
+   follows the carry, so a bomb rides the aeroplane then descends toward the car;
+   a body carried to the end (a ball on a skateboard) still rides throughout.
+3. **Resting objects are knocked; only wall-like scenery is immovable.** The
+   collision anchor now also requires the static body to be *elongated*, so the
+   two resting balls in `physic5` receive momentum while a wall stays put.
+4. **A lever is a frozen obstacle, and the impulse acts linearly.** An
+   anchor-only lever fought its own support projection and drifted; it is now
+   pinned in full (a frozen pose), so falling objects land on the plank instead
+   of where it used to be. And the impulse contact point — which a deep overlap
+   placed ~1.6 units to the side of a small body, dumping the impulse into spin —
+   is snapped to the smaller body's surface along the normal, so the hit stops
+   the body rather than spinning it.
+5. **An implicit-ground / off-screen catch** keeps any unsupported body on frame.
+
+Care items surfaced too: an external tool augments the `_semantic.txt` files with
+a `surface` object entry, which the pipeline must *not* see (surfaces are
+unclaimed strokes it detects, and it never branches on a name); the render path
+(`animate.py`) is read-only and the renderer script now backs up and restores the
+semantic as insurance. `physic8` (a rope-and-pulley system) renders best-effort:
+string tension is outside the constraint vocabulary, so the weight falls but the
+blocks do not track it — an honest limitation, like the seesaw's tip and the
+cradle's momentum chain.
+
 ### 11.2 Milestone status
 
 **All milestones P0–P10 complete and green (~600 tests).** The full pipeline

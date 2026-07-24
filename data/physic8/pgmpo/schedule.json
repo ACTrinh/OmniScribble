@@ -3,7 +3,7 @@
   "num_frames": 30,
   "windows": [
     {
-      "node": "object_1#0",
+      "node": "ball#0",
       "t0": 0,
       "t1": 29,
       "t_lo": -0.0,
@@ -11,7 +11,7 @@
       "min_frames": 2
     },
     {
-      "node": "object_2#0",
+      "node": "lower_box#0",
       "t0": 0,
       "t1": 29,
       "t_lo": -0.0,
@@ -19,7 +19,7 @@
       "min_frames": 2
     },
     {
-      "node": "object_3#0",
+      "node": "object_8#0",
       "t0": 0,
       "t1": 29,
       "t_lo": -0.0,
@@ -27,7 +27,55 @@
       "min_frames": 2
     },
     {
-      "node": "object_4#0",
+      "node": "rope_1#0",
+      "t0": 0,
+      "t1": 29,
+      "t_lo": -0.0,
+      "t_hi": 28.0,
+      "min_frames": 2
+    },
+    {
+      "node": "rope_2#0",
+      "t0": 0,
+      "t1": 29,
+      "t_lo": -0.0,
+      "t_hi": 28.0,
+      "min_frames": 2
+    },
+    {
+      "node": "rope_3#0",
+      "t0": 0,
+      "t1": 29,
+      "t_lo": -0.0,
+      "t_hi": 28.0,
+      "min_frames": 2
+    },
+    {
+      "node": "rope_4#0",
+      "t0": 0,
+      "t1": 29,
+      "t_lo": -0.0,
+      "t_hi": 28.0,
+      "min_frames": 2
+    },
+    {
+      "node": "surface#0",
+      "t0": 0,
+      "t1": 29,
+      "t_lo": -0.0,
+      "t_hi": 28.0,
+      "min_frames": 2
+    },
+    {
+      "node": "upper_box#0",
+      "t0": 0,
+      "t1": 29,
+      "t_lo": -0.0,
+      "t_hi": 28.0,
+      "min_frames": 2
+    },
+    {
+      "node": "upper_pulley#0",
       "t0": 0,
       "t1": 29,
       "t_lo": -0.0,
@@ -37,33 +85,11 @@
   ],
   "events": [],
   "gravity": {
-    "g_hat": 0.0013024494981626505,
-    "log_spread": 0.049959604334709355,
-    "confidence": 0.9512678508222839,
-    "n_witnesses": 3,
+    "g_hat": 0.009726284577243711,
+    "log_spread": 0.0,
+    "confidence": 0.3,
+    "n_witnesses": 0,
     "consistent": true,
-    "witnesses": [
-      {
-        "source": "object_1#0",
-        "distance": 0.5619468572853417,
-        "frames": 29,
-        "sin_incline": 1.0,
-        "weight": 1.0
-      },
-      {
-        "source": "object_2#0",
-        "distance": 0.5107306371288152,
-        "frames": 29,
-        "sin_incline": 1.0,
-        "weight": 1.0
-      },
-      {
-        "source": "object_4#0",
-        "distance": 0.5723919552484322,
-        "frames": 29,
-        "sin_incline": 1.0,
-        "weight": 1.0
-      }
-    ]
+    "witnesses": []
   }
 }

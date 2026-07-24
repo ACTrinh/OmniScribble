@@ -11,12 +11,12 @@
       ],
       "reference": "surf_0",
       "frames": [
-        13
+        11
       ],
-      "worst_frame": 13,
-      "severity": 0.3375529264906317,
-      "residual": 0.025477727956621284,
-      "residual_px_equivalent": 0.7846837961688858,
+      "worst_frame": 11,
+      "severity": 0.33570740325199383,
+      "residual": 0.025268037375053093,
+      "residual_px_equivalent": 0.7782255750180069,
       "hardness": "hard",
       "projectable": true,
       "provenance": {
@@ -27,7 +27,7 @@
       }
     },
     {
-      "constraint_id": "c002_non_sliding",
+      "constraint_id": "c004_non_sliding",
       "constraint": "non_sliding",
       "status": "pass",
       "scope": [
@@ -35,12 +35,12 @@
       ],
       "reference": "surf_0",
       "frames": [
-        13
+        9
       ],
-      "worst_frame": 13,
-      "severity": 7.464783979739006e-16,
-      "residual": 3.732391989869506e-17,
-      "residual_px_equivalent": 1.1495324545374178e-15,
+      "worst_frame": 9,
+      "severity": 6.305972931330573e-16,
+      "residual": 3.1529864656652886e-17,
+      "residual_px_equivalent": 9.710824267217971e-16,
       "hardness": "soft",
       "projectable": false,
       "provenance": {
@@ -51,7 +51,7 @@
       }
     },
     {
-      "constraint_id": "c003_gravity_load",
+      "constraint_id": "c002_gravity_load",
       "constraint": "gravity_load",
       "status": "pass",
       "scope": [
@@ -75,7 +75,7 @@
       }
     },
     {
-      "constraint_id": "c004_stay_on_segment",
+      "constraint_id": "c003_stay_on_segment",
       "constraint": "stay_on_segment",
       "status": "pass",
       "scope": [
@@ -108,12 +108,12 @@
       ],
       "reference": null,
       "frames": [
-        17
+        15
       ],
-      "worst_frame": 17,
-      "severity": 0.33784493516155173,
-      "residual": 0.04591982419096663,
-      "residual_px_equivalent": 1.4142761091932927,
+      "worst_frame": 15,
+      "severity": 0.2434751013877479,
+      "residual": 0.028965020404607245,
+      "residual_px_equivalent": 0.8920882665006116,
       "hardness": "hard",
       "projectable": true,
       "provenance": {
@@ -185,9 +185,9 @@
         13
       ],
       "worst_frame": 13,
-      "severity": 5.421672566532815e-19,
-      "residual": 2.710836283266408e-20,
-      "residual_px_equivalent": 8.349054158862009e-19,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
       "hardness": "hard",
       "projectable": false,
       "provenance": {
@@ -207,8 +207,8 @@
       ],
       "reference": null,
       "frames": [
-        13,
-        14,
+        17,
+        18,
         19,
         20,
         21,
@@ -217,10 +217,10 @@
         24,
         25
       ],
-      "worst_frame": 23,
-      "severity": 0.9025960405355519,
-      "residual": 0.8339870791171426,
-      "residual_px_equivalent": 25.68581265612295,
+      "worst_frame": 24,
+      "severity": 0.9309276442392881,
+      "residual": 1.2129814751329462,
+      "residual_px_equivalent": 37.358390442445035,
       "hardness": "soft",
       "projectable": false,
       "provenance": {
@@ -291,9 +291,9 @@
         29
       ],
       "worst_frame": 29,
-      "severity": 5.2628495742563405e-18,
-      "residual": 2.6314247871281706e-19,
-      "residual_px_equivalent": 8.104476171549727e-18,
+      "severity": 1.1090737737139646e-17,
+      "residual": 5.545368868569823e-19,
+      "residual_px_equivalent": 1.707907825358216e-17,
       "hardness": "soft",
       "projectable": false,
       "provenance": {
@@ -330,18 +330,20 @@
     {
       "constraint_id": "c014_continuous_support",
       "constraint": "continuous_support",
-      "status": "pass",
+      "status": "warn",
       "scope": [
         "ball"
       ],
       "reference": "surf_0",
       "frames": [
-        27
+        25,
+        27,
+        28
       ],
-      "worst_frame": 27,
-      "severity": 0.44971684623657154,
-      "residual": 0.04086231271672808,
-      "residual_px_equivalent": 1.2585107556448876,
+      "worst_frame": 28,
+      "severity": 0.5409025626525064,
+      "residual": 0.058909342402089476,
+      "residual_px_equivalent": 1.8143378602906794,
       "hardness": "hard",
       "projectable": true,
       "provenance": {
@@ -360,12 +362,12 @@
       ],
       "reference": null,
       "frames": [
-        4
+        0
       ],
-      "worst_frame": 4,
-      "severity": 5.224895803993641e-19,
-      "residual": 2.6124479019968205e-20,
-      "residual_px_equivalent": 8.046029616622687e-19,
+      "worst_frame": 0,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
       "hardness": "soft",
       "projectable": false,
       "provenance": {
@@ -426,18 +428,21 @@
     {
       "constraint_id": "c018_continuous_support",
       "constraint": "continuous_support",
-      "status": "pass",
+      "status": "warn",
       "scope": [
         "box"
       ],
       "reference": "surf_1",
       "frames": [
+        25,
+        26,
+        27,
         28
       ],
       "worst_frame": 28,
-      "severity": 0.016950434902109547,
-      "residual": 0.0008621353136157306,
-      "residual_px_equivalent": 0.026552744885692647,
+      "severity": 0.6616968161766338,
+      "residual": 0.09779642164439646,
+      "residual_px_equivalent": 3.0120137681945303,
       "hardness": "hard",
       "projectable": true,
       "provenance": {
@@ -531,9 +536,9 @@
         29
       ],
       "worst_frame": 29,
-      "severity": 0.015113367653196827,
-      "residual": 0.0007672643305750053,
-      "residual_px_equivalent": 0.02363083115596686,
+      "severity": 7.919758056827708e-18,
+      "residual": 3.959879028413854e-19,
+      "residual_px_equivalent": 1.2195957636708392e-17,
       "hardness": "soft",
       "projectable": false,
       "provenance": {
@@ -555,9 +560,9 @@
         28
       ],
       "worst_frame": 28,
-      "severity": 0.0005877062068186422,
-      "residual": 0.00002940259042582191,
-      "residual_px_equivalent": 0.0009055649040532624,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
       "hardness": "soft",
       "projectable": false,
       "provenance": {
@@ -570,18 +575,19 @@
     {
       "constraint_id": "c024_continuous_support",
       "constraint": "continuous_support",
-      "status": "pass",
+      "status": "warn",
       "scope": [
         "box"
       ],
       "reference": "surf_1",
       "frames": [
+        28,
         29
       ],
-      "worst_frame": 29,
-      "severity": 0.2393731858470887,
-      "residual": 0.015735258170833214,
-      "residual_px_equivalent": 0.4846272845133363,
+      "worst_frame": 28,
+      "severity": 0.631413889600567,
+      "residual": 0.0856535110501465,
+      "residual_px_equivalent": 2.6380265273440697,
       "hardness": "hard",
       "projectable": true,
       "provenance": {
@@ -592,24 +598,14 @@
       }
     }
   ],
-  "interaction_discrepancies": [
-    {
-      "type": "edge_late",
-      "edge": "ball|box",
-      "a": "ball",
-      "b": "box",
-      "planned_frame": 13,
-      "realized_frame": 15,
-      "delta": 2
-    }
-  ],
+  "interaction_discrepancies": [],
   "confidence": {
-    "ball": 0.5430013484770821,
+    "ball": 0.5620356956180187,
     "box": 0.5
   },
   "derived_aggregate": {
     "hard_failures": 0.0,
-    "total_severity": 2.743237813164699,
-    "score": 0.09740395946444813
+    "total_severity": 3.7876257874399153,
+    "score": 0.06907235576071191
   }
 }

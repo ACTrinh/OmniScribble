@@ -17,7 +17,7 @@
     },
     "compile": {
       "status": "ok",
-      "constraints": 18,
+      "constraints": 17,
       "params": 1
     },
     "initialize": {
@@ -27,14 +27,9 @@
       "status": "ok",
       "events": 1
     },
-    "reason": {
-      "status": "optimized",
-      "before": 3.118,
-      "after": 2.01
-    },
     "project": {
       "status": "ok"
     }
   },
-  "stop_after": 9
+  "stop_after": 6
 }

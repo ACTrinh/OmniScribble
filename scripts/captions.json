@@ -5,7 +5,8 @@
   "physic4": "A ball flies toward the wall, bounces off it and falls back to the ground while the person stands still.",
   "physic5": "A ball falls from above, lands on the ground and bounces beside the two resting balls.",
   "physic6": "A ball falls onto one end of the seesaw, tipping it and launching the object resting on the other end.",
+  "physic8": "A ball hangs freely from a rope passing over two fixed pulleys. When released, the ball falls downward. The rope pulls the lower block horizontally across the platform. The upper block rides on top of the lower block and moves together with it while remaining supported.",
   "physic7": "An airplane flies overhead and releases a bomb, which falls toward the car driving below.",
-  "physic9": "A ball rolls down the steep ramp and continues along the ground.",
+  "physic9": "A ball rolls down the left slope, travels across the flat bottom, climbs the right slope, and then rolls back down.",
   "newton": "The leftmost ball swings down and strikes the cradle, sending the rightmost ball swinging outward."
 }

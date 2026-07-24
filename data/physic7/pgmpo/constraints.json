@@ -37,7 +37,7 @@
       "reference": null,
       "support": {
         "t0": 0,
-        "t1": 28,
+        "t1": 13,
         "at_event": null,
         "instant": null
       },
@@ -164,33 +164,7 @@
       "projectable": true
     },
     {
-      "id": "c007_non_sliding",
-      "kind": "non_sliding",
-      "scope": [
-        "car"
-      ],
-      "reference": "surf_0",
-      "support": {
-        "t0": 0,
-        "t1": 29,
-        "at_event": null,
-        "instant": null
-      },
-      "relation": "eq",
-      "hardness": "soft",
-      "weight": 1.0,
-      "tolerance": 0.05,
-      "params": {},
-      "provenance": {
-        "node": "car#0",
-        "primitive": "roll",
-        "rule": "R_ROLL_1",
-        "layer": "dynamic"
-      },
-      "projectable": false
-    },
-    {
-      "id": "c008_gravity_load",
+      "id": "c007_gravity_load",
       "kind": "gravity_load",
       "scope": [
         "car"
@@ -216,7 +190,7 @@
       "projectable": false
     },
     {
-      "id": "c009_stay_on_segment",
+      "id": "c008_stay_on_segment",
       "kind": "stay_on_segment",
       "scope": [
         "car"
@@ -242,7 +216,7 @@
       "projectable": true
     },
     {
-      "id": "c010_no_penetrate",
+      "id": "c009_no_penetrate",
       "kind": "no_penetrate",
       "scope": [
         "airplane",
@@ -269,7 +243,7 @@
       "projectable": true
     },
     {
-      "id": "c011_no_penetrate",
+      "id": "c010_no_penetrate",
       "kind": "no_penetrate",
       "scope": [
         "car",
@@ -296,7 +270,7 @@
       "projectable": true
     },
     {
-      "id": "c012_no_penetrate",
+      "id": "c011_no_penetrate",
       "kind": "no_penetrate",
       "scope": [
         "car",

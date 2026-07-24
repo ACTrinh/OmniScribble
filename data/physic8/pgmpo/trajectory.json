@@ -6,11 +6,11 @@
     {
       "time": 0.0,
       "bodies": {
-        "object_1": {
-          "object": "object_1",
+        "upper_box": {
+          "object": "upper_box",
           "position": [
-            3.854123864082675,
-            7.777983771495444
+            3.2955764002956833,
+            6.530887187295054
           ],
           "velocity": [
             0.0,
@@ -28,11 +28,11 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_2": {
-          "object": "object_2",
+        "lower_box": {
+          "object": "lower_box",
           "position": [
-            7.997536192314091,
-            4.106579612013487
+            3.4583666492361758,
+            5.693231133426833
           ],
           "velocity": [
             0.0,
@@ -50,33 +50,165 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_3": {
-          "object": "object_3",
+        "upper_pulley": {
+          "object": "upper_pulley",
           "position": [
-            1.3219488520209135,
-            7.250317668146882
+            0.9043250418235138,
+            6.151634524079705
           ],
           "velocity": [
             0.0,
-            0.0
+            -0.01
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
-          "mode": "supported",
+          "mode": "free",
           "support_ref": null,
           "contacts": [],
-          "confidence": 0.6,
+          "confidence": 0.8,
           "acceleration": [
             0.0,
             0.0
           ],
           "angular_acceleration": 0.0
         },
-        "object_4": {
-          "object": "object_4",
+        "surface": {
+          "object": "surface",
           "position": [
-            7.693564273425128,
-            6.454718017194102
+            3.2460786909509687,
+            4.078600107281518
+          ],
+          "velocity": [
+            0.0,
+            -0.01
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_1": {
+          "object": "rope_1",
+          "position": [
+            2.102403846120146,
+            6.619614634433595
+          ],
+          "velocity": [
+            0.0,
+            -0.01
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_2": {
+          "object": "rope_2",
+          "position": [
+            1.9393996007748062,
+            5.67614757888427
+          ],
+          "velocity": [
+            0.0,
+            -0.01
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "object_8": {
+          "object": "object_8",
+          "position": [
+            6.00271100721095,
+            5.226476543937258
+          ],
+          "velocity": [
+            0.0,
+            -0.01
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_4": {
+          "object": "rope_4",
+          "position": [
+            6.7749481362294555,
+            4.782828904658264
+          ],
+          "velocity": [
+            0.0,
+            -0.01
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball": {
+          "object": "ball",
+          "position": [
+            6.772565667947282,
+            3.4775810229834505
+          ],
+          "velocity": [
+            0.0,
+            -0.01
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_3": {
+          "object": "rope_3",
+          "position": [
+            5.4185400786855284,
+            5.71856261531958
           ],
           "velocity": [
             0.0,
@@ -95,20 +227,20 @@
           "angular_acceleration": 0.0
         }
       },
-      "gravity": 0.0013024494981626505
+      "gravity": 0.009726284577243711
     },
     {
       "time": 1.0,
       "bodies": {
-        "object_1": {
-          "object": "object_1",
+        "upper_box": {
+          "object": "upper_box",
           "position": [
-            3.854123864082675,
-            7.767251143652728
+            3.2955764002956833,
+            6.515416152220354
           ],
           "velocity": [
             0.0,
-            -0.011302449498162647
+            -0.019726284577243708
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -122,15 +254,15 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_2": {
-          "object": "object_2",
+        "lower_box": {
+          "object": "lower_box",
           "position": [
-            7.997536192314091,
-            4.0958469841707705
+            3.4583666492361758,
+            5.677760098352133
           ],
           "velocity": [
             0.0,
-            -0.011302449498162647
+            -0.019726284577243708
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -144,37 +276,169 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_3": {
-          "object": "object_3",
+        "upper_pulley": {
+          "object": "upper_pulley",
           "position": [
-            2.1401612687966733,
-            7.379392506983322
+            0.9043250418235138,
+            6.136163489005004
           ],
           "velocity": [
             0.0,
-            0.0
+            -0.019726284577243708
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
-          "mode": "supported",
+          "mode": "free",
           "support_ref": null,
           "contacts": [],
-          "confidence": 0.01580663845485741,
+          "confidence": 0.8,
           "acceleration": [
             0.0,
             0.0
           ],
           "angular_acceleration": 0.0
         },
-        "object_4": {
-          "object": "object_4",
+        "surface": {
+          "object": "surface",
           "position": [
-            7.693564273425128,
-            6.443985389351385
+            3.2460786909509687,
+            4.063129072206817
           ],
           "velocity": [
             0.0,
-            -0.011302449498162647
+            -0.019726284577243708
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_1": {
+          "object": "rope_1",
+          "position": [
+            2.102403846120146,
+            6.604143599358895
+          ],
+          "velocity": [
+            0.0,
+            -0.019726284577243708
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_2": {
+          "object": "rope_2",
+          "position": [
+            1.9393996007748062,
+            5.660676543809569
+          ],
+          "velocity": [
+            0.0,
+            -0.019726284577243708
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "object_8": {
+          "object": "object_8",
+          "position": [
+            6.00271100721095,
+            5.2110055088625575
+          ],
+          "velocity": [
+            0.0,
+            -0.019726284577243708
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_4": {
+          "object": "rope_4",
+          "position": [
+            6.7749481362294555,
+            4.767357869583564
+          ],
+          "velocity": [
+            0.0,
+            -0.019726284577243708
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball": {
+          "object": "ball",
+          "position": [
+            6.772565667947282,
+            3.462109987908751
+          ],
+          "velocity": [
+            0.0,
+            -0.019726284577243708
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_3": {
+          "object": "rope_3",
+          "position": [
+            5.4185400786855284,
+            5.703091580244879
+          ],
+          "velocity": [
+            0.0,
+            -0.019726284577243708
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -189,20 +453,20 @@
           "angular_acceleration": 0.0
         }
       },
-      "gravity": 0.0013024494981626505
+      "gravity": 0.009726284577243711
     },
     {
       "time": 2.0,
       "bodies": {
-        "object_1": {
-          "object": "object_1",
+        "upper_box": {
+          "object": "upper_box",
           "position": [
-            3.854123864082675,
-            7.755216066311849
+            3.2955764002956833,
+            6.49021883256841
           ],
           "velocity": [
             0.0,
-            -0.012604898996325295
+            -0.029452569154487407
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -216,15 +480,15 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_2": {
-          "object": "object_2",
+        "lower_box": {
+          "object": "lower_box",
           "position": [
-            7.997536192314091,
-            4.083811906829892
+            3.4583666492361758,
+            5.652562778700189
           ],
           "velocity": [
             0.0,
-            -0.012604898996325295
+            -0.029452569154487407
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -238,37 +502,169 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_3": {
-          "object": "object_3",
+        "upper_pulley": {
+          "object": "upper_pulley",
           "position": [
-            2.173910325596857,
-            7.379454340612425
+            0.9043250418235138,
+            6.110966169353061
           ],
           "velocity": [
             0.0,
-            0.0
+            -0.029452569154487407
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
-          "mode": "supported",
+          "mode": "free",
           "support_ref": null,
           "contacts": [],
-          "confidence": 0.0011063123987985273,
+          "confidence": 0.8,
           "acceleration": [
             0.0,
             0.0
           ],
           "angular_acceleration": 0.0
         },
-        "object_4": {
-          "object": "object_4",
+        "surface": {
+          "object": "surface",
           "position": [
-            7.693564273425128,
-            6.431950312010507
+            3.2460786909509687,
+            4.037931752554874
           ],
           "velocity": [
             0.0,
-            -0.012604898996325295
+            -0.029452569154487407
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_1": {
+          "object": "rope_1",
+          "position": [
+            2.102403846120146,
+            6.578946279706951
+          ],
+          "velocity": [
+            0.0,
+            -0.029452569154487407
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_2": {
+          "object": "rope_2",
+          "position": [
+            1.9393996007748062,
+            5.635479224157626
+          ],
+          "velocity": [
+            0.0,
+            -0.029452569154487407
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "object_8": {
+          "object": "object_8",
+          "position": [
+            6.00271100721095,
+            5.185808189210614
+          ],
+          "velocity": [
+            0.0,
+            -0.029452569154487407
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_4": {
+          "object": "rope_4",
+          "position": [
+            6.7749481362294555,
+            4.74216054993162
+          ],
+          "velocity": [
+            0.0,
+            -0.029452569154487407
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball": {
+          "object": "ball",
+          "position": [
+            6.772565667947282,
+            3.436912668256808
+          ],
+          "velocity": [
+            0.0,
+            -0.029452569154487407
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_3": {
+          "object": "rope_3",
+          "position": [
+            5.4185400786855284,
+            5.677894260592936
+          ],
+          "velocity": [
+            0.0,
+            -0.029452569154487407
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -283,20 +679,20 @@
           "angular_acceleration": 0.0
         }
       },
-      "gravity": 0.0013024494981626505
+      "gravity": 0.009726284577243711
     },
     {
       "time": 3.0,
       "bodies": {
-        "object_1": {
-          "object": "object_1",
+        "upper_box": {
+          "object": "upper_box",
           "position": [
-            3.854123864082675,
-            7.741878539472808
+            3.2955764002956833,
+            6.455295228339223
           ],
           "velocity": [
             0.0,
-            -0.013907348494487942
+            -0.03917885373173113
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -310,15 +706,15 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_2": {
-          "object": "object_2",
+        "lower_box": {
+          "object": "lower_box",
           "position": [
-            7.997536192314091,
-            4.07047437999085
+            3.4583666492361758,
+            5.617639174471002
           ],
           "velocity": [
             0.0,
-            -0.013907348494487942
+            -0.03917885373173113
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -332,37 +728,169 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_3": {
-          "object": "object_3",
+        "upper_pulley": {
+          "object": "upper_pulley",
           "position": [
-            2.207654551364222,
-            7.37951616539031
+            0.9043250418235138,
+            6.076042565123873
           ],
           "velocity": [
             0.0,
-            0.0
+            -0.03917885373173113
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
-          "mode": "supported",
+          "mode": "free",
           "support_ref": null,
           "contacts": [],
-          "confidence": 0.00007746069084038945,
+          "confidence": 0.8,
           "acceleration": [
             0.0,
             0.0
           ],
           "angular_acceleration": 0.0
         },
-        "object_4": {
-          "object": "object_4",
+        "surface": {
+          "object": "surface",
           "position": [
-            7.693564273425128,
-            6.418612785171465
+            3.2460786909509687,
+            4.003008148325686
           ],
           "velocity": [
             0.0,
-            -0.013907348494487942
+            -0.03917885373173113
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_1": {
+          "object": "rope_1",
+          "position": [
+            2.102403846120146,
+            6.5440226754777635
+          ],
+          "velocity": [
+            0.0,
+            -0.03917885373173113
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_2": {
+          "object": "rope_2",
+          "position": [
+            1.9393996007748062,
+            5.600555619928438
+          ],
+          "velocity": [
+            0.0,
+            -0.03917885373173113
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "object_8": {
+          "object": "object_8",
+          "position": [
+            6.00271100721095,
+            5.150884584981426
+          ],
+          "velocity": [
+            0.0,
+            -0.03917885373173113
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_4": {
+          "object": "rope_4",
+          "position": [
+            6.7749481362294555,
+            4.707236945702433
+          ],
+          "velocity": [
+            0.0,
+            -0.03917885373173113
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball": {
+          "object": "ball",
+          "position": [
+            6.772565667947282,
+            3.401989064027621
+          ],
+          "velocity": [
+            0.0,
+            -0.03917885373173113
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_3": {
+          "object": "rope_3",
+          "position": [
+            5.4185400786855284,
+            5.642970656363748
+          ],
+          "velocity": [
+            0.0,
+            -0.03917885373173113
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -377,20 +905,20 @@
           "angular_acceleration": 0.0
         }
       },
-      "gravity": 0.0013024494981626505
+      "gravity": 0.009726284577243711
     },
     {
       "time": 4.0,
       "bodies": {
-        "object_1": {
-          "object": "object_1",
+        "upper_box": {
+          "object": "upper_box",
           "position": [
-            3.854123864082675,
-            7.727238563135603
+            3.2955764002956833,
+            6.410645339532793
           ],
           "velocity": [
             0.0,
-            -0.015209797992650589
+            -0.04890513830897485
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -404,15 +932,15 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_2": {
-          "object": "object_2",
+        "lower_box": {
+          "object": "lower_box",
           "position": [
-            7.997536192314091,
-            4.055834403653646
+            3.4583666492361758,
+            5.572989285664572
           ],
           "velocity": [
             0.0,
-            -0.015209797992650589
+            -0.04890513830897485
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -426,37 +954,169 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_3": {
-          "object": "object_3",
+        "upper_pulley": {
+          "object": "upper_pulley",
           "position": [
-            2.2413939467903115,
-            7.379577981318243
+            0.9043250418235138,
+            6.031392676317443
           ],
           "velocity": [
             0.0,
-            0.0
+            -0.04890513830897485
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
-          "mode": "supported",
+          "mode": "free",
           "support_ref": null,
           "contacts": [],
-          "confidence": 5.4256310136174615e-6,
+          "confidence": 0.8,
           "acceleration": [
             0.0,
             0.0
           ],
           "angular_acceleration": 0.0
         },
-        "object_4": {
-          "object": "object_4",
+        "surface": {
+          "object": "surface",
           "position": [
-            7.693564273425128,
-            6.4039728088342605
+            3.2460786909509687,
+            3.958358259519256
           ],
           "velocity": [
             0.0,
-            -0.015209797992650589
+            -0.04890513830897485
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_1": {
+          "object": "rope_1",
+          "position": [
+            2.102403846120146,
+            6.499372786671334
+          ],
+          "velocity": [
+            0.0,
+            -0.04890513830897485
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_2": {
+          "object": "rope_2",
+          "position": [
+            1.9393996007748062,
+            5.555905731122008
+          ],
+          "velocity": [
+            0.0,
+            -0.04890513830897485
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "object_8": {
+          "object": "object_8",
+          "position": [
+            6.00271100721095,
+            5.1062346961749965
+          ],
+          "velocity": [
+            0.0,
+            -0.04890513830897485
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_4": {
+          "object": "rope_4",
+          "position": [
+            6.7749481362294555,
+            4.662587056896003
+          ],
+          "velocity": [
+            0.0,
+            -0.04890513830897485
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball": {
+          "object": "ball",
+          "position": [
+            6.772565667947282,
+            3.3573391752211905
+          ],
+          "velocity": [
+            0.0,
+            -0.04890513830897485
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_3": {
+          "object": "rope_3",
+          "position": [
+            5.4185400786855284,
+            5.598320767557318
+          ],
+          "velocity": [
+            0.0,
+            -0.04890513830897485
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -471,20 +1131,20 @@
           "angular_acceleration": 0.0
         }
       },
-      "gravity": 0.0013024494981626505
+      "gravity": 0.009726284577243711
     },
     {
       "time": 5.0,
       "bodies": {
-        "object_1": {
-          "object": "object_1",
+        "upper_box": {
+          "object": "upper_box",
           "position": [
-            3.854123864082675,
-            7.711296137300236
+            3.2955764002956833,
+            6.356269166149119
           ],
           "velocity": [
             0.0,
-            -0.016512247490813245
+            -0.05863142288621858
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -498,15 +1158,15 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_2": {
-          "object": "object_2",
+        "lower_box": {
+          "object": "lower_box",
           "position": [
-            7.997536192314091,
-            4.039891977818279
+            3.4583666492361758,
+            5.518613112280898
           ],
           "velocity": [
             0.0,
-            -0.016512247490813245
+            -0.05863142288621858
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -520,37 +1180,169 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_3": {
-          "object": "object_3",
+        "upper_pulley": {
+          "object": "upper_pulley",
           "position": [
-            2.275128512566567,
-            7.379639788397491
+            0.9043250418235138,
+            5.977016502933769
           ],
           "velocity": [
             0.0,
-            0.0
+            -0.05863142288621858
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
-          "mode": "supported",
+          "mode": "free",
           "support_ref": null,
           "contacts": [],
-          "confidence": 3.8017576010247233e-7,
+          "confidence": 0.8,
           "acceleration": [
             0.0,
             0.0
           ],
           "angular_acceleration": 0.0
         },
-        "object_4": {
-          "object": "object_4",
+        "surface": {
+          "object": "surface",
           "position": [
-            7.693564273425128,
-            6.388030382998894
+            3.2460786909509687,
+            3.9039820861355814
           ],
           "velocity": [
             0.0,
-            -0.016512247490813245
+            -0.05863142288621858
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_1": {
+          "object": "rope_1",
+          "position": [
+            2.102403846120146,
+            6.4449966132876595
+          ],
+          "velocity": [
+            0.0,
+            -0.05863142288621858
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_2": {
+          "object": "rope_2",
+          "position": [
+            1.9393996007748062,
+            5.501529557738334
+          ],
+          "velocity": [
+            0.0,
+            -0.05863142288621858
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "object_8": {
+          "object": "object_8",
+          "position": [
+            6.00271100721095,
+            5.051858522791322
+          ],
+          "velocity": [
+            0.0,
+            -0.05863142288621858
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_4": {
+          "object": "rope_4",
+          "position": [
+            6.7749481362294555,
+            4.608210883512329
+          ],
+          "velocity": [
+            0.0,
+            -0.05863142288621858
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball": {
+          "object": "ball",
+          "position": [
+            6.772565667947282,
+            3.302963001837516
+          ],
+          "velocity": [
+            0.0,
+            -0.05863142288621858
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_3": {
+          "object": "rope_3",
+          "position": [
+            5.4185400786855284,
+            5.543944594173644
+          ],
+          "velocity": [
+            0.0,
+            -0.05863142288621858
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -565,20 +1357,20 @@
           "angular_acceleration": 0.0
         }
       },
-      "gravity": 0.0013024494981626505
+      "gravity": 0.009726284577243711
     },
     {
       "time": 6.0,
       "bodies": {
-        "object_1": {
-          "object": "object_1",
+        "upper_box": {
+          "object": "upper_box",
           "position": [
-            3.854123864082675,
-            7.694051261966706
+            3.2955764002956833,
+            6.2921667081882005
           ],
           "velocity": [
             0.0,
-            -0.017814696988975906
+            -0.06835770746346227
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -592,15 +1384,15 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_2": {
-          "object": "object_2",
+        "lower_box": {
+          "object": "lower_box",
           "position": [
-            7.997536192314091,
-            4.022647102484749
+            3.4583666492361758,
+            5.4545106543199795
           ],
           "velocity": [
             0.0,
-            -0.017814696988975906
+            -0.06835770746346227
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -614,37 +1406,169 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_3": {
-          "object": "object_3",
+        "upper_pulley": {
+          "object": "upper_pulley",
           "position": [
-            2.3088582493843326,
-            7.37970158662932
+            0.9043250418235138,
+            5.912914044972851
           ],
           "velocity": [
             0.0,
-            0.0
+            -0.06835770746346227
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
-          "mode": "supported",
+          "mode": "free",
           "support_ref": null,
           "contacts": [],
-          "confidence": 2.6649179756997772e-8,
+          "confidence": 0.8,
           "acceleration": [
             0.0,
             0.0
           ],
           "angular_acceleration": 0.0
         },
-        "object_4": {
-          "object": "object_4",
+        "surface": {
+          "object": "surface",
           "position": [
-            7.693564273425128,
-            6.370785507665364
+            3.2460786909509687,
+            3.839879628174663
           ],
           "velocity": [
             0.0,
-            -0.017814696988975906
+            -0.06835770746346227
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_1": {
+          "object": "rope_1",
+          "position": [
+            2.102403846120146,
+            6.380894155326741
+          ],
+          "velocity": [
+            0.0,
+            -0.06835770746346227
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_2": {
+          "object": "rope_2",
+          "position": [
+            1.9393996007748062,
+            5.437427099777416
+          ],
+          "velocity": [
+            0.0,
+            -0.06835770746346227
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "object_8": {
+          "object": "object_8",
+          "position": [
+            6.00271100721095,
+            4.987756064830404
+          ],
+          "velocity": [
+            0.0,
+            -0.06835770746346227
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_4": {
+          "object": "rope_4",
+          "position": [
+            6.7749481362294555,
+            4.544108425551411
+          ],
+          "velocity": [
+            0.0,
+            -0.06835770746346227
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball": {
+          "object": "ball",
+          "position": [
+            6.772565667947282,
+            3.238860543876598
+          ],
+          "velocity": [
+            0.0,
+            -0.06835770746346227
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_3": {
+          "object": "rope_3",
+          "position": [
+            5.4185400786855284,
+            5.479842136212726
+          ],
+          "velocity": [
+            0.0,
+            -0.06835770746346227
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -659,20 +1583,20 @@
           "angular_acceleration": 0.0
         }
       },
-      "gravity": 0.0013024494981626505
+      "gravity": 0.009726284577243711
     },
     {
       "time": 7.0,
       "bodies": {
-        "object_1": {
-          "object": "object_1",
+        "upper_box": {
+          "object": "upper_box",
           "position": [
-            3.854123864082675,
-            7.675503937135014
+            3.2955764002956833,
+            6.218337965650038
           ],
           "velocity": [
             0.0,
-            -0.019117146487138567
+            -0.07808399204070594
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -686,15 +1610,15 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_2": {
-          "object": "object_2",
+        "lower_box": {
+          "object": "lower_box",
           "position": [
-            7.997536192314091,
-            4.004099777653057
+            3.4583666492361758,
+            5.380681911781817
           ],
           "velocity": [
             0.0,
-            -0.019117146487138567
+            -0.07808399204070594
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -708,37 +1632,169 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_3": {
-          "object": "object_3",
+        "upper_pulley": {
+          "object": "upper_pulley",
           "position": [
-            2.342583157934853,
-            7.379763376014997
+            0.9043250418235138,
+            5.839085302434689
           ],
           "velocity": [
             0.0,
-            0.0
+            -0.07808399204070594
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
-          "mode": "supported",
+          "mode": "free",
           "support_ref": null,
           "contacts": [],
-          "confidence": 1.8687383635914247e-9,
+          "confidence": 0.8,
           "acceleration": [
             0.0,
             0.0
           ],
           "angular_acceleration": 0.0
         },
-        "object_4": {
-          "object": "object_4",
+        "surface": {
+          "object": "surface",
           "position": [
-            7.693564273425128,
-            6.352238182833672
+            3.2460786909509687,
+            3.7660508856365014
           ],
           "velocity": [
             0.0,
-            -0.019117146487138567
+            -0.07808399204070594
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_1": {
+          "object": "rope_1",
+          "position": [
+            2.102403846120146,
+            6.307065412788579
+          ],
+          "velocity": [
+            0.0,
+            -0.07808399204070594
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_2": {
+          "object": "rope_2",
+          "position": [
+            1.9393996007748062,
+            5.363598357239254
+          ],
+          "velocity": [
+            0.0,
+            -0.07808399204070594
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "object_8": {
+          "object": "object_8",
+          "position": [
+            6.00271100721095,
+            4.913927322292242
+          ],
+          "velocity": [
+            0.0,
+            -0.07808399204070594
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_4": {
+          "object": "rope_4",
+          "position": [
+            6.7749481362294555,
+            4.470279683013248
+          ],
+          "velocity": [
+            0.0,
+            -0.07808399204070594
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball": {
+          "object": "ball",
+          "position": [
+            6.772565667947282,
+            3.165031801338436
+          ],
+          "velocity": [
+            0.0,
+            -0.07808399204070594
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_3": {
+          "object": "rope_3",
+          "position": [
+            5.4185400786855284,
+            5.406013393674564
+          ],
+          "velocity": [
+            0.0,
+            -0.07808399204070594
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -753,20 +1809,20 @@
           "angular_acceleration": 0.0
         }
       },
-      "gravity": 0.0013024494981626505
+      "gravity": 0.009726284577243711
     },
     {
       "time": 8.0,
       "bodies": {
-        "object_1": {
-          "object": "object_1",
+        "upper_box": {
+          "object": "upper_box",
           "position": [
-            3.854123864082675,
-            7.655654162805159
+            3.2955764002956833,
+            6.134782938534633
           ],
           "velocity": [
             0.0,
-            -0.020419595985301228
+            -0.08781027661794961
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -780,15 +1836,15 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_2": {
-          "object": "object_2",
+        "lower_box": {
+          "object": "lower_box",
           "position": [
-            7.997536192314091,
-            3.9842500033232016
+            3.4583666492361758,
+            5.297126884666412
           ],
           "velocity": [
             0.0,
-            -0.020419595985301228
+            -0.08781027661794961
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -802,37 +1858,169 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_3": {
-          "object": "object_3",
+        "upper_pulley": {
+          "object": "upper_pulley",
           "position": [
-            2.3643907497702696,
-            7.379803330984797
+            0.9043250418235138,
+            5.755530275319283
           ],
           "velocity": [
             0.0,
-            0.0
+            -0.08781027661794961
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
-          "mode": "supported",
+          "mode": "free",
           "support_ref": null,
           "contacts": [],
-          "confidence": 1.3032490671849608e-10,
+          "confidence": 0.8,
           "acceleration": [
             0.0,
             0.0
           ],
           "angular_acceleration": 0.0
         },
-        "object_4": {
-          "object": "object_4",
+        "surface": {
+          "object": "surface",
           "position": [
-            7.693564273425128,
-            6.3323884085038165
+            3.2460786909509687,
+            3.682495858521096
           ],
           "velocity": [
             0.0,
-            -0.020419595985301228
+            -0.08781027661794961
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_1": {
+          "object": "rope_1",
+          "position": [
+            2.102403846120146,
+            6.2235103856731735
+          ],
+          "velocity": [
+            0.0,
+            -0.08781027661794961
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_2": {
+          "object": "rope_2",
+          "position": [
+            1.9393996007748062,
+            5.280043330123848
+          ],
+          "velocity": [
+            0.0,
+            -0.08781027661794961
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "object_8": {
+          "object": "object_8",
+          "position": [
+            6.00271100721095,
+            4.830372295176836
+          ],
+          "velocity": [
+            0.0,
+            -0.08781027661794961
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_4": {
+          "object": "rope_4",
+          "position": [
+            6.7749481362294555,
+            4.386724655897843
+          ],
+          "velocity": [
+            0.0,
+            -0.08781027661794961
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball": {
+          "object": "ball",
+          "position": [
+            6.772565667947282,
+            3.0814767742230305
+          ],
+          "velocity": [
+            0.0,
+            -0.08781027661794961
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_3": {
+          "object": "rope_3",
+          "position": [
+            5.4185400786855284,
+            5.322458366559158
+          ],
+          "velocity": [
+            0.0,
+            -0.08781027661794961
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -847,20 +2035,20 @@
           "angular_acceleration": 0.0
         }
       },
-      "gravity": 0.0013024494981626505
+      "gravity": 0.009726284577243711
     },
     {
       "time": 9.0,
       "bodies": {
-        "object_1": {
-          "object": "object_1",
+        "upper_box": {
+          "object": "upper_box",
           "position": [
-            3.854123864082675,
-            7.634501938977141
+            3.2955764002956833,
+            6.041501626841984
           ],
           "velocity": [
             0.0,
-            -0.02172204548346389
+            -0.09753656119519329
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -874,15 +2062,15 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_2": {
-          "object": "object_2",
+        "lower_box": {
+          "object": "lower_box",
           "position": [
-            7.997536192314091,
-            3.963097779495184
+            3.4583666492361758,
+            5.203845572973763
           ],
           "velocity": [
             0.0,
-            -0.02172204548346389
+            -0.09753656119519329
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -896,37 +2084,169 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_3": {
-          "object": "object_3",
+        "upper_pulley": {
+          "object": "upper_pulley",
           "position": [
-            2.3659330483783805,
-            7.379806156720658
+            0.9043250418235138,
+            5.662248963626634
           ],
           "velocity": [
-            -3.1861838222649046e-58,
-            -1.2744735289059618e-57
+            0.0,
+            -0.09753656119519329
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
-          "mode": "supported",
+          "mode": "free",
           "support_ref": null,
           "contacts": [],
-          "confidence": 8.999849410153408e-12,
+          "confidence": 0.8,
           "acceleration": [
             0.0,
             0.0
           ],
           "angular_acceleration": 0.0
         },
-        "object_4": {
-          "object": "object_4",
+        "surface": {
+          "object": "surface",
           "position": [
-            7.693564273425128,
-            6.311236184675798
+            3.2460786909509687,
+            3.5892145468284467
           ],
           "velocity": [
             0.0,
-            -0.02172204548346389
+            -0.09753656119519329
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_1": {
+          "object": "rope_1",
+          "position": [
+            2.102403846120146,
+            6.130229073980525
+          ],
+          "velocity": [
+            0.0,
+            -0.09753656119519329
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_2": {
+          "object": "rope_2",
+          "position": [
+            1.9393996007748062,
+            5.1867620184311996
+          ],
+          "velocity": [
+            0.0,
+            -0.09753656119519329
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "object_8": {
+          "object": "object_8",
+          "position": [
+            6.00271100721095,
+            4.737090983484188
+          ],
+          "velocity": [
+            0.0,
+            -0.09753656119519329
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_4": {
+          "object": "rope_4",
+          "position": [
+            6.7749481362294555,
+            4.293443344205194
+          ],
+          "velocity": [
+            0.0,
+            -0.09753656119519329
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball": {
+          "object": "ball",
+          "position": [
+            6.772565667947282,
+            2.9881954625303813
+          ],
+          "velocity": [
+            0.0,
+            -0.09753656119519329
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_3": {
+          "object": "rope_3",
+          "position": [
+            5.4185400786855284,
+            5.2291770548665095
+          ],
+          "velocity": [
+            0.0,
+            -0.09753656119519329
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -941,20 +2261,20 @@
           "angular_acceleration": 0.0
         }
       },
-      "gravity": 0.0013024494981626505
+      "gravity": 0.009726284577243711
     },
     {
       "time": 10.0,
       "bodies": {
-        "object_1": {
-          "object": "object_1",
+        "upper_box": {
+          "object": "upper_box",
           "position": [
-            3.854123864082675,
-            7.61204726565096
+            3.2955764002956833,
+            5.938494030572091
           ],
           "velocity": [
             0.0,
-            -0.02302449498162655
+            -0.10726284577243696
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -968,15 +2288,15 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_2": {
-          "object": "object_2",
+        "lower_box": {
+          "object": "lower_box",
           "position": [
-            7.997536192314091,
-            3.9406431061690035
+            3.4583666492361758,
+            5.10083797670387
           ],
           "velocity": [
             0.0,
-            -0.02302449498162655
+            -0.10726284577243696
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -990,37 +2310,169 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_3": {
-          "object": "object_3",
+        "upper_pulley": {
+          "object": "upper_pulley",
           "position": [
-            2.366007388059114,
-            7.379806292922753
+            0.9043250418235138,
+            5.559241367356742
           ],
           "velocity": [
             0.0,
-            0.0
+            -0.10726284577243696
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
-          "mode": "supported",
+          "mode": "free",
           "support_ref": null,
           "contacts": [],
-          "confidence": 6.210590474030293e-13,
+          "confidence": 0.8,
           "acceleration": [
             0.0,
             0.0
           ],
           "angular_acceleration": 0.0
         },
-        "object_4": {
-          "object": "object_4",
+        "surface": {
+          "object": "surface",
           "position": [
-            7.693564273425128,
-            6.288781511349618
+            3.2460786909509687,
+            3.486206950558554
           ],
           "velocity": [
             0.0,
-            -0.02302449498162655
+            -0.10726284577243696
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_1": {
+          "object": "rope_1",
+          "position": [
+            2.102403846120146,
+            6.027221477710632
+          ],
+          "velocity": [
+            0.0,
+            -0.10726284577243696
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_2": {
+          "object": "rope_2",
+          "position": [
+            1.9393996007748062,
+            5.083754422161307
+          ],
+          "velocity": [
+            0.0,
+            -0.10726284577243696
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "object_8": {
+          "object": "object_8",
+          "position": [
+            6.00271100721095,
+            4.634083387214295
+          ],
+          "velocity": [
+            0.0,
+            -0.10726284577243696
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_4": {
+          "object": "rope_4",
+          "position": [
+            6.7749481362294555,
+            4.190435747935301
+          ],
+          "velocity": [
+            0.0,
+            -0.10726284577243696
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball": {
+          "object": "ball",
+          "position": [
+            6.772565667947282,
+            2.8851878662604884
+          ],
+          "velocity": [
+            0.0,
+            -0.10726284577243696
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_3": {
+          "object": "rope_3",
+          "position": [
+            5.4185400786855284,
+            5.126169458596617
+          ],
+          "velocity": [
+            0.0,
+            -0.10726284577243696
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -1035,20 +2487,20 @@
           "angular_acceleration": 0.0
         }
       },
-      "gravity": 0.0013024494981626505
+      "gravity": 0.009726284577243711
     },
     {
       "time": 11.0,
       "bodies": {
-        "object_1": {
-          "object": "object_1",
+        "upper_box": {
+          "object": "upper_box",
           "position": [
-            3.854123864082675,
-            7.588290142826617
+            3.2955764002956833,
+            5.825760149724955
           ],
           "velocity": [
             0.0,
-            -0.02432694447978921
+            -0.11698913034968063
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -1062,15 +2514,15 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_2": {
-          "object": "object_2",
+        "lower_box": {
+          "object": "lower_box",
           "position": [
-            7.997536192314091,
-            3.9168859833446605
+            3.4583666492361758,
+            4.988104095856734
           ],
           "velocity": [
             0.0,
-            -0.02432694447978921
+            -0.11698913034968063
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -1084,37 +2536,169 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_3": {
-          "object": "object_3",
+        "upper_pulley": {
+          "object": "upper_pulley",
           "position": [
-            2.3660112265375393,
-            7.379806299955455
+            0.9043250418235138,
+            5.4465074865096055
           ],
           "velocity": [
             0.0,
-            0.0
+            -0.11698913034968063
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
-          "mode": "supported",
+          "mode": "free",
           "support_ref": null,
           "contacts": [],
-          "confidence": 4.2856407949859114e-14,
+          "confidence": 0.8,
           "acceleration": [
             0.0,
             0.0
           ],
           "angular_acceleration": 0.0
         },
-        "object_4": {
-          "object": "object_4",
+        "surface": {
+          "object": "surface",
           "position": [
-            7.693564273425128,
-            6.2650243885252745
+            3.2460786909509687,
+            3.3734730697114172
           ],
           "velocity": [
             0.0,
-            -0.02432694447978921
+            -0.11698913034968063
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_1": {
+          "object": "rope_1",
+          "position": [
+            2.102403846120146,
+            5.914487596863496
+          ],
+          "velocity": [
+            0.0,
+            -0.11698913034968063
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_2": {
+          "object": "rope_2",
+          "position": [
+            1.9393996007748062,
+            4.971020541314171
+          ],
+          "velocity": [
+            0.0,
+            -0.11698913034968063
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "object_8": {
+          "object": "object_8",
+          "position": [
+            6.00271100721095,
+            4.521349506367159
+          ],
+          "velocity": [
+            0.0,
+            -0.11698913034968063
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_4": {
+          "object": "rope_4",
+          "position": [
+            6.7749481362294555,
+            4.077701867088165
+          ],
+          "velocity": [
+            0.0,
+            -0.11698913034968063
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball": {
+          "object": "ball",
+          "position": [
+            6.772565667947282,
+            2.772453985413352
+          ],
+          "velocity": [
+            0.0,
+            -0.11698913034968063
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_3": {
+          "object": "rope_3",
+          "position": [
+            5.4185400786855284,
+            5.013435577749481
+          ],
+          "velocity": [
+            0.0,
+            -0.11698913034968063
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -1129,20 +2713,20 @@
           "angular_acceleration": 0.0
         }
       },
-      "gravity": 0.0013024494981626505
+      "gravity": 0.009726284577243711
     },
     {
       "time": 12.0,
       "bodies": {
-        "object_1": {
-          "object": "object_1",
+        "upper_box": {
+          "object": "upper_box",
           "position": [
-            3.854123864082675,
-            7.563230570504111
+            3.2955764002956833,
+            5.703299984300574
           ],
           "velocity": [
             0.0,
-            -0.025629393977951873
+            -0.1267154149269243
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -1156,15 +2740,15 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_2": {
-          "object": "object_2",
+        "lower_box": {
+          "object": "lower_box",
           "position": [
-            7.997536192314091,
-            3.891826411022155
+            3.4583666492361758,
+            4.865643930432353
           ],
           "velocity": [
             0.0,
-            -0.025629393977951873
+            -0.1267154149269243
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -1178,37 +2762,169 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_3": {
-          "object": "object_3",
+        "upper_pulley": {
+          "object": "upper_pulley",
           "position": [
-            2.366011507503846,
-            7.379806236376907
+            0.9043250418235138,
+            5.324047321085224
           ],
           "velocity": [
             0.0,
-            0.0
+            -0.1267154149269243
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
-          "mode": "supported",
+          "mode": "free",
           "support_ref": null,
           "contacts": [],
-          "confidence": 2.957316462580265e-15,
+          "confidence": 0.8,
           "acceleration": [
             0.0,
             0.0
           ],
           "angular_acceleration": 0.0
         },
-        "object_4": {
-          "object": "object_4",
+        "surface": {
+          "object": "surface",
           "position": [
-            7.693564273425128,
-            6.239964816202769
+            3.2460786909509687,
+            3.251012904287037
           ],
           "velocity": [
             0.0,
-            -0.025629393977951873
+            -0.1267154149269243
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_1": {
+          "object": "rope_1",
+          "position": [
+            2.102403846120146,
+            5.792027431439115
+          ],
+          "velocity": [
+            0.0,
+            -0.1267154149269243
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_2": {
+          "object": "rope_2",
+          "position": [
+            1.9393996007748062,
+            4.8485603758897895
+          ],
+          "velocity": [
+            0.0,
+            -0.1267154149269243
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "object_8": {
+          "object": "object_8",
+          "position": [
+            6.00271100721095,
+            4.398889340942778
+          ],
+          "velocity": [
+            0.0,
+            -0.1267154149269243
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_4": {
+          "object": "rope_4",
+          "position": [
+            6.7749481362294555,
+            3.9552417016637844
+          ],
+          "velocity": [
+            0.0,
+            -0.1267154149269243
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball": {
+          "object": "ball",
+          "position": [
+            6.772565667947282,
+            2.6499938199889717
+          ],
+          "velocity": [
+            0.0,
+            -0.1267154149269243
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_3": {
+          "object": "rope_3",
+          "position": [
+            5.4185400786855284,
+            4.8909754123250995
+          ],
+          "velocity": [
+            0.0,
+            -0.1267154149269243
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -1223,20 +2939,20 @@
           "angular_acceleration": 0.0
         }
       },
-      "gravity": 0.0013024494981626505
+      "gravity": 0.009726284577243711
     },
     {
       "time": 13.0,
       "bodies": {
-        "object_1": {
-          "object": "object_1",
+        "upper_box": {
+          "object": "upper_box",
           "position": [
-            3.854123864082675,
-            7.536868548683443
+            3.2955764002956833,
+            5.57111353429895
           ],
           "velocity": [
             0.0,
-            -0.026931843476114534
+            -0.13644169950416798
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -1250,15 +2966,15 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_2": {
-          "object": "object_2",
+        "lower_box": {
+          "object": "lower_box",
           "position": [
-            7.997536192314091,
-            3.865464389201487
+            3.4583666492361758,
+            4.7334574804307294
           ],
           "velocity": [
             0.0,
-            -0.026931843476114534
+            -0.13644169950416798
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -1272,37 +2988,169 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_3": {
-          "object": "object_3",
+        "upper_pulley": {
+          "object": "upper_pulley",
           "position": [
-            2.366011538788449,
-            7.379806462153697
+            0.9043250418235138,
+            5.191860871083601
           ],
           "velocity": [
             0.0,
-            0.0
+            -0.13644169950416798
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
-          "mode": "supported",
+          "mode": "free",
           "support_ref": null,
           "contacts": [],
-          "confidence": 2.0407030530777635e-16,
+          "confidence": 0.8,
           "acceleration": [
             0.0,
             0.0
           ],
           "angular_acceleration": 0.0
         },
-        "object_4": {
-          "object": "object_4",
+        "surface": {
+          "object": "surface",
           "position": [
-            7.693564273425128,
-            6.2136027943821
+            3.2460786909509687,
+            3.118826454285413
           ],
           "velocity": [
             0.0,
-            -0.026931843476114534
+            -0.13644169950416798
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_1": {
+          "object": "rope_1",
+          "position": [
+            2.102403846120146,
+            5.659840981437491
+          ],
+          "velocity": [
+            0.0,
+            -0.13644169950416798
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_2": {
+          "object": "rope_2",
+          "position": [
+            1.9393996007748062,
+            4.716373925888166
+          ],
+          "velocity": [
+            0.0,
+            -0.13644169950416798
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "object_8": {
+          "object": "object_8",
+          "position": [
+            6.00271100721095,
+            4.266702890941154
+          ],
+          "velocity": [
+            0.0,
+            -0.13644169950416798
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_4": {
+          "object": "rope_4",
+          "position": [
+            6.7749481362294555,
+            3.8230552516621605
+          ],
+          "velocity": [
+            0.0,
+            -0.13644169950416798
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball": {
+          "object": "ball",
+          "position": [
+            6.772565667947282,
+            2.5178073699873478
+          ],
+          "velocity": [
+            0.0,
+            -0.13644169950416798
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_3": {
+          "object": "rope_3",
+          "position": [
+            5.4185400786855284,
+            4.758788962323476
+          ],
+          "velocity": [
+            0.0,
+            -0.13644169950416798
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -1317,20 +3165,20 @@
           "angular_acceleration": 0.0
         }
       },
-      "gravity": 0.0013024494981626505
+      "gravity": 0.009726284577243711
     },
     {
       "time": 14.0,
       "bodies": {
-        "object_1": {
-          "object": "object_1",
+        "upper_box": {
+          "object": "upper_box",
           "position": [
-            3.854123864082675,
-            7.509204077364612
+            3.2955764002956833,
+            5.429200799720083
           ],
           "velocity": [
             0.0,
-            -0.028234292974277195
+            -0.14616798408141166
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -1344,15 +3192,15 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_2": {
-          "object": "object_2",
+        "lower_box": {
+          "object": "lower_box",
           "position": [
-            7.997536192314091,
-            3.8377999178826556
+            3.4583666492361758,
+            4.591544745851862
           ],
           "velocity": [
             0.0,
-            -0.028234292974277195
+            -0.14616798408141166
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -1366,37 +3214,169 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_3": {
-          "object": "object_3",
+        "upper_pulley": {
+          "object": "upper_pulley",
           "position": [
-            2.366011570953009,
-            7.3798062076460935
+            0.9043250418235138,
+            5.049948136504733
           ],
           "velocity": [
             0.0,
-            0.0
+            -0.14616798408141166
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
-          "mode": "supported",
+          "mode": "free",
           "support_ref": null,
           "contacts": [],
-          "confidence": 1.4081916280601624e-17,
+          "confidence": 0.8,
           "acceleration": [
             0.0,
             0.0
           ],
           "angular_acceleration": 0.0
         },
-        "object_4": {
-          "object": "object_4",
+        "surface": {
+          "object": "surface",
           "position": [
-            7.693564273425128,
-            6.18593832306327
+            3.2460786909509687,
+            2.9769137197065456
           ],
           "velocity": [
             0.0,
-            -0.028234292974277195
+            -0.14616798408141166
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_1": {
+          "object": "rope_1",
+          "position": [
+            2.102403846120146,
+            5.517928246858624
+          ],
+          "velocity": [
+            0.0,
+            -0.14616798408141166
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_2": {
+          "object": "rope_2",
+          "position": [
+            1.9393996007748062,
+            4.5744611913092985
+          ],
+          "velocity": [
+            0.0,
+            -0.14616798408141166
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "object_8": {
+          "object": "object_8",
+          "position": [
+            6.00271100721095,
+            4.124790156362287
+          ],
+          "velocity": [
+            0.0,
+            -0.14616798408141166
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_4": {
+          "object": "rope_4",
+          "position": [
+            6.7749481362294555,
+            3.681142517083293
+          ],
+          "velocity": [
+            0.0,
+            -0.14616798408141166
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball": {
+          "object": "ball",
+          "position": [
+            6.772565667947282,
+            2.3758946354084802
+          ],
+          "velocity": [
+            0.0,
+            -0.14616798408141166
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_3": {
+          "object": "rope_3",
+          "position": [
+            5.4185400786855284,
+            4.6168762277446085
+          ],
+          "velocity": [
+            0.0,
+            -0.14616798408141166
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -1411,20 +3391,20 @@
           "angular_acceleration": 0.0
         }
       },
-      "gravity": 0.0013024494981626505
+      "gravity": 0.009726284577243711
     },
     {
       "time": 15.0,
       "bodies": {
-        "object_1": {
-          "object": "object_1",
+        "upper_box": {
+          "object": "upper_box",
           "position": [
-            3.854123864082675,
-            7.480237156547618
+            3.2955764002956833,
+            5.277561780563972
           ],
           "velocity": [
             0.0,
-            -0.029536742472439856
+            -0.15589426865865533
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -1438,15 +3418,15 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_2": {
-          "object": "object_2",
+        "lower_box": {
+          "object": "lower_box",
           "position": [
-            7.997536192314091,
-            3.808832997065662
+            3.4583666492361758,
+            4.439905726695751
           ],
           "velocity": [
             0.0,
-            -0.029536742472439856
+            -0.15589426865865533
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -1460,37 +3440,169 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_3": {
-          "object": "object_3",
+        "upper_pulley": {
+          "object": "upper_pulley",
           "position": [
-            2.366011524966616,
-            7.37980628219941
+            0.9043250418235138,
+            4.898309117348623
           ],
           "velocity": [
             0.0,
-            0.0
+            -0.15589426865865533
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
-          "mode": "supported",
+          "mode": "free",
           "support_ref": null,
           "contacts": [],
-          "confidence": 9.717257287129493e-19,
+          "confidence": 0.8,
           "acceleration": [
             0.0,
             0.0
           ],
           "angular_acceleration": 0.0
         },
-        "object_4": {
-          "object": "object_4",
+        "surface": {
+          "object": "surface",
           "position": [
-            7.693564273425128,
-            6.156971402246276
+            3.2460786909509687,
+            2.8252747005504344
           ],
           "velocity": [
             0.0,
-            -0.029536742472439856
+            -0.15589426865865533
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_1": {
+          "object": "rope_1",
+          "position": [
+            2.102403846120146,
+            5.366289227702513
+          ],
+          "velocity": [
+            0.0,
+            -0.15589426865865533
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_2": {
+          "object": "rope_2",
+          "position": [
+            1.9393996007748062,
+            4.422822172153188
+          ],
+          "velocity": [
+            0.0,
+            -0.15589426865865533
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "object_8": {
+          "object": "object_8",
+          "position": [
+            6.00271100721095,
+            3.973151137206176
+          ],
+          "velocity": [
+            0.0,
+            -0.15589426865865533
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_4": {
+          "object": "rope_4",
+          "position": [
+            6.7749481362294555,
+            3.5295034979271818
+          ],
+          "velocity": [
+            0.0,
+            -0.15589426865865533
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball": {
+          "object": "ball",
+          "position": [
+            6.772565667947282,
+            2.224255616252369
+          ],
+          "velocity": [
+            0.0,
+            -0.15589426865865533
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_3": {
+          "object": "rope_3",
+          "position": [
+            5.4185400786855284,
+            4.465237208588498
+          ],
+          "velocity": [
+            0.0,
+            -0.15589426865865533
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -1505,20 +3617,20 @@
           "angular_acceleration": 0.0
         }
       },
-      "gravity": 0.0013024494981626505
+      "gravity": 0.009726284577243711
     },
     {
       "time": 16.0,
       "bodies": {
-        "object_1": {
-          "object": "object_1",
+        "upper_box": {
+          "object": "upper_box",
           "position": [
-            3.854123864082675,
-            7.449967786232462
+            3.2955764002956833,
+            5.116196476830617
           ],
           "velocity": [
             0.0,
-            -0.030839191970602517
+            -0.165620553235899
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -1532,15 +3644,15 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_2": {
-          "object": "object_2",
+        "lower_box": {
+          "object": "lower_box",
           "position": [
-            7.997536192314091,
-            3.7785636267505054
+            3.4583666492361758,
+            4.278540422962396
           ],
           "velocity": [
             0.0,
-            -0.030839191970602517
+            -0.165620553235899
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -1554,37 +3666,169 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_3": {
-          "object": "object_3",
+        "upper_pulley": {
+          "object": "upper_pulley",
           "position": [
-            2.3660115562512187,
-            7.3798065079762
+            0.9043250418235138,
+            4.736943813615268
           ],
           "velocity": [
             0.0,
-            0.0
+            -0.165620553235899
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
-          "mode": "supported",
+          "mode": "free",
           "support_ref": null,
           "contacts": [],
-          "confidence": 6.705415826916796e-20,
+          "confidence": 0.8,
           "acceleration": [
             0.0,
             0.0
           ],
           "angular_acceleration": 0.0
         },
-        "object_4": {
-          "object": "object_4",
+        "surface": {
+          "object": "surface",
           "position": [
-            7.693564273425128,
-            6.12670203193112
+            3.2460786909509687,
+            2.6639093968170795
           ],
           "velocity": [
             0.0,
-            -0.030839191970602517
+            -0.165620553235899
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_1": {
+          "object": "rope_1",
+          "position": [
+            2.102403846120146,
+            5.204923923969158
+          ],
+          "velocity": [
+            0.0,
+            -0.165620553235899
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_2": {
+          "object": "rope_2",
+          "position": [
+            1.9393996007748062,
+            4.261456868419833
+          ],
+          "velocity": [
+            0.0,
+            -0.165620553235899
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "object_8": {
+          "object": "object_8",
+          "position": [
+            6.00271100721095,
+            3.811785833472821
+          ],
+          "velocity": [
+            0.0,
+            -0.165620553235899
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_4": {
+          "object": "rope_4",
+          "position": [
+            6.7749481362294555,
+            3.368138194193827
+          ],
+          "velocity": [
+            0.0,
+            -0.165620553235899
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball": {
+          "object": "ball",
+          "position": [
+            6.772565667947282,
+            2.062890312519014
+          ],
+          "velocity": [
+            0.0,
+            -0.165620553235899
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_3": {
+          "object": "rope_3",
+          "position": [
+            5.4185400786855284,
+            4.303871904855143
+          ],
+          "velocity": [
+            0.0,
+            -0.165620553235899
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -1599,20 +3843,20 @@
           "angular_acceleration": 0.0
         }
       },
-      "gravity": 0.0013024494981626505
+      "gravity": 0.009726284577243711
     },
     {
       "time": 17.0,
       "bodies": {
-        "object_1": {
-          "object": "object_1",
+        "upper_box": {
+          "object": "upper_box",
           "position": [
-            3.854123864082675,
-            7.418395966419143
+            3.2955764002956833,
+            4.945104888520018
           ],
           "velocity": [
             0.0,
-            -0.03214164146876518
+            -0.17534683781314267
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -1626,15 +3870,15 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_2": {
-          "object": "object_2",
+        "lower_box": {
+          "object": "lower_box",
           "position": [
-            7.997536192314091,
-            3.7469918069371864
+            3.4583666492361758,
+            4.107448834651797
           ],
           "velocity": [
             0.0,
-            -0.03214164146876518
+            -0.17534683781314267
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -1648,37 +3892,169 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_3": {
-          "object": "object_3",
+        "upper_pulley": {
+          "object": "upper_pulley",
           "position": [
-            2.366011588415779,
-            7.379806253468594
+            0.9043250418235138,
+            4.565852225304669
           ],
           "velocity": [
             0.0,
-            0.0
+            -0.17534683781314267
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
-          "mode": "supported",
+          "mode": "free",
           "support_ref": null,
           "contacts": [],
-          "confidence": 4.6270869325575136e-21,
+          "confidence": 0.8,
           "acceleration": [
             0.0,
             0.0
           ],
           "angular_acceleration": 0.0
         },
-        "object_4": {
-          "object": "object_4",
+        "surface": {
+          "object": "surface",
           "position": [
-            7.693564273425128,
-            6.095130212117801
+            3.2460786909509687,
+            2.492817808506481
           ],
           "velocity": [
             0.0,
-            -0.03214164146876518
+            -0.17534683781314267
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_1": {
+          "object": "rope_1",
+          "position": [
+            2.102403846120146,
+            5.033832335658559
+          ],
+          "velocity": [
+            0.0,
+            -0.17534683781314267
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_2": {
+          "object": "rope_2",
+          "position": [
+            1.9393996007748062,
+            4.090365280109234
+          ],
+          "velocity": [
+            0.0,
+            -0.17534683781314267
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "object_8": {
+          "object": "object_8",
+          "position": [
+            6.00271100721095,
+            3.6406942451622224
+          ],
+          "velocity": [
+            0.0,
+            -0.17534683781314267
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_4": {
+          "object": "rope_4",
+          "position": [
+            6.7749481362294555,
+            3.1970466058832283
+          ],
+          "velocity": [
+            0.0,
+            -0.17534683781314267
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball": {
+          "object": "ball",
+          "position": [
+            6.772565667947282,
+            1.8917987242084155
+          ],
+          "velocity": [
+            0.0,
+            -0.17534683781314267
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_3": {
+          "object": "rope_3",
+          "position": [
+            5.4185400786855284,
+            4.132780316544544
+          ],
+          "velocity": [
+            0.0,
+            -0.17534683781314267
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -1693,20 +4069,20 @@
           "angular_acceleration": 0.0
         }
       },
-      "gravity": 0.0013024494981626505
+      "gravity": 0.009726284577243711
     },
     {
       "time": 18.0,
       "bodies": {
-        "object_1": {
-          "object": "object_1",
+        "upper_box": {
+          "object": "upper_box",
           "position": [
-            3.854123864082675,
-            7.385521697107661
+            3.2955764002956833,
+            4.764287015632176
           ],
           "velocity": [
             0.0,
-            -0.03344409096692784
+            -0.18507312239038634
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -1720,15 +4096,15 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_2": {
-          "object": "object_2",
+        "lower_box": {
+          "object": "lower_box",
           "position": [
-            7.997536192314091,
-            3.7141175376257047
+            3.4583666492361758,
+            3.926630961763955
           ],
           "velocity": [
             0.0,
-            -0.03344409096692784
+            -0.18507312239038634
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -1742,37 +4118,169 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_3": {
-          "object": "object_3",
+        "upper_pulley": {
+          "object": "upper_pulley",
           "position": [
-            2.366011619700382,
-            7.379806479245385
+            0.9043250418235138,
+            4.3850343524168265
           ],
           "velocity": [
             0.0,
-            0.0
+            -0.18507312239038634
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
-          "mode": "supported",
+          "mode": "free",
           "support_ref": null,
           "contacts": [],
-          "confidence": 3.192932021176973e-22,
+          "confidence": 0.8,
           "acceleration": [
             0.0,
             0.0
           ],
           "angular_acceleration": 0.0
         },
-        "object_4": {
-          "object": "object_4",
+        "surface": {
+          "object": "surface",
           "position": [
-            7.693564273425128,
-            6.062255942806319
+            3.2460786909509687,
+            2.3119999356186387
           ],
           "velocity": [
             0.0,
-            -0.03344409096692784
+            -0.18507312239038634
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_1": {
+          "object": "rope_1",
+          "position": [
+            2.102403846120146,
+            4.853014462770717
+          ],
+          "velocity": [
+            0.0,
+            -0.18507312239038634
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_2": {
+          "object": "rope_2",
+          "position": [
+            1.9393996007748062,
+            3.9095474072213916
+          ],
+          "velocity": [
+            0.0,
+            -0.18507312239038634
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "object_8": {
+          "object": "object_8",
+          "position": [
+            6.00271100721095,
+            3.45987637227438
+          ],
+          "velocity": [
+            0.0,
+            -0.18507312239038634
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_4": {
+          "object": "rope_4",
+          "position": [
+            6.7749481362294555,
+            3.016228732995386
+          ],
+          "velocity": [
+            0.0,
+            -0.18507312239038634
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball": {
+          "object": "ball",
+          "position": [
+            6.772565667947282,
+            1.7109808513205733
+          ],
+          "velocity": [
+            0.0,
+            -0.18507312239038634
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_3": {
+          "object": "rope_3",
+          "position": [
+            5.4185400786855284,
+            3.9519624436567016
+          ],
+          "velocity": [
+            0.0,
+            -0.18507312239038634
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -1787,20 +4295,20 @@
           "angular_acceleration": 0.0
         }
       },
-      "gravity": 0.0013024494981626505
+      "gravity": 0.009726284577243711
     },
     {
       "time": 19.0,
       "bodies": {
-        "object_1": {
-          "object": "object_1",
+        "upper_box": {
+          "object": "upper_box",
           "position": [
-            3.854123864082675,
-            7.351344978298017
+            3.2955764002956833,
+            4.57374285816709
           ],
           "velocity": [
             0.0,
-            -0.0347465404650905
+            -0.19479940696763
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -1814,15 +4322,15 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_2": {
-          "object": "object_2",
+        "lower_box": {
+          "object": "lower_box",
           "position": [
-            7.997536192314091,
-            3.6799408188160605
+            3.4583666492361758,
+            3.736086804298869
           ],
           "velocity": [
             0.0,
-            -0.0347465404650905
+            -0.19479940696763
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -1836,37 +4344,169 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_3": {
-          "object": "object_3",
+        "upper_pulley": {
+          "object": "upper_pulley",
           "position": [
-            2.3660115737139886,
-            7.379806553798701
+            0.9043250418235138,
+            4.19449019495174
           ],
           "velocity": [
             0.0,
-            0.0
+            -0.19479940696763
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
-          "mode": "supported",
+          "mode": "free",
           "support_ref": null,
           "contacts": [],
-          "confidence": 2.2032897605584605e-23,
+          "confidence": 0.8,
           "acceleration": [
             0.0,
             0.0
           ],
           "angular_acceleration": 0.0
         },
-        "object_4": {
-          "object": "object_4",
+        "surface": {
+          "object": "surface",
           "position": [
-            7.693564273425128,
-            6.0280792239966745
+            3.2460786909509687,
+            2.121455778153553
           ],
           "velocity": [
             0.0,
-            -0.0347465404650905
+            -0.19479940696763
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_1": {
+          "object": "rope_1",
+          "position": [
+            2.102403846120146,
+            4.6624703053056304
+          ],
+          "velocity": [
+            0.0,
+            -0.19479940696763
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_2": {
+          "object": "rope_2",
+          "position": [
+            1.9393996007748062,
+            3.7190032497563057
+          ],
+          "velocity": [
+            0.0,
+            -0.19479940696763
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "object_8": {
+          "object": "object_8",
+          "position": [
+            6.00271100721095,
+            3.2693322148092943
+          ],
+          "velocity": [
+            0.0,
+            -0.19479940696763
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_4": {
+          "object": "rope_4",
+          "position": [
+            6.7749481362294555,
+            2.8256845755303
+          ],
+          "velocity": [
+            0.0,
+            -0.19479940696763
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball": {
+          "object": "ball",
+          "position": [
+            6.772565667947282,
+            1.5204366938554874
+          ],
+          "velocity": [
+            0.0,
+            -0.19479940696763
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_3": {
+          "object": "rope_3",
+          "position": [
+            5.4185400786855284,
+            3.7614182861916157
+          ],
+          "velocity": [
+            0.0,
+            -0.19479940696763
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -1881,20 +4521,20 @@
           "angular_acceleration": 0.0
         }
       },
-      "gravity": 0.0013024494981626505
+      "gravity": 0.009726284577243711
     },
     {
       "time": 20.0,
       "bodies": {
-        "object_1": {
-          "object": "object_1",
+        "upper_box": {
+          "object": "upper_box",
           "position": [
-            3.854123864082675,
-            7.31586580999021
+            3.2955764002956833,
+            4.373472416124761
           ],
           "velocity": [
             0.0,
-            -0.03604898996325316
+            -0.20452569154487368
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -1908,15 +4548,15 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_2": {
-          "object": "object_2",
+        "lower_box": {
+          "object": "lower_box",
           "position": [
-            7.997536192314091,
-            3.6444616505082537
+            3.4583666492361758,
+            3.5358163622565395
           ],
           "velocity": [
             0.0,
-            -0.03604898996325316
+            -0.20452569154487368
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -1930,37 +4570,169 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_3": {
-          "object": "object_3",
+        "upper_pulley": {
+          "object": "upper_pulley",
           "position": [
-            2.366011449392026,
-            7.379806311355396
+            0.9043250418235138,
+            3.9942197529094114
           ],
           "velocity": [
             0.0,
-            0.0
+            -0.20452569154487368
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
           "mode": "free",
           "support_ref": null,
           "contacts": [],
-          "confidence": 1.5203849429880151e-24,
+          "confidence": 0.8,
           "acceleration": [
             0.0,
             0.0
           ],
           "angular_acceleration": 0.0
         },
-        "object_4": {
-          "object": "object_4",
+        "surface": {
+          "object": "surface",
           "position": [
-            7.693564273425128,
-            5.992600055688867
+            3.2460786909509687,
+            1.9211853361112232
           ],
           "velocity": [
             0.0,
-            -0.03604898996325316
+            -0.20452569154487368
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_1": {
+          "object": "rope_1",
+          "position": [
+            2.102403846120146,
+            4.462199863263302
+          ],
+          "velocity": [
+            0.0,
+            -0.20452569154487368
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_2": {
+          "object": "rope_2",
+          "position": [
+            1.9393996007748062,
+            3.518732807713976
+          ],
+          "velocity": [
+            0.0,
+            -0.20452569154487368
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "object_8": {
+          "object": "object_8",
+          "position": [
+            6.00271100721095,
+            3.0690617727669647
+          ],
+          "velocity": [
+            0.0,
+            -0.20452569154487368
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_4": {
+          "object": "rope_4",
+          "position": [
+            6.7749481362294555,
+            2.6254141334879706
+          ],
+          "velocity": [
+            0.0,
+            -0.20452569154487368
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball": {
+          "object": "ball",
+          "position": [
+            6.772565667947282,
+            1.3201662518131578
+          ],
+          "velocity": [
+            0.0,
+            -0.20452569154487368
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_3": {
+          "object": "rope_3",
+          "position": [
+            5.4185400786855284,
+            3.561147844149286
+          ],
+          "velocity": [
+            0.0,
+            -0.20452569154487368
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -1975,20 +4747,20 @@
           "angular_acceleration": 0.0
         }
       },
-      "gravity": 0.0013024494981626505
+      "gravity": 0.009726284577243711
     },
     {
       "time": 21.0,
       "bodies": {
-        "object_1": {
-          "object": "object_1",
+        "upper_box": {
+          "object": "upper_box",
           "position": [
-            2.1935113797013814,
-            8.279220770301915
+            3.2955764002956833,
+            4.163475689505187
           ],
           "velocity": [
-            -0.02111536301894624,
-            0.00005063527684022942
+            0.0,
+            -0.21425197612211735
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -2002,15 +4774,15 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_2": {
-          "object": "object_2",
+        "lower_box": {
+          "object": "lower_box",
           "position": [
-            7.9900279422293785,
-            7.73718860532228
+            3.4583666492361758,
+            3.3258196356369663
           ],
           "velocity": [
             0.0,
-            -1.009480879802058e-20
+            -0.21425197612211735
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -2024,37 +4796,169 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_3": {
-          "object": "object_3",
+        "upper_pulley": {
+          "object": "upper_pulley",
           "position": [
-            2.3641650261124645,
-            8.382286467727235
+            0.9043250418235138,
+            3.784223026289838
           ],
           "velocity": [
-            -5.293955920339377e-23,
-            -4.976732155425291e-21
+            0.0,
+            -0.21425197612211735
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
           "mode": "free",
           "support_ref": null,
           "contacts": [],
-          "confidence": 1.5203849429880151e-24,
+          "confidence": 0.8,
           "acceleration": [
             0.0,
             0.0
           ],
           "angular_acceleration": 0.0
         },
-        "object_4": {
-          "object": "object_4",
+        "surface": {
+          "object": "surface",
           "position": [
-            0.1192646820824706,
-            12.147482797326212
+            3.2460786909509687,
+            1.71118860949165
           ],
           "velocity": [
             0.0,
-            -0.0011396433108923191
+            -0.21425197612211735
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_1": {
+          "object": "rope_1",
+          "position": [
+            2.102403846120146,
+            4.252203136643728
+          ],
+          "velocity": [
+            0.0,
+            -0.21425197612211735
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_2": {
+          "object": "rope_2",
+          "position": [
+            1.9393996007748062,
+            3.308736081094403
+          ],
+          "velocity": [
+            0.0,
+            -0.21425197612211735
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "object_8": {
+          "object": "object_8",
+          "position": [
+            6.00271100721095,
+            2.8590650461473914
+          ],
+          "velocity": [
+            0.0,
+            -0.21425197612211735
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_4": {
+          "object": "rope_4",
+          "position": [
+            6.7749481362294555,
+            2.4154174068683973
+          ],
+          "velocity": [
+            0.0,
+            -0.21425197612211735
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball": {
+          "object": "ball",
+          "position": [
+            6.772565667947282,
+            1.1101695251935846
+          ],
+          "velocity": [
+            0.0,
+            -0.21425197612211735
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_3": {
+          "object": "rope_3",
+          "position": [
+            5.4185400786855284,
+            3.351151117529713
+          ],
+          "velocity": [
+            0.0,
+            -0.21425197612211735
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -2069,20 +4973,20 @@
           "angular_acceleration": 0.0
         }
       },
-      "gravity": 0.0013024494981626505
+      "gravity": 0.009726284577243711
     },
     {
       "time": 22.0,
       "bodies": {
-        "object_1": {
-          "object": "object_1",
+        "upper_box": {
+          "object": "upper_box",
           "position": [
-            2.1725968201300496,
-            8.279108117858765
+            3.2955764002956833,
+            3.94375267830837
           ],
           "velocity": [
-            -0.02065638371011267,
-            0.00004953463062610221
+            0.0,
+            -0.22397826069936103
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -2096,15 +5000,15 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_2": {
-          "object": "object_2",
+        "lower_box": {
+          "object": "lower_box",
           "position": [
-            7.990027643943602,
-            7.73718860477578
+            3.4583666492361758,
+            3.1060966244401493
           ],
           "velocity": [
             0.0,
-            -1.009480879802058e-20
+            -0.22397826069936103
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -2118,37 +5022,169 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_3": {
-          "object": "object_3",
+        "upper_pulley": {
+          "object": "upper_pulley",
           "position": [
-            2.3641650261124645,
-            8.382123661539959
+            0.9043250418235138,
+            3.5645000150930213
           ],
           "velocity": [
-            -5.293955920339377e-23,
-            -4.976732155425291e-21
+            0.0,
+            -0.22397826069936103
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
           "mode": "free",
           "support_ref": null,
           "contacts": [],
-          "confidence": 1.5203849429880151e-24,
+          "confidence": 0.8,
           "acceleration": [
             0.0,
             0.0
           ],
           "angular_acceleration": 0.0
         },
-        "object_4": {
-          "object": "object_4",
+        "surface": {
+          "object": "surface",
           "position": [
-            0.1192646820824706,
-            12.145610526172602
+            3.2460786909509687,
+            1.491465598294833
           ],
           "velocity": [
             0.0,
-            -0.0024420928090549696
+            -0.22397826069936103
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_1": {
+          "object": "rope_1",
+          "position": [
+            2.102403846120146,
+            4.032480125446911
+          ],
+          "velocity": [
+            0.0,
+            -0.22397826069936103
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_2": {
+          "object": "rope_2",
+          "position": [
+            1.9393996007748062,
+            3.089013069897586
+          ],
+          "velocity": [
+            0.0,
+            -0.22397826069936103
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "object_8": {
+          "object": "object_8",
+          "position": [
+            6.00271100721095,
+            2.6393420349505745
+          ],
+          "velocity": [
+            0.0,
+            -0.22397826069936103
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_4": {
+          "object": "rope_4",
+          "position": [
+            6.7749481362294555,
+            2.1956943956715804
+          ],
+          "velocity": [
+            0.0,
+            -0.22397826069936103
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball": {
+          "object": "ball",
+          "position": [
+            6.772565667947282,
+            0.8904465139967677
+          ],
+          "velocity": [
+            0.0,
+            -0.22397826069936103
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_3": {
+          "object": "rope_3",
+          "position": [
+            5.4185400786855284,
+            3.131428106332896
+          ],
+          "velocity": [
+            0.0,
+            -0.22397826069936103
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -2163,20 +5199,20 @@
           "angular_acceleration": 0.0
         }
       },
-      "gravity": 0.0013024494981626505
+      "gravity": 0.009726284577243711
     },
     {
       "time": 23.0,
       "bodies": {
-        "object_1": {
-          "object": "object_1",
+        "upper_box": {
+          "object": "upper_box",
           "position": [
-            2.152141239867552,
-            8.278994364769401
+            3.2955764002956833,
+            3.7143033825343093
           ],
           "velocity": [
-            -0.020197404401279102,
-            0.000048433984411975
+            0.0,
+            -0.2337045452766047
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -2190,15 +5226,15 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_2": {
-          "object": "object_2",
+        "lower_box": {
+          "object": "lower_box",
           "position": [
-            7.9900273456578255,
-            7.737188604229213
+            3.4583666492361758,
+            2.8766473286660887
           ],
           "velocity": [
             0.0,
-            -1.009480879802058e-20
+            -0.2337045452766047
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -2212,37 +5248,169 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_3": {
-          "object": "object_3",
+        "upper_pulley": {
+          "object": "upper_pulley",
           "position": [
-            2.3641650261124645,
-            8.381960855352682
+            0.9043250418235138,
+            3.3350507193189607
           ],
           "velocity": [
-            -5.293955920339377e-23,
-            -4.976732155425291e-21
+            0.0,
+            -0.2337045452766047
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
           "mode": "free",
           "support_ref": null,
           "contacts": [],
-          "confidence": 1.5203849429880151e-24,
+          "confidence": 0.8,
           "acceleration": [
             0.0,
             0.0
           ],
           "angular_acceleration": 0.0
         },
-        "object_4": {
-          "object": "object_4",
+        "surface": {
+          "object": "surface",
           "position": [
-            0.1192646820824706,
-            12.142435805520831
+            3.2460786909509687,
+            1.2620163025207725
           ],
           "velocity": [
             0.0,
-            -0.0037445423072176203
+            -0.2337045452766047
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_1": {
+          "object": "rope_1",
+          "position": [
+            2.102403846120146,
+            3.80303082967285
+          ],
+          "velocity": [
+            0.0,
+            -0.2337045452766047
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_2": {
+          "object": "rope_2",
+          "position": [
+            1.9393996007748062,
+            2.8595637741235254
+          ],
+          "velocity": [
+            0.0,
+            -0.2337045452766047
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "object_8": {
+          "object": "object_8",
+          "position": [
+            6.00271100721095,
+            2.409892739176514
+          ],
+          "velocity": [
+            0.0,
+            -0.2337045452766047
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_4": {
+          "object": "rope_4",
+          "position": [
+            6.7749481362294555,
+            1.9662450998975198
+          ],
+          "velocity": [
+            0.0,
+            -0.2337045452766047
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball": {
+          "object": "ball",
+          "position": [
+            6.772565667947282,
+            0.6609972182227071
+          ],
+          "velocity": [
+            0.0,
+            -0.2337045452766047
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_3": {
+          "object": "rope_3",
+          "position": [
+            5.4185400786855284,
+            2.9019788105588353
+          ],
+          "velocity": [
+            0.0,
+            -0.2337045452766047
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -2257,20 +5425,20 @@
           "angular_acceleration": 0.0
         }
       },
-      "gravity": 0.0013024494981626505
+      "gravity": 0.009726284577243711
     },
     {
       "time": 24.0,
       "bodies": {
-        "object_1": {
-          "object": "object_1",
+        "upper_box": {
+          "object": "upper_box",
           "position": [
-            2.1321446389138874,
-            8.278879511033827
+            3.2955764002956833,
+            3.475127802183005
           ],
           "velocity": [
-            -0.019738425092445534,
-            0.000047333338197847815
+            0.0,
+            -0.24343082985384837
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -2284,15 +5452,15 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_2": {
-          "object": "object_2",
+        "lower_box": {
+          "object": "lower_box",
           "position": [
-            7.990027047372049,
-            7.737188603682578
+            3.4583666492361758,
+            2.6374717483147845
           ],
           "velocity": [
             0.0,
-            -1.009480879802058e-20
+            -0.24343082985384837
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -2306,37 +5474,169 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_3": {
-          "object": "object_3",
+        "upper_pulley": {
+          "object": "upper_pulley",
           "position": [
-            2.3641650261124645,
-            8.381798049165406
+            0.9043250418235138,
+            3.0958751389676564
           ],
           "velocity": [
-            -5.293955920339377e-23,
-            -4.976732155425291e-21
+            0.0,
+            -0.24343082985384837
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
           "mode": "free",
           "support_ref": null,
           "contacts": [],
-          "confidence": 1.5203849429880151e-24,
+          "confidence": 0.8,
           "acceleration": [
             0.0,
             0.0
           ],
           "angular_acceleration": 0.0
         },
-        "object_4": {
-          "object": "object_4",
+        "surface": {
+          "object": "surface",
           "position": [
-            0.1192646820824706,
-            12.137958635370897
+            3.2460786909509687,
+            1.0228407221694682
           ],
           "velocity": [
             0.0,
-            -0.0050469918053802675
+            -0.24343082985384837
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_1": {
+          "object": "rope_1",
+          "position": [
+            2.102403846120146,
+            3.563855249321546
+          ],
+          "velocity": [
+            0.0,
+            -0.24343082985384837
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_2": {
+          "object": "rope_2",
+          "position": [
+            1.9393996007748062,
+            2.620388193772221
+          ],
+          "velocity": [
+            0.0,
+            -0.24343082985384837
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "object_8": {
+          "object": "object_8",
+          "position": [
+            6.00271100721095,
+            2.1707171588252097
+          ],
+          "velocity": [
+            0.0,
+            -0.24343082985384837
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_4": {
+          "object": "rope_4",
+          "position": [
+            6.7749481362294555,
+            1.7270695195462156
+          ],
+          "velocity": [
+            0.0,
+            -0.24343082985384837
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball": {
+          "object": "ball",
+          "position": [
+            6.772565667947282,
+            0.4218216378714029
+          ],
+          "velocity": [
+            0.0,
+            -0.24343082985384837
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_3": {
+          "object": "rope_3",
+          "position": [
+            5.4185400786855284,
+            2.662803230207531
+          ],
+          "velocity": [
+            0.0,
+            -0.24343082985384837
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -2351,20 +5651,20 @@
           "angular_acceleration": 0.0
         }
       },
-      "gravity": 0.0013024494981626505
+      "gravity": 0.009726284577243711
     },
     {
       "time": 25.0,
       "bodies": {
-        "object_1": {
-          "object": "object_1",
+        "upper_box": {
+          "object": "upper_box",
           "position": [
-            2.112607017269056,
-            8.278763556652036
+            3.2955764002956833,
+            3.226225937254457
           ],
           "velocity": [
-            -0.019279445783611966,
-            0.0000462326919837206
+            0.0,
+            -0.25315711443109207
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -2378,15 +5678,15 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_2": {
-          "object": "object_2",
+        "lower_box": {
+          "object": "lower_box",
           "position": [
-            7.990026749086272,
-            7.737188603135944
+            3.4583666492361758,
+            2.3885698833862365
           ],
           "velocity": [
             0.0,
-            -1.009480879802058e-20
+            -0.25315711443109207
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -2400,37 +5700,169 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_3": {
-          "object": "object_3",
+        "upper_pulley": {
+          "object": "upper_pulley",
           "position": [
-            2.3641650261124645,
-            8.38163524297813
+            0.9043250418235138,
+            2.8469732740391085
           ],
           "velocity": [
-            -5.293955920339377e-23,
-            -4.976732155425291e-21
+            0.0,
+            -0.25315711443109207
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
           "mode": "free",
           "support_ref": null,
           "contacts": [],
-          "confidence": 1.5203849429880151e-24,
+          "confidence": 0.8,
           "acceleration": [
             0.0,
             0.0
           ],
           "angular_acceleration": 0.0
         },
-        "object_4": {
-          "object": "object_4",
+        "surface": {
+          "object": "surface",
           "position": [
-            0.1192646820824706,
-            12.1321790157228
+            3.2460786909509687,
+            0.7739388572409203
           ],
           "velocity": [
             0.0,
-            -0.006349441303542915
+            -0.25315711443109207
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_1": {
+          "object": "rope_1",
+          "position": [
+            2.102403846120146,
+            3.314953384392998
+          ],
+          "velocity": [
+            0.0,
+            -0.25315711443109207
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_2": {
+          "object": "rope_2",
+          "position": [
+            1.9393996007748062,
+            2.371486328843673
+          ],
+          "velocity": [
+            0.0,
+            -0.25315711443109207
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "object_8": {
+          "object": "object_8",
+          "position": [
+            6.00271100721095,
+            1.9218152938966617
+          ],
+          "velocity": [
+            0.0,
+            -0.25315711443109207
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_4": {
+          "object": "rope_4",
+          "position": [
+            6.7749481362294555,
+            1.4781676546176676
+          ],
+          "velocity": [
+            0.0,
+            -0.25315711443109207
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball": {
+          "object": "ball",
+          "position": [
+            6.772565667947282,
+            0.17291977294285493
+          ],
+          "velocity": [
+            0.0,
+            -0.25315711443109207
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_3": {
+          "object": "rope_3",
+          "position": [
+            5.4185400786855284,
+            2.413901365278983
+          ],
+          "velocity": [
+            0.0,
+            -0.25315711443109207
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -2445,20 +5877,20 @@
           "angular_acceleration": 0.0
         }
       },
-      "gravity": 0.0013024494981626505
+      "gravity": 0.009726284577243711
     },
     {
       "time": 26.0,
       "bodies": {
-        "object_1": {
-          "object": "object_1",
+        "upper_box": {
+          "object": "upper_box",
           "position": [
-            2.0935283749330593,
-            8.27864650162403
+            3.2955764002956833,
+            2.9675977877486654
           ],
           "velocity": [
-            -0.018820466474778398,
-            0.00004513204576959339
+            0.0,
+            -0.26288339900833574
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -2472,15 +5904,15 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_2": {
-          "object": "object_2",
+        "lower_box": {
+          "object": "lower_box",
           "position": [
-            7.990026450800495,
-            7.7371886025897405
+            3.4583666492361758,
+            2.129941733880445
           ],
           "velocity": [
             0.0,
-            -1.009480879802058e-20
+            -0.26288339900833574
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -2494,37 +5926,169 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_3": {
-          "object": "object_3",
+        "upper_pulley": {
+          "object": "upper_pulley",
           "position": [
-            2.3641650261124645,
-            8.381472436790853
+            0.9043250418235138,
+            2.588345124533317
           ],
           "velocity": [
-            -5.293955920339377e-23,
-            -4.976732155425291e-21
+            0.0,
+            -0.26288339900833574
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
           "mode": "free",
           "support_ref": null,
           "contacts": [],
-          "confidence": 1.5203849429880151e-24,
+          "confidence": 0.8,
           "acceleration": [
             0.0,
             0.0
           ],
           "angular_acceleration": 0.0
         },
-        "object_4": {
-          "object": "object_4",
+        "surface": {
+          "object": "surface",
           "position": [
-            0.1192646820824706,
-            12.125096946576539
+            3.2460786909509687,
+            0.5153107077351287
           ],
           "velocity": [
             0.0,
-            -0.007651890801705562
+            -0.26288339900833574
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_1": {
+          "object": "rope_1",
+          "position": [
+            2.102403846120146,
+            3.0563252348872063
+          ],
+          "velocity": [
+            0.0,
+            -0.26288339900833574
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_2": {
+          "object": "rope_2",
+          "position": [
+            1.9393996007748062,
+            2.1128581793378816
+          ],
+          "velocity": [
+            0.0,
+            -0.26288339900833574
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "object_8": {
+          "object": "object_8",
+          "position": [
+            6.00271100721095,
+            1.6631871443908701
+          ],
+          "velocity": [
+            0.0,
+            -0.26288339900833574
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_4": {
+          "object": "rope_4",
+          "position": [
+            6.7749481362294555,
+            1.219539505111876
+          ],
+          "velocity": [
+            0.0,
+            -0.26288339900833574
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball": {
+          "object": "ball",
+          "position": [
+            6.772565667947282,
+            -0.0857083765629367
+          ],
+          "velocity": [
+            0.0,
+            -0.26288339900833574
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_3": {
+          "object": "rope_3",
+          "position": [
+            5.4185400786855284,
+            2.1552732157731915
+          ],
+          "velocity": [
+            0.0,
+            -0.26288339900833574
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -2539,20 +6103,20 @@
           "angular_acceleration": 0.0
         }
       },
-      "gravity": 0.0013024494981626505
+      "gravity": 0.009726284577243711
     },
     {
       "time": 27.0,
       "bodies": {
-        "object_1": {
-          "object": "object_1",
+        "upper_box": {
+          "object": "upper_box",
           "position": [
-            2.0749087119058953,
-            8.278528345949809
+            3.2955764002956833,
+            2.69924335366563
           ],
           "velocity": [
-            -0.01836148716594483,
-            0.00004403139955546615
+            0.0,
+            -0.2726096835855794
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -2566,15 +6130,15 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_2": {
-          "object": "object_2",
+        "lower_box": {
+          "object": "lower_box",
           "position": [
-            7.990026152514711,
-            7.737188602046559
+            3.4583666492361758,
+            1.8615872997974094
           ],
           "velocity": [
             0.0,
-            -1.009480879802058e-20
+            -0.2726096835855794
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -2588,37 +6152,169 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_3": {
-          "object": "object_3",
+        "upper_pulley": {
+          "object": "upper_pulley",
           "position": [
-            2.3641650261124645,
-            8.381309630603576
+            0.9043250418235138,
+            2.3199906904502816
           ],
           "velocity": [
-            -5.293955920339377e-23,
-            -4.976732155425291e-21
+            0.0,
+            -0.2726096835855794
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
           "mode": "free",
           "support_ref": null,
           "contacts": [],
-          "confidence": 1.5203849429880151e-24,
+          "confidence": 0.8,
           "acceleration": [
             0.0,
             0.0
           ],
           "angular_acceleration": 0.0
         },
-        "object_4": {
-          "object": "object_4",
+        "surface": {
+          "object": "surface",
           "position": [
-            0.1192646820824706,
-            12.116712427932118
+            3.2460786909509687,
+            0.24695627365209333
           ],
           "velocity": [
             0.0,
-            -0.00895434029986821
+            -0.2726096835855794
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_1": {
+          "object": "rope_1",
+          "position": [
+            2.102403846120146,
+            2.787970800804171
+          ],
+          "velocity": [
+            0.0,
+            -0.2726096835855794
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_2": {
+          "object": "rope_2",
+          "position": [
+            1.9393996007748062,
+            1.844503745254846
+          ],
+          "velocity": [
+            0.0,
+            -0.2726096835855794
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "object_8": {
+          "object": "object_8",
+          "position": [
+            6.00271100721095,
+            1.3948327103078348
+          ],
+          "velocity": [
+            0.0,
+            -0.2726096835855794
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_4": {
+          "object": "rope_4",
+          "position": [
+            6.7749481362294555,
+            0.9511850710288408
+          ],
+          "velocity": [
+            0.0,
+            -0.2726096835855794
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball": {
+          "object": "ball",
+          "position": [
+            6.772565667947282,
+            -0.35406281064597195
+          ],
+          "velocity": [
+            0.0,
+            -0.2726096835855794
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_3": {
+          "object": "rope_3",
+          "position": [
+            5.4185400786855284,
+            1.886918781690156
+          ],
+          "velocity": [
+            0.0,
+            -0.2726096835855794
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -2633,20 +6329,20 @@
           "angular_acceleration": 0.0
         }
       },
-      "gravity": 0.0013024494981626505
+      "gravity": 0.009726284577243711
     },
     {
       "time": 28.0,
       "bodies": {
-        "object_1": {
-          "object": "object_1",
+        "upper_box": {
+          "object": "upper_box",
           "position": [
-            2.0567480281875654,
-            8.278409089629378
+            3.2955764002956833,
+            2.4211626350053512
           ],
           "velocity": [
-            -0.017902507857111262,
-            0.00004293075334133897
+            0.0,
+            -0.2823359681628231
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -2660,15 +6356,15 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_2": {
-          "object": "object_2",
+        "lower_box": {
+          "object": "lower_box",
           "position": [
-            7.990025854228928,
-            7.7371886015033775
+            3.4583666492361758,
+            1.5835065811371305
           ],
           "velocity": [
             0.0,
-            -1.009480879802058e-20
+            -0.2823359681628231
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -2682,37 +6378,169 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_3": {
-          "object": "object_3",
+        "upper_pulley": {
+          "object": "upper_pulley",
           "position": [
-            2.3641650261124645,
-            8.3811468244163
+            0.9043250418235138,
+            2.0419099717900027
           ],
           "velocity": [
-            -5.293955920339377e-23,
-            -4.976732155425291e-21
+            0.0,
+            -0.2823359681628231
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
           "mode": "free",
           "support_ref": null,
           "contacts": [],
-          "confidence": 1.5203849429880151e-24,
+          "confidence": 0.8,
           "acceleration": [
             0.0,
             0.0
           ],
           "angular_acceleration": 0.0
         },
-        "object_4": {
-          "object": "object_4",
+        "surface": {
+          "object": "surface",
           "position": [
-            0.1192646820824706,
-            12.107025459789533
+            3.2460786909509687,
+            -0.03112444500818566
           ],
           "velocity": [
             0.0,
-            -0.010256789798030857
+            -0.2823359681628231
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_1": {
+          "object": "rope_1",
+          "position": [
+            2.102403846120146,
+            2.509890082143892
+          ],
+          "velocity": [
+            0.0,
+            -0.2823359681628231
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_2": {
+          "object": "rope_2",
+          "position": [
+            1.9393996007748062,
+            1.5664230265945671
+          ],
+          "velocity": [
+            0.0,
+            -0.2823359681628231
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "object_8": {
+          "object": "object_8",
+          "position": [
+            6.00271100721095,
+            1.116751991647556
+          ],
+          "velocity": [
+            0.0,
+            -0.2823359681628231
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_4": {
+          "object": "rope_4",
+          "position": [
+            6.7749481362294555,
+            0.6731043523685617
+          ],
+          "velocity": [
+            0.0,
+            -0.2823359681628231
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball": {
+          "object": "ball",
+          "position": [
+            6.772565667947282,
+            -0.6321435293062511
+          ],
+          "velocity": [
+            0.0,
+            -0.2823359681628231
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_3": {
+          "object": "rope_3",
+          "position": [
+            5.4185400786855284,
+            1.608838063029877
+          ],
+          "velocity": [
+            0.0,
+            -0.2823359681628231
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -2727,20 +6555,20 @@
           "angular_acceleration": 0.0
         }
       },
-      "gravity": 0.0013024494981626505
+      "gravity": 0.009726284577243711
     },
     {
       "time": 29.0,
       "bodies": {
-        "object_1": {
-          "object": "object_1",
+        "upper_box": {
+          "object": "upper_box",
           "position": [
-            2.0390463237780687,
-            8.27828873266273
+            3.2955764002956833,
+            2.1333556317678286
           ],
           "velocity": [
-            -0.017443528548277694,
-            0.000041830107127211755
+            0.0,
+            -0.29206225274006675
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -2754,15 +6582,15 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_2": {
-          "object": "object_2",
+        "lower_box": {
+          "object": "lower_box",
           "position": [
-            7.990025555943144,
-            7.737188600960196
+            3.4583666492361758,
+            1.2956995778996079
           ],
           "velocity": [
             0.0,
-            -1.009480879802058e-20
+            -0.29206225274006675
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -2776,37 +6604,169 @@
           ],
           "angular_acceleration": 0.0
         },
-        "object_3": {
-          "object": "object_3",
+        "upper_pulley": {
+          "object": "upper_pulley",
           "position": [
-            2.3641650261124645,
-            8.380984018229023
+            0.9043250418235138,
+            1.7541029685524798
           ],
           "velocity": [
-            -5.293955920339377e-23,
-            -4.976732155425291e-21
+            0.0,
+            -0.29206225274006675
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
           "mode": "free",
           "support_ref": null,
           "contacts": [],
-          "confidence": 1.5203849429880151e-24,
+          "confidence": 0.8,
           "acceleration": [
             0.0,
             0.0
           ],
           "angular_acceleration": 0.0
         },
-        "object_4": {
-          "object": "object_4",
+        "surface": {
+          "object": "surface",
           "position": [
-            0.1192646820824706,
-            12.096036042148786
+            3.2460786909509687,
+            -0.3189314482457083
           ],
           "velocity": [
             0.0,
-            -0.011559239296193504
+            -0.29206225274006675
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_1": {
+          "object": "rope_1",
+          "position": [
+            2.102403846120146,
+            2.2220830789063695
+          ],
+          "velocity": [
+            0.0,
+            -0.29206225274006675
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_2": {
+          "object": "rope_2",
+          "position": [
+            1.9393996007748062,
+            1.2786160233570445
+          ],
+          "velocity": [
+            0.0,
+            -0.29206225274006675
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "object_8": {
+          "object": "object_8",
+          "position": [
+            6.00271100721095,
+            0.8289449884100331
+          ],
+          "velocity": [
+            0.0,
+            -0.29206225274006675
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_4": {
+          "object": "rope_4",
+          "position": [
+            6.7749481362294555,
+            0.38529734913103914
+          ],
+          "velocity": [
+            0.0,
+            -0.29206225274006675
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball": {
+          "object": "ball",
+          "position": [
+            6.772565667947282,
+            -0.9199505325437737
+          ],
+          "velocity": [
+            0.0,
+            -0.29206225274006675
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "rope_3": {
+          "object": "rope_3",
+          "position": [
+            5.4185400786855284,
+            1.3210310597923545
+          ],
+          "velocity": [
+            0.0,
+            -0.29206225274006675
           ],
           "orientation": 0.0,
           "angular_velocity": 0.0,
@@ -2821,12 +6781,12 @@
           "angular_acceleration": 0.0
         }
       },
-      "gravity": 0.0013024494981626505
+      "gravity": 0.009726284577243711
     }
   ],
   "events": [],
   "stage": "rolled",
   "meta": {
-    "gravity": 0.0013024494981626505
+    "gravity": 0.009726284577243711
   }
 }

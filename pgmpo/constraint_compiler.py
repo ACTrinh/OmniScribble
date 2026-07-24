@@ -292,17 +292,27 @@ def _roll(ctx: _Ctx, node: MotionNode) -> list[Constraint]:
     surf = ctx.support_surface(node.object)
     if surf is None:
         return _fall(ctx, node)  # nothing to roll on; degrade to a fall
-    return [
+    out = [
         ctx.make(ConstraintKind.CONTINUOUS_SUPPORT, node, [node.object],
                  reference=surf, hardness=Hardness.HARD, projectable=True, rule="R_ROLL_0"),
-        ctx.make(ConstraintKind.NON_SLIDING, node, [node.object], reference=surf,
-                 hardness=Hardness.SOFT, layer=ConstraintLayer.DYNAMIC, rule="R_ROLL_1"),
         ctx.make(ConstraintKind.GRAVITY_LOAD, node, [node.object],
                  layer=ConstraintLayer.DYNAMIC, rule="R_ROLL_2"),
         ctx.make(ConstraintKind.STAY_ON_SEGMENT, node, [node.object], reference=surf,
                  relation=Relation.GEQ, hardness=Hardness.HARD, projectable=True,
                  rule="R_ROLL_3"),
     ]
+    # Rolling-without-slip ties body spin to speed — a *round* body's law. An
+    # elongated body (a car, a skateboard) has wheels that roll while the body
+    # translates level; coupling its whole body to spin would cartwheel it. So the
+    # NON_SLIDING row is emitted only for a round body; the distinction is the
+    # measured shape, never the object's name.
+    if ctx.scene.objects[node.object].elongation <= ctx.cfg.round_elongation_max:
+        out.insert(
+            1,
+            ctx.make(ConstraintKind.NON_SLIDING, node, [node.object], reference=surf,
+                     hardness=Hardness.SOFT, layer=ConstraintLayer.DYNAMIC, rule="R_ROLL_1"),
+        )
+    return out
 
 
 @register_rule(PrimitiveType.SLIDE)
@@ -429,12 +439,35 @@ def _carry(ctx: _Ctx, node: MotionNode) -> list[Constraint]:
     p_c = ctx.scene.objects[carried].position
     p_r = ctx.scene.objects[carrier].position
     offset = [float(p_c[0] - p_r[0]), float(p_c[1] - p_r[1])]
-    ride = TemporalSupport(t0=0, t1=ctx.window(node).t1)
+    ride = TemporalSupport(t0=0, t1=_carry_release(ctx, node))
     return [
         ctx.make(ConstraintKind.ATTACH, node, [carried, carrier],
                  support=ride, params={"offset": offset},
                  hardness=Hardness.HARD, projectable=True, rule="R_CARRY_0"),
     ]
+
+
+def _carry_release(ctx: _Ctx, node: MotionNode) -> int:
+    """Last frame a carried body stays attached to its carrier.
+
+    A body that is later *released* — its carry is followed by a fall or any
+    airborne phase — lets go partway through the clip so it has runway to drop
+    (the STN often schedules the release event at the very end, which would leave
+    the fall a single frame). A body carried to the end (a ball riding a
+    skateboard) stays attached for the whole clip.
+    """
+    successors = [e.dst for e in ctx.graph.edges
+                  if e.kind is mg.EdgeKind.SEQUENCE and e.src == node.id]
+    by_id = {n.id: n for n in ctx.graph.nodes}
+    released = any(
+        s in by_id
+        and (by_id[s].primitive is PrimitiveType.FALL
+             or Predicate.AIRBORNE in by_id[s].postcondition)
+        for s in successors
+    )
+    if released:
+        return max(1, round(ctx.cfg.carry_release_frac * (ctx.cfg.num_frames - 1)))
+    return ctx.cfg.num_frames - 1
 
 
 @register_rule(PrimitiveType.SWING)

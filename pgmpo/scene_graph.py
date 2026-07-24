@@ -321,8 +321,9 @@ def _nondegenerate_body(
 def _elongation(pts_px: np.ndarray) -> float:
     """Anisotropy of the point cloud in ``[0, 1]``; 0 is isotropic.
 
-    A measured shape descriptor, reported for the planner's scene description.
-    Nothing dispatches on it.
+    A measured shape descriptor. The rollout dispatches on it geometrically (never
+    on a category): a round body rolls and can be knocked, an elongated one
+    translates level and, when static, is immovable scenery.
     """
     if pts_px.shape[0] < 3:
         return 1.0

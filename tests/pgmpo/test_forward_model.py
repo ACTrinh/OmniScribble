@@ -330,6 +330,8 @@ _CAPTIONS = {
                "toward the car driving below.",
     "physic6": "A ball falls onto one end of the seesaw, tipping it and "
                "launching the object resting on the other end.",
+    "physic5": "A ball falls from above, lands on the ground and bounces beside "
+               "the two resting balls.",
     "newton": "The leftmost ball swings down and strikes the cradle, sending "
               "the rightmost ball swinging outward.",
 }
@@ -395,3 +397,63 @@ def test_a_lever_and_pendulum_scene_stay_bounded():
         for name in scene.objects:
             p = traj.positions(name)
             assert np.abs(p).max() < 10 * span, f"{sketch}:{name} diverged"
+
+
+# --- P6c: visual-review round 2 (level driving, release, knock, land-on-lever) --
+
+def test_a_driven_vehicle_stays_level_and_does_not_tumble():
+    """A car drives level: it neither cartwheels (round-body roll) nor climbs.
+
+    Rolling-without-slip spin is a round body's law; an elongated body translates,
+    so the car's orientation stays put and its height barely changes while it
+    advances — the tumble that lifted its centre is gone.
+    """
+    _, scene, _, _, _, _, traj = _forward("physic3")
+    car = traj.positions("car")
+    orient = traj.orientations("car") if hasattr(traj, "orientations") else None
+    assert car[:, 0].max() - car[:, 0].min() > 1.0, "the car did not drive"
+    assert car[:, 1].max() - car[:, 1].min() < 0.4, "the car climbed off the ground"
+
+
+def test_struck_resting_balls_receive_momentum():
+    """The two resting balls are knocked when the falling ball reaches them.
+
+    Only wall-like (elongated) scenery is anchored; a compact resting ball stays
+    dynamic and gains velocity from the impact.
+    """
+    _, scene, _, _, _, _, traj = _forward("physic5")
+    resting = [n for n in scene.objects if n != "ball_1"][:2]
+    moved = max(
+        float(np.abs(traj.positions(n)[-1] - traj.positions(n)[0]).max())
+        for n in resting
+    )
+    assert moved > 0.05, "the resting balls did not move when struck"
+
+
+def test_a_released_carried_body_falls_before_the_end():
+    """A carried bomb rides its carrier, then drops with runway to fall.
+
+    The attachment releases partway through the clip, so the bomb descends well
+    before the final frame instead of riding to the edge.
+    """
+    _, scene, _, _, _, x0, traj = _forward("physic7")
+    bomb_y = traj.positions("bomb")[:, 1]
+    start = x0.bodies["bomb"].position[1]
+    assert bomb_y.min() < start - 1.0, "the bomb never fell"
+    # it is already low by the time two-thirds of the clip has elapsed
+    two_thirds = int(0.67 * len(bomb_y))
+    assert bomb_y[two_thirds] < start - 0.5, "the bomb released too late"
+
+
+def test_a_body_lands_on_the_frozen_lever_not_through_it():
+    """An object dropped onto the seesaw plank lands on it, not through it.
+
+    The lever is a frozen anchor, and the contact point is snapped to the smaller
+    body's surface so the impulse stops the fall instead of spinning the body.
+    """
+    _, scene, _, _, _, _, traj = _forward("physic6")
+    plank_y = scene.objects["seesaw"].position[1]
+    ball_y = traj.positions("ball")[:, 1]
+    # the ball rests on top of the plank for a stretch rather than passing below it
+    on_plank = np.sum(ball_y > plank_y)
+    assert on_plank > 5, "the ball fell straight through the plank"

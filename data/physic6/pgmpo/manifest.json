@@ -25,16 +25,11 @@
     },
     "rollout": {
       "status": "ok",
-      "events": 2
-    },
-    "reason": {
-      "status": "semantic_conflict",
-      "hard_failures": 3,
-      "total_severity": 11.245
+      "events": 3
     },
     "project": {
       "status": "ok"
     }
   },
-  "stop_after": 9
+  "stop_after": 6
 }

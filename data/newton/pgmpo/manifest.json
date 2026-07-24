@@ -27,14 +27,9 @@
       "status": "ok",
       "events": 1
     },
-    "reason": {
-      "status": "optimized",
-      "before": 2.562,
-      "after": 1.84
-    },
     "project": {
       "status": "ok"
     }
   },
-  "stop_after": 9
+  "stop_after": 6
 }

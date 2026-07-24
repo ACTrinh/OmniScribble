@@ -43,7 +43,9 @@ from .types import (
     ContactMode,
     Hardness,
     InteractionEdgeType,
+    Predicate,
     Relation,
+    VelocityProfile,
 )
 
 __all__ = ["rollout", "rollout_batch"]
@@ -209,20 +211,58 @@ def _rollout(
         for c in cg.constraints
         if c.kind is ConstraintKind.PIVOT and c.scope
     }
-    # Static scenery — a body held AT_REST across the whole clip (a wall, a standing
-    # figure) — is immovable in a collision: a ball thrown at a wall rebounds instead
-    # of shoving it aside. Detected by constraint kind and span, never by primitive:
-    # a body that merely stops at the end carries AT_REST only over its tail. A
-    # pivoted body is likewise anchored. These are the bodies a striker bounces off,
-    # distinct from `pivoted` (which also governs the KKT and the floor safety net).
+    # Static scenery — a body held AT_REST across the whole clip *and* elongated
+    # like a wall or a standing figure — is immovable in a collision: a ball thrown
+    # at a wall rebounds instead of shoving it aside. The elongation gate is what
+    # keeps a compact resting *ball* dynamic, so a striker still knocks it (physic5),
+    # while a wall stays put (physic4). Detected by constraint kind, span, and
+    # measured shape, never by primitive or name. A pivoted body is likewise
+    # anchored. These are the bodies a striker bounces off, distinct from `pivoted`
+    # (which also governs the KKT and the floor safety net).
     last = cfg.num_frames - 1
     static_bodies = {
         c.scope[0]
         for c in cg.constraints
         if c.kind is ConstraintKind.AT_REST and c.scope
         and c.support.t0 <= 0 and c.support.t1 >= last
+        and c.scope[0] in scene.objects
+        and scene.objects[c.scope[0]].elongation > cfg.round_elongation_max
     }
     anchored = pivoted | static_bodies
+    # Elongated bodies do not tumble: a car or a skateboard keeps its drawn
+    # orientation and translates, so the support projection cannot cartwheel it.
+    # Round bodies keep their rotational dynamics (a ball rolls).
+    no_tumble = {
+        nm for nm in order
+        if scene.objects[nm].elongation > cfg.round_elongation_max
+    }
+    orient0 = {nm: float(x0.bodies[nm].orientation) for nm in no_tumble if nm in x0.bodies}
+    # A lever held by an anchor-only pivot (a seesaw on its fulcrum) is a frozen
+    # static obstacle: the point-mass model cannot tip it, and its pivot fights its
+    # own support projection and drifts it. Pinning its whole pose keeps the plank
+    # in place so falling objects land on it instead of dropping through where it
+    # used to be. It stays immovable in collisions via `anchored`.
+    frozen = {
+        c.scope[0]
+        for c in cg.constraints
+        if c.kind is ConstraintKind.PIVOT and c.params.get("anchor_only") and c.scope
+    }
+    frozen_pose = {
+        nm: (list(x0.bodies[nm].position), float(x0.bodies[nm].orientation))
+        for nm in frozen if nm in x0.bodies
+    }
+    # A self-propelled vehicle holds its cruising velocity: a car driving on flat
+    # ground has an engine that neither friction nor a slight adverse incline
+    # overcomes, so its constant-velocity intent is maintained rather than left to
+    # gravity. Read from the plan's kinematic profile (a velocity intent, not an
+    # object category); flyers, which hold altitude instead, are excluded.
+    driven = {
+        n.object for n in graph.nodes
+        if n.velocity_profile is VelocityProfile.CONSTANT
+        and Predicate.MOVING in n.postcondition
+        and n.object not in fly_bodies
+    }
+    drive_velocity = {nm: list(x0.bodies[nm].velocity) for nm in driven if nm in x0.bodies}
 
     state = x0.model_copy(deep=True)
     state.gravity = gravity
@@ -241,7 +281,8 @@ def _rollout(
         for _ in range(cfg.substeps):
             trace = _substep(state, cg, ctx, masses, inertias, radii, M, order, idx,
                              gravity, dt, cfg, events, params, contacting, gravity_bodies,
-                             fly_bodies, fly_altitude, fly_windows, pivoted, anchored)
+                             fly_bodies, fly_altitude, fly_windows, pivoted, anchored,
+                             no_tumble, orient0, frozen_pose, driven, drive_velocity)
             traces.append(trace)
         state.time = float(frame)
         frames.append(_snapshot(state, cg, ctx, frame))
@@ -280,6 +321,11 @@ def _substep(
     fly_windows: dict[str, tuple[int, int]],
     pivoted: set[str],
     anchored: set[str],
+    no_tumble: set[str],
+    orient0: dict[str, float],
+    frozen_pose: dict[str, tuple[list[float], float]],
+    driven: set[str],
+    drive_velocity: dict[str, list[float]],
 ) -> StepTrace:
     """Advance one substep: assemble, solve, integrate, project, resolve events."""
     frame = int(round(state.time))
@@ -320,6 +366,20 @@ def _substep(
             body.position = [float(body.position[0]), fly_altitude[nm]]
             body.velocity = [float(body.velocity[0]), 0.0]
 
+    # No-tumble: an elongated body keeps its drawn orientation so it slides level.
+    for nm in no_tumble:
+        body = state.bodies.get(nm)
+        if body is not None:
+            body.orientation = orient0.get(nm, 0.0)
+            body.angular_velocity = 0.0
+
+    # Self-propelled cruise: a driven vehicle holds its constant velocity so an
+    # adverse incline or friction cannot stall or reverse it.
+    for nm in driven:
+        body = state.bodies.get(nm)
+        if body is not None and nm in drive_velocity:
+            body.velocity = list(drive_velocity[nm])
+
     _project_velocity(state, active, cg.scene, radii, cfg)
     dv = _resolve_collisions(state, active, cg, ctx, masses, inertias, dt, events,
                              params, cfg, contacting, anchored)
@@ -333,6 +393,15 @@ def _substep(
     _resolve_surface_contacts(state, cg.scene, ctx, gravity, dt, cfg, rolling, leaving)
     _catch_below_scene(state, cg.scene, fly_bodies)
     dv_restore = _restore_positions(state, holonomic, cg, ctx)
+
+    # Freeze an anchor-only lever: override every handler so its pose never moves.
+    for nm, (pos, orient) in frozen_pose.items():
+        body = state.bodies.get(nm)
+        if body is not None:
+            body.position = list(pos)
+            body.orientation = orient
+            body.velocity = [0.0, 0.0]
+            body.angular_velocity = 0.0
 
     _debit_confidence(state, {**dv, **dv_restore}, cfg)
 
@@ -489,6 +558,32 @@ def _project_velocity(
         body.angular_velocity = float(gen[2])
 
 
+def _contact_point(query, a: BodyState, b: BodyState, a_name: str, b_name: str,
+                   ctx: _Context, cfg: PGConfig) -> np.ndarray:
+    """The impulse contact point, snapped to the smaller body when the witness is wild.
+
+    For a deep overlap the SAT witness can land far from the smaller body — a ball
+    or box dropped onto a long plank reported a contact ~1.6 units to the side —
+    and that lever arm dumps the impulse into spin instead of stopping the body.
+    When the reported witness is implausibly far from the smaller body's centroid
+    (beyond its bounding radius) it is replaced by that body's surface point along
+    the normal, so the lever arm is along the normal and the impulse acts
+    linearly. A plausible witness is kept unchanged.
+    """
+    n = np.asarray(query.normal, dtype=np.float64)  # points from a to b
+    point = np.asarray(query.point, dtype=np.float64)
+    ra, rb = ctx.radius(a_name), ctx.radius(b_name)
+    pa = np.asarray(a.position, dtype=np.float64)
+    pb = np.asarray(b.position, dtype=np.float64)
+    if ra <= rb:  # a is the smaller body
+        if float(np.linalg.norm(point - pa)) > 1.5 * ra:
+            return pa + ra * n
+    else:  # b is the smaller body
+        if float(np.linalg.norm(point - pb)) > 1.5 * rb:
+            return pb - rb * n
+    return point
+
+
 def _resolve_collisions(
     state: WorldState, active: list[Constraint], cg: ConstraintGraph, ctx: _Context,
     masses: np.ndarray, inertias: np.ndarray, dt: float,
@@ -539,8 +634,9 @@ def _resolve_collisions(
         m_b = _ANCHOR_MASS if b_anchored else mass_of.get(b_name, 1.0)
         i_a = _ANCHOR_MASS if a_anchored else inertia_of.get(a_name, 1.0)
         i_b = _ANCHOR_MASS if b_anchored else inertia_of.get(b_name, 1.0)
+        point = _contact_point(query, a, b, a_name, b_name, ctx, cfg)
         dva, dwa, dvb, dwb = pd.resolve_impulse(
-            a, b, query.normal, query.point, m_a, m_b, i_a, i_b,
+            a, b, query.normal, point, m_a, m_b, i_a, i_b,
             restitution=e, friction=mu,
         )
         if not a_anchored:

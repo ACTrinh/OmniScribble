@@ -176,7 +176,10 @@ def _initial_velocity(
             # accelerate/decelerate: gravity drives it from a small seed
             direction = np.asarray(surface.downhill, dtype=np.float64)
             speed = float(cfg.motion_threshold)
-        spin = speed / radius if prim is PrimitiveType.ROLL else 0.0
+        # only a round body rolls; an elongated one (a car, a skateboard)
+        # translates level, so it gets no body spin to tumble on.
+        round_body = scene.objects[name].elongation <= cfg.round_elongation_max
+        spin = speed / radius if (prim is PrimitiveType.ROLL and round_body) else 0.0
         return direction * speed, spin, 0.8
 
     # 2. Self-propelled or launched flight (no support underfoot).

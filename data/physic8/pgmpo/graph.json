@@ -1,10 +1,10 @@
 {
   "sketch": "physic8",
-  "caption": "",
+  "caption": "A ball hangs freely from a rope passing over two fixed pulleys. When released, the ball falls downward. The rope pulls the lower block horizontally across the platform. The upper block rides on top of the lower block and moves together with it while remaining supported.",
   "nodes": [
     {
-      "id": "object_1#0",
-      "object": "object_1",
+      "id": "ball#0",
+      "object": "ball",
       "index": 0,
       "primitive": "fall",
       "target": null,
@@ -21,8 +21,8 @@
       "rationale": "nothing supports it, so gravity acts"
     },
     {
-      "id": "object_2#0",
-      "object": "object_2",
+      "id": "lower_box#0",
+      "object": "lower_box",
       "index": 0,
       "primitive": "fall",
       "target": null,
@@ -39,26 +39,134 @@
       "rationale": "nothing supports it, so gravity acts"
     },
     {
-      "id": "object_3#0",
-      "object": "object_3",
+      "id": "object_8#0",
+      "object": "object_8",
       "index": 0,
-      "primitive": "rest",
+      "primitive": "fall",
       "target": null,
       "interaction": "none",
-      "velocity_profile": "constant",
+      "velocity_profile": "ballistic",
       "precondition": [
-        "supported"
+        "airborne"
       ],
       "postcondition": [
-        "at_rest"
+        "moving"
       ],
       "relative_duration": 1.0,
       "priority": 2,
-      "rationale": "it rests on surf_0, which is level"
+      "rationale": "nothing supports it, so gravity acts"
     },
     {
-      "id": "object_4#0",
-      "object": "object_4",
+      "id": "rope_1#0",
+      "object": "rope_1",
+      "index": 0,
+      "primitive": "fall",
+      "target": null,
+      "interaction": "none",
+      "velocity_profile": "ballistic",
+      "precondition": [
+        "airborne"
+      ],
+      "postcondition": [
+        "moving"
+      ],
+      "relative_duration": 1.0,
+      "priority": 2,
+      "rationale": "nothing supports it, so gravity acts"
+    },
+    {
+      "id": "rope_2#0",
+      "object": "rope_2",
+      "index": 0,
+      "primitive": "fall",
+      "target": null,
+      "interaction": "none",
+      "velocity_profile": "ballistic",
+      "precondition": [
+        "airborne"
+      ],
+      "postcondition": [
+        "moving"
+      ],
+      "relative_duration": 1.0,
+      "priority": 2,
+      "rationale": "nothing supports it, so gravity acts"
+    },
+    {
+      "id": "rope_3#0",
+      "object": "rope_3",
+      "index": 0,
+      "primitive": "fall",
+      "target": null,
+      "interaction": "none",
+      "velocity_profile": "ballistic",
+      "precondition": [
+        "airborne"
+      ],
+      "postcondition": [
+        "moving"
+      ],
+      "relative_duration": 1.0,
+      "priority": 2,
+      "rationale": "nothing supports it, so gravity acts"
+    },
+    {
+      "id": "rope_4#0",
+      "object": "rope_4",
+      "index": 0,
+      "primitive": "fall",
+      "target": null,
+      "interaction": "none",
+      "velocity_profile": "ballistic",
+      "precondition": [
+        "airborne"
+      ],
+      "postcondition": [
+        "moving"
+      ],
+      "relative_duration": 1.0,
+      "priority": 2,
+      "rationale": "nothing supports it, so gravity acts"
+    },
+    {
+      "id": "surface#0",
+      "object": "surface",
+      "index": 0,
+      "primitive": "fall",
+      "target": null,
+      "interaction": "none",
+      "velocity_profile": "ballistic",
+      "precondition": [
+        "airborne"
+      ],
+      "postcondition": [
+        "moving"
+      ],
+      "relative_duration": 1.0,
+      "priority": 2,
+      "rationale": "nothing supports it, so gravity acts"
+    },
+    {
+      "id": "upper_box#0",
+      "object": "upper_box",
+      "index": 0,
+      "primitive": "fall",
+      "target": null,
+      "interaction": "none",
+      "velocity_profile": "ballistic",
+      "precondition": [
+        "airborne"
+      ],
+      "postcondition": [
+        "moving"
+      ],
+      "relative_duration": 1.0,
+      "priority": 2,
+      "rationale": "nothing supports it, so gravity acts"
+    },
+    {
+      "id": "upper_pulley#0",
+      "object": "upper_pulley",
       "index": 0,
       "primitive": "fall",
       "target": null,

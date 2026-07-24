@@ -1,60 +1,8 @@
 {
-  "gravity": 0.05131063561183903,
+  "gravity": 0.0037922696580156273,
   "constraints": [
     {
-      "id": "c001_continuous_support",
-      "kind": "continuous_support",
-      "scope": [
-        "ball"
-      ],
-      "reference": "surf_1",
-      "support": {
-        "t0": 0,
-        "t1": 13,
-        "at_event": null,
-        "instant": null
-      },
-      "relation": "eq",
-      "hardness": "hard",
-      "weight": 1.0,
-      "tolerance": 0.05,
-      "params": {},
-      "provenance": {
-        "node": "ball#0",
-        "primitive": "roll",
-        "rule": "R_ROLL_0",
-        "layer": "kinematic"
-      },
-      "projectable": true
-    },
-    {
-      "id": "c002_non_sliding",
-      "kind": "non_sliding",
-      "scope": [
-        "ball"
-      ],
-      "reference": "surf_1",
-      "support": {
-        "t0": 0,
-        "t1": 13,
-        "at_event": null,
-        "instant": null
-      },
-      "relation": "eq",
-      "hardness": "soft",
-      "weight": 1.0,
-      "tolerance": 0.05,
-      "params": {},
-      "provenance": {
-        "node": "ball#0",
-        "primitive": "roll",
-        "rule": "R_ROLL_1",
-        "layer": "dynamic"
-      },
-      "projectable": false
-    },
-    {
-      "id": "c003_gravity_load",
+      "id": "c001_gravity_load",
       "kind": "gravity_load",
       "scope": [
         "ball"
@@ -62,84 +10,6 @@
       "reference": null,
       "support": {
         "t0": 0,
-        "t1": 13,
-        "at_event": null,
-        "instant": null
-      },
-      "relation": "eq",
-      "hardness": "soft",
-      "weight": 1.0,
-      "tolerance": 0.05,
-      "params": {},
-      "provenance": {
-        "node": "ball#0",
-        "primitive": "roll",
-        "rule": "R_ROLL_2",
-        "layer": "dynamic"
-      },
-      "projectable": false
-    },
-    {
-      "id": "c004_stay_on_segment",
-      "kind": "stay_on_segment",
-      "scope": [
-        "ball"
-      ],
-      "reference": "surf_1",
-      "support": {
-        "t0": 0,
-        "t1": 13,
-        "at_event": null,
-        "instant": null
-      },
-      "relation": "geq",
-      "hardness": "hard",
-      "weight": 1.0,
-      "tolerance": 0.05,
-      "params": {},
-      "provenance": {
-        "node": "ball#0",
-        "primitive": "roll",
-        "rule": "R_ROLL_3",
-        "layer": "kinematic"
-      },
-      "projectable": true
-    },
-    {
-      "id": "c005_continuous_support",
-      "kind": "continuous_support",
-      "scope": [
-        "ball"
-      ],
-      "reference": "surf_1",
-      "support": {
-        "t0": 13,
-        "t1": 29,
-        "at_event": null,
-        "instant": null
-      },
-      "relation": "eq",
-      "hardness": "hard",
-      "weight": 1.0,
-      "tolerance": 0.05,
-      "params": {},
-      "provenance": {
-        "node": "ball#1",
-        "primitive": "roll",
-        "rule": "R_ROLL_0",
-        "layer": "kinematic"
-      },
-      "projectable": true
-    },
-    {
-      "id": "c006_non_sliding",
-      "kind": "non_sliding",
-      "scope": [
-        "ball"
-      ],
-      "reference": "surf_1",
-      "support": {
-        "t0": 13,
         "t1": 29,
         "at_event": null,
         "instant": null
@@ -150,22 +20,74 @@
       "tolerance": 0.05,
       "params": {},
       "provenance": {
-        "node": "ball#1",
-        "primitive": "roll",
-        "rule": "R_ROLL_1",
+        "node": "ball#0",
+        "primitive": "fall",
+        "rule": "R_FALL_0",
         "layer": "dynamic"
       },
       "projectable": false
     },
     {
-      "id": "c007_gravity_load",
-      "kind": "gravity_load",
+      "id": "c002_airborne",
+      "kind": "airborne",
       "scope": [
         "ball"
       ],
       "reference": null,
       "support": {
-        "t0": 13,
+        "t0": 0,
+        "t1": 29,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "geq",
+      "hardness": "soft",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {},
+      "provenance": {
+        "node": "ball#0",
+        "primitive": "fall",
+        "rule": "R_FALL_1",
+        "layer": "temporal"
+      },
+      "projectable": false
+    },
+    {
+      "id": "c003_energy_non_increase",
+      "kind": "energy_non_increase",
+      "scope": [
+        "ball"
+      ],
+      "reference": null,
+      "support": {
+        "t0": 0,
+        "t1": 29,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "geq",
+      "hardness": "soft",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {},
+      "provenance": {
+        "node": "ball#0",
+        "primitive": "fall",
+        "rule": "R_FALL_2",
+        "layer": "dynamic"
+      },
+      "projectable": false
+    },
+    {
+      "id": "c004_gravity_load",
+      "kind": "gravity_load",
+      "scope": [
+        "surface"
+      ],
+      "reference": null,
+      "support": {
+        "t0": 0,
         "t1": 29,
         "at_event": null,
         "instant": null
@@ -176,22 +98,75 @@
       "tolerance": 0.05,
       "params": {},
       "provenance": {
-        "node": "ball#1",
-        "primitive": "roll",
-        "rule": "R_ROLL_2",
+        "node": "surface#0",
+        "primitive": "fall",
+        "rule": "R_FALL_0",
         "layer": "dynamic"
       },
       "projectable": false
     },
     {
-      "id": "c008_stay_on_segment",
-      "kind": "stay_on_segment",
+      "id": "c005_airborne",
+      "kind": "airborne",
       "scope": [
-        "ball"
+        "surface"
       ],
-      "reference": "surf_1",
+      "reference": null,
       "support": {
-        "t0": 13,
+        "t0": 0,
+        "t1": 29,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "geq",
+      "hardness": "soft",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {},
+      "provenance": {
+        "node": "surface#0",
+        "primitive": "fall",
+        "rule": "R_FALL_1",
+        "layer": "temporal"
+      },
+      "projectable": false
+    },
+    {
+      "id": "c006_energy_non_increase",
+      "kind": "energy_non_increase",
+      "scope": [
+        "surface"
+      ],
+      "reference": null,
+      "support": {
+        "t0": 0,
+        "t1": 29,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "geq",
+      "hardness": "soft",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {},
+      "provenance": {
+        "node": "surface#0",
+        "primitive": "fall",
+        "rule": "R_FALL_2",
+        "layer": "dynamic"
+      },
+      "projectable": false
+    },
+    {
+      "id": "c007_no_penetrate",
+      "kind": "no_penetrate",
+      "scope": [
+        "ball",
+        "surface"
+      ],
+      "reference": null,
+      "support": {
+        "t0": 0,
         "t1": 29,
         "at_event": null,
         "instant": null
@@ -199,12 +174,12 @@
       "relation": "geq",
       "hardness": "hard",
       "weight": 1.0,
-      "tolerance": 0.05,
+      "tolerance": 0.09,
       "params": {},
       "provenance": {
-        "node": "ball#1",
-        "primitive": "roll",
-        "rule": "R_ROLL_3",
+        "node": "scene:ball|surface",
+        "primitive": "rest",
+        "rule": "R_SCENE_NOPEN",
         "layer": "kinematic"
       },
       "projectable": true
@@ -218,16 +193,60 @@
         "node": null,
         "size": 1,
         "lower": [
-          -3.9698572264254146
+          -6.574790584771831
         ],
         "upper": [
-          -1.9698572264254146
+          -4.574790584771831
         ],
         "prior": [
-          -2.9698572264254146
+          -5.574790584771831
         ],
         "sigma": [
           0.3
+        ]
+      },
+      {
+        "name": "impulse.ball#0",
+        "group": "impulse",
+        "node": "ball#0",
+        "size": 2,
+        "lower": [
+          -3.0,
+          -3.0
+        ],
+        "upper": [
+          3.0,
+          3.0
+        ],
+        "prior": [
+          0.0,
+          0.0
+        ],
+        "sigma": [
+          1.2000000000000002,
+          1.2000000000000002
+        ]
+      },
+      {
+        "name": "impulse.surface#0",
+        "group": "impulse",
+        "node": "surface#0",
+        "size": 2,
+        "lower": [
+          -3.0,
+          -3.0
+        ],
+        "upper": [
+          3.0,
+          3.0
+        ],
+        "prior": [
+          0.0,
+          0.0
+        ],
+        "sigma": [
+          1.2000000000000002,
+          1.2000000000000002
         ]
       }
     ]

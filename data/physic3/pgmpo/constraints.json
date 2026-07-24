@@ -288,33 +288,7 @@
       "projectable": true
     },
     {
-      "id": "c012_non_sliding",
-      "kind": "non_sliding",
-      "scope": [
-        "car"
-      ],
-      "reference": "surf_0",
-      "support": {
-        "t0": 0,
-        "t1": 26,
-        "at_event": null,
-        "instant": null
-      },
-      "relation": "eq",
-      "hardness": "soft",
-      "weight": 1.0,
-      "tolerance": 0.05,
-      "params": {},
-      "provenance": {
-        "node": "car#0",
-        "primitive": "roll",
-        "rule": "R_ROLL_1",
-        "layer": "dynamic"
-      },
-      "projectable": false
-    },
-    {
-      "id": "c013_gravity_load",
+      "id": "c012_gravity_load",
       "kind": "gravity_load",
       "scope": [
         "car"
@@ -340,7 +314,7 @@
       "projectable": false
     },
     {
-      "id": "c014_stay_on_segment",
+      "id": "c013_stay_on_segment",
       "kind": "stay_on_segment",
       "scope": [
         "car"
@@ -366,7 +340,7 @@
       "projectable": true
     },
     {
-      "id": "c015_at_rest",
+      "id": "c014_at_rest",
       "kind": "at_rest",
       "scope": [
         "car"
@@ -392,7 +366,7 @@
       "projectable": false
     },
     {
-      "id": "c016_energy_non_increase",
+      "id": "c015_energy_non_increase",
       "kind": "energy_non_increase",
       "scope": [
         "car"
@@ -418,7 +392,7 @@
       "projectable": false
     },
     {
-      "id": "c017_continuous_support",
+      "id": "c016_continuous_support",
       "kind": "continuous_support",
       "scope": [
         "car"
@@ -444,7 +418,7 @@
       "projectable": true
     },
     {
-      "id": "c018_no_penetrate",
+      "id": "c017_no_penetrate",
       "kind": "no_penetrate",
       "scope": [
         "car",

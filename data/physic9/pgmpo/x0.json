@@ -4,19 +4,41 @@
     "ball": {
       "object": "ball",
       "position": [
-        1.1175336618933864,
-        7.3818358500919015
+        0.26125731611853786,
+        1.7257275444885904
       ],
       "velocity": [
-        0.005545462478185155,
-        -0.008321529060397528
+        0.0,
+        -0.01
       ],
       "orientation": 0.0,
-      "angular_velocity": 0.017831579300165067,
-      "mode": "supported",
-      "support_ref": "surf_1",
+      "angular_velocity": 0.0,
+      "mode": "free",
+      "support_ref": null,
       "contacts": [],
-      "confidence": 0.5,
+      "confidence": 0.8,
+      "acceleration": [
+        0.0,
+        0.0
+      ],
+      "angular_acceleration": 0.0
+    },
+    "surface": {
+      "object": "surface",
+      "position": [
+        1.3267957542520943,
+        1.3017313153373242
+      ],
+      "velocity": [
+        0.0,
+        -0.01
+      ],
+      "orientation": 0.0,
+      "angular_velocity": 0.0,
+      "mode": "free",
+      "support_ref": null,
+      "contacts": [],
+      "confidence": 0.8,
       "acceleration": [
         0.0,
         0.0
@@ -24,5 +46,5 @@
       "angular_acceleration": 0.0
     }
   },
-  "gravity": 0.05131063561183903
+  "gravity": 0.0037922696580156273
 }

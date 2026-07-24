@@ -4,56 +4,396 @@
     {
       "time": 0.0,
       "vertices": [
-        "object_1",
-        "object_2",
-        "object_3",
-        "object_4",
-        "surf_0",
-        "surf_1",
-        "surf_2",
-        "surf_3",
-        "surf_4",
-        "surf_5",
-        "surf_6",
-        "surf_7",
-        "surf_8",
-        "surf_9",
-        "surf_10",
-        "surf_11"
+        "upper_box",
+        "lower_box",
+        "upper_pulley",
+        "surface",
+        "rope_1",
+        "rope_2",
+        "object_8",
+        "rope_4",
+        "ball",
+        "rope_3"
       ],
-      "edges": []
+      "edges": [
+        {
+          "id": "contact:ball|rope_4",
+          "type": "contact",
+          "a": "ball",
+          "b": "rope_4",
+          "normal": [
+            -0.006844133364593669,
+            0.9999765786449638
+          ],
+          "distance": -0.019327909694192513,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|rope_2",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_2",
+          "normal": [
+            -1.0,
+            0.0
+          ],
+          "distance": 0.015543372982226966,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|rope_3",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_3",
+          "normal": [
+            1.0,
+            0.0
+          ],
+          "distance": 0.03055807956887069,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|surface",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "surface",
+          "normal": [
+            -0.46482402951102136,
+            -0.8854030842441972
+          ],
+          "distance": -0.7522855883329411,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|upper_box",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "upper_box",
+          "normal": [
+            -0.009170957081442709,
+            0.999957945888831
+          ],
+          "distance": 0.0554545051011302,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_3",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_3",
+          "normal": [
+            -0.36554545820944934,
+            0.9307934883648702
+          ],
+          "distance": -0.10871086977228517,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_4",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_4",
+          "normal": [
+            1.0,
+            -0.0
+          ],
+          "distance": -0.05861693116136024,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|surface",
+          "type": "contact",
+          "a": "object_8",
+          "b": "surface",
+          "normal": [
+            -0.1980299649509762,
+            -0.9801959666217339
+          ],
+          "distance": -0.42286592213763186,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|surface",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "surface",
+          "normal": [
+            -0.0,
+            -1.0
+          ],
+          "distance": -0.004002083260588485,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_box",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_box",
+          "normal": [
+            0.9999818599039141,
+            0.006023276775045619
+          ],
+          "distance": -0.0029519941670970162,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_pulley",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_pulley",
+          "normal": [
+            -0.00264476363944358,
+            -0.99999650260653
+          ],
+          "distance": 0.015997528499982618,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|surface",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "surface",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.14872373326294408,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|upper_pulley",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "upper_pulley",
+          "normal": [
+            -0.15159726059734235,
+            0.9884423456021
+          ],
+          "distance": -0.05105168161014362,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:surface|upper_pulley",
+          "type": "contact",
+          "a": "surface",
+          "b": "upper_pulley",
+          "normal": [
+            0.695882515546033,
+            0.7181556409005817
+          ],
+          "distance": -0.5057766365960523,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
     },
     {
       "time": 1.0,
       "vertices": [
-        "object_1",
-        "object_2",
-        "object_3",
-        "object_4",
-        "surf_0",
-        "surf_1",
-        "surf_2",
-        "surf_3",
-        "surf_4",
-        "surf_5",
-        "surf_6",
-        "surf_7",
-        "surf_8",
-        "surf_9",
-        "surf_10",
-        "surf_11"
+        "upper_box",
+        "lower_box",
+        "upper_pulley",
+        "surface",
+        "rope_1",
+        "rope_2",
+        "object_8",
+        "rope_4",
+        "ball",
+        "rope_3"
       ],
       "edges": [
         {
-          "id": "support:object_3|surf_0",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_0",
+          "id": "contact:ball|rope_4",
+          "type": "contact",
+          "a": "ball",
+          "b": "rope_4",
           "normal": [
-            -0.0018321556566261094,
-            0.9999983216014164
+            -0.006844133364593669,
+            0.9999765786449638
           ],
-          "distance": 3.3306690738754696e-16,
+          "distance": -0.01932790969419429,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|rope_2",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_2",
+          "normal": [
+            -1.0,
+            0.0
+          ],
+          "distance": 0.015543372982226966,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|rope_3",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_3",
+          "normal": [
+            1.0,
+            0.0
+          ],
+          "distance": 0.03055807956887069,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|surface",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "surface",
+          "normal": [
+            -0.46482402951102136,
+            -0.8854030842441972
+          ],
+          "distance": -0.7522855883329402,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|upper_box",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "upper_box",
+          "normal": [
+            -0.009170957081442709,
+            0.999957945888831
+          ],
+          "distance": 0.0554545051011302,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_3",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_3",
+          "normal": [
+            -0.36554545820944934,
+            0.9307934883648702
+          ],
+          "distance": -0.10871086977228472,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_4",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_4",
+          "normal": [
+            1.0,
+            -0.0
+          ],
+          "distance": -0.05861693116136024,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|surface",
+          "type": "contact",
+          "a": "object_8",
+          "b": "surface",
+          "normal": [
+            -0.1980299649509762,
+            -0.9801959666217339
+          ],
+          "distance": -0.42286592213763186,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|surface",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "surface",
+          "normal": [
+            -0.0,
+            -1.0
+          ],
+          "distance": -0.004002083260588485,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_box",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_box",
+          "normal": [
+            0.9999818599039141,
+            0.006023276775045619
+          ],
+          "distance": -0.0029519941670970162,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_pulley",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_pulley",
+          "normal": [
+            -0.00264476363944358,
+            -0.99999650260653
+          ],
+          "distance": 0.015997528499982618,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|surface",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "surface",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.14872373326294408,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|upper_pulley",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "upper_pulley",
+          "normal": [
+            -0.15159726059734235,
+            0.9884423456021
+          ],
+          "distance": -0.051051681610144506,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:surface|upper_pulley",
+          "type": "contact",
+          "a": "surface",
+          "b": "upper_pulley",
+          "normal": [
+            0.695882515546033,
+            0.7181556409005817
+          ],
+          "distance": -0.5057766365960532,
           "impulse": 0.0,
           "momentum": 0.0
         }
@@ -62,34 +402,197 @@
     {
       "time": 2.0,
       "vertices": [
-        "object_1",
-        "object_2",
-        "object_3",
-        "object_4",
-        "surf_0",
-        "surf_1",
-        "surf_2",
-        "surf_3",
-        "surf_4",
-        "surf_5",
-        "surf_6",
-        "surf_7",
-        "surf_8",
-        "surf_9",
-        "surf_10",
-        "surf_11"
+        "upper_box",
+        "lower_box",
+        "upper_pulley",
+        "surface",
+        "rope_1",
+        "rope_2",
+        "object_8",
+        "rope_4",
+        "ball",
+        "rope_3"
       ],
       "edges": [
         {
-          "id": "support:object_3|surf_0",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_0",
+          "id": "contact:ball|rope_4",
+          "type": "contact",
+          "a": "ball",
+          "b": "rope_4",
           "normal": [
-            -0.0018321556566261094,
-            0.9999983216014164
+            -0.006844133364593669,
+            0.9999765786449638
           ],
-          "distance": -1.1102230246251565e-16,
+          "distance": -0.01932790969419429,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|rope_2",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_2",
+          "normal": [
+            -1.0,
+            0.0
+          ],
+          "distance": 0.015543372982226966,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|rope_3",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_3",
+          "normal": [
+            1.0,
+            0.0
+          ],
+          "distance": 0.03055807956887069,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|surface",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "surface",
+          "normal": [
+            -0.46482402951102136,
+            -0.8854030842441972
+          ],
+          "distance": -0.7522855883329411,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|upper_box",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "upper_box",
+          "normal": [
+            -0.009170957081442709,
+            0.999957945888831
+          ],
+          "distance": 0.0554545051011302,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_3",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_3",
+          "normal": [
+            -0.36554545820944934,
+            0.9307934883648702
+          ],
+          "distance": -0.10871086977228472,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_4",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_4",
+          "normal": [
+            1.0,
+            -0.0
+          ],
+          "distance": -0.05861693116136024,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|surface",
+          "type": "contact",
+          "a": "object_8",
+          "b": "surface",
+          "normal": [
+            -0.1980299649509762,
+            -0.9801959666217339
+          ],
+          "distance": -0.42286592213763274,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|surface",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "surface",
+          "normal": [
+            -0.0,
+            -1.0
+          ],
+          "distance": -0.004002083260588485,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_box",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_box",
+          "normal": [
+            0.9999818599039141,
+            0.006023276775045619
+          ],
+          "distance": -0.0029519941670970162,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_pulley",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_pulley",
+          "normal": [
+            -0.00264476363944358,
+            -0.99999650260653
+          ],
+          "distance": 0.015997528499982618,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|surface",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "surface",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.14872373326294408,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|upper_pulley",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "upper_pulley",
+          "normal": [
+            -0.15159726059734235,
+            0.9884423456021
+          ],
+          "distance": -0.051051681610144506,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:surface|upper_pulley",
+          "type": "contact",
+          "a": "surface",
+          "b": "upper_pulley",
+          "normal": [
+            0.695882515546033,
+            0.7181556409005817
+          ],
+          "distance": -0.5057766365960532,
           "impulse": 0.0,
           "momentum": 0.0
         }
@@ -98,47 +601,197 @@
     {
       "time": 3.0,
       "vertices": [
-        "object_1",
-        "object_2",
-        "object_3",
-        "object_4",
-        "surf_0",
-        "surf_1",
-        "surf_2",
-        "surf_3",
-        "surf_4",
-        "surf_5",
-        "surf_6",
-        "surf_7",
-        "surf_8",
-        "surf_9",
-        "surf_10",
-        "surf_11"
+        "upper_box",
+        "lower_box",
+        "upper_pulley",
+        "surface",
+        "rope_1",
+        "rope_2",
+        "object_8",
+        "rope_4",
+        "ball",
+        "rope_3"
       ],
       "edges": [
         {
-          "id": "support:object_3|surf_0",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_0",
+          "id": "contact:ball|rope_4",
+          "type": "contact",
+          "a": "ball",
+          "b": "rope_4",
           "normal": [
-            -0.0018321556566261094,
-            0.9999983216014164
+            -0.006844133364593669,
+            0.9999765786449638
           ],
-          "distance": -2.220446049250313e-16,
+          "distance": -0.019327909694195178,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_3|surf_6",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_6",
+          "id": "contact:lower_box|rope_2",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_2",
           "normal": [
-            -0.563181523252175,
-            0.8263332087404935
+            -1.0,
+            0.0
           ],
-          "distance": 0.08143953724919717,
+          "distance": 0.015543372982226966,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|rope_3",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_3",
+          "normal": [
+            1.0,
+            0.0
+          ],
+          "distance": 0.03055807956887069,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|surface",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "surface",
+          "normal": [
+            -0.46482402951102136,
+            -0.8854030842441972
+          ],
+          "distance": -0.7522855883329402,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|upper_box",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "upper_box",
+          "normal": [
+            -0.009170957081442709,
+            0.999957945888831
+          ],
+          "distance": 0.0554545051011302,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_3",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_3",
+          "normal": [
+            -0.36554545820944934,
+            0.9307934883648702
+          ],
+          "distance": -0.10871086977228472,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_4",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_4",
+          "normal": [
+            1.0,
+            -0.0
+          ],
+          "distance": -0.05861693116136024,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|surface",
+          "type": "contact",
+          "a": "object_8",
+          "b": "surface",
+          "normal": [
+            -0.1980299649509762,
+            -0.9801959666217339
+          ],
+          "distance": -0.42286592213763274,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|surface",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "surface",
+          "normal": [
+            -0.0,
+            -1.0
+          ],
+          "distance": -0.004002083260588485,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_box",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_box",
+          "normal": [
+            0.9999818599039141,
+            0.006023276775045619
+          ],
+          "distance": -0.0029519941670974603,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_pulley",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_pulley",
+          "normal": [
+            -0.00264476363944358,
+            -0.99999650260653
+          ],
+          "distance": 0.015997528499982618,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|surface",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "surface",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.14872373326294408,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|upper_pulley",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "upper_pulley",
+          "normal": [
+            -0.15159726059734235,
+            0.9884423456021
+          ],
+          "distance": -0.051051681610144506,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:surface|upper_pulley",
+          "type": "contact",
+          "a": "surface",
+          "b": "upper_pulley",
+          "normal": [
+            0.695882515546033,
+            0.7181556409005817
+          ],
+          "distance": -0.5057766365960532,
           "impulse": 0.0,
           "momentum": 0.0
         }
@@ -147,47 +800,197 @@
     {
       "time": 4.0,
       "vertices": [
-        "object_1",
-        "object_2",
-        "object_3",
-        "object_4",
-        "surf_0",
-        "surf_1",
-        "surf_2",
-        "surf_3",
-        "surf_4",
-        "surf_5",
-        "surf_6",
-        "surf_7",
-        "surf_8",
-        "surf_9",
-        "surf_10",
-        "surf_11"
+        "upper_box",
+        "lower_box",
+        "upper_pulley",
+        "surface",
+        "rope_1",
+        "rope_2",
+        "object_8",
+        "rope_4",
+        "ball",
+        "rope_3"
       ],
       "edges": [
         {
-          "id": "support:object_3|surf_0",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_0",
+          "id": "contact:ball|rope_4",
+          "type": "contact",
+          "a": "ball",
+          "b": "rope_4",
           "normal": [
-            -0.0018321556566261094,
-            0.9999983216014164
+            -0.006844133364593669,
+            0.9999765786449638
           ],
-          "distance": -1.1102230246251565e-16,
+          "distance": -0.01932790969419429,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_3|surf_6",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_6",
+          "id": "contact:lower_box|rope_2",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_2",
           "normal": [
-            -0.563181523252175,
-            0.8263332087404935
+            -1.0,
+            0.0
           ],
-          "distance": 0.062489213693604384,
+          "distance": 0.015543372982226966,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|rope_3",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_3",
+          "normal": [
+            1.0,
+            0.0
+          ],
+          "distance": 0.03055807956887069,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|surface",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "surface",
+          "normal": [
+            -0.46482402951102136,
+            -0.8854030842441972
+          ],
+          "distance": -0.7522855883329402,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|upper_box",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "upper_box",
+          "normal": [
+            -0.009170957081442709,
+            0.999957945888831
+          ],
+          "distance": 0.0554545051011302,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_3",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_3",
+          "normal": [
+            -0.36554545820944934,
+            0.9307934883648702
+          ],
+          "distance": -0.10871086977228472,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_4",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_4",
+          "normal": [
+            1.0,
+            -0.0
+          ],
+          "distance": -0.05861693116136024,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|surface",
+          "type": "contact",
+          "a": "object_8",
+          "b": "surface",
+          "normal": [
+            -0.1980299649509762,
+            -0.9801959666217339
+          ],
+          "distance": -0.42286592213763186,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|surface",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "surface",
+          "normal": [
+            -0.0,
+            -1.0
+          ],
+          "distance": -0.004002083260588485,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_box",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_box",
+          "normal": [
+            0.9999818599039141,
+            0.006023276775045619
+          ],
+          "distance": -0.0029519941670974603,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_pulley",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_pulley",
+          "normal": [
+            -0.00264476363944358,
+            -0.99999650260653
+          ],
+          "distance": 0.015997528499982618,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|surface",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "surface",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.14872373326294408,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|upper_pulley",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "upper_pulley",
+          "normal": [
+            -0.15159726059734235,
+            0.9884423456021
+          ],
+          "distance": -0.051051681610144506,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:surface|upper_pulley",
+          "type": "contact",
+          "a": "surface",
+          "b": "upper_pulley",
+          "normal": [
+            0.695882515546033,
+            0.7181556409005817
+          ],
+          "distance": -0.5057766365960532,
           "impulse": 0.0,
           "momentum": 0.0
         }
@@ -196,47 +999,197 @@
     {
       "time": 5.0,
       "vertices": [
-        "object_1",
-        "object_2",
-        "object_3",
-        "object_4",
-        "surf_0",
-        "surf_1",
-        "surf_2",
-        "surf_3",
-        "surf_4",
-        "surf_5",
-        "surf_6",
-        "surf_7",
-        "surf_8",
-        "surf_9",
-        "surf_10",
-        "surf_11"
+        "upper_box",
+        "lower_box",
+        "upper_pulley",
+        "surface",
+        "rope_1",
+        "rope_2",
+        "object_8",
+        "rope_4",
+        "ball",
+        "rope_3"
       ],
       "edges": [
         {
-          "id": "support:object_3|surf_0",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_0",
+          "id": "contact:ball|rope_4",
+          "type": "contact",
+          "a": "ball",
+          "b": "rope_4",
           "normal": [
-            -0.0018321556566261094,
-            0.9999983216014164
+            -0.006844133364593669,
+            0.9999765786449638
           ],
-          "distance": 5.551115123125783e-16,
+          "distance": -0.0193279096941934,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_3|surf_6",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_6",
+          "id": "contact:lower_box|rope_2",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_2",
           "normal": [
-            -0.563181523252175,
-            0.8263332087404935
+            -1.0,
+            0.0
           ],
-          "distance": 0.0435416027956006,
+          "distance": 0.015543372982226966,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|rope_3",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_3",
+          "normal": [
+            1.0,
+            0.0
+          ],
+          "distance": 0.03055807956887069,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|surface",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "surface",
+          "normal": [
+            -0.46482402951102136,
+            -0.8854030842441972
+          ],
+          "distance": -0.7522855883329402,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|upper_box",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "upper_box",
+          "normal": [
+            -0.009170957081442709,
+            0.999957945888831
+          ],
+          "distance": 0.0554545051011302,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_3",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_3",
+          "normal": [
+            -0.36554545820944934,
+            0.9307934883648702
+          ],
+          "distance": -0.10871086977228472,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_4",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_4",
+          "normal": [
+            1.0,
+            -0.0
+          ],
+          "distance": -0.05861693116136024,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|surface",
+          "type": "contact",
+          "a": "object_8",
+          "b": "surface",
+          "normal": [
+            -0.1980299649509762,
+            -0.9801959666217339
+          ],
+          "distance": -0.42286592213763186,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|surface",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "surface",
+          "normal": [
+            -0.0,
+            -1.0
+          ],
+          "distance": -0.004002083260588485,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_box",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_box",
+          "normal": [
+            0.9999818599039141,
+            0.006023276775045619
+          ],
+          "distance": -0.0029519941670970162,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_pulley",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_pulley",
+          "normal": [
+            -0.00264476363944358,
+            -0.99999650260653
+          ],
+          "distance": 0.015997528499982618,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|surface",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "surface",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.14872373326294408,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|upper_pulley",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "upper_pulley",
+          "normal": [
+            -0.15159726059734235,
+            0.9884423456021
+          ],
+          "distance": -0.051051681610144506,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:surface|upper_pulley",
+          "type": "contact",
+          "a": "surface",
+          "b": "upper_pulley",
+          "normal": [
+            0.695882515546033,
+            0.7181556409005817
+          ],
+          "distance": -0.5057766365960523,
           "impulse": 0.0,
           "momentum": 0.0
         }
@@ -245,47 +1198,197 @@
     {
       "time": 6.0,
       "vertices": [
-        "object_1",
-        "object_2",
-        "object_3",
-        "object_4",
-        "surf_0",
-        "surf_1",
-        "surf_2",
-        "surf_3",
-        "surf_4",
-        "surf_5",
-        "surf_6",
-        "surf_7",
-        "surf_8",
-        "surf_9",
-        "surf_10",
-        "surf_11"
+        "upper_box",
+        "lower_box",
+        "upper_pulley",
+        "surface",
+        "rope_1",
+        "rope_2",
+        "object_8",
+        "rope_4",
+        "ball",
+        "rope_3"
       ],
       "edges": [
         {
-          "id": "support:object_3|surf_0",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_0",
+          "id": "contact:ball|rope_4",
+          "type": "contact",
+          "a": "ball",
+          "b": "rope_4",
           "normal": [
-            -0.0018321556566261094,
-            0.9999983216014164
+            -0.006844133364593669,
+            0.9999765786449638
           ],
-          "distance": 0.0,
+          "distance": -0.019327909694192513,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_3|surf_6",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_6",
+          "id": "contact:lower_box|rope_2",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_2",
           "normal": [
-            -0.563181523252175,
-            0.8263332087404935
+            -1.0,
+            0.0
           ],
-          "distance": 0.024596704166877537,
+          "distance": 0.015543372982226966,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|rope_3",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_3",
+          "normal": [
+            1.0,
+            0.0
+          ],
+          "distance": 0.03055807956887069,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|surface",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "surface",
+          "normal": [
+            -0.46482402951102136,
+            -0.8854030842441972
+          ],
+          "distance": -0.7522855883329402,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|upper_box",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "upper_box",
+          "normal": [
+            -0.009170957081442709,
+            0.999957945888831
+          ],
+          "distance": 0.0554545051011302,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_3",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_3",
+          "normal": [
+            -0.36554545820944934,
+            0.9307934883648702
+          ],
+          "distance": -0.10871086977228517,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_4",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_4",
+          "normal": [
+            1.0,
+            -0.0
+          ],
+          "distance": -0.05861693116136024,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|surface",
+          "type": "contact",
+          "a": "object_8",
+          "b": "surface",
+          "normal": [
+            -0.1980299649509762,
+            -0.9801959666217339
+          ],
+          "distance": -0.42286592213763274,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|surface",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "surface",
+          "normal": [
+            -0.0,
+            -1.0
+          ],
+          "distance": -0.004002083260588485,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_box",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_box",
+          "normal": [
+            0.9999818599039141,
+            0.006023276775045619
+          ],
+          "distance": -0.0029519941670974603,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_pulley",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_pulley",
+          "normal": [
+            -0.00264476363944358,
+            -0.99999650260653
+          ],
+          "distance": 0.015997528499982618,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|surface",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "surface",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.14872373326294408,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|upper_pulley",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "upper_pulley",
+          "normal": [
+            -0.15159726059734235,
+            0.9884423456021
+          ],
+          "distance": -0.051051681610144506,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:surface|upper_pulley",
+          "type": "contact",
+          "a": "surface",
+          "b": "upper_pulley",
+          "normal": [
+            0.695882515546033,
+            0.7181556409005817
+          ],
+          "distance": -0.5057766365960523,
           "impulse": 0.0,
           "momentum": 0.0
         }
@@ -294,47 +1397,197 @@
     {
       "time": 7.0,
       "vertices": [
-        "object_1",
-        "object_2",
-        "object_3",
-        "object_4",
-        "surf_0",
-        "surf_1",
-        "surf_2",
-        "surf_3",
-        "surf_4",
-        "surf_5",
-        "surf_6",
-        "surf_7",
-        "surf_8",
-        "surf_9",
-        "surf_10",
-        "surf_11"
+        "upper_box",
+        "lower_box",
+        "upper_pulley",
+        "surface",
+        "rope_1",
+        "rope_2",
+        "object_8",
+        "rope_4",
+        "ball",
+        "rope_3"
       ],
       "edges": [
         {
-          "id": "support:object_3|surf_0",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_0",
+          "id": "contact:ball|rope_4",
+          "type": "contact",
+          "a": "ball",
+          "b": "rope_4",
           "normal": [
-            -0.0018321556566261094,
-            0.9999983216014164
+            -0.006844133364593669,
+            0.9999765786449638
           ],
-          "distance": 1.1102230246251565e-16,
+          "distance": -0.019327909694193846,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_3|surf_6",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_6",
+          "id": "contact:lower_box|rope_2",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_2",
           "normal": [
-            -0.563181523252175,
-            0.8263332087404935
+            -1.0,
+            0.0
           ],
-          "distance": 0.005654517419188099,
+          "distance": 0.015543372982226966,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|rope_3",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_3",
+          "normal": [
+            1.0,
+            0.0
+          ],
+          "distance": 0.03055807956887069,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|surface",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "surface",
+          "normal": [
+            -0.46482402951102136,
+            -0.8854030842441972
+          ],
+          "distance": -0.7522855883329402,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|upper_box",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "upper_box",
+          "normal": [
+            -0.009170957081442709,
+            0.999957945888831
+          ],
+          "distance": 0.0554545051011302,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_3",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_3",
+          "normal": [
+            -0.36554545820944934,
+            0.9307934883648702
+          ],
+          "distance": -0.10871086977228561,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_4",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_4",
+          "normal": [
+            1.0,
+            -0.0
+          ],
+          "distance": -0.05861693116136024,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|surface",
+          "type": "contact",
+          "a": "object_8",
+          "b": "surface",
+          "normal": [
+            -0.1980299649509762,
+            -0.9801959666217339
+          ],
+          "distance": -0.42286592213763274,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|surface",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "surface",
+          "normal": [
+            -0.0,
+            -1.0
+          ],
+          "distance": -0.004002083260588485,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_box",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_box",
+          "normal": [
+            0.9999818599039141,
+            0.006023276775045619
+          ],
+          "distance": -0.0029519941670974603,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_pulley",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_pulley",
+          "normal": [
+            -0.00264476363944358,
+            -0.99999650260653
+          ],
+          "distance": 0.015997528499982618,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|surface",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "surface",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.14872373326294408,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|upper_pulley",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "upper_pulley",
+          "normal": [
+            -0.15159726059734235,
+            0.9884423456021
+          ],
+          "distance": -0.051051681610144506,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:surface|upper_pulley",
+          "type": "contact",
+          "a": "surface",
+          "b": "upper_pulley",
+          "normal": [
+            0.695882515546033,
+            0.7181556409005817
+          ],
+          "distance": -0.5057766365960532,
           "impulse": 0.0,
           "momentum": 0.0
         }
@@ -343,47 +1596,197 @@
     {
       "time": 8.0,
       "vertices": [
-        "object_1",
-        "object_2",
-        "object_3",
-        "object_4",
-        "surf_0",
-        "surf_1",
-        "surf_2",
-        "surf_3",
-        "surf_4",
-        "surf_5",
-        "surf_6",
-        "surf_7",
-        "surf_8",
-        "surf_9",
-        "surf_10",
-        "surf_11"
+        "upper_box",
+        "lower_box",
+        "upper_pulley",
+        "surface",
+        "rope_1",
+        "rope_2",
+        "object_8",
+        "rope_4",
+        "ball",
+        "rope_3"
       ],
       "edges": [
         {
-          "id": "support:object_3|surf_0",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_0",
+          "id": "contact:ball|rope_4",
+          "type": "contact",
+          "a": "ball",
+          "b": "rope_4",
           "normal": [
-            -0.0018321556566261094,
-            0.9999983216014164
+            -0.006844133364593669,
+            0.9999765786449638
           ],
-          "distance": 4.440892098500626e-16,
+          "distance": -0.0193279096941934,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_3|surf_6",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_6",
+          "id": "contact:lower_box|rope_2",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_2",
           "normal": [
-            -0.563181523252175,
-            0.8263332087404935
+            -1.0,
+            0.0
           ],
-          "distance": -0.0065940992507438345,
+          "distance": 0.015543372982226966,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|rope_3",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_3",
+          "normal": [
+            1.0,
+            0.0
+          ],
+          "distance": 0.03055807956887069,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|surface",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "surface",
+          "normal": [
+            -0.46482402951102136,
+            -0.8854030842441972
+          ],
+          "distance": -0.7522855883329402,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|upper_box",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "upper_box",
+          "normal": [
+            -0.009170957081442709,
+            0.999957945888831
+          ],
+          "distance": 0.0554545051011302,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_3",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_3",
+          "normal": [
+            -0.36554545820944934,
+            0.9307934883648702
+          ],
+          "distance": -0.10871086977228472,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_4",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_4",
+          "normal": [
+            1.0,
+            -0.0
+          ],
+          "distance": -0.05861693116136024,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|surface",
+          "type": "contact",
+          "a": "object_8",
+          "b": "surface",
+          "normal": [
+            -0.1980299649509762,
+            -0.9801959666217339
+          ],
+          "distance": -0.42286592213763186,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|surface",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "surface",
+          "normal": [
+            -0.0,
+            -1.0
+          ],
+          "distance": -0.004002083260588485,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_box",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_box",
+          "normal": [
+            0.9999818599039141,
+            0.006023276775045619
+          ],
+          "distance": -0.0029519941670970162,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_pulley",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_pulley",
+          "normal": [
+            -0.00264476363944358,
+            -0.99999650260653
+          ],
+          "distance": 0.015997528499982618,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|surface",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "surface",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.14872373326294408,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|upper_pulley",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "upper_pulley",
+          "normal": [
+            -0.15159726059734235,
+            0.9884423456021
+          ],
+          "distance": -0.051051681610144506,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:surface|upper_pulley",
+          "type": "contact",
+          "a": "surface",
+          "b": "upper_pulley",
+          "normal": [
+            0.695882515546033,
+            0.7181556409005817
+          ],
+          "distance": -0.5057766365960523,
           "impulse": 0.0,
           "momentum": 0.0
         }
@@ -392,47 +1795,197 @@
     {
       "time": 9.0,
       "vertices": [
-        "object_1",
-        "object_2",
-        "object_3",
-        "object_4",
-        "surf_0",
-        "surf_1",
-        "surf_2",
-        "surf_3",
-        "surf_4",
-        "surf_5",
-        "surf_6",
-        "surf_7",
-        "surf_8",
-        "surf_9",
-        "surf_10",
-        "surf_11"
+        "upper_box",
+        "lower_box",
+        "upper_pulley",
+        "surface",
+        "rope_1",
+        "rope_2",
+        "object_8",
+        "rope_4",
+        "ball",
+        "rope_3"
       ],
       "edges": [
         {
-          "id": "support:object_3|surf_0",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_0",
+          "id": "contact:ball|rope_4",
+          "type": "contact",
+          "a": "ball",
+          "b": "rope_4",
           "normal": [
-            -0.0018321556566261094,
-            0.9999983216014164
+            -0.006844133364593669,
+            0.9999765786449638
           ],
-          "distance": 0.0,
+          "distance": -0.0193279096941934,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_3|surf_6",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_6",
+          "id": "contact:lower_box|rope_2",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_2",
           "normal": [
-            -0.563181523252175,
-            0.8263332087404935
+            -1.0,
+            0.0
           ],
-          "distance": -0.007460358330788286,
+          "distance": 0.015543372982226966,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|rope_3",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_3",
+          "normal": [
+            1.0,
+            0.0
+          ],
+          "distance": 0.03055807956887069,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|surface",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "surface",
+          "normal": [
+            -0.46482402951102136,
+            -0.8854030842441972
+          ],
+          "distance": -0.7522855883329402,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|upper_box",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "upper_box",
+          "normal": [
+            -0.009170957081442709,
+            0.999957945888831
+          ],
+          "distance": 0.0554545051011302,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_3",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_3",
+          "normal": [
+            -0.36554545820944934,
+            0.9307934883648702
+          ],
+          "distance": -0.10871086977228517,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_4",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_4",
+          "normal": [
+            1.0,
+            -0.0
+          ],
+          "distance": -0.05861693116136024,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|surface",
+          "type": "contact",
+          "a": "object_8",
+          "b": "surface",
+          "normal": [
+            -0.1980299649509762,
+            -0.9801959666217339
+          ],
+          "distance": -0.42286592213763186,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|surface",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "surface",
+          "normal": [
+            -0.0,
+            -1.0
+          ],
+          "distance": -0.004002083260588485,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_box",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_box",
+          "normal": [
+            0.9999818599039141,
+            0.006023276775045619
+          ],
+          "distance": -0.0029519941670970162,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_pulley",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_pulley",
+          "normal": [
+            -0.00264476363944358,
+            -0.99999650260653
+          ],
+          "distance": 0.015997528499982618,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|surface",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "surface",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.14872373326294408,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|upper_pulley",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "upper_pulley",
+          "normal": [
+            -0.15159726059734235,
+            0.9884423456021
+          ],
+          "distance": -0.051051681610144506,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:surface|upper_pulley",
+          "type": "contact",
+          "a": "surface",
+          "b": "upper_pulley",
+          "normal": [
+            0.695882515546033,
+            0.7181556409005817
+          ],
+          "distance": -0.5057766365960532,
           "impulse": 0.0,
           "momentum": 0.0
         }
@@ -441,47 +1994,197 @@
     {
       "time": 10.0,
       "vertices": [
-        "object_1",
-        "object_2",
-        "object_3",
-        "object_4",
-        "surf_0",
-        "surf_1",
-        "surf_2",
-        "surf_3",
-        "surf_4",
-        "surf_5",
-        "surf_6",
-        "surf_7",
-        "surf_8",
-        "surf_9",
-        "surf_10",
-        "surf_11"
+        "upper_box",
+        "lower_box",
+        "upper_pulley",
+        "surface",
+        "rope_1",
+        "rope_2",
+        "object_8",
+        "rope_4",
+        "ball",
+        "rope_3"
       ],
       "edges": [
         {
-          "id": "support:object_3|surf_0",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_0",
+          "id": "contact:ball|rope_4",
+          "type": "contact",
+          "a": "ball",
+          "b": "rope_4",
           "normal": [
-            -0.0018321556566261094,
-            0.9999983216014164
+            -0.006844133364593669,
+            0.9999765786449638
           ],
-          "distance": -1.1102230246251565e-16,
+          "distance": -0.0193279096941934,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_3|surf_6",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_6",
+          "id": "contact:lower_box|rope_2",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_2",
           "normal": [
-            -0.563181523252175,
-            0.8263332087404935
+            -1.0,
+            0.0
           ],
-          "distance": -0.007502112517107418,
+          "distance": 0.015543372982226966,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|rope_3",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_3",
+          "normal": [
+            1.0,
+            0.0
+          ],
+          "distance": 0.03055807956887069,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|surface",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "surface",
+          "normal": [
+            -0.46482402951102136,
+            -0.8854030842441972
+          ],
+          "distance": -0.7522855883329393,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|upper_box",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "upper_box",
+          "normal": [
+            -0.009170957081442709,
+            0.999957945888831
+          ],
+          "distance": 0.0554545051011302,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_3",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_3",
+          "normal": [
+            -0.36554545820944934,
+            0.9307934883648702
+          ],
+          "distance": -0.10871086977228472,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_4",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_4",
+          "normal": [
+            1.0,
+            -0.0
+          ],
+          "distance": -0.05861693116136024,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|surface",
+          "type": "contact",
+          "a": "object_8",
+          "b": "surface",
+          "normal": [
+            -0.1980299649509762,
+            -0.9801959666217339
+          ],
+          "distance": -0.42286592213763186,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|surface",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "surface",
+          "normal": [
+            -0.0,
+            -1.0
+          ],
+          "distance": -0.004002083260588485,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_box",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_box",
+          "normal": [
+            0.9999818599039141,
+            0.006023276775045619
+          ],
+          "distance": -0.0029519941670970162,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_pulley",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_pulley",
+          "normal": [
+            -0.00264476363944358,
+            -0.99999650260653
+          ],
+          "distance": 0.015997528499982618,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|surface",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "surface",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.14872373326294408,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|upper_pulley",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "upper_pulley",
+          "normal": [
+            -0.15159726059734235,
+            0.9884423456021
+          ],
+          "distance": -0.051051681610144506,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:surface|upper_pulley",
+          "type": "contact",
+          "a": "surface",
+          "b": "upper_pulley",
+          "normal": [
+            0.695882515546033,
+            0.7181556409005817
+          ],
+          "distance": -0.5057766365960523,
           "impulse": 0.0,
           "momentum": 0.0
         }
@@ -490,47 +2193,197 @@
     {
       "time": 11.0,
       "vertices": [
-        "object_1",
-        "object_2",
-        "object_3",
-        "object_4",
-        "surf_0",
-        "surf_1",
-        "surf_2",
-        "surf_3",
-        "surf_4",
-        "surf_5",
-        "surf_6",
-        "surf_7",
-        "surf_8",
-        "surf_9",
-        "surf_10",
-        "surf_11"
+        "upper_box",
+        "lower_box",
+        "upper_pulley",
+        "surface",
+        "rope_1",
+        "rope_2",
+        "object_8",
+        "rope_4",
+        "ball",
+        "rope_3"
       ],
       "edges": [
         {
-          "id": "support:object_3|surf_0",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_0",
+          "id": "contact:ball|rope_4",
+          "type": "contact",
+          "a": "ball",
+          "b": "rope_4",
           "normal": [
-            -0.0018321556566261094,
-            0.9999983216014164
+            -0.006844133364593669,
+            0.9999765786449638
           ],
-          "distance": -5.551115123125783e-16,
+          "distance": -0.019327909694192513,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_3|surf_6",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_6",
+          "id": "contact:lower_box|rope_2",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_2",
           "normal": [
-            -0.563181523252175,
-            0.8263332087404935
+            -1.0,
+            0.0
           ],
-          "distance": -0.007504268465879482,
+          "distance": 0.015543372982226966,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|rope_3",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_3",
+          "normal": [
+            1.0,
+            0.0
+          ],
+          "distance": 0.03055807956887069,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|surface",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "surface",
+          "normal": [
+            -0.46482402951102136,
+            -0.8854030842441972
+          ],
+          "distance": -0.7522855883329402,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|upper_box",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "upper_box",
+          "normal": [
+            -0.009170957081442709,
+            0.999957945888831
+          ],
+          "distance": 0.0554545051011302,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_3",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_3",
+          "normal": [
+            -0.36554545820944934,
+            0.9307934883648702
+          ],
+          "distance": -0.10871086977228517,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_4",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_4",
+          "normal": [
+            1.0,
+            -0.0
+          ],
+          "distance": -0.05861693116136024,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|surface",
+          "type": "contact",
+          "a": "object_8",
+          "b": "surface",
+          "normal": [
+            -0.1980299649509762,
+            -0.9801959666217339
+          ],
+          "distance": -0.42286592213763274,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|surface",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "surface",
+          "normal": [
+            -0.0,
+            -1.0
+          ],
+          "distance": -0.004002083260588485,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_box",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_box",
+          "normal": [
+            0.9999818599039141,
+            0.006023276775045619
+          ],
+          "distance": -0.0029519941670970162,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_pulley",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_pulley",
+          "normal": [
+            -0.00264476363944358,
+            -0.99999650260653
+          ],
+          "distance": 0.015997528499982618,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|surface",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "surface",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.14872373326294408,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|upper_pulley",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "upper_pulley",
+          "normal": [
+            -0.15159726059734235,
+            0.9884423456021
+          ],
+          "distance": -0.05105168161014362,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:surface|upper_pulley",
+          "type": "contact",
+          "a": "surface",
+          "b": "upper_pulley",
+          "normal": [
+            0.695882515546033,
+            0.7181556409005817
+          ],
+          "distance": -0.5057766365960532,
           "impulse": 0.0,
           "momentum": 0.0
         }
@@ -539,47 +2392,197 @@
     {
       "time": 12.0,
       "vertices": [
-        "object_1",
-        "object_2",
-        "object_3",
-        "object_4",
-        "surf_0",
-        "surf_1",
-        "surf_2",
-        "surf_3",
-        "surf_4",
-        "surf_5",
-        "surf_6",
-        "surf_7",
-        "surf_8",
-        "surf_9",
-        "surf_10",
-        "surf_11"
+        "upper_box",
+        "lower_box",
+        "upper_pulley",
+        "surface",
+        "rope_1",
+        "rope_2",
+        "object_8",
+        "rope_4",
+        "ball",
+        "rope_3"
       ],
       "edges": [
         {
-          "id": "support:object_3|surf_0",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_0",
+          "id": "contact:ball|rope_4",
+          "type": "contact",
+          "a": "ball",
+          "b": "rope_4",
           "normal": [
-            -0.0018321556566261094,
-            0.9999983216014164
+            -0.006844133364593669,
+            0.9999765786449638
           ],
-          "distance": -6.409321551270608e-8,
+          "distance": -0.0193279096941934,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_3|surf_6",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_6",
+          "id": "contact:lower_box|rope_2",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_2",
           "normal": [
-            -0.563181523252175,
-            0.8263332087404935
+            -1.0,
+            0.0
           ],
-          "distance": -0.007504479237977035,
+          "distance": 0.015543372982226966,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|rope_3",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_3",
+          "normal": [
+            1.0,
+            0.0
+          ],
+          "distance": 0.03055807956887069,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|surface",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "surface",
+          "normal": [
+            -0.46482402951102136,
+            -0.8854030842441972
+          ],
+          "distance": -0.7522855883329402,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|upper_box",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "upper_box",
+          "normal": [
+            -0.009170957081442709,
+            0.999957945888831
+          ],
+          "distance": 0.0554545051011302,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_3",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_3",
+          "normal": [
+            -0.36554545820944934,
+            0.9307934883648702
+          ],
+          "distance": -0.10871086977228517,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_4",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_4",
+          "normal": [
+            1.0,
+            -0.0
+          ],
+          "distance": -0.05861693116136024,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|surface",
+          "type": "contact",
+          "a": "object_8",
+          "b": "surface",
+          "normal": [
+            -0.1980299649509762,
+            -0.9801959666217339
+          ],
+          "distance": -0.42286592213763186,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|surface",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "surface",
+          "normal": [
+            -0.0,
+            -1.0
+          ],
+          "distance": -0.004002083260588485,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_box",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_box",
+          "normal": [
+            0.9999818599039141,
+            0.006023276775045619
+          ],
+          "distance": -0.0029519941670970162,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_pulley",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_pulley",
+          "normal": [
+            -0.00264476363944358,
+            -0.99999650260653
+          ],
+          "distance": 0.015997528499982618,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|surface",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "surface",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.14872373326294408,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|upper_pulley",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "upper_pulley",
+          "normal": [
+            -0.15159726059734235,
+            0.9884423456021
+          ],
+          "distance": -0.051051681610144506,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:surface|upper_pulley",
+          "type": "contact",
+          "a": "surface",
+          "b": "upper_pulley",
+          "normal": [
+            0.695882515546033,
+            0.7181556409005817
+          ],
+          "distance": -0.5057766365960532,
           "impulse": 0.0,
           "momentum": 0.0
         }
@@ -588,47 +2591,197 @@
     {
       "time": 13.0,
       "vertices": [
-        "object_1",
-        "object_2",
-        "object_3",
-        "object_4",
-        "surf_0",
-        "surf_1",
-        "surf_2",
-        "surf_3",
-        "surf_4",
-        "surf_5",
-        "surf_6",
-        "surf_7",
-        "surf_8",
-        "surf_9",
-        "surf_10",
-        "surf_11"
+        "upper_box",
+        "lower_box",
+        "upper_pulley",
+        "surface",
+        "rope_1",
+        "rope_2",
+        "object_8",
+        "rope_4",
+        "ball",
+        "rope_3"
       ],
       "edges": [
         {
-          "id": "support:object_3|surf_0",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_0",
+          "id": "contact:ball|rope_4",
+          "type": "contact",
+          "a": "ball",
+          "b": "rope_4",
           "normal": [
-            -0.0018321556566261094,
-            0.9999983216014164
+            -0.006844133364593669,
+            0.9999765786449638
           ],
-          "distance": 1.6162587734847023e-7,
+          "distance": -0.019327909694192957,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_3|surf_6",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_6",
+          "id": "contact:lower_box|rope_2",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_2",
           "normal": [
-            -0.563181523252175,
-            0.8263332087404935
+            -1.0,
+            0.0
           ],
-          "distance": -0.007504310290028293,
+          "distance": 0.015543372982226966,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|rope_3",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_3",
+          "normal": [
+            1.0,
+            0.0
+          ],
+          "distance": 0.03055807956887069,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|surface",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "surface",
+          "normal": [
+            -0.46482402951102136,
+            -0.8854030842441972
+          ],
+          "distance": -0.7522855883329393,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|upper_box",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "upper_box",
+          "normal": [
+            -0.009170957081442709,
+            0.999957945888831
+          ],
+          "distance": 0.0554545051011302,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_3",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_3",
+          "normal": [
+            -0.36554545820944934,
+            0.9307934883648702
+          ],
+          "distance": -0.10871086977228472,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_4",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_4",
+          "normal": [
+            1.0,
+            -0.0
+          ],
+          "distance": -0.05861693116136024,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|surface",
+          "type": "contact",
+          "a": "object_8",
+          "b": "surface",
+          "normal": [
+            -0.1980299649509762,
+            -0.9801959666217339
+          ],
+          "distance": -0.42286592213763186,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|surface",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "surface",
+          "normal": [
+            -0.0,
+            -1.0
+          ],
+          "distance": -0.004002083260588485,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_box",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_box",
+          "normal": [
+            0.9999818599039141,
+            0.006023276775045619
+          ],
+          "distance": -0.0029519941670970162,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_pulley",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_pulley",
+          "normal": [
+            -0.00264476363944358,
+            -0.99999650260653
+          ],
+          "distance": 0.015997528499982618,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|surface",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "surface",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.14872373326294408,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|upper_pulley",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "upper_pulley",
+          "normal": [
+            -0.15159726059734235,
+            0.9884423456021
+          ],
+          "distance": -0.05105168161014362,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:surface|upper_pulley",
+          "type": "contact",
+          "a": "surface",
+          "b": "upper_pulley",
+          "normal": [
+            0.695882515546033,
+            0.7181556409005817
+          ],
+          "distance": -0.5057766365960532,
           "impulse": 0.0,
           "momentum": 0.0
         }
@@ -637,47 +2790,197 @@
     {
       "time": 14.0,
       "vertices": [
-        "object_1",
-        "object_2",
-        "object_3",
-        "object_4",
-        "surf_0",
-        "surf_1",
-        "surf_2",
-        "surf_3",
-        "surf_4",
-        "surf_5",
-        "surf_6",
-        "surf_7",
-        "surf_8",
-        "surf_9",
-        "surf_10",
-        "surf_11"
+        "upper_box",
+        "lower_box",
+        "upper_pulley",
+        "surface",
+        "rope_1",
+        "rope_2",
+        "object_8",
+        "rope_4",
+        "ball",
+        "rope_3"
       ],
       "edges": [
         {
-          "id": "support:object_3|surf_0",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_0",
+          "id": "contact:ball|rope_4",
+          "type": "contact",
+          "a": "ball",
+          "b": "rope_4",
           "normal": [
-            -0.0018321556566261094,
-            0.9999983216014164
+            -0.006844133364593669,
+            0.9999765786449638
           ],
-          "distance": -9.29402292904058e-8,
+          "distance": -0.0193279096941934,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_3|surf_6",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_6",
+          "id": "contact:lower_box|rope_2",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_2",
           "normal": [
-            -0.563181523252175,
-            0.8263332087404935
+            -1.0,
+            0.0
           ],
-          "distance": -0.007504538712598707,
+          "distance": 0.015543372982226966,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|rope_3",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_3",
+          "normal": [
+            1.0,
+            0.0
+          ],
+          "distance": 0.03055807956887069,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|surface",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "surface",
+          "normal": [
+            -0.46482402951102136,
+            -0.8854030842441972
+          ],
+          "distance": -0.7522855883329402,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|upper_box",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "upper_box",
+          "normal": [
+            -0.009170957081442709,
+            0.999957945888831
+          ],
+          "distance": 0.0554545051011302,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_3",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_3",
+          "normal": [
+            -0.36554545820944934,
+            0.9307934883648702
+          ],
+          "distance": -0.10871086977228472,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_4",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_4",
+          "normal": [
+            1.0,
+            -0.0
+          ],
+          "distance": -0.05861693116136024,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|surface",
+          "type": "contact",
+          "a": "object_8",
+          "b": "surface",
+          "normal": [
+            -0.1980299649509762,
+            -0.9801959666217339
+          ],
+          "distance": -0.42286592213763186,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|surface",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "surface",
+          "normal": [
+            -0.0,
+            -1.0
+          ],
+          "distance": -0.004002083260588485,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_box",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_box",
+          "normal": [
+            0.9999818599039141,
+            0.006023276775045619
+          ],
+          "distance": -0.0029519941670970162,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_pulley",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_pulley",
+          "normal": [
+            -0.00264476363944358,
+            -0.99999650260653
+          ],
+          "distance": 0.015997528499982618,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|surface",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "surface",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.14872373326294408,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|upper_pulley",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "upper_pulley",
+          "normal": [
+            -0.15159726059734235,
+            0.9884423456021
+          ],
+          "distance": -0.05105168161014362,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:surface|upper_pulley",
+          "type": "contact",
+          "a": "surface",
+          "b": "upper_pulley",
+          "normal": [
+            0.695882515546033,
+            0.7181556409005817
+          ],
+          "distance": -0.5057766365960532,
           "impulse": 0.0,
           "momentum": 0.0
         }
@@ -686,47 +2989,197 @@
     {
       "time": 15.0,
       "vertices": [
-        "object_1",
-        "object_2",
-        "object_3",
-        "object_4",
-        "surf_0",
-        "surf_1",
-        "surf_2",
-        "surf_3",
-        "surf_4",
-        "surf_5",
-        "surf_6",
-        "surf_7",
-        "surf_8",
-        "surf_9",
-        "surf_10",
-        "surf_11"
+        "upper_box",
+        "lower_box",
+        "upper_pulley",
+        "surface",
+        "rope_1",
+        "rope_2",
+        "object_8",
+        "rope_4",
+        "ball",
+        "rope_3"
       ],
       "edges": [
         {
-          "id": "support:object_3|surf_0",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_0",
+          "id": "contact:ball|rope_4",
+          "type": "contact",
+          "a": "ball",
+          "b": "rope_4",
           "normal": [
-            -0.0018321556566261094,
-            0.9999983216014164
+            -0.006844133364593669,
+            0.9999765786449638
           ],
-          "distance": -1.8302783844070802e-8,
+          "distance": -0.0193279096941934,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_3|surf_6",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_6",
+          "id": "contact:lower_box|rope_2",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_2",
           "normal": [
-            -0.563181523252175,
-            0.8263332087404935
+            -1.0,
+            0.0
           ],
-          "distance": -0.007504451208030449,
+          "distance": 0.015543372982226966,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|rope_3",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_3",
+          "normal": [
+            1.0,
+            0.0
+          ],
+          "distance": 0.03055807956887069,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|surface",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "surface",
+          "normal": [
+            -0.4648240295110213,
+            -0.8854030842441972
+          ],
+          "distance": -0.7522855883329402,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|upper_box",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "upper_box",
+          "normal": [
+            -0.009170957081442709,
+            0.999957945888831
+          ],
+          "distance": 0.0554545051011302,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_3",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_3",
+          "normal": [
+            -0.36554545820944934,
+            0.9307934883648702
+          ],
+          "distance": -0.10871086977228472,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_4",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_4",
+          "normal": [
+            1.0,
+            -0.0
+          ],
+          "distance": -0.05861693116136024,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|surface",
+          "type": "contact",
+          "a": "object_8",
+          "b": "surface",
+          "normal": [
+            -0.1980299649509762,
+            -0.9801959666217339
+          ],
+          "distance": -0.42286592213763186,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|surface",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "surface",
+          "normal": [
+            -0.0,
+            -1.0
+          ],
+          "distance": -0.004002083260588485,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_box",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_box",
+          "normal": [
+            0.9999818599039141,
+            0.006023276775045619
+          ],
+          "distance": -0.0029519941670970162,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_pulley",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_pulley",
+          "normal": [
+            -0.00264476363944358,
+            -0.99999650260653
+          ],
+          "distance": 0.015997528499982618,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|surface",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "surface",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.14872373326294408,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|upper_pulley",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "upper_pulley",
+          "normal": [
+            -0.15159726059734235,
+            0.9884423456021
+          ],
+          "distance": -0.051051681610144506,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:surface|upper_pulley",
+          "type": "contact",
+          "a": "surface",
+          "b": "upper_pulley",
+          "normal": [
+            0.695882515546033,
+            0.7181556409005817
+          ],
+          "distance": -0.5057766365960532,
           "impulse": 0.0,
           "momentum": 0.0
         }
@@ -735,47 +3188,197 @@
     {
       "time": 16.0,
       "vertices": [
-        "object_1",
-        "object_2",
-        "object_3",
-        "object_4",
-        "surf_0",
-        "surf_1",
-        "surf_2",
-        "surf_3",
-        "surf_4",
-        "surf_5",
-        "surf_6",
-        "surf_7",
-        "surf_8",
-        "surf_9",
-        "surf_10",
-        "surf_11"
+        "upper_box",
+        "lower_box",
+        "upper_pulley",
+        "surface",
+        "rope_1",
+        "rope_2",
+        "object_8",
+        "rope_4",
+        "ball",
+        "rope_3"
       ],
       "edges": [
         {
-          "id": "support:object_3|surf_0",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_0",
+          "id": "contact:ball|rope_4",
+          "type": "contact",
+          "a": "ball",
+          "b": "rope_4",
           "normal": [
-            -0.0018321556566261094,
-            0.9999983216014164
+            -0.006844133364593669,
+            0.9999765786449638
           ],
-          "distance": 2.074163092391501e-7,
+          "distance": -0.0193279096941934,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_3|surf_6",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_6",
+          "id": "contact:lower_box|rope_2",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_2",
           "normal": [
-            -0.563181523252175,
-            0.8263332087404935
+            -1.0,
+            0.0
           ],
-          "distance": -0.007504282260081596,
+          "distance": 0.015543372982226966,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|rope_3",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_3",
+          "normal": [
+            1.0,
+            0.0
+          ],
+          "distance": 0.03055807956887069,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|surface",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "surface",
+          "normal": [
+            -0.4648240295110213,
+            -0.8854030842441972
+          ],
+          "distance": -0.7522855883329402,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|upper_box",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "upper_box",
+          "normal": [
+            -0.009170957081442709,
+            0.999957945888831
+          ],
+          "distance": 0.0554545051011302,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_3",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_3",
+          "normal": [
+            -0.36554545820944934,
+            0.9307934883648702
+          ],
+          "distance": -0.10871086977228472,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_4",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_4",
+          "normal": [
+            1.0,
+            -0.0
+          ],
+          "distance": -0.05861693116136024,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|surface",
+          "type": "contact",
+          "a": "object_8",
+          "b": "surface",
+          "normal": [
+            -0.1980299649509762,
+            -0.9801959666217339
+          ],
+          "distance": -0.42286592213763186,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|surface",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "surface",
+          "normal": [
+            -0.0,
+            -1.0
+          ],
+          "distance": -0.004002083260588485,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_box",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_box",
+          "normal": [
+            0.9999818599039141,
+            0.006023276775045619
+          ],
+          "distance": -0.0029519941670970162,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_pulley",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_pulley",
+          "normal": [
+            -0.00264476363944358,
+            -0.99999650260653
+          ],
+          "distance": 0.015997528499982618,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|surface",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "surface",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.14872373326294408,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|upper_pulley",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "upper_pulley",
+          "normal": [
+            -0.15159726059734235,
+            0.9884423456021
+          ],
+          "distance": -0.051051681610144506,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:surface|upper_pulley",
+          "type": "contact",
+          "a": "surface",
+          "b": "upper_pulley",
+          "normal": [
+            0.695882515546033,
+            0.7181556409005817
+          ],
+          "distance": -0.5057766365960532,
           "impulse": 0.0,
           "momentum": 0.0
         }
@@ -784,47 +3387,197 @@
     {
       "time": 17.0,
       "vertices": [
-        "object_1",
-        "object_2",
-        "object_3",
-        "object_4",
-        "surf_0",
-        "surf_1",
-        "surf_2",
-        "surf_3",
-        "surf_4",
-        "surf_5",
-        "surf_6",
-        "surf_7",
-        "surf_8",
-        "surf_9",
-        "surf_10",
-        "surf_11"
+        "upper_box",
+        "lower_box",
+        "upper_pulley",
+        "surface",
+        "rope_1",
+        "rope_2",
+        "object_8",
+        "rope_4",
+        "ball",
+        "rope_3"
       ],
       "edges": [
         {
-          "id": "support:object_3|surf_0",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_0",
+          "id": "contact:ball|rope_4",
+          "type": "contact",
+          "a": "ball",
+          "b": "rope_4",
           "normal": [
-            -0.0018321556566261094,
-            0.9999983216014164
+            -0.006844133364593669,
+            0.9999765786449638
           ],
-          "distance": -4.7149800286305776e-8,
+          "distance": -0.019327909694192957,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_3|surf_6",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_6",
+          "id": "contact:lower_box|rope_2",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_2",
           "normal": [
-            -0.563181523252175,
-            0.8263332087404935
+            -1.0,
+            0.0
           ],
-          "distance": -0.007504510682654231,
+          "distance": 0.015543372982226966,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|rope_3",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_3",
+          "normal": [
+            1.0,
+            0.0
+          ],
+          "distance": 0.03055807956887069,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|surface",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "surface",
+          "normal": [
+            -0.46482402951102136,
+            -0.8854030842441972
+          ],
+          "distance": -0.7522855883329393,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|upper_box",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "upper_box",
+          "normal": [
+            -0.009170957081442709,
+            0.999957945888831
+          ],
+          "distance": 0.0554545051011302,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_3",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_3",
+          "normal": [
+            -0.3655454582094435,
+            0.9307934883648725
+          ],
+          "distance": -0.10871086977228561,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_4",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_4",
+          "normal": [
+            1.0,
+            -0.0
+          ],
+          "distance": -0.05861693116136024,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|surface",
+          "type": "contact",
+          "a": "object_8",
+          "b": "surface",
+          "normal": [
+            -0.1980299649509762,
+            -0.9801959666217339
+          ],
+          "distance": -0.42286592213763097,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|surface",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "surface",
+          "normal": [
+            -0.0,
+            -1.0
+          ],
+          "distance": -0.004002083260588485,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_box",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_box",
+          "normal": [
+            0.9999818599039141,
+            0.006023276775045619
+          ],
+          "distance": -0.0029519941670974603,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_pulley",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_pulley",
+          "normal": [
+            -0.00264476363944358,
+            -0.99999650260653
+          ],
+          "distance": 0.015997528499982618,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|surface",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "surface",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.14872373326294408,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|upper_pulley",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "upper_pulley",
+          "normal": [
+            -0.15159726059734235,
+            0.9884423456021
+          ],
+          "distance": -0.051051681610144506,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:surface|upper_pulley",
+          "type": "contact",
+          "a": "surface",
+          "b": "upper_pulley",
+          "normal": [
+            0.695882515546033,
+            0.7181556409005817
+          ],
+          "distance": -0.5057766365960532,
           "impulse": 0.0,
           "momentum": 0.0
         }
@@ -833,47 +3586,197 @@
     {
       "time": 18.0,
       "vertices": [
-        "object_1",
-        "object_2",
-        "object_3",
-        "object_4",
-        "surf_0",
-        "surf_1",
-        "surf_2",
-        "surf_3",
-        "surf_4",
-        "surf_5",
-        "surf_6",
-        "surf_7",
-        "surf_8",
-        "surf_9",
-        "surf_10",
-        "surf_11"
+        "upper_box",
+        "lower_box",
+        "upper_pulley",
+        "surface",
+        "rope_1",
+        "rope_2",
+        "object_8",
+        "rope_4",
+        "ball",
+        "rope_3"
       ],
       "edges": [
         {
-          "id": "support:object_3|surf_0",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_0",
+          "id": "contact:ball|rope_4",
+          "type": "contact",
+          "a": "ball",
+          "b": "rope_4",
           "normal": [
-            -0.0018321556566261094,
-            0.9999983216014164
+            -0.006844133364593669,
+            0.9999765786449638
           ],
-          "distance": 1.7856929357407125e-7,
+          "distance": -0.019327909694192957,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_3|surf_6",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_6",
+          "id": "contact:lower_box|rope_2",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_2",
           "normal": [
-            -0.563181523252175,
-            0.8263332087404935
+            -1.0,
+            0.0
           ],
-          "distance": -0.0075043417347046,
+          "distance": 0.015543372982226966,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|rope_3",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_3",
+          "normal": [
+            1.0,
+            0.0
+          ],
+          "distance": 0.03055807956887069,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|surface",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "surface",
+          "normal": [
+            -0.46482402951102136,
+            -0.8854030842441972
+          ],
+          "distance": -0.7522855883329402,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|upper_box",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "upper_box",
+          "normal": [
+            -0.009170957081442709,
+            0.999957945888831
+          ],
+          "distance": 0.0554545051011302,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_3",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_3",
+          "normal": [
+            -0.3655454582094523,
+            0.930793488364869
+          ],
+          "distance": -0.10871086977228561,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_4",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_4",
+          "normal": [
+            1.0,
+            -0.0
+          ],
+          "distance": -0.05861693116136024,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|surface",
+          "type": "contact",
+          "a": "object_8",
+          "b": "surface",
+          "normal": [
+            -0.1980299649509762,
+            -0.9801959666217339
+          ],
+          "distance": -0.42286592213763186,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|surface",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "surface",
+          "normal": [
+            -0.0,
+            -1.0
+          ],
+          "distance": -0.004002083260588485,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_box",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_box",
+          "normal": [
+            0.9999818599039141,
+            0.006023276775045619
+          ],
+          "distance": -0.0029519941670974603,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_pulley",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_pulley",
+          "normal": [
+            -0.00264476363944358,
+            -0.99999650260653
+          ],
+          "distance": 0.015997528499982618,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|surface",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "surface",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.14872373326294408,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|upper_pulley",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "upper_pulley",
+          "normal": [
+            -0.15159726059734235,
+            0.9884423456021
+          ],
+          "distance": -0.05105168161014406,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:surface|upper_pulley",
+          "type": "contact",
+          "a": "surface",
+          "b": "upper_pulley",
+          "normal": [
+            0.695882515546033,
+            0.7181556409005817
+          ],
+          "distance": -0.5057766365960537,
           "impulse": 0.0,
           "momentum": 0.0
         }
@@ -882,47 +3785,197 @@
     {
       "time": 19.0,
       "vertices": [
-        "object_1",
-        "object_2",
-        "object_3",
-        "object_4",
-        "surf_0",
-        "surf_1",
-        "surf_2",
-        "surf_3",
-        "surf_4",
-        "surf_5",
-        "surf_6",
-        "surf_7",
-        "surf_8",
-        "surf_9",
-        "surf_10",
-        "surf_11"
+        "upper_box",
+        "lower_box",
+        "upper_pulley",
+        "surface",
+        "rope_1",
+        "rope_2",
+        "object_8",
+        "rope_4",
+        "ball",
+        "rope_3"
       ],
       "edges": [
         {
-          "id": "support:object_3|surf_0",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_0",
+          "id": "contact:ball|rope_4",
+          "type": "contact",
+          "a": "ball",
+          "b": "rope_4",
           "normal": [
-            -0.0018321556566261094,
-            0.9999983216014164
+            -0.006844133364593669,
+            0.9999765786449638
           ],
-          "distance": 2.5320673902040625e-7,
+          "distance": -0.0193279096941934,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_3|surf_6",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_6",
+          "id": "contact:lower_box|rope_2",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_2",
           "normal": [
-            -0.563181523252175,
-            0.8263332087404935
+            -1.0,
+            0.0
           ],
-          "distance": -0.007504254230136342,
+          "distance": 0.015543372982226966,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|rope_3",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_3",
+          "normal": [
+            1.0,
+            0.0
+          ],
+          "distance": 0.03055807956887069,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|surface",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "surface",
+          "normal": [
+            -0.4648240295110215,
+            -0.8854030842441972
+          ],
+          "distance": -0.7522855883329393,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|upper_box",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "upper_box",
+          "normal": [
+            -0.009170957081442709,
+            0.999957945888831
+          ],
+          "distance": 0.0554545051011302,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_3",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_3",
+          "normal": [
+            -0.36554545820944934,
+            0.9307934883648702
+          ],
+          "distance": -0.10871086977228517,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_4",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_4",
+          "normal": [
+            1.0,
+            -0.0
+          ],
+          "distance": -0.05861693116136024,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|surface",
+          "type": "contact",
+          "a": "object_8",
+          "b": "surface",
+          "normal": [
+            -0.1980299649509762,
+            -0.9801959666217339
+          ],
+          "distance": -0.4228659221376323,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|surface",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "surface",
+          "normal": [
+            -0.0,
+            -1.0
+          ],
+          "distance": -0.004002083260588485,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_box",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_box",
+          "normal": [
+            0.9999818599039141,
+            0.006023276775045619
+          ],
+          "distance": -0.0029519941670970162,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_pulley",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_pulley",
+          "normal": [
+            -0.00264476363944358,
+            -0.99999650260653
+          ],
+          "distance": 0.015997528499982618,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|surface",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "surface",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.14872373326294408,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|upper_pulley",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "upper_pulley",
+          "normal": [
+            -0.15159726059734235,
+            0.9884423456021
+          ],
+          "distance": -0.051051681610144506,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:surface|upper_pulley",
+          "type": "contact",
+          "a": "surface",
+          "b": "upper_pulley",
+          "normal": [
+            0.695882515546033,
+            0.7181556409005817
+          ],
+          "distance": -0.5057766365960537,
           "impulse": 0.0,
           "momentum": 0.0
         }
@@ -931,47 +3984,197 @@
     {
       "time": 20.0,
       "vertices": [
-        "object_1",
-        "object_2",
-        "object_3",
-        "object_4",
-        "surf_0",
-        "surf_1",
-        "surf_2",
-        "surf_3",
-        "surf_4",
-        "surf_5",
-        "surf_6",
-        "surf_7",
-        "surf_8",
-        "surf_9",
-        "surf_10",
-        "surf_11"
+        "upper_box",
+        "lower_box",
+        "upper_pulley",
+        "surface",
+        "rope_1",
+        "rope_2",
+        "object_8",
+        "rope_4",
+        "ball",
+        "rope_3"
       ],
       "edges": [
         {
-          "id": "support:object_3|surf_0",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_0",
+          "id": "contact:ball|rope_4",
+          "type": "contact",
+          "a": "ball",
+          "b": "rope_4",
           "normal": [
-            -0.0018321556566261094,
-            0.9999983216014164
+            -0.006844133364593669,
+            0.9999765786449638
           ],
-          "distance": 1.0991617727107439e-8,
+          "distance": -0.019327909694192957,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_3|surf_6",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_6",
+          "id": "contact:lower_box|rope_2",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_2",
           "normal": [
-            -0.563181523252175,
-            0.8263332087404935
+            -1.0,
+            0.0
           ],
-          "distance": -0.007504384553258636,
+          "distance": 0.015543372982226966,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|rope_3",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_3",
+          "normal": [
+            1.0,
+            0.0
+          ],
+          "distance": 0.03055807956887069,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|surface",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "surface",
+          "normal": [
+            -0.4648240295110215,
+            -0.8854030842441972
+          ],
+          "distance": -0.7522855883329393,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|upper_box",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "upper_box",
+          "normal": [
+            -0.009170957081442709,
+            0.999957945888831
+          ],
+          "distance": 0.0554545051011302,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_3",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_3",
+          "normal": [
+            -0.36554545820944934,
+            0.9307934883648702
+          ],
+          "distance": -0.10871086977228517,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_4",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_4",
+          "normal": [
+            1.0,
+            -0.0
+          ],
+          "distance": -0.05861693116136024,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|surface",
+          "type": "contact",
+          "a": "object_8",
+          "b": "surface",
+          "normal": [
+            -0.1980299649509762,
+            -0.9801959666217339
+          ],
+          "distance": -0.4228659221376314,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|surface",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "surface",
+          "normal": [
+            -0.0,
+            -1.0
+          ],
+          "distance": -0.004002083260588485,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_box",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_box",
+          "normal": [
+            0.9999818599039141,
+            0.006023276775045619
+          ],
+          "distance": -0.0029519941670970162,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_pulley",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_pulley",
+          "normal": [
+            -0.00264476363944358,
+            -0.99999650260653
+          ],
+          "distance": 0.015997528499982618,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|surface",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "surface",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.14872373326294408,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|upper_pulley",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "upper_pulley",
+          "normal": [
+            -0.15159726059734235,
+            0.9884423456021
+          ],
+          "distance": -0.05105168161014406,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:surface|upper_pulley",
+          "type": "contact",
+          "a": "surface",
+          "b": "upper_pulley",
+          "normal": [
+            0.695882515546033,
+            0.7181556409005817
+          ],
+          "distance": -0.5057766365960537,
           "impulse": 0.0,
           "momentum": 0.0
         }
@@ -980,73 +4183,197 @@
     {
       "time": 21.0,
       "vertices": [
-        "object_1",
-        "object_2",
-        "object_3",
-        "object_4",
-        "surf_0",
-        "surf_1",
-        "surf_2",
-        "surf_3",
-        "surf_4",
-        "surf_5",
-        "surf_6",
-        "surf_7",
-        "surf_8",
-        "surf_9",
-        "surf_10",
-        "surf_11"
+        "upper_box",
+        "lower_box",
+        "upper_pulley",
+        "surface",
+        "rope_1",
+        "rope_2",
+        "object_8",
+        "rope_4",
+        "ball",
+        "rope_3"
       ],
       "edges": [
         {
-          "id": "collision:object_1|object_3",
-          "type": "collision",
-          "a": "object_1",
-          "b": "object_3",
+          "id": "contact:ball|rope_4",
+          "type": "contact",
+          "a": "ball",
+          "b": "rope_4",
           "normal": [
-            -0.04290275656755925,
-            0.999079252851797
+            -0.006844133364593669,
+            0.9999765786449638
           ],
-          "distance": -0.5695405524753268,
+          "distance": -0.01932790969419318,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_1|surf_3",
-          "type": "support",
-          "a": "object_1",
-          "b": "surf_3",
+          "id": "contact:lower_box|rope_2",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_2",
           "normal": [
-            0.0023980232404773438,
-            0.9999971247381355
+            -1.0,
+            0.0
           ],
-          "distance": 0.06801818728695408,
+          "distance": 0.015543372982226966,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_2|surf_0",
-          "type": "support",
-          "a": "object_2",
-          "b": "surf_0",
+          "id": "contact:lower_box|rope_3",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_3",
           "normal": [
-            -0.0018321556566261094,
-            0.9999983216014164
+            1.0,
+            0.0
           ],
-          "distance": 5.329070518200751e-15,
+          "distance": 0.03055807956887069,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_3|surf_3",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_3",
+          "id": "contact:lower_box|surface",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "surface",
           "normal": [
-            0.0023980232404773438,
-            0.9999971247381355
+            -0.46482402951102136,
+            -0.8854030842441972
           ],
-          "distance": 0.006082727357550222,
+          "distance": -0.7522855883329393,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|upper_box",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "upper_box",
+          "normal": [
+            -0.009170957081442782,
+            0.999957945888831
+          ],
+          "distance": 0.05545450510112976,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_3",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_3",
+          "normal": [
+            -0.36554545820944934,
+            0.9307934883648702
+          ],
+          "distance": -0.10871086977228561,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_4",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_4",
+          "normal": [
+            1.0,
+            -0.0
+          ],
+          "distance": -0.05861693116136024,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|surface",
+          "type": "contact",
+          "a": "object_8",
+          "b": "surface",
+          "normal": [
+            -0.1980299649509762,
+            -0.9801959666217339
+          ],
+          "distance": -0.42286592213763186,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|surface",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "surface",
+          "normal": [
+            -0.0,
+            -1.0
+          ],
+          "distance": -0.004002083260588485,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_box",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_box",
+          "normal": [
+            0.9999818599039141,
+            0.006023276775045619
+          ],
+          "distance": -0.0029519941670974603,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_pulley",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_pulley",
+          "normal": [
+            -0.00264476363944358,
+            -0.99999650260653
+          ],
+          "distance": 0.015997528499982618,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|surface",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "surface",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.14872373326294408,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|upper_pulley",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "upper_pulley",
+          "normal": [
+            -0.15159726059734235,
+            0.9884423456021
+          ],
+          "distance": -0.05105168161014362,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:surface|upper_pulley",
+          "type": "contact",
+          "a": "surface",
+          "b": "upper_pulley",
+          "normal": [
+            0.6958825155460328,
+            0.7181556409005819
+          ],
+          "distance": -0.5057766365960532,
           "impulse": 0.0,
           "momentum": 0.0
         }
@@ -1055,73 +4382,197 @@
     {
       "time": 22.0,
       "vertices": [
-        "object_1",
-        "object_2",
-        "object_3",
-        "object_4",
-        "surf_0",
-        "surf_1",
-        "surf_2",
-        "surf_3",
-        "surf_4",
-        "surf_5",
-        "surf_6",
-        "surf_7",
-        "surf_8",
-        "surf_9",
-        "surf_10",
-        "surf_11"
+        "upper_box",
+        "lower_box",
+        "upper_pulley",
+        "surface",
+        "rope_1",
+        "rope_2",
+        "object_8",
+        "rope_4",
+        "ball",
+        "rope_3"
       ],
       "edges": [
         {
-          "id": "collision:object_1|object_3",
-          "type": "collision",
-          "a": "object_1",
-          "b": "object_3",
+          "id": "contact:ball|rope_4",
+          "type": "contact",
+          "a": "ball",
+          "b": "rope_4",
           "normal": [
-            -0.04290275656755925,
-            0.999079252851797
+            -0.006844133364593669,
+            0.9999765786449638
           ],
-          "distance": -0.5695405524753268,
+          "distance": -0.0193279096941934,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_1|surf_3",
-          "type": "support",
-          "a": "object_1",
-          "b": "surf_3",
+          "id": "contact:lower_box|rope_2",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_2",
           "normal": [
-            0.0023980232404773438,
-            0.9999971247381355
+            -1.0,
+            0.0
           ],
-          "distance": 0.06785538156779308,
+          "distance": 0.015543372982226966,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_2|surf_0",
-          "type": "support",
-          "a": "object_2",
-          "b": "surf_0",
+          "id": "contact:lower_box|rope_3",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_3",
           "normal": [
-            -0.0018321556566261094,
-            0.9999983216014164
+            1.0,
+            0.0
           ],
-          "distance": 1.2434497875801753e-14,
+          "distance": 0.03055807956887069,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_3|surf_3",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_3",
+          "id": "contact:lower_box|surface",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "surface",
           "normal": [
-            0.0023980232404773438,
-            0.9999971247381355
+            -0.46482402951102136,
+            -0.8854030842441972
           ],
-          "distance": 0.0059199216383841735,
+          "distance": -0.7522855883329393,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|upper_box",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "upper_box",
+          "normal": [
+            -0.009170957081442855,
+            0.999957945888831
+          ],
+          "distance": 0.055454505101129314,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_3",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_3",
+          "normal": [
+            -0.36554545820944934,
+            0.9307934883648702
+          ],
+          "distance": -0.10871086977228517,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_4",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_4",
+          "normal": [
+            1.0,
+            -0.0
+          ],
+          "distance": -0.05861693116136024,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|surface",
+          "type": "contact",
+          "a": "object_8",
+          "b": "surface",
+          "normal": [
+            -0.1980299649509762,
+            -0.9801959666217339
+          ],
+          "distance": -0.42286592213763186,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|surface",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "surface",
+          "normal": [
+            -0.0,
+            -1.0
+          ],
+          "distance": -0.004002083260588485,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_box",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_box",
+          "normal": [
+            0.999981859903914,
+            0.006023276775045613
+          ],
+          "distance": -0.0029519941670970162,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_pulley",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_pulley",
+          "normal": [
+            -0.002644763639443727,
+            -0.99999650260653
+          ],
+          "distance": 0.01599752849998173,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|surface",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "surface",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.14872373326294408,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|upper_pulley",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "upper_pulley",
+          "normal": [
+            -0.15159726059734235,
+            0.9884423456021
+          ],
+          "distance": -0.05105168161014362,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:surface|upper_pulley",
+          "type": "contact",
+          "a": "surface",
+          "b": "upper_pulley",
+          "normal": [
+            0.695882515546033,
+            0.7181556409005817
+          ],
+          "distance": -0.5057766365960532,
           "impulse": 0.0,
           "momentum": 0.0
         }
@@ -1130,73 +4581,197 @@
     {
       "time": 23.0,
       "vertices": [
-        "object_1",
-        "object_2",
-        "object_3",
-        "object_4",
-        "surf_0",
-        "surf_1",
-        "surf_2",
-        "surf_3",
-        "surf_4",
-        "surf_5",
-        "surf_6",
-        "surf_7",
-        "surf_8",
-        "surf_9",
-        "surf_10",
-        "surf_11"
+        "upper_box",
+        "lower_box",
+        "upper_pulley",
+        "surface",
+        "rope_1",
+        "rope_2",
+        "object_8",
+        "rope_4",
+        "ball",
+        "rope_3"
       ],
       "edges": [
         {
-          "id": "collision:object_1|object_3",
-          "type": "collision",
-          "a": "object_1",
-          "b": "object_3",
+          "id": "contact:ball|rope_4",
+          "type": "contact",
+          "a": "ball",
+          "b": "rope_4",
           "normal": [
-            -0.04290275656755925,
-            0.999079252851797
+            -0.006844133364593669,
+            0.9999765786449638
           ],
-          "distance": -0.5695405524753268,
+          "distance": -0.0193279096941934,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_1|surf_3",
-          "type": "support",
-          "a": "object_1",
-          "b": "surf_3",
+          "id": "contact:lower_box|rope_2",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_2",
           "normal": [
-            0.0023980232404773438,
-            0.9999971247381355
+            -1.0,
+            0.0
           ],
-          "distance": 0.06769257584863203,
+          "distance": 0.015543372982226966,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_2|surf_0",
-          "type": "support",
-          "a": "object_2",
-          "b": "surf_0",
+          "id": "contact:lower_box|rope_3",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_3",
           "normal": [
-            -0.0018321556566261094,
-            0.9999983216014164
+            1.0,
+            0.0
           ],
-          "distance": -4.796163466380676e-14,
+          "distance": 0.03055807956887069,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_3|surf_3",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_3",
+          "id": "contact:lower_box|surface",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "surface",
           "normal": [
-            0.0023980232404773438,
-            0.9999971247381355
+            -0.4648240295110213,
+            -0.8854030842441972
           ],
-          "distance": 0.005757115919218236,
+          "distance": -0.7522855883329398,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|upper_box",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "upper_box",
+          "normal": [
+            -0.009170957081442855,
+            0.999957945888831
+          ],
+          "distance": 0.055454505101129314,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_3",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_3",
+          "normal": [
+            -0.36554545820944934,
+            0.9307934883648702
+          ],
+          "distance": -0.10871086977228517,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_4",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_4",
+          "normal": [
+            1.0,
+            -0.0
+          ],
+          "distance": -0.05861693116136024,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|surface",
+          "type": "contact",
+          "a": "object_8",
+          "b": "surface",
+          "normal": [
+            -0.1980299649509762,
+            -0.9801959666217339
+          ],
+          "distance": -0.4228659221376323,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|surface",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "surface",
+          "normal": [
+            -0.0,
+            -1.0
+          ],
+          "distance": -0.004002083260588485,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_box",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_box",
+          "normal": [
+            0.9999818599039141,
+            0.006023276775045619
+          ],
+          "distance": -0.0029519941670970162,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_pulley",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_pulley",
+          "normal": [
+            -0.0026447636394438005,
+            -0.99999650260653
+          ],
+          "distance": 0.015997528499981286,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|surface",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "surface",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.14872373326294408,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|upper_pulley",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "upper_pulley",
+          "normal": [
+            -0.15159726059734235,
+            0.9884423456021
+          ],
+          "distance": -0.05105168161014406,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:surface|upper_pulley",
+          "type": "contact",
+          "a": "surface",
+          "b": "upper_pulley",
+          "normal": [
+            0.695882515546033,
+            0.7181556409005817
+          ],
+          "distance": -0.5057766365960532,
           "impulse": 0.0,
           "momentum": 0.0
         }
@@ -1205,73 +4780,197 @@
     {
       "time": 24.0,
       "vertices": [
-        "object_1",
-        "object_2",
-        "object_3",
-        "object_4",
-        "surf_0",
-        "surf_1",
-        "surf_2",
-        "surf_3",
-        "surf_4",
-        "surf_5",
-        "surf_6",
-        "surf_7",
-        "surf_8",
-        "surf_9",
-        "surf_10",
-        "surf_11"
+        "upper_box",
+        "lower_box",
+        "upper_pulley",
+        "surface",
+        "rope_1",
+        "rope_2",
+        "object_8",
+        "rope_4",
+        "ball",
+        "rope_3"
       ],
       "edges": [
         {
-          "id": "collision:object_1|object_3",
-          "type": "collision",
-          "a": "object_1",
-          "b": "object_3",
+          "id": "contact:ball|rope_4",
+          "type": "contact",
+          "a": "ball",
+          "b": "rope_4",
           "normal": [
-            -0.04290275656755925,
-            0.999079252851797
+            -0.006844133364593669,
+            0.9999765786449638
           ],
-          "distance": -0.5695405524753276,
+          "distance": -0.0193279096941934,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_1|surf_3",
-          "type": "support",
-          "a": "object_1",
-          "b": "surf_3",
+          "id": "contact:lower_box|rope_2",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_2",
           "normal": [
-            0.0023980232404773438,
-            0.9999971247381355
+            -1.0,
+            0.0
           ],
-          "distance": 0.06752977012947453,
+          "distance": 0.015543372982226966,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_2|surf_0",
-          "type": "support",
-          "a": "object_2",
-          "b": "surf_0",
+          "id": "contact:lower_box|rope_3",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_3",
           "normal": [
-            -0.0018321556566261094,
-            0.9999983216014164
+            1.0,
+            0.0
           ],
-          "distance": -1.7574830479816228e-13,
+          "distance": 0.03055807956887069,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_3|surf_3",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_3",
+          "id": "contact:lower_box|surface",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "surface",
           "normal": [
-            0.0023980232404773438,
-            0.9999971247381355
+            -0.4648240295110213,
+            -0.8854030842441972
           ],
-          "distance": 0.005594310200052077,
+          "distance": -0.7522855883329393,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|upper_box",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "upper_box",
+          "normal": [
+            -0.009170957081442855,
+            0.999957945888831
+          ],
+          "distance": 0.055454505101129314,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_3",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_3",
+          "normal": [
+            -0.36554545820944934,
+            0.9307934883648702
+          ],
+          "distance": -0.10871086977228517,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_4",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_4",
+          "normal": [
+            1.0,
+            -0.0
+          ],
+          "distance": -0.05861693116136024,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|surface",
+          "type": "contact",
+          "a": "object_8",
+          "b": "surface",
+          "normal": [
+            -0.1980299649509762,
+            -0.9801959666217339
+          ],
+          "distance": -0.42286592213763186,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|surface",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "surface",
+          "normal": [
+            -0.0,
+            -1.0
+          ],
+          "distance": -0.004002083260588485,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_box",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_box",
+          "normal": [
+            0.9999818599039141,
+            0.006023276775045619
+          ],
+          "distance": -0.0029519941670970162,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_pulley",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_pulley",
+          "normal": [
+            -0.0026447636394438005,
+            -0.99999650260653
+          ],
+          "distance": 0.015997528499981286,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|surface",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "surface",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.14872373326294408,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|upper_pulley",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "upper_pulley",
+          "normal": [
+            -0.15159726059734235,
+            0.9884423456021
+          ],
+          "distance": -0.05105168161014406,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:surface|upper_pulley",
+          "type": "contact",
+          "a": "surface",
+          "b": "upper_pulley",
+          "normal": [
+            0.695882515546033,
+            0.7181556409005817
+          ],
+          "distance": -0.5057766365960532,
           "impulse": 0.0,
           "momentum": 0.0
         }
@@ -1280,73 +4979,197 @@
     {
       "time": 25.0,
       "vertices": [
-        "object_1",
-        "object_2",
-        "object_3",
-        "object_4",
-        "surf_0",
-        "surf_1",
-        "surf_2",
-        "surf_3",
-        "surf_4",
-        "surf_5",
-        "surf_6",
-        "surf_7",
-        "surf_8",
-        "surf_9",
-        "surf_10",
-        "surf_11"
+        "upper_box",
+        "lower_box",
+        "upper_pulley",
+        "surface",
+        "rope_1",
+        "rope_2",
+        "object_8",
+        "rope_4",
+        "ball",
+        "rope_3"
       ],
       "edges": [
         {
-          "id": "collision:object_1|object_3",
-          "type": "collision",
-          "a": "object_1",
-          "b": "object_3",
+          "id": "contact:ball|rope_4",
+          "type": "contact",
+          "a": "ball",
+          "b": "rope_4",
           "normal": [
-            -0.04290275656755925,
-            0.999079252851797
+            -0.006844133364593669,
+            0.9999765786449638
           ],
-          "distance": -0.5695405524753268,
+          "distance": -0.01932790969419318,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_1|surf_3",
-          "type": "support",
-          "a": "object_1",
-          "b": "surf_3",
+          "id": "contact:lower_box|rope_2",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_2",
           "normal": [
-            0.0023980232404773438,
-            0.9999971247381355
+            -1.0,
+            0.0
           ],
-          "distance": 0.06736696441031526,
+          "distance": 0.015543372982226966,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_2|surf_0",
-          "type": "support",
-          "a": "object_2",
-          "b": "surf_0",
+          "id": "contact:lower_box|rope_3",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_3",
           "normal": [
-            -0.0018321556566261094,
-            0.9999983216014164
+            1.0,
+            0.0
           ],
-          "distance": -3.036459972349803e-13,
+          "distance": 0.03055807956887069,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_3|surf_3",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_3",
+          "id": "contact:lower_box|surface",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "surface",
           "normal": [
-            0.0023980232404773438,
-            0.9999971247381355
+            -0.46482402951102136,
+            -0.8854030842441972
           ],
-          "distance": 0.005431504480886029,
+          "distance": -0.7522855883329398,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|upper_box",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "upper_box",
+          "normal": [
+            -0.009170957081442855,
+            0.999957945888831
+          ],
+          "distance": 0.055454505101129314,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_3",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_3",
+          "normal": [
+            -0.36554545820944934,
+            0.9307934883648702
+          ],
+          "distance": -0.10871086977228517,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_4",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_4",
+          "normal": [
+            1.0,
+            -0.0
+          ],
+          "distance": -0.05861693116136024,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|surface",
+          "type": "contact",
+          "a": "object_8",
+          "b": "surface",
+          "normal": [
+            -0.1980299649509762,
+            -0.9801959666217339
+          ],
+          "distance": -0.4228659221376323,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|surface",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "surface",
+          "normal": [
+            -0.0,
+            -1.0
+          ],
+          "distance": -0.004002083260588485,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_box",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_box",
+          "normal": [
+            0.9999818599039141,
+            0.006023276775045619
+          ],
+          "distance": -0.0029519941670970162,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_pulley",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_pulley",
+          "normal": [
+            -0.0026447636394438005,
+            -0.99999650260653
+          ],
+          "distance": 0.015997528499981286,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|surface",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "surface",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.14872373326294408,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|upper_pulley",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "upper_pulley",
+          "normal": [
+            -0.15159726059734235,
+            0.9884423456021
+          ],
+          "distance": -0.05105168161014406,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:surface|upper_pulley",
+          "type": "contact",
+          "a": "surface",
+          "b": "upper_pulley",
+          "normal": [
+            0.695882515546033,
+            0.7181556409005817
+          ],
+          "distance": -0.5057766365960532,
           "impulse": 0.0,
           "momentum": 0.0
         }
@@ -1355,73 +5178,197 @@
     {
       "time": 26.0,
       "vertices": [
-        "object_1",
-        "object_2",
-        "object_3",
-        "object_4",
-        "surf_0",
-        "surf_1",
-        "surf_2",
-        "surf_3",
-        "surf_4",
-        "surf_5",
-        "surf_6",
-        "surf_7",
-        "surf_8",
-        "surf_9",
-        "surf_10",
-        "surf_11"
+        "upper_box",
+        "lower_box",
+        "upper_pulley",
+        "surface",
+        "rope_1",
+        "rope_2",
+        "object_8",
+        "rope_4",
+        "ball",
+        "rope_3"
       ],
       "edges": [
         {
-          "id": "collision:object_1|object_3",
-          "type": "collision",
-          "a": "object_1",
-          "b": "object_3",
+          "id": "contact:ball|rope_4",
+          "type": "contact",
+          "a": "ball",
+          "b": "rope_4",
           "normal": [
-            -0.04290275656755925,
-            0.999079252851797
+            -0.006844133364593669,
+            0.9999765786449638
           ],
-          "distance": -0.5695405524753259,
+          "distance": -0.01932790969419329,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_1|surf_3",
-          "type": "support",
-          "a": "object_1",
-          "b": "surf_3",
+          "id": "contact:lower_box|rope_2",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_2",
           "normal": [
-            0.0023980232404773438,
-            0.9999971247381355
+            -1.0,
+            0.0
           ],
-          "distance": 0.06720415869115409,
+          "distance": 0.015543372982226966,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_2|surf_0",
-          "type": "support",
-          "a": "object_2",
-          "b": "surf_0",
+          "id": "contact:lower_box|rope_3",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_3",
           "normal": [
-            -0.0018321556566261094,
-            0.9999983216014164
+            1.0,
+            0.0
           ],
-          "distance": 2.220446049250313e-16,
+          "distance": 0.03055807956887069,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_3|surf_3",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_3",
+          "id": "contact:lower_box|surface",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "surface",
           "normal": [
-            0.0023980232404773438,
-            0.9999971247381355
+            -0.46482402951102136,
+            -0.8854030842441972
           ],
-          "distance": 0.00526869876171987,
+          "distance": -0.7522855883329393,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|upper_box",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "upper_box",
+          "normal": [
+            -0.009170957081442855,
+            0.999957945888831
+          ],
+          "distance": 0.055454505101129314,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_3",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_3",
+          "normal": [
+            -0.36554545820944934,
+            0.9307934883648702
+          ],
+          "distance": -0.10871086977228517,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_4",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_4",
+          "normal": [
+            1.0,
+            -0.0
+          ],
+          "distance": -0.05861693116136024,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|surface",
+          "type": "contact",
+          "a": "object_8",
+          "b": "surface",
+          "normal": [
+            -0.1980299649509762,
+            -0.9801959666217339
+          ],
+          "distance": -0.4228659221376323,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|surface",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "surface",
+          "normal": [
+            -0.0,
+            -1.0
+          ],
+          "distance": -0.004002083260588485,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_box",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_box",
+          "normal": [
+            0.9999818599039141,
+            0.006023276775045619
+          ],
+          "distance": -0.0029519941670970162,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_pulley",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_pulley",
+          "normal": [
+            -0.0026447636394438005,
+            -0.99999650260653
+          ],
+          "distance": 0.015997528499981286,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|surface",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "surface",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.14872373326294408,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|upper_pulley",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "upper_pulley",
+          "normal": [
+            -0.15159726059734235,
+            0.9884423456021
+          ],
+          "distance": -0.05105168161014384,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:surface|upper_pulley",
+          "type": "contact",
+          "a": "surface",
+          "b": "upper_pulley",
+          "normal": [
+            0.695882515546033,
+            0.7181556409005817
+          ],
+          "distance": -0.5057766365960532,
           "impulse": 0.0,
           "momentum": 0.0
         }
@@ -1430,73 +5377,197 @@
     {
       "time": 27.0,
       "vertices": [
-        "object_1",
-        "object_2",
-        "object_3",
-        "object_4",
-        "surf_0",
-        "surf_1",
-        "surf_2",
-        "surf_3",
-        "surf_4",
-        "surf_5",
-        "surf_6",
-        "surf_7",
-        "surf_8",
-        "surf_9",
-        "surf_10",
-        "surf_11"
+        "upper_box",
+        "lower_box",
+        "upper_pulley",
+        "surface",
+        "rope_1",
+        "rope_2",
+        "object_8",
+        "rope_4",
+        "ball",
+        "rope_3"
       ],
       "edges": [
         {
-          "id": "collision:object_1|object_3",
-          "type": "collision",
-          "a": "object_1",
-          "b": "object_3",
+          "id": "contact:ball|rope_4",
+          "type": "contact",
+          "a": "ball",
+          "b": "rope_4",
           "normal": [
-            -0.04290275656755925,
-            0.999079252851797
+            -0.006844133364593669,
+            0.9999765786449638
           ],
-          "distance": -0.5695405524753276,
+          "distance": -0.01932790969419329,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_1|surf_3",
-          "type": "support",
-          "a": "object_1",
-          "b": "surf_3",
+          "id": "contact:lower_box|rope_2",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_2",
           "normal": [
-            0.0023980232404773438,
-            0.9999971247381355
+            -1.0,
+            0.0
           ],
-          "distance": 0.06704135297199293,
+          "distance": 0.015543372982226966,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_2|surf_0",
-          "type": "support",
-          "a": "object_2",
-          "b": "surf_0",
+          "id": "contact:lower_box|rope_3",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_3",
           "normal": [
-            -0.0018321556566261094,
-            0.9999983216014164
+            1.0,
+            0.0
           ],
-          "distance": 3.325562047962194e-12,
+          "distance": 0.03055807956887069,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_3|surf_3",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_3",
+          "id": "contact:lower_box|surface",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "surface",
           "normal": [
-            0.0023980232404773438,
-            0.9999971247381355
+            -0.46482402951102136,
+            -0.8854030842441972
           ],
-          "distance": 0.005105893042553822,
+          "distance": -0.7522855883329398,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|upper_box",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "upper_box",
+          "normal": [
+            -0.009170957081442782,
+            0.999957945888831
+          ],
+          "distance": 0.05545450510112976,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_3",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_3",
+          "normal": [
+            -0.36554545820944934,
+            0.9307934883648702
+          ],
+          "distance": -0.10871086977228539,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_4",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_4",
+          "normal": [
+            1.0,
+            -0.0
+          ],
+          "distance": -0.05861693116136024,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|surface",
+          "type": "contact",
+          "a": "object_8",
+          "b": "surface",
+          "normal": [
+            -0.1980299649509762,
+            -0.9801959666217339
+          ],
+          "distance": -0.42286592213763186,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|surface",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "surface",
+          "normal": [
+            -0.0,
+            -1.0
+          ],
+          "distance": -0.004002083260588485,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_box",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_box",
+          "normal": [
+            0.9999818599039141,
+            0.006023276775045619
+          ],
+          "distance": -0.0029519941670970162,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_pulley",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_pulley",
+          "normal": [
+            -0.0026447636394438005,
+            -0.99999650260653
+          ],
+          "distance": 0.015997528499981286,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|surface",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "surface",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.14872373326294408,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|upper_pulley",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "upper_pulley",
+          "normal": [
+            -0.15159726059734235,
+            0.9884423456021
+          ],
+          "distance": -0.05105168161014362,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:surface|upper_pulley",
+          "type": "contact",
+          "a": "surface",
+          "b": "upper_pulley",
+          "normal": [
+            0.695882515546033,
+            0.7181556409005817
+          ],
+          "distance": -0.5057766365960532,
           "impulse": 0.0,
           "momentum": 0.0
         }
@@ -1505,73 +5576,197 @@
     {
       "time": 28.0,
       "vertices": [
-        "object_1",
-        "object_2",
-        "object_3",
-        "object_4",
-        "surf_0",
-        "surf_1",
-        "surf_2",
-        "surf_3",
-        "surf_4",
-        "surf_5",
-        "surf_6",
-        "surf_7",
-        "surf_8",
-        "surf_9",
-        "surf_10",
-        "surf_11"
+        "upper_box",
+        "lower_box",
+        "upper_pulley",
+        "surface",
+        "rope_1",
+        "rope_2",
+        "object_8",
+        "rope_4",
+        "ball",
+        "rope_3"
       ],
       "edges": [
         {
-          "id": "collision:object_1|object_3",
-          "type": "collision",
-          "a": "object_1",
-          "b": "object_3",
+          "id": "contact:ball|rope_4",
+          "type": "contact",
+          "a": "ball",
+          "b": "rope_4",
           "normal": [
-            -0.04290275656755925,
-            0.999079252851797
+            -0.006844133364593669,
+            0.9999765786449638
           ],
-          "distance": -0.5695405524753276,
+          "distance": -0.01932790969419322,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_1|surf_3",
-          "type": "support",
-          "a": "object_1",
-          "b": "surf_3",
+          "id": "contact:lower_box|rope_2",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_2",
           "normal": [
-            0.0023980232404773438,
-            0.9999971247381355
+            -1.0,
+            0.0
           ],
-          "distance": 0.06687854725283532,
+          "distance": 0.015543372982226966,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_2|surf_0",
-          "type": "support",
-          "a": "object_2",
-          "b": "surf_0",
+          "id": "contact:lower_box|rope_3",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_3",
           "normal": [
-            -0.0018321556566261094,
-            0.9999983216014164
+            1.0,
+            0.0
           ],
-          "distance": 6.651013073621925e-12,
+          "distance": 0.03055807956887069,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_3|surf_3",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_3",
+          "id": "contact:lower_box|surface",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "surface",
           "normal": [
-            0.0023980232404773438,
-            0.9999971247381355
+            -0.46482402951102136,
+            -0.8854030842441972
           ],
-          "distance": 0.004943087323387774,
+          "distance": -0.7522855883329398,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|upper_box",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "upper_box",
+          "normal": [
+            -0.009170957081442782,
+            0.999957945888831
+          ],
+          "distance": 0.05545450510112976,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_3",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_3",
+          "normal": [
+            -0.36554545820944934,
+            0.9307934883648702
+          ],
+          "distance": -0.10871086977228539,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_4",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_4",
+          "normal": [
+            1.0,
+            -0.0
+          ],
+          "distance": -0.05861693116136024,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|surface",
+          "type": "contact",
+          "a": "object_8",
+          "b": "surface",
+          "normal": [
+            -0.1980299649509762,
+            -0.9801959666217339
+          ],
+          "distance": -0.42286592213763186,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|surface",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "surface",
+          "normal": [
+            -0.0,
+            -1.0
+          ],
+          "distance": -0.004002083260588485,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_box",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_box",
+          "normal": [
+            0.9999818599039141,
+            0.006023276775045619
+          ],
+          "distance": -0.0029519941670970162,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_pulley",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_pulley",
+          "normal": [
+            -0.0026447636394438005,
+            -0.99999650260653
+          ],
+          "distance": 0.015997528499981286,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|surface",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "surface",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.14872373326294408,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|upper_pulley",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "upper_pulley",
+          "normal": [
+            -0.15159726059734235,
+            0.9884423456021
+          ],
+          "distance": -0.05105168161014384,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:surface|upper_pulley",
+          "type": "contact",
+          "a": "surface",
+          "b": "upper_pulley",
+          "normal": [
+            0.695882515546033,
+            0.7181556409005817
+          ],
+          "distance": -0.5057766365960528,
           "impulse": 0.0,
           "momentum": 0.0
         }
@@ -1580,73 +5775,197 @@
     {
       "time": 29.0,
       "vertices": [
-        "object_1",
-        "object_2",
-        "object_3",
-        "object_4",
-        "surf_0",
-        "surf_1",
-        "surf_2",
-        "surf_3",
-        "surf_4",
-        "surf_5",
-        "surf_6",
-        "surf_7",
-        "surf_8",
-        "surf_9",
-        "surf_10",
-        "surf_11"
+        "upper_box",
+        "lower_box",
+        "upper_pulley",
+        "surface",
+        "rope_1",
+        "rope_2",
+        "object_8",
+        "rope_4",
+        "ball",
+        "rope_3"
       ],
       "edges": [
         {
-          "id": "collision:object_1|object_3",
-          "type": "collision",
-          "a": "object_1",
-          "b": "object_3",
+          "id": "contact:ball|rope_4",
+          "type": "contact",
+          "a": "ball",
+          "b": "rope_4",
           "normal": [
-            -0.04290275656755925,
-            0.999079252851797
+            -0.006844133364593669,
+            0.9999765786449638
           ],
-          "distance": -0.5695405524753259,
+          "distance": -0.01932790969419315,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_1|surf_3",
-          "type": "support",
-          "a": "object_1",
-          "b": "surf_3",
+          "id": "contact:lower_box|rope_2",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_2",
           "normal": [
-            0.0023980232404773438,
-            0.9999971247381355
+            -1.0,
+            -1.4285483928033362e-14
           ],
-          "distance": 0.06671574153367582,
+          "distance": 0.015543372982226966,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_2|surf_0",
-          "type": "support",
-          "a": "object_2",
-          "b": "surf_0",
+          "id": "contact:lower_box|rope_3",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "rope_3",
           "normal": [
-            -0.0018321556566261094,
-            0.9999983216014164
+            1.0,
+            0.0
           ],
-          "distance": 9.976464099281657e-12,
+          "distance": 0.03055807956887069,
           "impulse": 0.0,
           "momentum": 0.0
         },
         {
-          "id": "support:object_3|surf_3",
-          "type": "support",
-          "a": "object_3",
-          "b": "surf_3",
+          "id": "contact:lower_box|surface",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "surface",
           "normal": [
-            0.0023980232404773438,
-            0.9999971247381355
+            -0.46482402951102136,
+            -0.8854030842441972
           ],
-          "distance": 0.0047802816042217255,
+          "distance": -0.7522855883329398,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:lower_box|upper_box",
+          "type": "contact",
+          "a": "lower_box",
+          "b": "upper_box",
+          "normal": [
+            -0.009170957081442782,
+            0.999957945888831
+          ],
+          "distance": 0.05545450510112976,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_3",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_3",
+          "normal": [
+            -0.36554545820944934,
+            0.9307934883648702
+          ],
+          "distance": -0.10871086977228539,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|rope_4",
+          "type": "contact",
+          "a": "object_8",
+          "b": "rope_4",
+          "normal": [
+            1.0,
+            -0.0
+          ],
+          "distance": -0.05861693116136024,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_8|surface",
+          "type": "contact",
+          "a": "object_8",
+          "b": "surface",
+          "normal": [
+            -0.1980299649509762,
+            -0.9801959666217339
+          ],
+          "distance": -0.42286592213763186,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|surface",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "surface",
+          "normal": [
+            -0.0,
+            -1.0
+          ],
+          "distance": -0.004002083260588485,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_box",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_box",
+          "normal": [
+            0.9999818599039141,
+            0.006023276775045619
+          ],
+          "distance": -0.0029519941670974603,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_1|upper_pulley",
+          "type": "contact",
+          "a": "rope_1",
+          "b": "upper_pulley",
+          "normal": [
+            -0.002644763639443727,
+            -0.99999650260653
+          ],
+          "distance": 0.01599752849998173,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|surface",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "surface",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.14872373326294408,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:rope_2|upper_pulley",
+          "type": "contact",
+          "a": "rope_2",
+          "b": "upper_pulley",
+          "normal": [
+            -0.15159726059734235,
+            0.9884423456021
+          ],
+          "distance": -0.05105168161014406,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:surface|upper_pulley",
+          "type": "contact",
+          "a": "surface",
+          "b": "upper_pulley",
+          "normal": [
+            0.6958825155460328,
+            0.7181556409005817
+          ],
+          "distance": -0.5057766365960528,
           "impulse": 0.0,
           "momentum": 0.0
         }

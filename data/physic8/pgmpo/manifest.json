@@ -3,22 +3,22 @@
   "stages": {
     "scene": {
       "status": "ok",
-      "objects": 4,
-      "surfaces": 12
+      "objects": 10,
+      "surfaces": 0
     },
     "plan": {
       "status": "geometry",
-      "nodes": 4,
+      "nodes": 10,
       "chosen": 0
     },
     "schedule": {
       "status": "ok",
-      "gravity": 0.0013
+      "gravity": 0.0097
     },
     "compile": {
       "status": "ok",
-      "constraints": 18,
-      "params": 7
+      "constraints": 75,
+      "params": 21
     },
     "initialize": {
       "status": "ok"
@@ -27,14 +27,9 @@
       "status": "ok",
       "events": 0
     },
-    "reason": {
-      "status": "optimized",
-      "before": 4.756,
-      "after": 2.976
-    },
     "project": {
       "status": "ok"
     }
   },
-  "stop_after": 9
+  "stop_after": 6
 }

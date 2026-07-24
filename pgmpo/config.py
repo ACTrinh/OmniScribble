@@ -111,6 +111,20 @@ class PGConfig:
     motion_threshold: float = 0.01
     """World units per frame below which an object counts as at rest."""
 
+    carry_release_frac: float = 0.45
+    """When a carried body is later released (a bomb dropped from a plane), the
+    fraction of the clip at which the attachment lets go — early enough that the
+    body has runway to fall. A body carried to the end (a ball on a skateboard) is
+    not released."""
+
+    round_elongation_max: float = 0.5
+    """Shape anisotropy (in ``[0, 1]``) below which a body is treated as round.
+
+    A round body rolls (spin ties to speed) and can be knocked; an elongated body
+    (above this) translates without tumbling — a car or a skateboard slides level
+    rather than cartwheeling — and, when it is fixed scenery, is immovable. This
+    is a geometric threshold, not an object category."""
+
     max_speed: float = 3.0
     """World units per frame. Bounds the impulse search space."""
 

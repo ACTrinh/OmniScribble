@@ -27,14 +27,9 @@
       "status": "ok",
       "events": 1
     },
-    "reason": {
-      "status": "semantic_conflict",
-      "hard_failures": 0,
-      "total_severity": 1.96
-    },
     "project": {
       "status": "ok"
     }
   },
-  "stop_after": 9
+  "stop_after": 6
 }
