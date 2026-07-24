@@ -1331,6 +1331,59 @@ Friction is dispatched on constraint kind, not category: a body with an active
 box, and pushes it ~2 units along the ground with no vertical hop — verified both
 in the rendered GIF and by five regression tests.
 
+### 11.4 Rollout physics refinements (from visual review of all scenes)
+
+Rendering the real objects for every scene surfaced a further class of issues.
+The common thread: the forward model was correct for gravity-driven motion on a
+slope but silent about *driven* motion, *flight*, *carriers*, and *pivots*.
+
+1. **Initial velocity from boundary conditions.** The initializer seeded every
+   moving body with a token `motion_threshold` and hoped the dynamics would take
+   over — true on a ramp, false on flat ground. It now *inverts the plan's own
+   boundary conditions* by velocity profile: a `constant` drive (a car, an
+   aeroplane) is given the cruise speed that crosses its available runway within
+   its window; a `ballistic` `fly`/`launch` is aimed at its look-ahead
+   interaction target (a thrown ball at the wall it will bounce off) with the
+   projectile term when gravity acts; an `accelerate` roll keeps the small seed
+   gravity builds on. Without this the car in `physic3` and the aeroplane in
+   `physic7` never moved and the throw in `physic4` fell at the thrower's feet.
+2. **A wall is not a floor.** The geometric floor-catch skipped only surfaces
+   whose normal pointed *down*; a near-vertical wall (normal `(-1, 0.04)`, a
+   positive but tiny `n_y`) was mistaken for a ramp and "lifted" a projectile
+   flying past it back onto its plane. It now requires the normal to face
+   substantially upward (`n_y ≥ cos 80°`), so walls no longer catch fliers.
+3. **Level flight.** A `fly` body is gravity-exempt (self-propelled), but the
+   ATTACH reaction from a heavy carried load still dragged it down through the
+   KKT. A flyer now holds its altitude *within its fly window*, modelling the
+   lift that keeps it level; once its flight ends it is free to fall (a thrown
+   ball descends after reaching the wall).
+4. **Carry semantics.** `carry` now sets the link **offset** to the drawn
+   separation (the carried body rides where it was drawn, not collapsed onto the
+   carrier), holds from the *start* of the clip through the carry window (a
+   carried-then-released body rides from frame 0), and the ATTACH projection
+   moves the *lighter* body onto the heavier one (an aeroplane is not dragged
+   onto its bomb).
+5. **Pivots, derived from geometry.** `swing` compiled a degenerate zero-radius
+   pivot (centre defaulting to the body's own position) that destabilised the
+   KKT. The pivot is now read from the scene: the overhead anchor a **pendulum**
+   hangs from (Newton's cradle balls swing on their frame's top bar) or the
+   fulcrum a **lever** pivots on. A pendulum gets a real circle constraint and a
+   swing kick capped at ~50° amplitude so it does not whirl over the top. A lever
+   (near-zero radius on a large plank — numerically stiff, and un-tippable by a
+   point mass) is instead held as an **anchor-only** pivot: kept out of the KKT,
+   pinned by projection, and treated as immovable in collisions so a struck
+   seesaw stays put and the striker rebounds. Static scenery (a body `AT_REST`
+   for the whole clip — a wall, a standing figure) is likewise immovable in
+   collisions. An implicit ground at the lowest surface level catches any body
+   the drawn scene left unsupported, so nothing accelerates off-screen.
+
+After these fixes seven of nine scenes are physically faithful to their captions
+(`physic`, `physic2`, `physic3`, `physic4`, `physic5`, `physic7`, `physic9`);
+`physic6` (a seesaw whose objects rest *on the movable plank*) and `newton` (the
+cradle's through-body momentum transfer) remain honest limitations — they need
+object-on-object support and true rigid-body rotation, both beyond the point-mass
+core — but no longer explode: the seesaw is stable and the pendulums swing.
+
 ### 11.2 Milestone status
 
 **All milestones P0–P10 complete and green (~600 tests).** The full pipeline

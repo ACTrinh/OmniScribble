@@ -1,0 +1,567 @@
+{
+  "gravity": 0.0013024494981626505,
+  "constraints": [
+    {
+      "id": "c001_gravity_load",
+      "kind": "gravity_load",
+      "scope": [
+        "object_1"
+      ],
+      "reference": null,
+      "support": {
+        "t0": 0,
+        "t1": 29,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "eq",
+      "hardness": "soft",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {},
+      "provenance": {
+        "node": "object_1#0",
+        "primitive": "fall",
+        "rule": "R_FALL_0",
+        "layer": "dynamic"
+      },
+      "projectable": false
+    },
+    {
+      "id": "c002_airborne",
+      "kind": "airborne",
+      "scope": [
+        "object_1"
+      ],
+      "reference": null,
+      "support": {
+        "t0": 0,
+        "t1": 29,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "geq",
+      "hardness": "soft",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {},
+      "provenance": {
+        "node": "object_1#0",
+        "primitive": "fall",
+        "rule": "R_FALL_1",
+        "layer": "temporal"
+      },
+      "projectable": false
+    },
+    {
+      "id": "c003_energy_non_increase",
+      "kind": "energy_non_increase",
+      "scope": [
+        "object_1"
+      ],
+      "reference": null,
+      "support": {
+        "t0": 0,
+        "t1": 29,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "geq",
+      "hardness": "soft",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {},
+      "provenance": {
+        "node": "object_1#0",
+        "primitive": "fall",
+        "rule": "R_FALL_2",
+        "layer": "dynamic"
+      },
+      "projectable": false
+    },
+    {
+      "id": "c004_gravity_load",
+      "kind": "gravity_load",
+      "scope": [
+        "object_2"
+      ],
+      "reference": null,
+      "support": {
+        "t0": 0,
+        "t1": 29,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "eq",
+      "hardness": "soft",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {},
+      "provenance": {
+        "node": "object_2#0",
+        "primitive": "fall",
+        "rule": "R_FALL_0",
+        "layer": "dynamic"
+      },
+      "projectable": false
+    },
+    {
+      "id": "c005_airborne",
+      "kind": "airborne",
+      "scope": [
+        "object_2"
+      ],
+      "reference": null,
+      "support": {
+        "t0": 0,
+        "t1": 29,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "geq",
+      "hardness": "soft",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {},
+      "provenance": {
+        "node": "object_2#0",
+        "primitive": "fall",
+        "rule": "R_FALL_1",
+        "layer": "temporal"
+      },
+      "projectable": false
+    },
+    {
+      "id": "c006_energy_non_increase",
+      "kind": "energy_non_increase",
+      "scope": [
+        "object_2"
+      ],
+      "reference": null,
+      "support": {
+        "t0": 0,
+        "t1": 29,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "geq",
+      "hardness": "soft",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {},
+      "provenance": {
+        "node": "object_2#0",
+        "primitive": "fall",
+        "rule": "R_FALL_2",
+        "layer": "dynamic"
+      },
+      "projectable": false
+    },
+    {
+      "id": "c007_at_rest",
+      "kind": "at_rest",
+      "scope": [
+        "object_3"
+      ],
+      "reference": null,
+      "support": {
+        "t0": 0,
+        "t1": 29,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "eq",
+      "hardness": "soft",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {},
+      "provenance": {
+        "node": "object_3#0",
+        "primitive": "rest",
+        "rule": "R_REST_0",
+        "layer": "semantic"
+      },
+      "projectable": false
+    },
+    {
+      "id": "c008_continuous_support",
+      "kind": "continuous_support",
+      "scope": [
+        "object_3"
+      ],
+      "reference": "surf_0",
+      "support": {
+        "t0": 0,
+        "t1": 29,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "eq",
+      "hardness": "hard",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {},
+      "provenance": {
+        "node": "object_3#0",
+        "primitive": "rest",
+        "rule": "R_REST_1",
+        "layer": "kinematic"
+      },
+      "projectable": true
+    },
+    {
+      "id": "c009_gravity_load",
+      "kind": "gravity_load",
+      "scope": [
+        "object_3"
+      ],
+      "reference": null,
+      "support": {
+        "t0": 0,
+        "t1": 29,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "eq",
+      "hardness": "soft",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {},
+      "provenance": {
+        "node": "object_3#0",
+        "primitive": "rest",
+        "rule": "R_REST_2",
+        "layer": "dynamic"
+      },
+      "projectable": false
+    },
+    {
+      "id": "c010_gravity_load",
+      "kind": "gravity_load",
+      "scope": [
+        "object_4"
+      ],
+      "reference": null,
+      "support": {
+        "t0": 0,
+        "t1": 29,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "eq",
+      "hardness": "soft",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {},
+      "provenance": {
+        "node": "object_4#0",
+        "primitive": "fall",
+        "rule": "R_FALL_0",
+        "layer": "dynamic"
+      },
+      "projectable": false
+    },
+    {
+      "id": "c011_airborne",
+      "kind": "airborne",
+      "scope": [
+        "object_4"
+      ],
+      "reference": null,
+      "support": {
+        "t0": 0,
+        "t1": 29,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "geq",
+      "hardness": "soft",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {},
+      "provenance": {
+        "node": "object_4#0",
+        "primitive": "fall",
+        "rule": "R_FALL_1",
+        "layer": "temporal"
+      },
+      "projectable": false
+    },
+    {
+      "id": "c012_energy_non_increase",
+      "kind": "energy_non_increase",
+      "scope": [
+        "object_4"
+      ],
+      "reference": null,
+      "support": {
+        "t0": 0,
+        "t1": 29,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "geq",
+      "hardness": "soft",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {},
+      "provenance": {
+        "node": "object_4#0",
+        "primitive": "fall",
+        "rule": "R_FALL_2",
+        "layer": "dynamic"
+      },
+      "projectable": false
+    },
+    {
+      "id": "c013_no_penetrate",
+      "kind": "no_penetrate",
+      "scope": [
+        "object_2",
+        "object_4"
+      ],
+      "reference": null,
+      "support": {
+        "t0": 0,
+        "t1": 29,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "geq",
+      "hardness": "hard",
+      "weight": 1.0,
+      "tolerance": 0.09,
+      "params": {},
+      "provenance": {
+        "node": "scene:object_2|object_4",
+        "primitive": "rest",
+        "rule": "R_SCENE_NOPEN",
+        "layer": "kinematic"
+      },
+      "projectable": true
+    },
+    {
+      "id": "c014_no_penetrate",
+      "kind": "no_penetrate",
+      "scope": [
+        "object_1",
+        "object_3"
+      ],
+      "reference": null,
+      "support": {
+        "t0": 0,
+        "t1": 29,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "geq",
+      "hardness": "hard",
+      "weight": 1.0,
+      "tolerance": 0.09,
+      "params": {},
+      "provenance": {
+        "node": "scene:object_1|object_3",
+        "primitive": "rest",
+        "rule": "R_SCENE_NOPEN",
+        "layer": "kinematic"
+      },
+      "projectable": true
+    },
+    {
+      "id": "c015_no_penetrate",
+      "kind": "no_penetrate",
+      "scope": [
+        "object_1",
+        "object_4"
+      ],
+      "reference": null,
+      "support": {
+        "t0": 0,
+        "t1": 29,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "geq",
+      "hardness": "hard",
+      "weight": 1.0,
+      "tolerance": 0.09,
+      "params": {},
+      "provenance": {
+        "node": "scene:object_1|object_4",
+        "primitive": "rest",
+        "rule": "R_SCENE_NOPEN",
+        "layer": "kinematic"
+      },
+      "projectable": true
+    },
+    {
+      "id": "c016_no_penetrate",
+      "kind": "no_penetrate",
+      "scope": [
+        "object_1",
+        "object_2"
+      ],
+      "reference": null,
+      "support": {
+        "t0": 0,
+        "t1": 29,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "geq",
+      "hardness": "hard",
+      "weight": 1.0,
+      "tolerance": 0.09,
+      "params": {},
+      "provenance": {
+        "node": "scene:object_1|object_2",
+        "primitive": "rest",
+        "rule": "R_SCENE_NOPEN",
+        "layer": "kinematic"
+      },
+      "projectable": true
+    },
+    {
+      "id": "c017_no_penetrate",
+      "kind": "no_penetrate",
+      "scope": [
+        "object_3",
+        "object_4"
+      ],
+      "reference": null,
+      "support": {
+        "t0": 0,
+        "t1": 29,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "geq",
+      "hardness": "hard",
+      "weight": 1.0,
+      "tolerance": 0.09,
+      "params": {},
+      "provenance": {
+        "node": "scene:object_3|object_4",
+        "primitive": "rest",
+        "rule": "R_SCENE_NOPEN",
+        "layer": "kinematic"
+      },
+      "projectable": true
+    },
+    {
+      "id": "c018_no_penetrate",
+      "kind": "no_penetrate",
+      "scope": [
+        "object_2",
+        "object_3"
+      ],
+      "reference": null,
+      "support": {
+        "t0": 0,
+        "t1": 29,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "geq",
+      "hardness": "hard",
+      "weight": 1.0,
+      "tolerance": 0.09,
+      "params": {},
+      "provenance": {
+        "node": "scene:object_2|object_3",
+        "primitive": "rest",
+        "rule": "R_SCENE_NOPEN",
+        "layer": "kinematic"
+      },
+      "projectable": true
+    }
+  ],
+  "parameters": {
+    "specs": [
+      {
+        "name": "scene.gravity",
+        "group": "scene",
+        "node": null,
+        "size": 1,
+        "lower": [
+          -7.643508558092168
+        ],
+        "upper": [
+          -5.643508558092168
+        ],
+        "prior": [
+          -6.643508558092168
+        ],
+        "sigma": [
+          0.3
+        ]
+      },
+      {
+        "name": "impulse.object_1#0",
+        "group": "impulse",
+        "node": "object_1#0",
+        "size": 2,
+        "lower": [
+          -3.0,
+          -3.0
+        ],
+        "upper": [
+          3.0,
+          3.0
+        ],
+        "prior": [
+          0.0,
+          0.0
+        ],
+        "sigma": [
+          1.2000000000000002,
+          1.2000000000000002
+        ]
+      },
+      {
+        "name": "impulse.object_2#0",
+        "group": "impulse",
+        "node": "object_2#0",
+        "size": 2,
+        "lower": [
+          -3.0,
+          -3.0
+        ],
+        "upper": [
+          3.0,
+          3.0
+        ],
+        "prior": [
+          0.0,
+          0.0
+        ],
+        "sigma": [
+          1.2000000000000002,
+          1.2000000000000002
+        ]
+      },
+      {
+        "name": "impulse.object_4#0",
+        "group": "impulse",
+        "node": "object_4#0",
+        "size": 2,
+        "lower": [
+          -3.0,
+          -3.0
+        ],
+        "upper": [
+          3.0,
+          3.0
+        ],
+        "prior": [
+          0.0,
+          0.0
+        ],
+        "sigma": [
+          1.2000000000000002,
+          1.2000000000000002
+        ]
+      }
+    ]
+  }
+}

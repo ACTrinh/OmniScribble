@@ -1,0 +1,78 @@
+{
+  "sketch": "physic3",
+  "num_frames": 30,
+  "windows": [
+    {
+      "node": "ball#0",
+      "t0": 0,
+      "t1": 17,
+      "t_lo": -0.0,
+      "t_hi": 25.0,
+      "min_frames": 2
+    },
+    {
+      "node": "ball#1",
+      "t0": 17,
+      "t1": 22,
+      "t_lo": 1.0,
+      "t_hi": 26.0,
+      "min_frames": 2
+    },
+    {
+      "node": "ball#2",
+      "t0": 22,
+      "t1": 26,
+      "t_lo": 2.0,
+      "t_hi": 27.0,
+      "min_frames": 2
+    },
+    {
+      "node": "ball#3",
+      "t0": 26,
+      "t1": 29,
+      "t_lo": 3.0,
+      "t_hi": 28.0,
+      "min_frames": 2
+    },
+    {
+      "node": "car#0",
+      "t0": 0,
+      "t1": 26,
+      "t_lo": -0.0,
+      "t_hi": 27.0,
+      "min_frames": 2
+    },
+    {
+      "node": "car#1",
+      "t0": 26,
+      "t1": 29,
+      "t_lo": 1.0,
+      "t_hi": 28.0,
+      "min_frames": 2
+    }
+  ],
+  "events": [],
+  "gravity": {
+    "g_hat": 0.03458207958123406,
+    "log_spread": 1.4469189829363254,
+    "confidence": 0.23529411764705885,
+    "n_witnesses": 2,
+    "consistent": false,
+    "witnesses": [
+      {
+        "source": "ball#0",
+        "distance": 1.1757907057619579,
+        "frames": 17,
+        "sin_incline": 1.0,
+        "weight": 1.0
+      },
+      {
+        "source": "ball#2",
+        "distance": 1.1757907057619579,
+        "frames": 4,
+        "sin_incline": 1.0,
+        "weight": 1.0
+      }
+    ]
+  }
+}

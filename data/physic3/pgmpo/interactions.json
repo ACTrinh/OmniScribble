@@ -1,0 +1,1102 @@
+{
+  "origin": "realized",
+  "graphs": [
+    {
+      "time": 0.0,
+      "vertices": [
+        "car",
+        "ball",
+        "surf_0",
+        "surf_1"
+      ],
+      "edges": [
+        {
+          "id": "contact:ball|car",
+          "type": "contact",
+          "a": "ball",
+          "b": "car",
+          "normal": [
+            -0.000800739639158392,
+            -0.9999996794079637
+          ],
+          "distance": 0.05987208183512792,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            0.004021852034272398,
+            0.9999919123204019
+          ],
+          "distance": -0.0009236772256796533,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 1.0,
+      "vertices": [
+        "car",
+        "ball",
+        "surf_0",
+        "surf_1"
+      ],
+      "edges": [
+        {
+          "id": "contact:ball|car",
+          "type": "contact",
+          "a": "ball",
+          "b": "car",
+          "normal": [
+            0.09191441945773818,
+            -0.9957669102233448
+          ],
+          "distance": -0.008663649977716403,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            0.004021852034272398,
+            0.9999919123204019
+          ],
+          "distance": -1.1102230246251565e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 2.0,
+      "vertices": [
+        "car",
+        "ball",
+        "surf_0",
+        "surf_1"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|car",
+          "type": "collision",
+          "a": "ball",
+          "b": "car",
+          "normal": [
+            0.18382105413704206,
+            -0.9829597245339946
+          ],
+          "distance": -0.01818121770423664,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            0.004021852034272398,
+            0.9999919123204019
+          ],
+          "distance": 1.1102230246251565e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 3.0,
+      "vertices": [
+        "car",
+        "ball",
+        "surf_0",
+        "surf_1"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|car",
+          "type": "collision",
+          "a": "ball",
+          "b": "car",
+          "normal": [
+            0.27421300438214935,
+            -0.961668980589327
+          ],
+          "distance": -0.016879087344662924,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            0.004021852034272398,
+            0.9999919123204019
+          ],
+          "distance": 2.220446049250313e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 4.0,
+      "vertices": [
+        "car",
+        "ball",
+        "surf_0",
+        "surf_1"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|car",
+          "type": "collision",
+          "a": "ball",
+          "b": "car",
+          "normal": [
+            0.36231396699519824,
+            -0.9320561084613965
+          ],
+          "distance": -0.01462642614337395,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            0.004021852034272398,
+            0.9999919123204019
+          ],
+          "distance": 2.220446049250313e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 5.0,
+      "vertices": [
+        "car",
+        "ball",
+        "surf_0",
+        "surf_1"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|car",
+          "type": "collision",
+          "a": "ball",
+          "b": "car",
+          "normal": [
+            0.4473583135301123,
+            -0.8943548173490731
+          ],
+          "distance": -0.012716131911252981,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            0.004021852034272398,
+            0.9999919123204019
+          ],
+          "distance": 2.220446049250313e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 6.0,
+      "vertices": [
+        "car",
+        "ball",
+        "surf_0",
+        "surf_1"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|car",
+          "type": "collision",
+          "a": "ball",
+          "b": "car",
+          "normal": [
+            0.5286008449553953,
+            -0.8488705123353281
+          ],
+          "distance": -0.009678442648859198,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            0.004021852034272398,
+            0.9999919123204019
+          ],
+          "distance": -2.220446049250313e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 7.0,
+      "vertices": [
+        "car",
+        "ball",
+        "surf_0",
+        "surf_1"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|car",
+          "type": "collision",
+          "a": "ball",
+          "b": "car",
+          "normal": [
+            0.6053261010681407,
+            -0.7959775822004306
+          ],
+          "distance": -0.006422516195482286,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            0.004021852034272398,
+            0.9999919123204019
+          ],
+          "distance": -2.220446049250313e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 8.0,
+      "vertices": [
+        "car",
+        "ball",
+        "surf_0",
+        "surf_1"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|car",
+          "type": "collision",
+          "a": "ball",
+          "b": "car",
+          "normal": [
+            0.6768547954854318,
+            -0.7361165572301537
+          ],
+          "distance": -0.0034776707470927093,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            0.004021852034272398,
+            0.9999919123204019
+          ],
+          "distance": 2.220446049250313e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 9.0,
+      "vertices": [
+        "car",
+        "ball",
+        "surf_0",
+        "surf_1"
+      ],
+      "edges": [
+        {
+          "id": "contact:ball|car",
+          "type": "contact",
+          "a": "ball",
+          "b": "car",
+          "normal": [
+            0.9704649785201492,
+            -0.2412420474666188
+          ],
+          "distance": -0.0019924852197474863,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            0.004021852034272398,
+            0.9999919123204019
+          ],
+          "distance": 0.0,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 10.0,
+      "vertices": [
+        "car",
+        "ball",
+        "surf_0",
+        "surf_1"
+      ],
+      "edges": [
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            0.004021852034272398,
+            0.9999919123204019
+          ],
+          "distance": -2.220446049250313e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 11.0,
+      "vertices": [
+        "car",
+        "ball",
+        "surf_0",
+        "surf_1"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_0",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_0",
+          "normal": [
+            0.004021852034272398,
+            0.9999919123204019
+          ],
+          "distance": 0.060653009181991735,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            0.004021852034272398,
+            0.9999919123204019
+          ],
+          "distance": 0.0,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 12.0,
+      "vertices": [
+        "car",
+        "ball",
+        "surf_0",
+        "surf_1"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_0",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_0",
+          "normal": [
+            0.004021852034272398,
+            0.9999919123204019
+          ],
+          "distance": 0.040293293194068186,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            0.004021852034272398,
+            0.9999919123204019
+          ],
+          "distance": 2.220446049250313e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 13.0,
+      "vertices": [
+        "car",
+        "ball",
+        "surf_0",
+        "surf_1"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_0",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_0",
+          "normal": [
+            0.004021852034272398,
+            0.9999919123204019
+          ],
+          "distance": 0.00014865256991877795,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            0.004021852034272398,
+            0.9999919123204019
+          ],
+          "distance": 0.0,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 14.0,
+      "vertices": [
+        "car",
+        "ball",
+        "surf_0",
+        "surf_1"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_0",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_0",
+          "normal": [
+            0.004021852034272398,
+            0.9999919123204019
+          ],
+          "distance": -0.08266877068884826,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            0.004021852034272398,
+            0.9999919123204019
+          ],
+          "distance": 0.0,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 15.0,
+      "vertices": [
+        "car",
+        "ball",
+        "surf_0",
+        "surf_1"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_1",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_1",
+          "normal": [
+            -0.07587226424924641,
+            0.9971175454868361
+          ],
+          "distance": 0.07142904887426205,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            0.004021852034272398,
+            0.9999919123204019
+          ],
+          "distance": 0.002448065097103269,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 16.0,
+      "vertices": [
+        "car",
+        "ball",
+        "surf_0",
+        "surf_1"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_1",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_1",
+          "normal": [
+            -0.07587226424924641,
+            0.9971175454868361
+          ],
+          "distance": -0.06515403237431519,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            0.004021852034272398,
+            0.9999919123204019
+          ],
+          "distance": 0.014802077009917536,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 17.0,
+      "vertices": [
+        "car",
+        "ball",
+        "surf_0",
+        "surf_1"
+      ],
+      "edges": [
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            0.004021852034272398,
+            0.9999919123204019
+          ],
+          "distance": 0.0022840323780730643,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 18.0,
+      "vertices": [
+        "car",
+        "ball",
+        "surf_0",
+        "surf_1"
+      ],
+      "edges": [
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            0.004021852034272398,
+            0.9999919123204019
+          ],
+          "distance": -2.220446049250313e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 19.0,
+      "vertices": [
+        "car",
+        "ball",
+        "surf_0",
+        "surf_1"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_0",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_0",
+          "normal": [
+            0.004021852034272398,
+            0.9999919123204019
+          ],
+          "distance": 0.004176931387628785,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            0.004021852034272398,
+            0.9999919123204019
+          ],
+          "distance": 2.220446049250313e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:car|surf_1",
+          "type": "support",
+          "a": "car",
+          "b": "surf_1",
+          "normal": [
+            -0.07587226424924641,
+            0.9971175454868361
+          ],
+          "distance": 0.08195372459955164,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 20.0,
+      "vertices": [
+        "car",
+        "ball",
+        "surf_0",
+        "surf_1"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_0",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_0",
+          "normal": [
+            0.004021852034272398,
+            0.9999919123204019
+          ],
+          "distance": -0.007975803770461032,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            0.004021852034272398,
+            0.9999919123204019
+          ],
+          "distance": -2.220446049250313e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:car|surf_1",
+          "type": "support",
+          "a": "car",
+          "b": "surf_1",
+          "normal": [
+            -0.07587226424924641,
+            0.9971175454868361
+          ],
+          "distance": 0.0629997545206622,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 21.0,
+      "vertices": [
+        "car",
+        "ball",
+        "surf_0",
+        "surf_1"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_0",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_0",
+          "normal": [
+            0.004021852034272398,
+            0.9999919123204019
+          ],
+          "distance": 0.000045014130737763836,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            0.004021852034272398,
+            0.9999919123204019
+          ],
+          "distance": 0.0016232203654382715,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:car|surf_1",
+          "type": "support",
+          "a": "car",
+          "b": "surf_1",
+          "normal": [
+            -0.07587226424924641,
+            0.9971175454868361
+          ],
+          "distance": 0.04633405359093801,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 22.0,
+      "vertices": [
+        "car",
+        "ball",
+        "surf_0",
+        "surf_1"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_0",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_0",
+          "normal": [
+            0.004021852034272398,
+            0.9999919123204019
+          ],
+          "distance": 5.551115123125783e-17,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            0.004021852034272398,
+            0.9999919123204019
+          ],
+          "distance": 0.011473467752249444,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:car|surf_1",
+          "type": "support",
+          "a": "car",
+          "b": "surf_1",
+          "normal": [
+            -0.07587226424924641,
+            0.9971175454868361
+          ],
+          "distance": 0.04012868983049289,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 23.0,
+      "vertices": [
+        "car",
+        "ball",
+        "surf_0",
+        "surf_1"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_0",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_0",
+          "normal": [
+            0.004021852034272398,
+            0.9999919123204019
+          ],
+          "distance": 1.1102230246251565e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            0.004021852034272398,
+            0.9999919123204019
+          ],
+          "distance": 0.030283920296586775,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:car|surf_1",
+          "type": "support",
+          "a": "car",
+          "b": "surf_1",
+          "normal": [
+            -0.07587226424924641,
+            0.9971175454868361
+          ],
+          "distance": 0.045151558768173006,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 24.0,
+      "vertices": [
+        "car",
+        "ball",
+        "surf_0",
+        "surf_1"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_0",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_0",
+          "normal": [
+            0.004021852034272398,
+            0.9999919123204019
+          ],
+          "distance": -2.7755575615628914e-17,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            0.004021852034272398,
+            0.9999919123204019
+          ],
+          "distance": 0.057997519602423164,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:car|surf_1",
+          "type": "support",
+          "a": "car",
+          "b": "surf_1",
+          "normal": [
+            -0.07587226424924641,
+            0.9971175454868361
+          ],
+          "distance": 0.06131966371748887,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 25.0,
+      "vertices": [
+        "car",
+        "ball",
+        "surf_0",
+        "surf_1"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_0",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_0",
+          "normal": [
+            0.004021852034272398,
+            0.9999919123204019
+          ],
+          "distance": 2.7755575615628914e-17,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:car|surf_1",
+          "type": "support",
+          "a": "car",
+          "b": "surf_1",
+          "normal": [
+            -0.07587226424924641,
+            0.9971175454868361
+          ],
+          "distance": 0.08845089720908361,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 26.0,
+      "vertices": [
+        "car",
+        "ball",
+        "surf_0",
+        "surf_1"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_0",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_0",
+          "normal": [
+            0.004021852034272398,
+            0.9999919123204019
+          ],
+          "distance": 1.1102230246251565e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 27.0,
+      "vertices": [
+        "car",
+        "ball",
+        "surf_0",
+        "surf_1"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_0",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_0",
+          "normal": [
+            0.004021852034272398,
+            0.9999919123204019
+          ],
+          "distance": 0.0017151973556129574,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 28.0,
+      "vertices": [
+        "car",
+        "ball",
+        "surf_0",
+        "surf_1"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_0",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_0",
+          "normal": [
+            0.004021852034272398,
+            0.9999919123204019
+          ],
+          "distance": 1.1102230246251565e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 29.0,
+      "vertices": [
+        "car",
+        "ball",
+        "surf_0",
+        "surf_1"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_0",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_0",
+          "normal": [
+            0.004021852034272398,
+            0.9999919123204019
+          ],
+          "distance": 0.002346290718492794,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "sketch": "butterfly",
+  "num_frames": 30,
+  "windows": [
+    {
+      "node": "object_1#0",
+      "t0": 0,
+      "t1": 29,
+      "t_lo": -0.0,
+      "t_hi": 28.0,
+      "min_frames": 2
+    }
+  ],
+  "events": [],
+  "gravity": {
+    "g_hat": 0.0006696645151014273,
+    "log_spread": 0.0,
+    "confidence": 1.0,
+    "n_witnesses": 1,
+    "consistent": true,
+    "witnesses": [
+      {
+        "source": "object_1#0",
+        "distance": 0.20502842102392008,
+        "frames": 29,
+        "sin_incline": 0.7280995795724364,
+        "weight": 0.7
+      }
+    ]
+  }
+}

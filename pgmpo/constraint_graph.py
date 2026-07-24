@@ -522,11 +522,22 @@ def _orbit(c: Constraint, X: WorldState, ctx: _Context) -> float:
 
 
 def _attach_project(c: Constraint, X: WorldState, ctx: _Context) -> WorldState | None:
-    """Move the carried body to the fixed offset from its carrier."""
-    a, b = _body(X, c.scope[0]), _body(X, c.scope[1])
+    """Snap the rigid link, moving the lighter body onto the heavier one.
+
+    ``offset`` is the drawn separation ``p_a - p_b``. The heavier body is the
+    authoritative carrier — an aeroplane is not dragged onto the bomb it carries —
+    so the lighter body is the one relocated to restore the offset.
+    """
+    a_name, b_name = c.scope
+    a, b = _body(X, a_name), _body(X, b_name)
     offset = _n(c.params.get("offset", [0.0, 0.0]))
+    m_a = ctx.scene.objects[a_name].body.mass if a_name in ctx.scene.objects else 1.0
+    m_b = ctx.scene.objects[b_name].body.mass if b_name in ctx.scene.objects else 1.0
     out = X.model_copy(deep=True)
-    out.bodies[c.scope[1]].position = list(_n(a.position) - offset)
+    if m_b >= m_a:  # b heavier: move a (lighter) to b + offset
+        out.bodies[a_name].position = list(_n(b.position) + offset)
+    else:  # a heavier: move b to a - offset
+        out.bodies[b_name].position = list(_n(a.position) - offset)
     return out
 
 

@@ -1,0 +1,907 @@
+{
+  "origin": "realized",
+  "graphs": [
+    {
+      "time": 0.0,
+      "vertices": [
+        "ball",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_1",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_1",
+          "normal": [
+            0.8321529060397528,
+            0.5545462478185155
+          ],
+          "distance": 0.05128645477230159,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 1.0,
+      "vertices": [
+        "ball",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_1",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_1",
+          "normal": [
+            0.8321529060397528,
+            0.5545462478185155
+          ],
+          "distance": 0.0001013097709364752,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 2.0,
+      "vertices": [
+        "ball",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_1",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_1",
+          "normal": [
+            0.8321529060397528,
+            0.5545462478185155
+          ],
+          "distance": 0.0033052783402960917,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 3.0,
+      "vertices": [
+        "ball",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_1",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_1",
+          "normal": [
+            0.8321529060397528,
+            0.5545462478185155
+          ],
+          "distance": 0.017263547618199038,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 4.0,
+      "vertices": [
+        "ball",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_1",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_1",
+          "normal": [
+            0.8321529060397528,
+            0.5545462478185155
+          ],
+          "distance": 0.025356636873081206,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 5.0,
+      "vertices": [
+        "ball",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_1",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_1",
+          "normal": [
+            0.8321529060397528,
+            0.5545462478185155
+          ],
+          "distance": 1.1102230246251565e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 6.0,
+      "vertices": [
+        "ball",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_1",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_1",
+          "normal": [
+            0.8321529060397528,
+            0.5545462478185155
+          ],
+          "distance": 1.1102230246251565e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 7.0,
+      "vertices": [
+        "ball",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_1",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_1",
+          "normal": [
+            0.8321529060397528,
+            0.5545462478185155
+          ],
+          "distance": 1.1102230246251565e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 8.0,
+      "vertices": [
+        "ball",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_1",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_1",
+          "normal": [
+            0.8321529060397528,
+            0.5545462478185155
+          ],
+          "distance": 0.017233537949465805,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 9.0,
+      "vertices": [
+        "ball",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_1",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_1",
+          "normal": [
+            0.8321529060397528,
+            0.5545462478185155
+          ],
+          "distance": 0.021470849523419766,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 10.0,
+      "vertices": [
+        "ball",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_1",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_1",
+          "normal": [
+            0.8321529060397528,
+            0.5545462478185155
+          ],
+          "distance": 0.034012298053915035,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 11.0,
+      "vertices": [
+        "ball",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_1",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_1",
+          "normal": [
+            0.8321529060397528,
+            0.5545462478185155
+          ],
+          "distance": 0.028739305286833328,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 12.0,
+      "vertices": [
+        "ball",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_1",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_1",
+          "normal": [
+            0.8321529060397528,
+            0.5545462478185155
+          ],
+          "distance": -2.220446049250313e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 13.0,
+      "vertices": [
+        "ball",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_1",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_1",
+          "normal": [
+            0.8321529060397528,
+            0.5545462478185155
+          ],
+          "distance": 0.0005843803654852486,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 14.0,
+      "vertices": [
+        "ball",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_1",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_1",
+          "normal": [
+            0.8321529060397528,
+            0.5545462478185155
+          ],
+          "distance": 0.03353306582801774,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 15.0,
+      "vertices": [
+        "ball",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_1",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_1",
+          "normal": [
+            0.8321529060397528,
+            0.5545462478185155
+          ],
+          "distance": -1.6653345369377348e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 16.0,
+      "vertices": [
+        "ball",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_1",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_1",
+          "normal": [
+            0.8321529060397528,
+            0.5545462478185155
+          ],
+          "distance": -5.551115123125783e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball|surf_2",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_2",
+          "normal": [
+            -2.841113300959984e-17,
+            1.0
+          ],
+          "distance": 0.052897130489937716,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 17.0,
+      "vertices": [
+        "ball",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_1",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_1",
+          "normal": [
+            0.8321529060397528,
+            0.5545462478185155
+          ],
+          "distance": 0.03335214240467255,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball|surf_2",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_2",
+          "normal": [
+            -2.841113300959984e-17,
+            1.0
+          ],
+          "distance": 0.05188083502388885,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 18.0,
+      "vertices": [
+        "ball",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_1",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_1",
+          "normal": [
+            0.8321529060397528,
+            0.5545462478185155
+          ],
+          "distance": 0.036256237479196374,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball|surf_2",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_2",
+          "normal": [
+            -2.841113300959984e-17,
+            1.0
+          ],
+          "distance": 0.04844222952204014,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 19.0,
+      "vertices": [
+        "ball",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_1",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_1",
+          "normal": [
+            0.8321529060397528,
+            0.5545462478185155
+          ],
+          "distance": 0.039061963905485886,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball|surf_2",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_2",
+          "normal": [
+            -2.841113300959984e-17,
+            1.0
+          ],
+          "distance": 0.04502128154016338,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 20.0,
+      "vertices": [
+        "ball",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_1",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_1",
+          "normal": [
+            0.8321529060397528,
+            0.5545462478185155
+          ],
+          "distance": 0.041955450844811226,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball|surf_2",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_2",
+          "normal": [
+            -2.841113300959984e-17,
+            1.0
+          ],
+          "distance": 0.04168234328789433,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 21.0,
+      "vertices": [
+        "ball",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_1",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_1",
+          "normal": [
+            0.8321529060397528,
+            0.5545462478185155
+          ],
+          "distance": 0.038743877668046656,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball|surf_2",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_2",
+          "normal": [
+            -2.841113300959984e-17,
+            1.0
+          ],
+          "distance": 0.03667137257286068,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 22.0,
+      "vertices": [
+        "ball",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_1",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_1",
+          "normal": [
+            0.8321529060397528,
+            0.5545462478185155
+          ],
+          "distance": 0.03510898093848258,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball|surf_2",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_2",
+          "normal": [
+            -2.841113300959984e-17,
+            1.0
+          ],
+          "distance": 0.03175007866744206,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 23.0,
+      "vertices": [
+        "ball",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_1",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_1",
+          "normal": [
+            0.8321529060397528,
+            0.5545462478185155
+          ],
+          "distance": 0.031576970349404876,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball|surf_2",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_2",
+          "normal": [
+            -2.841113300959984e-17,
+            1.0
+          ],
+          "distance": 0.026918179651546748,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 24.0,
+      "vertices": [
+        "ball",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_1",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_1",
+          "normal": [
+            0.8321529060397528,
+            0.5545462478185155
+          ],
+          "distance": 0.028147841225023673,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball|surf_2",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_2",
+          "normal": [
+            -2.841113300959984e-17,
+            1.0
+          ],
+          "distance": 0.022175376719578477,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 25.0,
+      "vertices": [
+        "ball",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_1",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_1",
+          "normal": [
+            0.8321529060397528,
+            0.5545462478185155
+          ],
+          "distance": 0.023477228047407372,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball|surf_2",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_2",
+          "normal": [
+            -2.841113300959984e-17,
+            1.0
+          ],
+          "distance": 0.01752135423687662,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 26.0,
+      "vertices": [
+        "ball",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_1",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_1",
+          "normal": [
+            0.8321529060397528,
+            0.5545462478185155
+          ],
+          "distance": 0.018193003403596752,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball|surf_2",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_2",
+          "normal": [
+            -2.841113300959984e-17,
+            1.0
+          ],
+          "distance": 0.012955779799336486,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 27.0,
+      "vertices": [
+        "ball",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_1",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_1",
+          "normal": [
+            0.8321529060397528,
+            0.5545462478185155
+          ],
+          "distance": 0.013012172800949684,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball|surf_2",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_2",
+          "normal": [
+            -2.841113300959984e-17,
+            1.0
+          ],
+          "distance": 0.008478304296194228,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 28.0,
+      "vertices": [
+        "ball",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_1",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_1",
+          "normal": [
+            0.8321529060397528,
+            0.5545462478185155
+          ],
+          "distance": 0.007935043003824305,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball|surf_2",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_2",
+          "normal": [
+            -2.841113300959984e-17,
+            1.0
+          ],
+          "distance": 0.004088561975970961,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 29.0,
+      "vertices": [
+        "ball",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_1",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_1",
+          "normal": [
+            0.8321529060397528,
+            0.5545462478185155
+          ],
+          "distance": 0.0030804795271481833,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball|surf_2",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_2",
+          "normal": [
+            -2.841113300959984e-17,
+            1.0
+          ],
+          "distance": 0.0,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "time": 0.0,
+  "bodies": {
+    "car": {
+      "object": "car",
+      "position": [
+        1.5207337110636474,
+        0.43041303416332577
+      ],
+      "velocity": [
+        0.08804566007745868,
+        0.0006746041700561705
+      ],
+      "orientation": 0.0,
+      "angular_velocity": 0.12141161051856346,
+      "mode": "supported",
+      "support_ref": "surf_0",
+      "contacts": [],
+      "confidence": 0.6275666666666666,
+      "acceleration": [
+        0.0,
+        0.0
+      ],
+      "angular_acceleration": 0.0
+    },
+    "airplane": {
+      "object": "airplane",
+      "position": [
+        2.8954722630555456,
+        3.946981664682359
+      ],
+      "velocity": [
+        -0.09115375642952644,
+        0.0
+      ],
+      "orientation": 0.0,
+      "angular_velocity": 0.0,
+      "mode": "free",
+      "support_ref": null,
+      "contacts": [],
+      "confidence": 0.7,
+      "acceleration": [
+        0.0,
+        0.0
+      ],
+      "angular_acceleration": 0.0
+    },
+    "bomb": {
+      "object": "bomb",
+      "position": [
+        2.576614757387153,
+        3.246074011174316
+      ],
+      "velocity": [
+        0.0,
+        0.0
+      ],
+      "orientation": 0.0,
+      "angular_velocity": 0.0,
+      "mode": "free",
+      "support_ref": null,
+      "contacts": [],
+      "confidence": 0.9,
+      "acceleration": [
+        0.0,
+        0.0
+      ],
+      "angular_acceleration": 0.0
+    }
+  },
+  "gravity": 6.179889014100678
+}

@@ -1,0 +1,959 @@
+{
+  "origin": "realized",
+  "graphs": [
+    {
+      "time": 0.0,
+      "vertices": [
+        "car",
+        "airplane",
+        "bomb",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            -0.007661756055829299,
+            0.9999706483163098
+          ],
+          "distance": 0.03351851163486186,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 1.0,
+      "vertices": [
+        "car",
+        "airplane",
+        "bomb",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            -0.007661756055829299,
+            0.9999706483163098
+          ],
+          "distance": 0.031602349456952505,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 2.0,
+      "vertices": [
+        "car",
+        "airplane",
+        "bomb",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            -0.007661756055829299,
+            0.9999706483163098
+          ],
+          "distance": 0.03384007190404159,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 3.0,
+      "vertices": [
+        "car",
+        "airplane",
+        "bomb",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            -0.007661756055829299,
+            0.9999706483163098
+          ],
+          "distance": 0.015984318675157705,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 4.0,
+      "vertices": [
+        "car",
+        "airplane",
+        "bomb",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            -0.007661756055829299,
+            0.9999706483163098
+          ],
+          "distance": 0.0,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 5.0,
+      "vertices": [
+        "car",
+        "airplane",
+        "bomb",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            -0.007661756055829299,
+            0.9999706483163098
+          ],
+          "distance": 0.0,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 6.0,
+      "vertices": [
+        "car",
+        "airplane",
+        "bomb",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            -0.007661756055829299,
+            0.9999706483163098
+          ],
+          "distance": -1.1102230246251565e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 7.0,
+      "vertices": [
+        "car",
+        "airplane",
+        "bomb",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            -0.007661756055829299,
+            0.9999706483163098
+          ],
+          "distance": 0.0,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 8.0,
+      "vertices": [
+        "car",
+        "airplane",
+        "bomb",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            -0.007661756055829299,
+            0.9999706483163098
+          ],
+          "distance": 0.0,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 9.0,
+      "vertices": [
+        "car",
+        "airplane",
+        "bomb",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            -0.007661756055829299,
+            0.9999706483163098
+          ],
+          "distance": 0.011710073327499515,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 10.0,
+      "vertices": [
+        "car",
+        "airplane",
+        "bomb",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            -0.007661756055829299,
+            0.9999706483163098
+          ],
+          "distance": 0.0,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 11.0,
+      "vertices": [
+        "car",
+        "airplane",
+        "bomb",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            -0.007661756055829299,
+            0.9999706483163098
+          ],
+          "distance": 0.018742438136050144,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 12.0,
+      "vertices": [
+        "car",
+        "airplane",
+        "bomb",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            -0.007661756055829299,
+            0.9999706483163098
+          ],
+          "distance": 0.003954009133081082,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 13.0,
+      "vertices": [
+        "car",
+        "airplane",
+        "bomb",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            -0.007661756055829299,
+            0.9999706483163098
+          ],
+          "distance": 0.025640499783439963,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 14.0,
+      "vertices": [
+        "car",
+        "airplane",
+        "bomb",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            -0.007661756055829299,
+            0.9999706483163098
+          ],
+          "distance": 0.003725551292058038,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 15.0,
+      "vertices": [
+        "car",
+        "airplane",
+        "bomb",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            -0.007661756055829299,
+            0.9999706483163098
+          ],
+          "distance": 0.031751049116608754,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 16.0,
+      "vertices": [
+        "car",
+        "airplane",
+        "bomb",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            -0.007661756055829299,
+            0.9999706483163098
+          ],
+          "distance": 0.029723348147268125,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 17.0,
+      "vertices": [
+        "car",
+        "airplane",
+        "bomb",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            -0.007661756055829299,
+            0.9999706483163098
+          ],
+          "distance": 0.008850640263426635,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 18.0,
+      "vertices": [
+        "car",
+        "airplane",
+        "bomb",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            -0.007661756055829299,
+            0.9999706483163098
+          ],
+          "distance": 0.0,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 19.0,
+      "vertices": [
+        "car",
+        "airplane",
+        "bomb",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            -0.007661756055829299,
+            0.9999706483163098
+          ],
+          "distance": 5.551115123125783e-17,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 20.0,
+      "vertices": [
+        "car",
+        "airplane",
+        "bomb",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            -0.007661756055829299,
+            0.9999706483163098
+          ],
+          "distance": 5.551115123125783e-17,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 21.0,
+      "vertices": [
+        "car",
+        "airplane",
+        "bomb",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:bomb|car",
+          "type": "contact",
+          "a": "bomb",
+          "b": "car",
+          "normal": [
+            -0.8238602181947009,
+            0.5667930317816018
+          ],
+          "distance": 0.0025335861504400354,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:bomb|surf_0",
+          "type": "support",
+          "a": "bomb",
+          "b": "surf_0",
+          "normal": [
+            -0.007661756055829299,
+            0.9999706483163098
+          ],
+          "distance": -2.7755575615628914e-17,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            -0.007661756055829299,
+            0.9999706483163098
+          ],
+          "distance": 0.0,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 22.0,
+      "vertices": [
+        "car",
+        "airplane",
+        "bomb",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:bomb|car",
+          "type": "contact",
+          "a": "bomb",
+          "b": "car",
+          "normal": [
+            -0.7532542806706461,
+            0.6577294190252915
+          ],
+          "distance": 0.006119924419121802,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:bomb|surf_0",
+          "type": "support",
+          "a": "bomb",
+          "b": "surf_0",
+          "normal": [
+            -0.007661756055829299,
+            0.9999706483163098
+          ],
+          "distance": -2.7755575615628914e-17,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            -0.007661756055829299,
+            0.9999706483163098
+          ],
+          "distance": 0.0,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 23.0,
+      "vertices": [
+        "car",
+        "airplane",
+        "bomb",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:bomb|car",
+          "type": "contact",
+          "a": "bomb",
+          "b": "car",
+          "normal": [
+            -0.7532542806706466,
+            0.6577294190252908
+          ],
+          "distance": 0.009776960495537857,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:bomb|surf_0",
+          "type": "support",
+          "a": "bomb",
+          "b": "surf_0",
+          "normal": [
+            -0.007661756055829299,
+            0.9999706483163098
+          ],
+          "distance": -1.3877787807814457e-17,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            -0.007661756055829299,
+            0.9999706483163098
+          ],
+          "distance": 5.551115123125783e-17,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 24.0,
+      "vertices": [
+        "car",
+        "airplane",
+        "bomb",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:bomb|car",
+          "type": "contact",
+          "a": "bomb",
+          "b": "car",
+          "normal": [
+            -0.7532542806706453,
+            0.6577294190252925
+          ],
+          "distance": 0.013486699863537255,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:bomb|surf_0",
+          "type": "support",
+          "a": "bomb",
+          "b": "surf_0",
+          "normal": [
+            -0.007661756055829299,
+            0.9999706483163098
+          ],
+          "distance": -2.7755575615628914e-17,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            -0.007661756055829299,
+            0.9999706483163098
+          ],
+          "distance": 0.0,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 25.0,
+      "vertices": [
+        "car",
+        "airplane",
+        "bomb",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:bomb|car",
+          "type": "contact",
+          "a": "bomb",
+          "b": "car",
+          "normal": [
+            -0.7028711934180983,
+            0.7113171482981541
+          ],
+          "distance": 0.017294704570106022,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:bomb|surf_0",
+          "type": "support",
+          "a": "bomb",
+          "b": "surf_0",
+          "normal": [
+            -0.007661756055829299,
+            0.9999706483163098
+          ],
+          "distance": -2.7755575615628914e-17,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            -0.007661756055829299,
+            0.9999706483163098
+          ],
+          "distance": -5.551115123125783e-17,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 26.0,
+      "vertices": [
+        "car",
+        "airplane",
+        "bomb",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:bomb|car",
+          "type": "contact",
+          "a": "bomb",
+          "b": "car",
+          "normal": [
+            -0.3109156821577142,
+            0.9504374985176054
+          ],
+          "distance": 0.024566889377176482,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:bomb|surf_0",
+          "type": "support",
+          "a": "bomb",
+          "b": "surf_0",
+          "normal": [
+            -0.007661756055829299,
+            0.9999706483163098
+          ],
+          "distance": -1.3877787807814457e-17,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            -0.007661756055829299,
+            0.9999706483163098
+          ],
+          "distance": 0.0,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 27.0,
+      "vertices": [
+        "car",
+        "airplane",
+        "bomb",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:bomb|car",
+          "type": "contact",
+          "a": "bomb",
+          "b": "car",
+          "normal": [
+            -0.3281066498376007,
+            0.9446406863629927
+          ],
+          "distance": 0.0334914189676822,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:bomb|surf_0",
+          "type": "support",
+          "a": "bomb",
+          "b": "surf_0",
+          "normal": [
+            -0.007661756055829299,
+            0.9999706483163098
+          ],
+          "distance": -1.3877787807814457e-17,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            -0.007661756055829299,
+            0.9999706483163098
+          ],
+          "distance": 0.0,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 28.0,
+      "vertices": [
+        "car",
+        "airplane",
+        "bomb",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:bomb|car",
+          "type": "contact",
+          "a": "bomb",
+          "b": "car",
+          "normal": [
+            -0.3451896269880609,
+            0.9385329623512663
+          ],
+          "distance": 0.04209824416121163,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:bomb|surf_0",
+          "type": "support",
+          "a": "bomb",
+          "b": "surf_0",
+          "normal": [
+            -0.007661756055829299,
+            0.9999706483163098
+          ],
+          "distance": -1.3877787807814457e-17,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            -0.007661756055829299,
+            0.9999706483163098
+          ],
+          "distance": 5.551115123125783e-17,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 29.0,
+      "vertices": [
+        "car",
+        "airplane",
+        "bomb",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:bomb|car",
+          "type": "contact",
+          "a": "bomb",
+          "b": "car",
+          "normal": [
+            -0.36215899104781496,
+            0.9321163367322925
+          ],
+          "distance": 0.05038342737523768,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:bomb|surf_0",
+          "type": "support",
+          "a": "bomb",
+          "b": "surf_0",
+          "normal": [
+            -0.007661756055829299,
+            0.9999706483163098
+          ],
+          "distance": 0.0,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:car|surf_0",
+          "type": "support",
+          "a": "car",
+          "b": "surf_0",
+          "normal": [
+            -0.007661756055829299,
+            0.9999706483163098
+          ],
+          "distance": 0.0,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    }
+  ]
+}

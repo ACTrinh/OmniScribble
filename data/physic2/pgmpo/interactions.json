@@ -1,0 +1,1098 @@
+{
+  "origin": "realized",
+  "graphs": [
+    {
+      "time": 0.0,
+      "vertices": [
+        "ball",
+        "skateboard",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ball|skateboard",
+          "type": "contact",
+          "a": "ball",
+          "b": "skateboard",
+          "normal": [
+            -0.3959861539619346,
+            -0.9182564815292267
+          ],
+          "distance": 0.027804092630921564,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:skateboard|surf_0",
+          "type": "support",
+          "a": "skateboard",
+          "b": "surf_0",
+          "normal": [
+            0.40952519063635867,
+            0.9122988097297147
+          ],
+          "distance": 0.006862857652605747,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 1.0,
+      "vertices": [
+        "ball",
+        "skateboard",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|skateboard",
+          "type": "collision",
+          "a": "ball",
+          "b": "skateboard",
+          "normal": [
+            -0.3960076648092782,
+            -0.9182472049575225
+          ],
+          "distance": 0.027762930491279383,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:skateboard|surf_0",
+          "type": "support",
+          "a": "skateboard",
+          "b": "surf_0",
+          "normal": [
+            0.40952519063635867,
+            0.9122988097297147
+          ],
+          "distance": 0.006843734327399653,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 2.0,
+      "vertices": [
+        "ball",
+        "skateboard",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|skateboard",
+          "type": "collision",
+          "a": "ball",
+          "b": "skateboard",
+          "normal": [
+            -0.3960583479195772,
+            -0.9182253454589537
+          ],
+          "distance": 0.027810975353146767,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:skateboard|surf_0",
+          "type": "support",
+          "a": "skateboard",
+          "b": "surf_0",
+          "normal": [
+            0.40952519063635867,
+            0.9122988097297147
+          ],
+          "distance": 0.006845202572501374,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 3.0,
+      "vertices": [
+        "ball",
+        "skateboard",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|skateboard",
+          "type": "collision",
+          "a": "ball",
+          "b": "skateboard",
+          "normal": [
+            -0.39613509172593564,
+            -0.9181922397315743
+          ],
+          "distance": 0.02762961558292445,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:skateboard|surf_0",
+          "type": "support",
+          "a": "skateboard",
+          "b": "surf_0",
+          "normal": [
+            0.40952519063635867,
+            0.9122988097297147
+          ],
+          "distance": 0.006864961188369378,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 4.0,
+      "vertices": [
+        "ball",
+        "skateboard",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|skateboard",
+          "type": "collision",
+          "a": "ball",
+          "b": "skateboard",
+          "normal": [
+            -0.39635600182860825,
+            -0.9180969011027323
+          ],
+          "distance": 0.02776930116391761,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:skateboard|surf_0",
+          "type": "support",
+          "a": "skateboard",
+          "b": "surf_0",
+          "normal": [
+            0.40952519063635867,
+            0.9122988097297147
+          ],
+          "distance": 0.0069859130663882385,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 5.0,
+      "vertices": [
+        "ball",
+        "skateboard",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|skateboard",
+          "type": "collision",
+          "a": "ball",
+          "b": "skateboard",
+          "normal": [
+            -0.39671231395382545,
+            -0.91794299384951
+          ],
+          "distance": 0.028017150383652836,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:skateboard|surf_0",
+          "type": "support",
+          "a": "skateboard",
+          "b": "surf_0",
+          "normal": [
+            0.40952519063635867,
+            0.9122988097297147
+          ],
+          "distance": 0.007201469487100265,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 6.0,
+      "vertices": [
+        "ball",
+        "skateboard",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|skateboard",
+          "type": "collision",
+          "a": "ball",
+          "b": "skateboard",
+          "normal": [
+            -0.3971274846516603,
+            -0.9177634558720702
+          ],
+          "distance": 0.028072489096995227,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:skateboard|surf_0",
+          "type": "support",
+          "a": "skateboard",
+          "b": "surf_0",
+          "normal": [
+            0.40952519063635867,
+            0.9122988097297147
+          ],
+          "distance": 0.007457411722118723,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 7.0,
+      "vertices": [
+        "ball",
+        "skateboard",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|skateboard",
+          "type": "collision",
+          "a": "ball",
+          "b": "skateboard",
+          "normal": [
+            -0.39755446316543636,
+            -0.9175785790967669
+          ],
+          "distance": 0.028088796302053392,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:skateboard|surf_0",
+          "type": "support",
+          "a": "skateboard",
+          "b": "surf_0",
+          "normal": [
+            0.40952519063635867,
+            0.9122988097297147
+          ],
+          "distance": 0.0077205157329010565,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 8.0,
+      "vertices": [
+        "ball",
+        "skateboard",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|skateboard",
+          "type": "collision",
+          "a": "ball",
+          "b": "skateboard",
+          "normal": [
+            -0.3980143470801394,
+            -0.9173791906939956
+          ],
+          "distance": 0.027979236428137457,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:skateboard|surf_0",
+          "type": "support",
+          "a": "skateboard",
+          "b": "surf_0",
+          "normal": [
+            0.40952519063635867,
+            0.9122988097297147
+          ],
+          "distance": 0.007319102444052761,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 9.0,
+      "vertices": [
+        "ball",
+        "skateboard",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|skateboard",
+          "type": "collision",
+          "a": "ball",
+          "b": "skateboard",
+          "normal": [
+            -0.398514565978631,
+            -0.9171620035211138
+          ],
+          "distance": 0.027828691208941467,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:skateboard|surf_0",
+          "type": "support",
+          "a": "skateboard",
+          "b": "surf_0",
+          "normal": [
+            0.40952519063635867,
+            0.9122988097297147
+          ],
+          "distance": 0.006860296682987488,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 10.0,
+      "vertices": [
+        "ball",
+        "skateboard",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|skateboard",
+          "type": "collision",
+          "a": "ball",
+          "b": "skateboard",
+          "normal": [
+            -0.39905761429488074,
+            -0.9169258533127301
+          ],
+          "distance": 0.02769190985440192,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:skateboard|surf_0",
+          "type": "support",
+          "a": "skateboard",
+          "b": "surf_0",
+          "normal": [
+            0.40952519063635867,
+            0.9122988097297147
+          ],
+          "distance": 0.006367629944776965,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 11.0,
+      "vertices": [
+        "ball",
+        "skateboard",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|skateboard",
+          "type": "collision",
+          "a": "ball",
+          "b": "skateboard",
+          "normal": [
+            -0.39963996515155475,
+            -0.9166721869096194
+          ],
+          "distance": 0.027536931489905863,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:skateboard|surf_0",
+          "type": "support",
+          "a": "skateboard",
+          "b": "surf_0",
+          "normal": [
+            0.40952519063635867,
+            0.9122988097297147
+          ],
+          "distance": 0.005844247481025411,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 12.0,
+      "vertices": [
+        "ball",
+        "skateboard",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|skateboard",
+          "type": "collision",
+          "a": "ball",
+          "b": "skateboard",
+          "normal": [
+            -0.4002660199884909,
+            -0.9163989923840887
+          ],
+          "distance": 0.027390019858515996,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:skateboard|surf_0",
+          "type": "support",
+          "a": "skateboard",
+          "b": "surf_0",
+          "normal": [
+            0.40952519063635867,
+            0.9122988097297147
+          ],
+          "distance": 0.005286589124842589,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 13.0,
+      "vertices": [
+        "ball",
+        "skateboard",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|skateboard",
+          "type": "collision",
+          "a": "ball",
+          "b": "skateboard",
+          "normal": [
+            -0.40105981055425327,
+            -0.9160518699059493
+          ],
+          "distance": 0.026206088924600524,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:skateboard|surf_0",
+          "type": "support",
+          "a": "skateboard",
+          "b": "surf_0",
+          "normal": [
+            0.40952519063635867,
+            0.9122988097297147
+          ],
+          "distance": 0.0032521541908259177,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 14.0,
+      "vertices": [
+        "ball",
+        "skateboard",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|skateboard",
+          "type": "collision",
+          "a": "ball",
+          "b": "skateboard",
+          "normal": [
+            -0.4022813841072557,
+            -0.915516077412489
+          ],
+          "distance": 0.02484951711462472,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:skateboard|surf_0",
+          "type": "support",
+          "a": "skateboard",
+          "b": "surf_0",
+          "normal": [
+            0.40952519063635867,
+            0.9122988097297147
+          ],
+          "distance": 0.0008520346899793529,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 15.0,
+      "vertices": [
+        "ball",
+        "skateboard",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|skateboard",
+          "type": "collision",
+          "a": "ball",
+          "b": "skateboard",
+          "normal": [
+            -0.40392545775655686,
+            -0.9147919023341626
+          ],
+          "distance": 0.021604587956030007,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:skateboard|surf_0",
+          "type": "support",
+          "a": "skateboard",
+          "b": "surf_0",
+          "normal": [
+            0.40952519063635867,
+            0.9122988097297147
+          ],
+          "distance": 2.7755575615628914e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 16.0,
+      "vertices": [
+        "ball",
+        "skateboard",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|skateboard",
+          "type": "collision",
+          "a": "ball",
+          "b": "skateboard",
+          "normal": [
+            -0.40597748028597636,
+            -0.913883080870113
+          ],
+          "distance": 0.017199462426581033,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:skateboard|surf_0",
+          "type": "support",
+          "a": "skateboard",
+          "b": "surf_0",
+          "normal": [
+            0.40952519063635867,
+            0.9122988097297147
+          ],
+          "distance": -4.440892098500626e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 17.0,
+      "vertices": [
+        "ball",
+        "skateboard",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|skateboard",
+          "type": "collision",
+          "a": "ball",
+          "b": "skateboard",
+          "normal": [
+            -0.4084204546045233,
+            -0.9127939155475537
+          ],
+          "distance": 0.012496575026650435,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:skateboard|surf_0",
+          "type": "support",
+          "a": "skateboard",
+          "b": "surf_0",
+          "normal": [
+            0.40952519063635867,
+            0.9122988097297147
+          ],
+          "distance": 1.6653345369377348e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 18.0,
+      "vertices": [
+        "ball",
+        "skateboard",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|skateboard",
+          "type": "collision",
+          "a": "ball",
+          "b": "skateboard",
+          "normal": [
+            -0.41123643388885545,
+            -0.9115287134492128
+          ],
+          "distance": 0.007509556118966002,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:skateboard|surf_0",
+          "type": "support",
+          "a": "skateboard",
+          "b": "surf_0",
+          "normal": [
+            0.40952519063635867,
+            0.9122988097297147
+          ],
+          "distance": 1.6653345369377348e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 19.0,
+      "vertices": [
+        "ball",
+        "skateboard",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|skateboard",
+          "type": "collision",
+          "a": "ball",
+          "b": "skateboard",
+          "normal": [
+            -0.41440626133014075,
+            -0.910092001157232
+          ],
+          "distance": 0.0022541019441960322,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:skateboard|surf_0",
+          "type": "support",
+          "a": "skateboard",
+          "b": "surf_0",
+          "normal": [
+            0.40952519063635867,
+            0.9122988097297147
+          ],
+          "distance": 3.3306690738754696e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 20.0,
+      "vertices": [
+        "ball",
+        "skateboard",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|skateboard",
+          "type": "collision",
+          "a": "ball",
+          "b": "skateboard",
+          "normal": [
+            -0.41787685048599776,
+            -0.9085036806903444
+          ],
+          "distance": -0.001421073362587677,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:skateboard|surf_0",
+          "type": "support",
+          "a": "skateboard",
+          "b": "surf_0",
+          "normal": [
+            0.40952519063635867,
+            0.9122988097297147
+          ],
+          "distance": -3.3306690738754696e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 21.0,
+      "vertices": [
+        "ball",
+        "skateboard",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|skateboard",
+          "type": "collision",
+          "a": "ball",
+          "b": "skateboard",
+          "normal": [
+            -0.4213601544410761,
+            -0.9068933896822672
+          ],
+          "distance": -0.01494270985118984,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:skateboard|surf_0",
+          "type": "support",
+          "a": "skateboard",
+          "b": "surf_0",
+          "normal": [
+            0.40952519063635867,
+            0.9122988097297147
+          ],
+          "distance": 4.440892098500626e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 22.0,
+      "vertices": [
+        "ball",
+        "skateboard",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|skateboard",
+          "type": "collision",
+          "a": "ball",
+          "b": "skateboard",
+          "normal": [
+            -0.42483725325961574,
+            -0.905269743359859
+          ],
+          "distance": -0.03897456770873298,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:skateboard|surf_0",
+          "type": "support",
+          "a": "skateboard",
+          "b": "surf_0",
+          "normal": [
+            0.40952519063635867,
+            0.9122988097297147
+          ],
+          "distance": -2.7755575615628914e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 23.0,
+      "vertices": [
+        "ball",
+        "skateboard",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|skateboard",
+          "type": "collision",
+          "a": "ball",
+          "b": "skateboard",
+          "normal": [
+            -0.4283080957363173,
+            -0.9036327656336559
+          ],
+          "distance": -0.07346610544413856,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:skateboard|surf_0",
+          "type": "support",
+          "a": "skateboard",
+          "b": "surf_0",
+          "normal": [
+            0.40952519063635867,
+            0.9122988097297147
+          ],
+          "distance": -2.7755575615628914e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 24.0,
+      "vertices": [
+        "ball",
+        "skateboard",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|skateboard",
+          "type": "collision",
+          "a": "ball",
+          "b": "skateboard",
+          "normal": [
+            -0.43177263075801464,
+            -0.9019824806105178
+          ],
+          "distance": -0.11836588402991577,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:skateboard|surf_0",
+          "type": "support",
+          "a": "skateboard",
+          "b": "surf_0",
+          "normal": [
+            0.40952519063635867,
+            0.9122988097297147
+          ],
+          "distance": -5.551115123125783e-17,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 25.0,
+      "vertices": [
+        "ball",
+        "skateboard",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|skateboard",
+          "type": "collision",
+          "a": "ball",
+          "b": "skateboard",
+          "normal": [
+            -0.43523080730442765,
+            -0.9003189125932745
+          ],
+          "distance": -0.17362156944456153,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:skateboard|surf_0",
+          "type": "support",
+          "a": "skateboard",
+          "b": "surf_0",
+          "normal": [
+            0.40952519063635867,
+            0.9122988097297147
+          ],
+          "distance": -5.551115123125783e-17,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 26.0,
+      "vertices": [
+        "ball",
+        "skateboard",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|skateboard",
+          "type": "collision",
+          "a": "ball",
+          "b": "skateboard",
+          "normal": [
+            -0.43868257444891584,
+            -0.8986420860803658
+          ],
+          "distance": -0.2391799352325572,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:skateboard|surf_0",
+          "type": "support",
+          "a": "skateboard",
+          "b": "surf_0",
+          "normal": [
+            0.40952519063635867,
+            0.9122988097297147
+          ],
+          "distance": -1.1102230246251565e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 27.0,
+      "vertices": [
+        "ball",
+        "skateboard",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|skateboard",
+          "type": "collision",
+          "a": "ball",
+          "b": "skateboard",
+          "normal": [
+            -0.44212788135922415,
+            -0.896952025765483
+          ],
+          "distance": -0.26745453097620686,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:skateboard|surf_0",
+          "type": "support",
+          "a": "skateboard",
+          "b": "surf_0",
+          "normal": [
+            0.40952519063635867,
+            0.9122988097297147
+          ],
+          "distance": 2.220446049250313e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 28.0,
+      "vertices": [
+        "ball",
+        "skateboard",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ball|skateboard",
+          "type": "contact",
+          "a": "ball",
+          "b": "skateboard",
+          "normal": [
+            0.44556667729823507,
+            0.8952487565372044
+          ],
+          "distance": -0.26745453097620686,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:skateboard|surf_0",
+          "type": "support",
+          "a": "skateboard",
+          "b": "surf_0",
+          "normal": [
+            0.40952519063635867,
+            0.9122988097297147
+          ],
+          "distance": 3.885780586188048e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 29.0,
+      "vertices": [
+        "ball",
+        "skateboard",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|skateboard",
+          "type": "collision",
+          "a": "ball",
+          "b": "skateboard",
+          "normal": [
+            0.46689942402442564,
+            0.8843104250463518
+          ],
+          "distance": -0.2642646033785532,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball|surf_0",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_0",
+          "normal": [
+            0.40952519063635867,
+            0.9122988097297147
+          ],
+          "distance": 0.08958222034028071,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:skateboard|surf_0",
+          "type": "support",
+          "a": "skateboard",
+          "b": "surf_0",
+          "normal": [
+            0.40952519063635867,
+            0.9122988097297147
+          ],
+          "distance": -1.1102230246251565e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "sketch": "physic5",
+  "num_frames": 30,
+  "windows": [
+    {
+      "node": "ball_1#0",
+      "t0": 0,
+      "t1": 10,
+      "t_lo": -0.0,
+      "t_hi": 25.0,
+      "min_frames": 2
+    },
+    {
+      "node": "ball_1#1",
+      "t0": 10,
+      "t1": 19,
+      "t_lo": 1.0,
+      "t_hi": 26.0,
+      "min_frames": 2
+    },
+    {
+      "node": "ball_1#2",
+      "t0": 19,
+      "t1": 25,
+      "t_lo": 2.0,
+      "t_hi": 27.0,
+      "min_frames": 2
+    },
+    {
+      "node": "ball_1#3",
+      "t0": 25,
+      "t1": 29,
+      "t_lo": 3.0,
+      "t_hi": 28.0,
+      "min_frames": 2
+    },
+    {
+      "node": "ball_2#0",
+      "t0": 0,
+      "t1": 29,
+      "t_lo": -0.0,
+      "t_hi": 28.0,
+      "min_frames": 2
+    },
+    {
+      "node": "ball_3#0",
+      "t0": 0,
+      "t1": 29,
+      "t_lo": -0.0,
+      "t_hi": 28.0,
+      "min_frames": 2
+    }
+  ],
+  "events": [],
+  "gravity": {
+    "g_hat": 0.20136944012464275,
+    "log_spread": 0.5108256237659906,
+    "confidence": 0.6000000000000001,
+    "n_witnesses": 2,
+    "consistent": true,
+    "witnesses": [
+      {
+        "source": "ball_1#0",
+        "distance": 6.041083203739283,
+        "frames": 10,
+        "sin_incline": 1.0,
+        "weight": 1.0
+      },
+      {
+        "source": "ball_1#2",
+        "distance": 6.041083203739283,
+        "frames": 6,
+        "sin_incline": 1.0,
+        "weight": 1.0
+      }
+    ]
+  }
+}

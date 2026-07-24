@@ -67,6 +67,16 @@ _CONSTANT_JAC = frozenset(
 )
 # Kinds that generate impulsive events when their guard is crossed.
 _COLLISION = frozenset({ConstraintKind.NO_PENETRATE})
+# A surface only catches a body resting *on* it — i.e. one that gravity presses
+# into it — when its normal faces substantially upward. This is ``cos(80°)``: any
+# surface flatter than an 80° incline is a floor or ramp; anything steeper is a
+# wall, which must not "catch" a body flying past it. The bug this guards against
+# is a near-vertical wall (normal ≈ (-1, 0.04), a positive but tiny ``n_y``) being
+# mistaken for a ramp and yanking a passing projectile back onto its plane.
+_MIN_SUPPORT_NORMAL_Y = float(np.cos(np.radians(80.0)))
+# Effective mass/inertia of an anchored (pivoted) body in a collision: large
+# enough that a struck seesaw or pendulum does not move, so the striker rebounds.
+_ANCHOR_MASS = 1.0e6
 # Constraint kinds whose body is legitimately leaving a surface, so ground
 # contact must stay unilateral (it may lift off) rather than bilateral.
 _LEAVES_SURFACE = frozenset(
@@ -172,6 +182,47 @@ def _rollout(
         for c in cg.constraints
         if c.kind is ConstraintKind.GRAVITY_LOAD and c.scope
     }
+    # Self-propelled flyers hold their altitude: an aeroplane in level flight is
+    # actuated to counter its own weight *and* any load it carries. The physics is
+    # gravity-exempt for a fly body, but the ATTACH reaction from a heavy carried
+    # body (a bomb) would still drag it down through the KKT coupling; pinning the
+    # flyer's altitude models the lift that keeps it level. INSIDE_CANVAS is emitted
+    # only by the fly rule, so it marks exactly the self-propelled bodies.
+    fly_windows: dict[str, tuple[int, int]] = {}
+    for c in cg.constraints:
+        if c.kind is ConstraintKind.INSIDE_CANVAS and c.scope:
+            nm = c.scope[0]
+            lo, hi = int(c.support.t0), int(c.support.t1)
+            if nm in fly_windows:
+                lo = min(lo, fly_windows[nm][0])
+                hi = max(hi, fly_windows[nm][1])
+            fly_windows[nm] = (lo, hi)
+    fly_bodies = set(fly_windows)
+    fly_altitude = {nm: float(x0.bodies[nm].position[1]) for nm in fly_bodies
+                    if nm in x0.bodies}
+    # A body on a pivot (a seesaw on its fulcrum, a bob on its string) is anchored:
+    # a lighter body striking it should bounce off, not fling the anchored body
+    # away. Treating it as effectively immovable in the impulse keeps the pivot
+    # stable instead of letting a collision drive it to divergence.
+    pivoted = {
+        c.scope[0]
+        for c in cg.constraints
+        if c.kind is ConstraintKind.PIVOT and c.scope
+    }
+    # Static scenery — a body held AT_REST across the whole clip (a wall, a standing
+    # figure) — is immovable in a collision: a ball thrown at a wall rebounds instead
+    # of shoving it aside. Detected by constraint kind and span, never by primitive:
+    # a body that merely stops at the end carries AT_REST only over its tail. A
+    # pivoted body is likewise anchored. These are the bodies a striker bounces off,
+    # distinct from `pivoted` (which also governs the KKT and the floor safety net).
+    last = cfg.num_frames - 1
+    static_bodies = {
+        c.scope[0]
+        for c in cg.constraints
+        if c.kind is ConstraintKind.AT_REST and c.scope
+        and c.support.t0 <= 0 and c.support.t1 >= last
+    }
+    anchored = pivoted | static_bodies
 
     state = x0.model_copy(deep=True)
     state.gravity = gravity
@@ -189,7 +240,8 @@ def _rollout(
         _apply_impulses(state, params, at_frame=frame)
         for _ in range(cfg.substeps):
             trace = _substep(state, cg, ctx, masses, inertias, radii, M, order, idx,
-                             gravity, dt, cfg, events, params, contacting, gravity_bodies)
+                             gravity, dt, cfg, events, params, contacting, gravity_bodies,
+                             fly_bodies, fly_altitude, fly_windows, pivoted, anchored)
             traces.append(trace)
         state.time = float(frame)
         frames.append(_snapshot(state, cg, ctx, frame))
@@ -223,6 +275,11 @@ def _substep(
     params: dict,
     contacting: set[frozenset[str]],
     gravity_bodies: set[str],
+    fly_bodies: set[str],
+    fly_altitude: dict[str, float],
+    fly_windows: dict[str, tuple[int, int]],
+    pivoted: set[str],
+    anchored: set[str],
 ) -> StepTrace:
     """Advance one substep: assemble, solve, integrate, project, resolve events."""
     frame = int(round(state.time))
@@ -230,8 +287,13 @@ def _substep(
 
     holonomic = [c for c in active if c.kind in _HOLONOMIC and c.hardness is Hardness.HARD
                  and _binding(c, cg, state)]
-    J, g = _assemble_jacobian(holonomic, cg, state, ctx, order)
-    jdot_qdot = _jdot_qdot(holonomic, cg, state, ctx, order, J)
+    # An ``anchor_only`` pivot (an inert lever on its fulcrum) is held by projection
+    # and collision anchoring, but kept out of the KKT: its near-zero radius on a
+    # large body is stiff enough to diverge the explicit solve.
+    kkt = [c for c in holonomic
+           if not (c.kind is ConstraintKind.PIVOT and c.params.get("anchor_only"))]
+    J, g = _assemble_jacobian(kkt, cg, state, ctx, order)
+    jdot_qdot = _jdot_qdot(kkt, cg, state, ctx, order, J)
 
     loaded = _gravity_mask(gravity_bodies, order, idx)
     f = pd.gravity_forces(masses, gravity, loaded)
@@ -245,22 +307,39 @@ def _substep(
     q_next, qdot_next = pd.integrate_semi_implicit(q, qdot, qddot, dt)
     _unstack(state, order, q_next, qdot_next)
 
+    # Level flight: pin a self-propelled flyer's altitude so a carried load's
+    # weight cannot drag it down through the ATTACH coupling. Applied before the
+    # projections so the ATTACH restore then re-hangs the load beneath it. Only
+    # within the fly window — once the body's flight ends (a thrown ball after its
+    # flight, before it falls) it must be free to descend.
+    for nm in fly_bodies:
+        body = state.bodies.get(nm)
+        window = fly_windows.get(nm)
+        if body is not None and nm in fly_altitude and window is not None \
+                and window[0] <= frame <= window[1]:
+            body.position = [float(body.position[0]), fly_altitude[nm]]
+            body.velocity = [float(body.velocity[0]), 0.0]
+
     _project_velocity(state, active, cg.scene, radii, cfg)
     dv = _resolve_collisions(state, active, cg, ctx, masses, inertias, dt, events,
-                             params, cfg, contacting)
+                             params, cfg, contacting, anchored)
     rolling = {c.scope[0] for c in active
                if c.kind is ConstraintKind.NON_SLIDING and c.scope}
+    # A pivoted body is held by its pivot, not by the ground: exempt it from the
+    # floor safety net, which would otherwise "lift" a large plank out of the
+    # slanted fulcrum sides it overlaps and fling it across the scene.
     leaving = {c.scope[0] for c in active
-               if c.kind in _LEAVES_SURFACE and c.scope}
+               if c.kind in _LEAVES_SURFACE and c.scope} | pivoted
     _resolve_surface_contacts(state, cg.scene, ctx, gravity, dt, cfg, rolling, leaving)
+    _catch_below_scene(state, cg.scene, fly_bodies)
     dv_restore = _restore_positions(state, holonomic, cg, ctx)
 
     _debit_confidence(state, {**dv, **dv_restore}, cfg)
 
     return StepTrace(
         time=state.time,
-        active=[c.id for c in holonomic],
-        multipliers={c.id: float(lam[i]) for i, c in enumerate(holonomic)},
+        active=[c.id for c in kkt],
+        multipliers={c.id: float(lam[i]) for i, c in enumerate(kkt)},
         projection_dv={k: float(v) for k, v in {**dv, **dv_restore}.items()},
     )
 
@@ -414,7 +493,7 @@ def _resolve_collisions(
     state: WorldState, active: list[Constraint], cg: ConstraintGraph, ctx: _Context,
     masses: np.ndarray, inertias: np.ndarray, dt: float,
     events: list[PhysicsEvent], params: dict, cfg: PGConfig,
-    contacting: set[frozenset[str]],
+    contacting: set[frozenset[str]], anchored: set[str],
 ) -> dict[str, float]:
     """Resolve impulsive contacts whose non-penetration guard is being crossed.
 
@@ -453,20 +532,33 @@ def _resolve_collisions(
             continue
 
         e, mu = params["contacts"].get(c.provenance.node, (_default_e(c), _default_mu(c)))
+        # An anchored (pivoted) body resists the impulse as if immovable, so a
+        # lighter striker rebounds instead of driving the anchor to divergence.
+        a_anchored, b_anchored = a_name in anchored, b_name in anchored
+        m_a = _ANCHOR_MASS if a_anchored else mass_of.get(a_name, 1.0)
+        m_b = _ANCHOR_MASS if b_anchored else mass_of.get(b_name, 1.0)
+        i_a = _ANCHOR_MASS if a_anchored else inertia_of.get(a_name, 1.0)
+        i_b = _ANCHOR_MASS if b_anchored else inertia_of.get(b_name, 1.0)
         dva, dwa, dvb, dwb = pd.resolve_impulse(
-            a, b, query.normal, query.point,
-            mass_of.get(a_name, 1.0), mass_of.get(b_name, 1.0),
-            inertia_of.get(a_name, 1.0), inertia_of.get(b_name, 1.0),
+            a, b, query.normal, query.point, m_a, m_b, i_a, i_b,
             restitution=e, friction=mu,
         )
-        a.velocity = list(np.asarray(a.velocity) + dva)
-        b.velocity = list(np.asarray(b.velocity) + dvb)
-        a.angular_velocity += dwa
-        b.angular_velocity += dwb
+        if not a_anchored:
+            a.velocity = list(np.asarray(a.velocity) + dva)
+            a.angular_velocity += dwa
+        if not b_anchored:
+            b.velocity = list(np.asarray(b.velocity) + dvb)
+            b.angular_velocity += dwb
         if query.distance < 0.0:
-            shift = 0.5 * (-query.distance) * query.normal
-            a.position = list(np.asarray(a.position) - shift)
-            b.position = list(np.asarray(b.position) + shift)
+            # push the free body out; an anchored body does not yield
+            shift = (-query.distance) * query.normal
+            if a_anchored and not b_anchored:
+                b.position = list(np.asarray(b.position) + shift)
+            elif b_anchored and not a_anchored:
+                a.position = list(np.asarray(a.position) - shift)
+            else:
+                a.position = list(np.asarray(a.position) - 0.5 * shift)
+                b.position = list(np.asarray(b.position) + 0.5 * shift)
         # one event per contact episode: record only on the rising edge
         if pair not in contacting:
             events.append(
@@ -518,8 +610,8 @@ def _resolve_surface_contacts(
         poly = np.vstack(parts)
         for surf in scene.surfaces:
             normal = np.asarray(surf.normal, dtype=np.float64)
-            if normal[1] <= 0.0:
-                continue  # only floors and ramps catch a falling body
+            if normal[1] < _MIN_SUPPORT_NORMAL_Y:
+                continue  # only floors and ramps catch a body; never a wall
             if not _over_segment(body, surf):
                 continue
             gap = geom.plane_gap(poly, np.asarray(surf.p0, dtype=np.float64), normal)
@@ -539,6 +631,28 @@ def _resolve_surface_contacts(
                 v_t_new = float(np.sign(v_t) * max(0.0, abs(v_t) - decel))
                 v = v + (v_t_new - v_t) * tangent
             body.velocity = [float(v[0]), float(v[1])]
+
+
+def _catch_below_scene(state: WorldState, scene, fly_bodies: set[str]) -> None:
+    """Implicit ground: stop a body that has fallen well below every surface.
+
+    A safety net for objects the drawn scene never gave a support under — a figure
+    resting on a movable plank the point-mass model cannot hold up. Rather than let
+    such a body accelerate off-screen, it is caught at the scene's lowest surface
+    level. It triggers only far below any real geometry, so it never disturbs a body
+    resting or bouncing on an actual surface. Flyers, held aloft by their own lift,
+    are exempt.
+    """
+    if not scene.surfaces:
+        return
+    floor = min(min(float(s.p0[1]), float(s.p1[1])) for s in scene.surfaces)
+    for name, body in state.bodies.items():
+        if name in fly_bodies:
+            continue
+        if body.position[1] < floor - 2.0:
+            body.position = [float(body.position[0]), floor]
+            if body.velocity[1] < 0.0:
+                body.velocity = [float(body.velocity[0]), 0.0]
 
 
 def _over_segment(body: BodyState, surf) -> bool:

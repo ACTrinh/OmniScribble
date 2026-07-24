@@ -1,0 +1,668 @@
+{
+  "origin": "realized",
+  "graphs": [
+    {
+      "time": 0.0,
+      "vertices": [
+        "ball",
+        "seesaw",
+        "object_1",
+        "object_2",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "contact:object_1|seesaw",
+          "type": "contact",
+          "a": "object_1",
+          "b": "seesaw",
+          "normal": [
+            -0.0,
+            -1.0
+          ],
+          "distance": -0.028733168237158768,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_2|seesaw",
+          "type": "contact",
+          "a": "object_2",
+          "b": "seesaw",
+          "normal": [
+            -0.0,
+            -1.0
+          ],
+          "distance": -0.012116719938026765,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 1.0,
+      "vertices": [
+        "ball",
+        "seesaw",
+        "object_1",
+        "object_2",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "contact:object_1|seesaw",
+          "type": "contact",
+          "a": "object_1",
+          "b": "seesaw",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": 0.07408661218351797,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:object_2|seesaw",
+          "type": "collision",
+          "a": "object_2",
+          "b": "seesaw",
+          "normal": [
+            -0.0,
+            -1.0
+          ],
+          "distance": -0.05662331288912492,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 2.0,
+      "vertices": [
+        "ball",
+        "seesaw",
+        "object_1",
+        "object_2",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "contact:object_1|seesaw",
+          "type": "contact",
+          "a": "object_1",
+          "b": "seesaw",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": 0.07685450336119048,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:object_2|seesaw",
+          "type": "collision",
+          "a": "object_2",
+          "b": "seesaw",
+          "normal": [
+            -0.0,
+            -1.0
+          ],
+          "distance": -0.11529872845416378,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 3.0,
+      "vertices": [
+        "ball",
+        "seesaw",
+        "object_1",
+        "object_2",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "contact:object_1|seesaw",
+          "type": "contact",
+          "a": "object_1",
+          "b": "seesaw",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": 0.079628688367261,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:object_2|seesaw",
+          "type": "collision",
+          "a": "object_2",
+          "b": "seesaw",
+          "normal": [
+            -0.0,
+            -1.0
+          ],
+          "distance": -0.17510375320979232,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 4.0,
+      "vertices": [
+        "ball",
+        "seesaw",
+        "object_1",
+        "object_2",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "contact:object_1|seesaw",
+          "type": "contact",
+          "a": "object_1",
+          "b": "seesaw",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": 0.08240763756816527,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:object_2|seesaw",
+          "type": "collision",
+          "a": "object_2",
+          "b": "seesaw",
+          "normal": [
+            -0.0,
+            -1.0
+          ],
+          "distance": -0.23842471478558203,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 5.0,
+      "vertices": [
+        "ball",
+        "seesaw",
+        "object_1",
+        "object_2",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_2",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_2",
+          "normal": [
+            0.0016263116756347147,
+            0.9999986775542924
+          ],
+          "distance": 0.034190051407871014,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_1|seesaw",
+          "type": "contact",
+          "a": "object_1",
+          "b": "seesaw",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": 0.08518981883040588,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:object_2|seesaw",
+          "type": "contact",
+          "a": "object_2",
+          "b": "seesaw",
+          "normal": [
+            -0.0013996869124232882,
+            0.9999990204377939
+          ],
+          "distance": -0.17393228804233551,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 6.0,
+      "vertices": [
+        "ball",
+        "seesaw",
+        "object_1",
+        "object_2",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "contact:object_1|seesaw",
+          "type": "contact",
+          "a": "object_1",
+          "b": "seesaw",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": 0.08797370187845877,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 7.0,
+      "vertices": [
+        "ball",
+        "seesaw",
+        "object_1",
+        "object_2",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": []
+    },
+    {
+      "time": 8.0,
+      "vertices": [
+        "ball",
+        "seesaw",
+        "object_1",
+        "object_2",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": []
+    },
+    {
+      "time": 9.0,
+      "vertices": [
+        "ball",
+        "seesaw",
+        "object_1",
+        "object_2",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": []
+    },
+    {
+      "time": 10.0,
+      "vertices": [
+        "ball",
+        "seesaw",
+        "object_1",
+        "object_2",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": []
+    },
+    {
+      "time": 11.0,
+      "vertices": [
+        "ball",
+        "seesaw",
+        "object_1",
+        "object_2",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": []
+    },
+    {
+      "time": 12.0,
+      "vertices": [
+        "ball",
+        "seesaw",
+        "object_1",
+        "object_2",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": []
+    },
+    {
+      "time": 13.0,
+      "vertices": [
+        "ball",
+        "seesaw",
+        "object_1",
+        "object_2",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": []
+    },
+    {
+      "time": 14.0,
+      "vertices": [
+        "ball",
+        "seesaw",
+        "object_1",
+        "object_2",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": []
+    },
+    {
+      "time": 15.0,
+      "vertices": [
+        "ball",
+        "seesaw",
+        "object_1",
+        "object_2",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": []
+    },
+    {
+      "time": 16.0,
+      "vertices": [
+        "ball",
+        "seesaw",
+        "object_1",
+        "object_2",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|seesaw",
+          "type": "collision",
+          "a": "ball",
+          "b": "seesaw",
+          "normal": [
+            -0.0013996869124232882,
+            0.9999990204377939
+          ],
+          "distance": -0.07869433972696793,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 17.0,
+      "vertices": [
+        "ball",
+        "seesaw",
+        "object_1",
+        "object_2",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": []
+    },
+    {
+      "time": 18.0,
+      "vertices": [
+        "ball",
+        "seesaw",
+        "object_1",
+        "object_2",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "support:ball|surf_1",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_1",
+          "normal": [
+            -0.9687665121303557,
+            0.24797468615724738
+          ],
+          "distance": 0.06987647024218413,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 19.0,
+      "vertices": [
+        "ball",
+        "seesaw",
+        "object_1",
+        "object_2",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": []
+    },
+    {
+      "time": 20.0,
+      "vertices": [
+        "ball",
+        "seesaw",
+        "object_1",
+        "object_2",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "support:seesaw|surf_1",
+          "type": "support",
+          "a": "seesaw",
+          "b": "surf_1",
+          "normal": [
+            -0.9687665121303557,
+            0.24797468615724738
+          ],
+          "distance": 0.0,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 21.0,
+      "vertices": [
+        "ball",
+        "seesaw",
+        "object_1",
+        "object_2",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "contact:object_2|seesaw",
+          "type": "contact",
+          "a": "object_2",
+          "b": "seesaw",
+          "normal": [
+            0.0,
+            1.0
+          ],
+          "distance": -0.24445482483292125,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 22.0,
+      "vertices": [
+        "ball",
+        "seesaw",
+        "object_1",
+        "object_2",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "contact:object_2|seesaw",
+          "type": "contact",
+          "a": "object_2",
+          "b": "seesaw",
+          "normal": [
+            -0.0013996869124232882,
+            0.9999990204377939
+          ],
+          "distance": -0.06508546195168494,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 23.0,
+      "vertices": [
+        "ball",
+        "seesaw",
+        "object_1",
+        "object_2",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": []
+    },
+    {
+      "time": 24.0,
+      "vertices": [
+        "ball",
+        "seesaw",
+        "object_1",
+        "object_2",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": []
+    },
+    {
+      "time": 25.0,
+      "vertices": [
+        "ball",
+        "seesaw",
+        "object_1",
+        "object_2",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": []
+    },
+    {
+      "time": 26.0,
+      "vertices": [
+        "ball",
+        "seesaw",
+        "object_1",
+        "object_2",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": []
+    },
+    {
+      "time": 27.0,
+      "vertices": [
+        "ball",
+        "seesaw",
+        "object_1",
+        "object_2",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": [
+        {
+          "id": "contact:ball|object_2",
+          "type": "contact",
+          "a": "ball",
+          "b": "object_2",
+          "normal": [
+            -0.8900786213038333,
+            -0.4558070292326209
+          ],
+          "distance": 0.038978163955286776,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 28.0,
+      "vertices": [
+        "ball",
+        "seesaw",
+        "object_1",
+        "object_2",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": []
+    },
+    {
+      "time": 29.0,
+      "vertices": [
+        "ball",
+        "seesaw",
+        "object_1",
+        "object_2",
+        "surf_0",
+        "surf_1",
+        "surf_2"
+      ],
+      "edges": []
+    }
+  ]
+}

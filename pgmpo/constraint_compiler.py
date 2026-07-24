@@ -29,6 +29,8 @@ from __future__ import annotations
 import math
 from typing import Callable
 
+import numpy as np
+
 from . import motion_graph as mg
 from .config import PGConfig
 from .constraint_graph import ConstraintGraph
@@ -160,6 +162,43 @@ class _Ctx:
             projectable=projectable,
         )
 
+    def swing_pivot(
+        self, name: str
+    ) -> tuple[list[float] | None, float | None, bool]:
+        """Pivot point, arm length, and whether it is an overhead anchor.
+
+        A pendulum hangs from a support directly above its centroid; the lowest
+        surface crossing the vertical through the centre is that anchor, and the
+        returned flag is ``True``. A lever instead pivots on a fulcrum at its own
+        centre — the closest support point, with the flag ``False`` — which is a
+        near-zero-radius pivot on a large body: numerically stiff and outside what
+        the point-mass model can integrate, so the caller keeps a lever inert
+        rather than compile it. Returns ``(None, None, False)`` when the scene
+        offers no anchor at all.
+        """
+        obj = self.scene.objects.get(name)
+        if obj is None:
+            return None, None, False
+        c = np.asarray(obj.position, dtype=np.float64)
+        best_above: np.ndarray | None = None
+        for surf in self.scene.surfaces:
+            pt = _segment_point_at_x(surf, float(c[0]))
+            if pt is not None and pt[1] > c[1] + 1e-6:
+                if best_above is None or pt[1] < best_above[1]:
+                    best_above = pt
+        if best_above is not None:
+            return [float(best_above[0]), float(best_above[1])], float(best_above[1] - c[1]), True
+        best: np.ndarray | None = None
+        best_d = float("inf")
+        for surf in self.scene.surfaces:
+            pt = _closest_point_on_segment(c, surf)
+            d = float(np.linalg.norm(pt - c))
+            if d < best_d:
+                best_d, best = d, pt
+        if best is not None and best_d > 1e-6:
+            return [float(best[0]), float(best[1])], best_d, False
+        return None, None, False
+
     def _tol(self, kind: ConstraintKind) -> float:
         c = self.cfg
         return {
@@ -173,6 +212,35 @@ class _Ctx:
             ConstraintKind.TARGET_VELOCITY: c.tol_velocity,
             ConstraintKind.INSIDE_CANVAS: c.tol_canvas,
         }.get(kind, c.tol_support)
+
+
+def _segment_point_at_x(surf, x: float) -> np.ndarray | None:
+    """The point where the vertical line ``X = x`` meets a surface segment.
+
+    Returns ``None`` for a vertical segment or when ``x`` is outside the span, so
+    only a genuine overhead crossing counts as a hanging anchor.
+    """
+    p0 = np.asarray(surf.p0, dtype=np.float64)
+    p1 = np.asarray(surf.p1, dtype=np.float64)
+    if abs(p1[0] - p0[0]) < 1e-9:
+        return None
+    t = (x - p0[0]) / (p1[0] - p0[0])
+    if t < 0.0 or t > 1.0:
+        return None
+    return p0 + t * (p1 - p0)
+
+
+def _closest_point_on_segment(pt: np.ndarray, surf) -> np.ndarray:
+    """The point on a surface segment closest to ``pt``."""
+    p0 = np.asarray(surf.p0, dtype=np.float64)
+    p1 = np.asarray(surf.p1, dtype=np.float64)
+    ab = p1 - p0
+    denom = float(ab @ ab)
+    if denom < 1e-12:
+        return p0
+    t = float((pt - p0) @ ab) / denom
+    t = max(0.0, min(1.0, t))
+    return p0 + t * ab
 
 
 # ==========================================================================
@@ -347,26 +415,69 @@ def _push(ctx: _Ctx, node: MotionNode) -> list[Constraint]:
 
 @register_rule(PrimitiveType.CARRY)
 def _carry(ctx: _Ctx, node: MotionNode) -> list[Constraint]:
-    """Rigid transport: an attach link holds the pair a fixed offset apart."""
+    """Rigid transport: an attach link holds the pair at their drawn offset.
+
+    The offset is measured from the scene, so the carried body rides at the
+    separation it was drawn with rather than collapsing onto the carrier. The
+    link is active from the *start* of the clip through the carry window's end: a
+    body that is carried and then released is attached from the beginning until
+    the release, not only during the (often late) carry event the schedule places.
+    """
     if not node.target:
         return []
+    carried, carrier = node.object, node.target
+    p_c = ctx.scene.objects[carried].position
+    p_r = ctx.scene.objects[carrier].position
+    offset = [float(p_c[0] - p_r[0]), float(p_c[1] - p_r[1])]
+    ride = TemporalSupport(t0=0, t1=ctx.window(node).t1)
     return [
-        ctx.make(ConstraintKind.ATTACH, node, [node.object, node.target],
+        ctx.make(ConstraintKind.ATTACH, node, [carried, carrier],
+                 support=ride, params={"offset": offset},
                  hardness=Hardness.HARD, projectable=True, rule="R_CARRY_0"),
     ]
 
 
 @register_rule(PrimitiveType.SWING)
 def _swing(ctx: _Ctx, node: MotionNode) -> list[Constraint]:
-    """Motion confined to a circle about a fixed pivot, driven by gravity."""
-    return [
-        ctx.make(ConstraintKind.PIVOT, node, [node.object], hardness=Hardness.HARD,
-                 projectable=True, rule="R_SWING_0"),
-        ctx.make(ConstraintKind.GRAVITY_LOAD, node, [node.object],
-                 layer=ConstraintLayer.DYNAMIC, rule="R_SWING_1"),
+    """Motion confined to a circle about a fixed pivot, driven by gravity.
+
+    The pivot is derived from scene geometry — the anchor a pendulum hangs from or
+    the fulcrum a lever pivots on — so the constraint is a real circle, not the
+    degenerate zero-radius one a missing pivot would give. When the scene offers no
+    anchor the swing degrades to a free fall rather than compile an unstable pivot.
+    """
+    pivot, length, overhead = ctx.swing_pivot(node.object)
+    out = [
         ctx.make(ConstraintKind.ENERGY_NON_INCREASE, node, [node.object],
                  relation=Relation.GEQ, layer=ConstraintLayer.DYNAMIC, rule="R_SWING_2"),
     ]
+    if pivot is not None and overhead:
+        # a genuine pendulum: circle constraint plus the gravity that drives it
+        out.insert(
+            0,
+            ctx.make(ConstraintKind.PIVOT, node, [node.object],
+                     params={"pivot": pivot, "length": float(length)},
+                     hardness=Hardness.HARD, projectable=True, rule="R_SWING_0"),
+        )
+        out.insert(
+            1,
+            ctx.make(ConstraintKind.GRAVITY_LOAD, node, [node.object],
+                     layer=ConstraintLayer.DYNAMIC, rule="R_SWING_1"),
+        )
+    elif pivot is not None:
+        # a lever on a fulcrum (not overhead): the point-mass model cannot tip it,
+        # so it is held as an immovable anchor rather than simulated. The
+        # ``anchor_only`` pivot keeps it fixed by projection and lets a struck body
+        # rebound off it, but is kept out of the stiff KKT dynamics a near-zero
+        # radius would destabilise, and out of the initializer's swing kick.
+        whole = TemporalSupport(t0=0, t1=ctx.cfg.num_frames - 1)
+        out.insert(
+            0,
+            ctx.make(ConstraintKind.PIVOT, node, [node.object], support=whole,
+                     params={"pivot": pivot, "length": float(length), "anchor_only": True},
+                     hardness=Hardness.HARD, projectable=True, rule="R_SWING_0"),
+        )
+    return out
 
 
 @register_rule(PrimitiveType.ORBIT)

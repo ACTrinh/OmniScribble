@@ -1,0 +1,40 @@
+{
+  "sketch": "physic8",
+  "stages": {
+    "scene": {
+      "status": "ok",
+      "objects": 4,
+      "surfaces": 12
+    },
+    "plan": {
+      "status": "geometry",
+      "nodes": 4,
+      "chosen": 0
+    },
+    "schedule": {
+      "status": "ok",
+      "gravity": 0.0013
+    },
+    "compile": {
+      "status": "ok",
+      "constraints": 18,
+      "params": 7
+    },
+    "initialize": {
+      "status": "ok"
+    },
+    "rollout": {
+      "status": "ok",
+      "events": 0
+    },
+    "reason": {
+      "status": "optimized",
+      "before": 4.756,
+      "after": 2.976
+    },
+    "project": {
+      "status": "ok"
+    }
+  },
+  "stop_after": 9
+}

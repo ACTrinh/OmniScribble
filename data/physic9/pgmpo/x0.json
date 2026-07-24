@@ -1,0 +1,28 @@
+{
+  "time": 0.0,
+  "bodies": {
+    "ball": {
+      "object": "ball",
+      "position": [
+        1.1175336618933864,
+        7.3818358500919015
+      ],
+      "velocity": [
+        0.005545462478185155,
+        -0.008321529060397528
+      ],
+      "orientation": 0.0,
+      "angular_velocity": 0.017831579300165067,
+      "mode": "supported",
+      "support_ref": "surf_1",
+      "contacts": [],
+      "confidence": 0.5,
+      "acceleration": [
+        0.0,
+        0.0
+      ],
+      "angular_acceleration": 0.0
+    }
+  },
+  "gravity": 0.05131063561183903
+}

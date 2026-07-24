@@ -1,0 +1,70 @@
+{
+  "sketch": "physic4",
+  "caption": "A ball flies toward the wall, bounces off it and falls back to the ground while the person stands still.",
+  "programs": {
+    "wall": {
+      "object": "wall",
+      "phases": [
+        {
+          "index": 0,
+          "motion_type": "bounce",
+          "dynamic_type": "PASSIVE",
+          "target": null,
+          "expected_outcome": "displacement",
+          "relative_duration": 1.0,
+          "priority": 1,
+          "required_constraints": [],
+          "rationale": "The wall performs bounce motion as described in the caption."
+        },
+        {
+          "index": 1,
+          "motion_type": "fall",
+          "dynamic_type": "PASSIVE",
+          "target": null,
+          "expected_outcome": "landing",
+          "relative_duration": 1.0,
+          "priority": 1,
+          "required_constraints": [],
+          "rationale": "The wall performs fall motion as described in the caption."
+        }
+      ]
+    },
+    "person": {
+      "object": "person",
+      "phases": [
+        {
+          "index": 0,
+          "motion_type": "rest",
+          "dynamic_type": "PASSIVE",
+          "target": null,
+          "expected_outcome": "none",
+          "relative_duration": 1.0,
+          "priority": 1,
+          "required_constraints": [],
+          "rationale": "The person performs rest motion as described in the caption."
+        }
+      ]
+    },
+    "ball": {
+      "object": "ball",
+      "phases": [
+        {
+          "index": 0,
+          "motion_type": "fly",
+          "dynamic_type": "ACTIVE",
+          "target": null,
+          "expected_outcome": "displacement",
+          "relative_duration": 1.0,
+          "priority": 1,
+          "required_constraints": [],
+          "rationale": "The ball performs fly motion as described in the caption."
+        }
+      ]
+    }
+  },
+  "causal_links": [],
+  "sample_id": 1,
+  "temperature": 0.7,
+  "seed": 22,
+  "model": "gemini-2.5-flash"
+}

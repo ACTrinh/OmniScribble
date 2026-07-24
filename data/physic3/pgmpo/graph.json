@@ -1,0 +1,169 @@
+{
+  "sketch": "physic3",
+  "caption": "A ball falls to the ground while the car drives along beside it.",
+  "nodes": [
+    {
+      "id": "ball#0",
+      "object": "ball",
+      "index": 0,
+      "primitive": "fall",
+      "target": null,
+      "interaction": "none",
+      "velocity_profile": "ballistic",
+      "precondition": [
+        "airborne",
+        "separated"
+      ],
+      "postcondition": [
+        "in_contact",
+        "supported"
+      ],
+      "relative_duration": 1.0,
+      "priority": 1,
+      "rationale": "The ball falls freely under gravity towards the ground."
+    },
+    {
+      "id": "ball#1",
+      "object": "ball",
+      "index": 1,
+      "primitive": "bounce",
+      "target": null,
+      "interaction": "none",
+      "velocity_profile": "ballistic",
+      "precondition": [
+        "in_contact",
+        "supported"
+      ],
+      "postcondition": [
+        "airborne",
+        "separated"
+      ],
+      "relative_duration": 0.3,
+      "priority": 2,
+      "rationale": "The ball rebounds into the air after impacting the ground."
+    },
+    {
+      "id": "ball#2",
+      "object": "ball",
+      "index": 2,
+      "primitive": "fall",
+      "target": null,
+      "interaction": "none",
+      "velocity_profile": "ballistic",
+      "precondition": [
+        "airborne",
+        "separated"
+      ],
+      "postcondition": [
+        "in_contact",
+        "supported"
+      ],
+      "relative_duration": 0.2,
+      "priority": 2,
+      "rationale": "The ball falls back down to touch the ground."
+    },
+    {
+      "id": "ball#3",
+      "object": "ball",
+      "index": 3,
+      "primitive": "stop",
+      "target": null,
+      "interaction": "none",
+      "velocity_profile": "decelerate",
+      "precondition": [
+        "in_contact",
+        "supported"
+      ],
+      "postcondition": [
+        "supported",
+        "at_rest"
+      ],
+      "relative_duration": 0.2,
+      "priority": 2,
+      "rationale": "The ball dissipates remaining energy and comes to rest."
+    },
+    {
+      "id": "car#0",
+      "object": "car",
+      "index": 0,
+      "primitive": "roll",
+      "target": null,
+      "interaction": "none",
+      "velocity_profile": "constant",
+      "precondition": [
+        "supported",
+        "at_rest"
+      ],
+      "postcondition": [
+        "supported",
+        "moving"
+      ],
+      "relative_duration": 1.5,
+      "priority": 1,
+      "rationale": "The car rolls alongside the falling ball across the ground."
+    },
+    {
+      "id": "car#1",
+      "object": "car",
+      "index": 1,
+      "primitive": "stop",
+      "target": null,
+      "interaction": "none",
+      "velocity_profile": "decelerate",
+      "precondition": [
+        "supported",
+        "moving"
+      ],
+      "postcondition": [
+        "supported",
+        "at_rest"
+      ],
+      "relative_duration": 0.2,
+      "priority": 2,
+      "rationale": "The car comes to a stop."
+    }
+  ],
+  "edges": [
+    {
+      "id": "ball#0->ball#1:sequence",
+      "kind": "sequence",
+      "src": "ball#0",
+      "dst": "ball#1",
+      "min_delay": 0.0,
+      "max_delay": null,
+      "relation": "follows"
+    },
+    {
+      "id": "ball#1->ball#2:sequence",
+      "kind": "sequence",
+      "src": "ball#1",
+      "dst": "ball#2",
+      "min_delay": 0.0,
+      "max_delay": null,
+      "relation": "follows"
+    },
+    {
+      "id": "ball#2->ball#3:sequence",
+      "kind": "sequence",
+      "src": "ball#2",
+      "dst": "ball#3",
+      "min_delay": 0.0,
+      "max_delay": null,
+      "relation": "follows"
+    },
+    {
+      "id": "car#0->car#1:sequence",
+      "kind": "sequence",
+      "src": "car#0",
+      "dst": "car#1",
+      "min_delay": 0.0,
+      "max_delay": null,
+      "relation": "follows"
+    }
+  ],
+  "sample_id": 0,
+  "temperature": 0.2,
+  "seed": 11,
+  "model": "gemini-flash-latest",
+  "notes": "The ball and car move in parallel independently without direct contact or causal momentum transfer."
+}

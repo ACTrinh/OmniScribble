@@ -318,3 +318,80 @@ def test_the_ball_ends_resting_on_a_surface_not_in_free_fall(pipeline):
     # it settles well above the canvas floor rather than plunging off-frame
     assert ball_y[-1] > y_min, "the ball fell through the world"
     assert abs(ball_y[-1] - ball_y[-3]) < 0.2, "the ball is still falling at the end"
+
+
+# --- P6b: driven motion, flight, carriers, pivots (visual-review fixes) ----
+
+_CAPTIONS = {
+    "physic3": "A ball falls to the ground while the car drives along beside it.",
+    "physic4": "A ball flies toward the wall, bounces off it and falls back to "
+               "the ground while the person stands still.",
+    "physic7": "An airplane flies overhead and releases a bomb, which falls "
+               "toward the car driving below.",
+    "physic6": "A ball falls onto one end of the seesaw, tipping it and "
+               "launching the object resting on the other end.",
+    "newton": "The leftmost ball swings down and strikes the cradle, sending "
+              "the rightmost ball swinging outward.",
+}
+
+
+def _forward(sketch: str):
+    """Build and roll out the forward model for a scene, offline."""
+    caption = _CAPTIONS[sketch]
+    cfg = _cfg(sketch=sketch, caption=caption)
+    asg = mio.parse_semantic(cfg.path("_semantic.txt").read_text())
+    scene = scene_graph.build(cfg, asg, caption=caption)
+    graph, _ = motion_planner.plan(cfg, scene)
+    sched = motion_graph.solve_stn(graph, scene, cfg)
+    cgraph = cc.compile(graph, scene, sched, cfg)
+    x0 = state_initializer.initialize(scene, graph, sched, cgraph, cfg)
+    traj = state_rollout.rollout(x0, graph, cgraph, None, cfg).trajectory
+    return cfg, scene, graph, sched, cgraph, x0, traj
+
+
+def test_a_flat_ground_drive_actually_translates():
+    """A `constant`-profile drive on flat ground must cruise, not creep.
+
+    The initializer solves the cruise speed from the runway and window, so the
+    car crosses a real distance instead of sitting at the motion threshold.
+    """
+    cfg, scene, _, _, _, _, traj = _forward("physic3")
+    car_x = traj.positions("car")[:, 0]
+    assert car_x.max() - car_x.min() > 1.0, "the car barely moved"
+
+
+def test_a_flier_is_not_teleported_back_by_a_wall():
+    """A ball thrown at a wall flies forward, not snapped back onto the wall plane.
+
+    The floor-catch used to treat the near-vertical wall as a ramp and lift the
+    ball back; now the ball advances monotonically toward the wall.
+    """
+    _, scene, _, _, _, x0, traj = _forward("physic4")
+    ball_x = traj.positions("ball")[:, 0]
+    start = x0.bodies["ball"].position[0]
+    assert ball_x.max() > start + 1.5, "the ball never crossed toward the wall"
+    # no large backward jump between consecutive frames (a teleport)
+    assert np.diff(ball_x).min() > -0.5, "the ball was teleported backward"
+
+
+def test_a_carried_body_rides_its_carrier():
+    """A carried bomb rides the aeroplane at its drawn offset, and the flyer stays level."""
+    _, scene, _, _, _, x0, traj = _forward("physic7")
+    plane_y = traj.positions("airplane")[:, 1]
+    assert plane_y.max() - plane_y.min() < 0.3, "the aeroplane did not hold altitude"
+    off0 = np.asarray(x0.bodies["bomb"].position) - np.asarray(x0.bodies["airplane"].position)
+    bomb = traj.positions("bomb")
+    plane = traj.positions("airplane")
+    # while carried (early frames) the offset is preserved
+    assert np.linalg.norm((bomb[2] - plane[2]) - off0) < 0.3, "the bomb slipped off"
+
+
+def test_a_lever_and_pendulum_scene_stay_bounded():
+    """The seesaw and cradle must not diverge: every body stays near the canvas."""
+    for sketch in ("physic6", "newton"):
+        _, scene, _, _, _, _, traj = _forward(sketch)
+        x_min, y_min, x_max, y_max = scene.camera.canvas_world
+        span = max(x_max - x_min, y_max - y_min)
+        for name in scene.objects:
+            p = traj.positions(name)
+            assert np.abs(p).max() < 10 * span, f"{sketch}:{name} diverged"

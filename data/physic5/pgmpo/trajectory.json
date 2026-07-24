@@ -1,0 +1,2205 @@
+{
+  "sketch": "physic5",
+  "num_frames": 30,
+  "substeps": 8,
+  "frames": [
+    {
+      "time": 0.0,
+      "bodies": {
+        "ball_1": {
+          "object": "ball_1",
+          "position": [
+            4.102797223865032,
+            6.878419723259038
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_2": {
+          "object": "ball_2",
+          "position": [
+            3.2685786573197757,
+            1.0900393763612826
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "supported",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8672777777777778,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_3": {
+          "object": "ball_3",
+          "position": [
+            4.852900985067964,
+            0.8352070301548156
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "supported",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9827444444444444,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.20136944012464275
+    },
+    {
+      "time": 1.0,
+      "bodies": {
+        "ball_1": {
+          "object": "ball_1",
+          "position": [
+            4.102797223865032,
+            6.765149413188926
+          ],
+          "velocity": [
+            0.0,
+            -0.2013694401246427
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_2": {
+          "object": "ball_2",
+          "position": [
+            3.2685971038191295,
+            1.0899797683562007
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            5.671150279663558e-21
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "supported",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8672777777777778,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_3": {
+          "object": "ball_3",
+          "position": [
+            4.8529206162932335,
+            0.8367602121698202
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            -1.6543612251060553e-24
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "supported",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9827444444444444,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.20136944012464275
+    },
+    {
+      "time": 2.0,
+      "bodies": {
+        "ball_1": {
+          "object": "ball_1",
+          "position": [
+            4.102797223865032,
+            6.450509662994172
+          ],
+          "velocity": [
+            0.0,
+            -0.40273888024928534
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_2": {
+          "object": "ball_2",
+          "position": [
+            3.26861555053689,
+            1.089920457672231
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            -1.105113298370845e-21
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "supported",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8672777777777778,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_3": {
+          "object": "ball_3",
+          "position": [
+            4.852939106569559,
+            0.8367601985872034
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            -1.6543612251060553e-24
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "supported",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9827444444444444,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.20136944012464275
+    },
+    {
+      "time": 3.0,
+      "bodies": {
+        "ball_1": {
+          "object": "ball_1",
+          "position": [
+            4.102797223865032,
+            5.934500472674776
+          ],
+          "velocity": [
+            0.0,
+            -0.6041083203739283
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_2": {
+          "object": "ball_2",
+          "position": [
+            3.2686339974719676,
+            1.0898614428260163
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            -1.108422020821057e-21
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "supported",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8672777777777778,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_3": {
+          "object": "ball_3",
+          "position": [
+            4.852957596845884,
+            0.8367601850045866
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            -3.308722450212111e-24
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "supported",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9827444444444444,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.20136944012464275
+    },
+    {
+      "time": 4.0,
+      "bodies": {
+        "ball_1": {
+          "object": "ball_1",
+          "position": [
+            4.102797223865032,
+            5.2171218422307355
+          ],
+          "velocity": [
+            0.0,
+            -0.8054777604985713
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_2": {
+          "object": "ball_2",
+          "position": [
+            3.268652444623278,
+            1.0898027223415996
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            -1.103458937145739e-21
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "supported",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8672777777777778,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_3": {
+          "object": "ball_3",
+          "position": [
+            4.852976087122209,
+            0.8367601714219698
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "supported",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9827444444444444,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.20136944012464275
+    },
+    {
+      "time": 5.0,
+      "bodies": {
+        "ball_1": {
+          "object": "ball_1",
+          "position": [
+            4.102797223865032,
+            4.298373771662052
+          ],
+          "velocity": [
+            0.0,
+            -1.0068472006232143
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_2": {
+          "object": "ball_2",
+          "position": [
+            3.268670891989742,
+            1.089744294750387
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            -7.879722515180142e-21
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "supported",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8672777777777778,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_3": {
+          "object": "ball_3",
+          "position": [
+            4.852994577398534,
+            0.836760157839353
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            -1.6543612251060553e-24
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "supported",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9827444444444444,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.20136944012464275
+    },
+    {
+      "time": 6.0,
+      "bodies": {
+        "ball_1": {
+          "object": "ball_1",
+          "position": [
+            4.102797223865032,
+            3.178256260968727
+          ],
+          "velocity": [
+            0.0,
+            -1.2082166407478565
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_2": {
+          "object": "ball_2",
+          "position": [
+            3.268689339570287,
+            1.0896861585911124
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            5.672804640888664e-21
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "supported",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8672777777777778,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_3": {
+          "object": "ball_3",
+          "position": [
+            4.853013067674859,
+            0.8367601442567362
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            -3.308722450212111e-24
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "supported",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9827444444444444,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.20136944012464275
+    },
+    {
+      "time": 7.0,
+      "bodies": {
+        "ball_1": {
+          "object": "ball_1",
+          "position": [
+            4.2088607145727535,
+            2.075787863763173
+          ],
+          "velocity": [
+            0.5053113084045036,
+            -0.22131245651098524
+          ],
+          "orientation": -0.2572098636575861,
+          "angular_velocity": -2.0576789092606886,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_2": {
+          "object": "ball_2",
+          "position": [
+            3.2687077873638457,
+            1.0896283124097994
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            5.671150279663558e-21
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "supported",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8672777777777778,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_3": {
+          "object": "ball_3",
+          "position": [
+            4.8530315579511845,
+            0.8367601306741194
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            -1.6543612251060553e-24
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "supported",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9827444444444444,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.20136944012464275
+    },
+    {
+      "time": 8.0,
+      "bodies": {
+        "ball_1": {
+          "object": "ball_1",
+          "position": [
+            4.713295002769676,
+            1.8703678835373863
+          ],
+          "velocity": [
+            0.5856398291345742,
+            0.19576051298030656
+          ],
+          "orientation": -2.219526268043781,
+          "angular_velocity": -1.2947788702647407,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_2": {
+          "object": "ball_2",
+          "position": [
+            3.2687262353693534,
+            1.089570754759726
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            -1.105113298370845e-21
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "supported",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8672777777777778,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_3": {
+          "object": "ball_3",
+          "position": [
+            4.85305004822751,
+            0.8367601170915026
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            -3.308722450212111e-24
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "supported",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9827444444444444,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.20136944012464275
+    },
+    {
+      "time": 9.0,
+      "bodies": {
+        "ball_1": {
+          "object": "ball_1",
+          "position": [
+            5.298934831904247,
+            1.952858086447581
+          ],
+          "velocity": [
+            0.5856398291345742,
+            -0.005608927144336168
+          ],
+          "orientation": -3.5143051383085204,
+          "angular_velocity": -1.2947788702647407,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_2": {
+          "object": "ball_2",
+          "position": [
+            3.268744683585753,
+            1.0895134842013874
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            -7.879722515180142e-21
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "supported",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8672777777777778,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_3": {
+          "object": "ball_3",
+          "position": [
+            4.853068538503835,
+            0.8367601035088857
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            -1.6543612251060553e-24
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "supported",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9827444444444444,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.20136944012464275
+    },
+    {
+      "time": 10.0,
+      "bodies": {
+        "ball_1": {
+          "object": "ball_1",
+          "position": [
+            5.884574661038818,
+            1.8339788492331335
+          ],
+          "velocity": [
+            0.5856398291345742,
+            -0.2069783672689789
+          ],
+          "orientation": -4.809084008573262,
+          "angular_velocity": -1.2947788702647407,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_2": {
+          "object": "ball_2",
+          "position": [
+            3.2687631320119923,
+            1.0894564993024614
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            -1.103458937145739e-21
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "supported",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8672777777777778,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_3": {
+          "object": "ball_3",
+          "position": [
+            4.85308702878016,
+            0.8367600899262689
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            -3.308722450212111e-24
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "supported",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9827444444444444,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.20136944012464275
+    },
+    {
+      "time": 11.0,
+      "bodies": {
+        "ball_1": {
+          "object": "ball_1",
+          "position": [
+            6.470214490173389,
+            1.5137301718940432
+          ],
+          "velocity": [
+            0.5856398291345742,
+            -0.40834780739362153
+          ],
+          "orientation": -6.1038628788380045,
+          "angular_velocity": -1.2947788702647407,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_2": {
+          "object": "ball_2",
+          "position": [
+            3.2687815806470257,
+            1.0893997986377717
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            -1.103458937145739e-21
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "supported",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8672777777777778,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_3": {
+          "object": "ball_3",
+          "position": [
+            4.853105519056485,
+            0.8367600763436521
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "supported",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9827444444444444,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.20136944012464275
+    },
+    {
+      "time": 12.0,
+      "bodies": {
+        "ball_1": {
+          "object": "ball_1",
+          "position": [
+            7.055854319307961,
+            0.99211205443031
+          ],
+          "velocity": [
+            0.5856398291345742,
+            -0.6097172475182644
+          ],
+          "orientation": -7.398641749102747,
+          "angular_velocity": -1.2947788702647407,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_2": {
+          "object": "ball_2",
+          "position": [
+            3.2688000294898103,
+            1.0893433807892516
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            -7.88468559885546e-21
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "supported",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8672777777777778,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_3": {
+          "object": "ball_3",
+          "position": [
+            4.85312400933281,
+            0.8367600627610353
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            -3.308722450212111e-24
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "supported",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9827444444444444,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.20136944012464275
+    },
+    {
+      "time": 13.0,
+      "bodies": {
+        "ball_1": {
+          "object": "ball_1",
+          "position": [
+            7.618799451695348,
+            0.8563038073805228
+          ],
+          "velocity": [
+            0.5245659477729656,
+            -0.0003853365059259967
+          ],
+          "orientation": -8.693420619367487,
+          "angular_velocity": -1.2947788702647407,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_2": {
+          "object": "ball_2",
+          "position": [
+            3.26881847853931,
+            1.0892872443459103
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            -1.105113298370845e-21
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "supported",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8672777777777778,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_3": {
+          "object": "ball_3",
+          "position": [
+            4.8531424996091355,
+            0.8367600491784185
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "supported",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9827444444444444,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.20136944012464275
+    },
+    {
+      "time": 14.0,
+      "bodies": {
+        "ball_1": {
+          "object": "ball_1",
+          "position": [
+            8.112612673600378,
+            0.8542463383302523
+          ],
+          "velocity": [
+            0.454234584955582,
+            -0.00033367237919394136
+          ],
+          "orientation": -9.988199489632223,
+          "angular_velocity": -1.2947788702647407,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_2": {
+          "object": "ball_2",
+          "position": [
+            3.268836927794494,
+            1.0892313879037954
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            -1.105113298370845e-21
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "supported",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8672777777777778,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_3": {
+          "object": "ball_3",
+          "position": [
+            4.853160989885461,
+            0.8367600355958017
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "supported",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9827444444444444,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.20136944012464275
+    },
+    {
+      "time": 15.0,
+      "bodies": {
+        "ball_1": {
+          "object": "ball_1",
+          "position": [
+            8.547066562763574,
+            0.7972920414516459
+          ],
+          "velocity": [
+            0.42786032389906314,
+            -0.12617019840957114
+          ],
+          "orientation": -11.282978359896958,
+          "angular_velocity": -1.2947788702647407,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_2": {
+          "object": "ball_2",
+          "position": [
+            3.2688553772543356,
+            1.0891758100659596
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            -1.105113298370845e-21
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "supported",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8672777777777778,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_3": {
+          "object": "ball_3",
+          "position": [
+            4.853179480161786,
+            0.8367600220131849
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            -4.963083675318166e-24
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "supported",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9827444444444444,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.20136944012464275
+    },
+    {
+      "time": 16.0,
+      "bodies": {
+        "ball_1": {
+          "object": "ball_1",
+          "position": [
+            8.974926886662642,
+            0.5578515329719633
+          ],
+          "velocity": [
+            0.42786032389906314,
+            -0.3275396385342138
+          ],
+          "orientation": -12.577757230161694,
+          "angular_velocity": -1.2947788702647407,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_2": {
+          "object": "ball_2",
+          "position": [
+            3.268873826917813,
+            1.0891205094424246
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            -1.105113298370845e-21
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "supported",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8672777777777778,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_3": {
+          "object": "ball_3",
+          "position": [
+            4.853197970438111,
+            0.8367600084305681
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            -1.6543612251060553e-24
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "supported",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9827444444444444,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.20136944012464275
+    },
+    {
+      "time": 17.0,
+      "bodies": {
+        "ball_1": {
+          "object": "ball_1",
+          "position": [
+            9.40278721056171,
+            0.11704158436763802
+          ],
+          "velocity": [
+            0.42786032389906314,
+            -0.5289090786588565
+          ],
+          "orientation": -13.87253610042643,
+          "angular_velocity": -1.2947788702647407,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_2": {
+          "object": "ball_2",
+          "position": [
+            3.268892276783911,
+            1.0890654846501477
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            -1.105113298370845e-21
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "supported",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8672777777777778,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_3": {
+          "object": "ball_3",
+          "position": [
+            4.853216460714436,
+            0.8367599948479513
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            -3.308722450212111e-24
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "supported",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9827444444444444,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.20136944012464275
+    },
+    {
+      "time": 18.0,
+      "bodies": {
+        "ball_1": {
+          "object": "ball_1",
+          "position": [
+            9.830647534460779,
+            -0.5251378043613303
+          ],
+          "velocity": [
+            0.42786032389906314,
+            -0.7302785187834996
+          ],
+          "orientation": -15.167314970691166,
+          "angular_velocity": -1.2947788702647407,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_2": {
+          "object": "ball_2",
+          "position": [
+            3.2689107268516193,
+            1.0890107343129853
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            -1.103458937145739e-21
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "supported",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8672777777777778,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_3": {
+          "object": "ball_3",
+          "position": [
+            4.853234950990761,
+            0.8367599812653345
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            -1.6543612251060553e-24
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "supported",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9827444444444444,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.20136944012464275
+    },
+    {
+      "time": 19.0,
+      "bodies": {
+        "ball_1": {
+          "object": "ball_1",
+          "position": [
+            10.258507858359847,
+            -1.3686866332149414
+          ],
+          "velocity": [
+            0.42786032389906314,
+            -0.9316479589081427
+          ],
+          "orientation": -16.4620938409559,
+          "angular_velocity": -1.2947788702647407,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_2": {
+          "object": "ball_2",
+          "position": [
+            3.268929177119931,
+            1.0889562570616604
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            -7.879722515180142e-21
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "supported",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8672777777777778,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_3": {
+          "object": "ball_3",
+          "position": [
+            4.8532534412670865,
+            0.8367599676827177
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            -3.308722450212111e-24
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "supported",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9827444444444444,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.20136944012464275
+    },
+    {
+      "time": 20.0,
+      "bodies": {
+        "ball_1": {
+          "object": "ball_1",
+          "position": [
+            10.686368182258915,
+            0.27561819410851846
+          ],
+          "velocity": [
+            0.42786032389906314,
+            -0.1258559000779017
+          ],
+          "orientation": -17.756872711220637,
+          "angular_velocity": -1.2947788702647407,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_2": {
+          "object": "ball_2",
+          "position": [
+            3.2689476275878455,
+            1.0889020515337264
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            -7.879722515180142e-21
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8672777777777778,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_3": {
+          "object": "ball_3",
+          "position": [
+            4.853271931543412,
+            0.8367599541001008
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9827444444444444,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.20136944012464275
+    },
+    {
+      "time": 21.0,
+      "bodies": {
+        "ball_1": {
+          "object": "ball_1",
+          "position": [
+            11.114228506157984,
+            0.03649198396050528
+          ],
+          "velocity": [
+            0.42786032389906314,
+            -0.32722534020254435
+          ],
+          "orientation": -19.051651581485373,
+          "angular_velocity": -1.2947788702647407,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_2": {
+          "object": "ball_2",
+          "position": [
+            3.2689581785586213,
+            1.0780941096229246
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            1.2863849665281657e-18
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8672777777777778,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_3": {
+          "object": "ball_3",
+          "position": [
+            4.853290421819737,
+            0.8367599405174756
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            1.2863849665281657e-18
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9827444444444444,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.20136944012464275
+    },
+    {
+      "time": 22.0,
+      "bodies": {
+        "ball_1": {
+          "object": "ball_1",
+          "position": [
+            11.542088830057052,
+            -0.40400366631215057
+          ],
+          "velocity": [
+            0.42786032389906314,
+            -0.5285947803271871
+          ],
+          "orientation": -20.34643045175011,
+          "angular_velocity": -1.2947788702647407,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_2": {
+          "object": "ball_2",
+          "position": [
+            3.268976668834943,
+            1.0780940960403074
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            1.2863849665281657e-18
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8672777777777778,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_3": {
+          "object": "ball_3",
+          "position": [
+            4.853308912096062,
+            0.8367599269348583
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            1.2863849665281657e-18
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9827444444444444,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.20136944012464275
+    },
+    {
+      "time": 23.0,
+      "bodies": {
+        "ball_1": {
+          "object": "ball_1",
+          "position": [
+            11.96994915395612,
+            -1.0458687567094496
+          ],
+          "velocity": [
+            0.42786032389906314,
+            -0.7299642204518302
+          ],
+          "orientation": -21.641209322014845,
+          "angular_velocity": -1.2947788702647407,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_2": {
+          "object": "ball_2",
+          "position": [
+            3.2689951591112645,
+            1.0780940824576901
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            1.2863849665281657e-18
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8672777777777778,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_3": {
+          "object": "ball_3",
+          "position": [
+            4.853327402372387,
+            0.8367599133522411
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            1.2863849665281657e-18
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9827444444444444,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.20136944012464275
+    },
+    {
+      "time": 24.0,
+      "bodies": {
+        "ball_1": {
+          "object": "ball_1",
+          "position": [
+            12.397809477855189,
+            0.31966775913578405
+          ],
+          "velocity": [
+            0.42786032389906314,
+            -0.025171180015580344
+          ],
+          "orientation": -22.93598819227958,
+          "angular_velocity": -1.2947788702647407,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_2": {
+          "object": "ball_2",
+          "position": [
+            3.269013649387586,
+            1.0780940688750729
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            1.2863849665281657e-18
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8672777777777778,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_3": {
+          "object": "ball_3",
+          "position": [
+            4.853345892648712,
+            0.836759899769624
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            1.2863849665281657e-18
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9827444444444444,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.20136944012464275
+    },
+    {
+      "time": 25.0,
+      "bodies": {
+        "ball_1": {
+          "object": "ball_1",
+          "position": [
+            12.825669801754257,
+            0.1812262690500922
+          ],
+          "velocity": [
+            0.42786032389906314,
+            -0.22654062014022303
+          ],
+          "orientation": -24.230767062544317,
+          "angular_velocity": -1.2947788702647407,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_2": {
+          "object": "ball_2",
+          "position": [
+            3.2690321396639077,
+            1.0780940552924556
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            1.2863849665281657e-18
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8672777777777778,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_3": {
+          "object": "ball_3",
+          "position": [
+            4.8533643829250375,
+            0.8367598861870067
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            1.2863849665281657e-18
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9827444444444444,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.20136944012464275
+    },
+    {
+      "time": 26.0,
+      "bodies": {
+        "ball_1": {
+          "object": "ball_1",
+          "position": [
+            13.253530125653326,
+            -0.1585846611602423
+          ],
+          "velocity": [
+            0.42786032389906314,
+            -0.42791006026486567
+          ],
+          "orientation": -25.525545932809052,
+          "angular_velocity": -1.2947788702647407,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_2": {
+          "object": "ball_2",
+          "position": [
+            3.2690506299402293,
+            1.0780940417098386
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            1.2863849665281657e-18
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8672777777777778,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_3": {
+          "object": "ball_3",
+          "position": [
+            4.853382873201363,
+            0.8367598726043897
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            1.2863849665281657e-18
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9827444444444444,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.20136944012464275
+    },
+    {
+      "time": 27.0,
+      "bodies": {
+        "ball_1": {
+          "object": "ball_1",
+          "position": [
+            13.681390449552394,
+            -0.6997650314952196
+          ],
+          "velocity": [
+            0.42786032389906314,
+            -0.6292795003895086
+          ],
+          "orientation": -26.820324803073788,
+          "angular_velocity": -1.2947788702647407,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_2": {
+          "object": "ball_2",
+          "position": [
+            3.269069120216551,
+            1.0780940281272213
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            1.2863849665281657e-18
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8672777777777778,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_3": {
+          "object": "ball_3",
+          "position": [
+            4.853401363477688,
+            0.8367598590217724
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            1.2863849665281657e-18
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9827444444444444,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.20136944012464275
+    },
+    {
+      "time": 28.0,
+      "bodies": {
+        "ball_1": {
+          "object": "ball_1",
+          "position": [
+            14.109250773451462,
+            -1.4423148419548402
+          ],
+          "velocity": [
+            0.42786032389906314,
+            -0.8306489405141517
+          ],
+          "orientation": -28.115103673338524,
+          "angular_velocity": -1.2947788702647407,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_2": {
+          "object": "ball_2",
+          "position": [
+            3.2690876104928726,
+            1.078094014544604
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            1.2863849665281657e-18
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8672777777777778,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_3": {
+          "object": "ball_3",
+          "position": [
+            4.853419853754013,
+            0.8367598454391553
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            1.2863849665281657e-18
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9827444444444444,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.20136944012464275
+    },
+    {
+      "time": 29.0,
+      "bodies": {
+        "ball_1": {
+          "object": "ball_1",
+          "position": [
+            14.53711109735053,
+            0.27561819410851846
+          ],
+          "velocity": [
+            0.42786032389906314,
+            -0.1258559000779017
+          ],
+          "orientation": -29.40988254360326,
+          "angular_velocity": -1.2947788702647407,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_2": {
+          "object": "ball_2",
+          "position": [
+            3.269106100769194,
+            1.0780940009619868
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            1.2863849665281657e-18
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8672777777777778,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ball_3": {
+          "object": "ball_3",
+          "position": [
+            4.853438344030338,
+            0.8367598318565378
+          ],
+          "velocity": [
+            3.3881317890172014e-21,
+            1.2863849665281657e-18
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9827444444444444,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.20136944012464275
+    }
+  ],
+  "events": [
+    {
+      "id": "collision:ball_1|ball_2@6.000",
+      "kind": "collision",
+      "objects": [
+        "ball_1",
+        "ball_2"
+      ],
+      "time": 5.9375,
+      "normal": [
+        -0.51991210032423,
+        -0.8542197655969147
+      ],
+      "impulse": 0.0,
+      "restitution": 0.2,
+      "friction": 0.35
+    },
+    {
+      "id": "collision:ball_1|ball_3@7.000",
+      "kind": "collision",
+      "objects": [
+        "ball_1",
+        "ball_3"
+      ],
+      "time": 6.9375,
+      "normal": [
+        0.20602349083279334,
+        -0.9785470459947595
+      ],
+      "impulse": 0.0,
+      "restitution": 0.2,
+      "friction": 0.35
+    }
+  ],
+  "stage": "rolled",
+  "meta": {
+    "gravity": 0.20136944012464275
+  }
+}

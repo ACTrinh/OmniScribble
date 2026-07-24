@@ -1,0 +1,285 @@
+{
+  "sketch": "newton",
+  "canvas_px": [
+    256.0,
+    256.0
+  ],
+  "objects": {
+    "leftmost_ball": {
+      "name": "leftmost_ball",
+      "category": "rigid_elongated",
+      "bbox_px": [
+        53.9404,
+        16.1692,
+        28.7363,
+        157.6061
+      ],
+      "centroid_px": [
+        70.0202,
+        146.689
+      ],
+      "stroke_ids": [
+        2,
+        4,
+        6,
+        11,
+        28,
+        42
+      ],
+      "principal_axis_deg": 87.11192208423898,
+      "elongation": 0.7903744315415075,
+      "area_px2": 4529.024065760859,
+      "depth_rank": 0,
+      "attributes": {},
+      "detector_confidence": null,
+      "source": "svg_only"
+    },
+    "rightmost_ball": {
+      "name": "rightmost_ball",
+      "category": "rigid_elongated",
+      "bbox_px": [
+        149.103,
+        7.1316,
+        37.579,
+        164.2628
+      ],
+      "centroid_px": [
+        174.3323,
+        147.3511
+      ],
+      "stroke_ids": [
+        0,
+        5,
+        8,
+        10,
+        18,
+        25,
+        32,
+        33,
+        34,
+        43
+      ],
+      "principal_axis_deg": 89.14379707815881,
+      "elongation": 0.798387765406887,
+      "area_px2": 6172.830428921167,
+      "depth_rank": 1,
+      "attributes": {},
+      "detector_confidence": null,
+      "source": "svg_only"
+    }
+  },
+  "surfaces": [
+    {
+      "id": "surf_0",
+      "p0_px": [
+        1.460688389389972,
+        201.7360392522624
+      ],
+      "p1_px": [
+        234.16396629374478,
+        199.60313545884927
+      ],
+      "length_px": 232.7130525476028,
+      "incline_deg": 0.5251450022762436,
+      "normal_px": [
+        -0.00916538101349863,
+        -0.9999579970133133
+      ],
+      "downhill_px": [
+        -0.9999579970133133,
+        0.00916538101349863
+      ],
+      "kind": "ground",
+      "stroke_ids": [
+        7,
+        9,
+        12,
+        16,
+        36,
+        46
+      ],
+      "is_object": null
+    },
+    {
+      "id": "surf_1",
+      "p0_px": [
+        124.82531140313445,
+        3.98186456945097
+      ],
+      "p1_px": [
+        126.99765725708053,
+        148.38265958152635
+      ],
+      "length_px": 144.4171343249428,
+      "incline_deg": 89.13811512814408,
+      "normal_px": [
+        0.9998868602888169,
+        -0.015042161472739408
+      ],
+      "downhill_px": [
+        0.015042161472739408,
+        0.9998868602888169
+      ],
+      "kind": "wall",
+      "stroke_ids": [
+        48
+      ],
+      "is_object": null
+    },
+    {
+      "id": "surf_2",
+      "p0_px": [
+        63.65325144567856,
+        5.4689011541095125
+      ],
+      "p1_px": [
+        194.19275386452068,
+        6.804125473126587
+      ],
+      "length_px": 130.54633091642592,
+      "incline_deg": 0.5860298910872341,
+      "normal_px": [
+        0.010227972779042468,
+        -0.9999476929184004
+      ],
+      "downhill_px": [
+        0.9999476929184004,
+        0.010227972779042468
+      ],
+      "kind": "ground",
+      "stroke_ids": [
+        13,
+        22,
+        40,
+        60
+      ],
+      "is_object": null
+    },
+    {
+      "id": "surf_3",
+      "p0_px": [
+        93.82387854853515,
+        144.502886133178
+      ],
+      "p1_px": [
+        94.04257124434935,
+        18.854401883273795
+      ],
+      "length_px": 125.6486745683918,
+      "incline_deg": 89.90027610836351,
+      "normal_px": [
+        -0.9999984853124135,
+        -0.0017405093731822246
+      ],
+      "downhill_px": [
+        -0.0017405093731822246,
+        0.9999984853124135
+      ],
+      "kind": "wall",
+      "stroke_ids": [
+        49,
+        50
+      ],
+      "is_object": null
+    },
+    {
+      "id": "surf_4",
+      "p0_px": [
+        144.87886698054447,
+        144.2948429021269
+      ],
+      "p1_px": [
+        147.0711355290579,
+        18.99745714178242
+      ],
+      "length_px": 125.31656283095774,
+      "incline_deg": 88.99762537247176,
+      "normal_px": [
+        0.9998469709814887,
+        0.01749384517887426
+      ],
+      "downhill_px": [
+        -0.01749384517887426,
+        0.9998469709814887
+      ],
+      "kind": "wall",
+      "stroke_ids": [
+        51
+      ],
+      "is_object": null
+    },
+    {
+      "id": "surf_5",
+      "p0_px": [
+        154.79833541731807,
+        197.51148221504704
+      ],
+      "p1_px": [
+        238.41447487254243,
+        204.7001109472615
+      ],
+      "length_px": 83.92458019224848,
+      "incline_deg": 4.913738130003633,
+      "normal_px": [
+        0.08565581997249479,
+        -0.9963247866558573
+      ],
+      "downhill_px": [
+        0.9963247866558573,
+        0.08565581997249479
+      ],
+      "kind": "ground",
+      "stroke_ids": [
+        19
+      ],
+      "is_object": null
+    }
+  ],
+  "primitives": [],
+  "relations": [
+    {
+      "type": "above",
+      "src": "leftmost_ball",
+      "dst": "surf_0",
+      "evidence": "geometry",
+      "score": 0.5,
+      "params": {
+        "gap_px": 27.215
+      }
+    },
+    {
+      "type": "above",
+      "src": "rightmost_ball",
+      "dst": "surf_5",
+      "evidence": "geometry",
+      "score": 0.5,
+      "params": {
+        "gap_px": 25.533
+      }
+    }
+  ],
+  "interactions": [
+    {
+      "a": "leftmost_ball",
+      "b": "rightmost_ball",
+      "gap_px": 66.426,
+      "approach_axis_px": [
+        0.998360616939484,
+        -0.05723703822013231
+      ],
+      "shares_support": null,
+      "score": 0.633
+    }
+  ],
+  "depth_order": [
+    "leftmost_ball",
+    "rightmost_ball"
+  ],
+  "caption": "The leftmost ball swings down and strikes the cradle, sending the rightmost ball swinging outward.",
+  "per_object_text": {},
+  "provenance": {
+    "strokes": "svg:61",
+    "objects": "existing_semantic",
+    "surfaces": "svg_residual:45->6"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "gravity": 0.0006696645151014273,
+  "constraints": [
+    {
+      "id": "c001_continuous_support",
+      "kind": "continuous_support",
+      "scope": [
+        "object_1"
+      ],
+      "reference": "surf_2",
+      "support": {
+        "t0": 0,
+        "t1": 29,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "eq",
+      "hardness": "hard",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {},
+      "provenance": {
+        "node": "object_1#0",
+        "primitive": "roll",
+        "rule": "R_ROLL_0",
+        "layer": "kinematic"
+      },
+      "projectable": true
+    },
+    {
+      "id": "c002_non_sliding",
+      "kind": "non_sliding",
+      "scope": [
+        "object_1"
+      ],
+      "reference": "surf_2",
+      "support": {
+        "t0": 0,
+        "t1": 29,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "eq",
+      "hardness": "soft",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {},
+      "provenance": {
+        "node": "object_1#0",
+        "primitive": "roll",
+        "rule": "R_ROLL_1",
+        "layer": "dynamic"
+      },
+      "projectable": false
+    },
+    {
+      "id": "c003_gravity_load",
+      "kind": "gravity_load",
+      "scope": [
+        "object_1"
+      ],
+      "reference": null,
+      "support": {
+        "t0": 0,
+        "t1": 29,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "eq",
+      "hardness": "soft",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {},
+      "provenance": {
+        "node": "object_1#0",
+        "primitive": "roll",
+        "rule": "R_ROLL_2",
+        "layer": "dynamic"
+      },
+      "projectable": false
+    },
+    {
+      "id": "c004_stay_on_segment",
+      "kind": "stay_on_segment",
+      "scope": [
+        "object_1"
+      ],
+      "reference": "surf_2",
+      "support": {
+        "t0": 0,
+        "t1": 29,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "geq",
+      "hardness": "hard",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {},
+      "provenance": {
+        "node": "object_1#0",
+        "primitive": "roll",
+        "rule": "R_ROLL_3",
+        "layer": "kinematic"
+      },
+      "projectable": true
+    }
+  ],
+  "parameters": {
+    "specs": [
+      {
+        "name": "scene.gravity",
+        "group": "scene",
+        "node": null,
+        "size": 1,
+        "lower": [
+          -8.308733694712465
+        ],
+        "upper": [
+          -6.3087336947124655
+        ],
+        "prior": [
+          -7.3087336947124655
+        ],
+        "sigma": [
+          0.3
+        ]
+      }
+    ]
+  }
+}

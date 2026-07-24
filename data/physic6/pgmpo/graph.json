@@ -1,0 +1,271 @@
+{
+  "sketch": "physic6",
+  "caption": "A ball falls onto one end of the seesaw, tipping it and launching the object resting on the other end.",
+  "nodes": [
+    {
+      "id": "ball#0",
+      "object": "ball",
+      "index": 0,
+      "primitive": "fall",
+      "target": null,
+      "interaction": "none",
+      "velocity_profile": "ballistic",
+      "precondition": [
+        "airborne"
+      ],
+      "postcondition": [
+        "collision_possible"
+      ],
+      "relative_duration": 1.0,
+      "priority": 1,
+      "rationale": "The ball falls under gravity towards the seesaw."
+    },
+    {
+      "id": "ball#1",
+      "object": "ball",
+      "index": 1,
+      "primitive": "collide",
+      "target": "seesaw",
+      "interaction": "collide",
+      "velocity_profile": "impulsive",
+      "precondition": [
+        "collision_possible"
+      ],
+      "postcondition": [
+        "has_momentum"
+      ],
+      "relative_duration": 0.2,
+      "priority": 1,
+      "rationale": "The ball strikes the right side of the seesaw."
+    },
+    {
+      "id": "ball#2",
+      "object": "ball",
+      "index": 2,
+      "primitive": "rest",
+      "target": null,
+      "interaction": "none",
+      "velocity_profile": "decelerate",
+      "precondition": [
+        "in_contact"
+      ],
+      "postcondition": [
+        "at_rest"
+      ],
+      "relative_duration": 1.0,
+      "priority": 2,
+      "rationale": "The ball settles on the seesaw."
+    },
+    {
+      "id": "seesaw#0",
+      "object": "seesaw",
+      "index": 0,
+      "primitive": "rest",
+      "target": null,
+      "interaction": "none",
+      "velocity_profile": "constant",
+      "precondition": [
+        "supported",
+        "at_rest"
+      ],
+      "postcondition": [
+        "at_rest"
+      ],
+      "relative_duration": 1.0,
+      "priority": 1,
+      "rationale": "The seesaw sits stationary on its pivot."
+    },
+    {
+      "id": "seesaw#1",
+      "object": "seesaw",
+      "index": 1,
+      "primitive": "swing",
+      "target": null,
+      "interaction": "none",
+      "velocity_profile": "accelerate",
+      "precondition": [
+        "on_pivot",
+        "has_momentum"
+      ],
+      "postcondition": [
+        "moving"
+      ],
+      "relative_duration": 0.8,
+      "priority": 1,
+      "rationale": "The seesaw rotates rapidly around its pivot as the right end is struck."
+    },
+    {
+      "id": "seesaw#2",
+      "object": "seesaw",
+      "index": 2,
+      "primitive": "stop",
+      "target": null,
+      "interaction": "none",
+      "velocity_profile": "decelerate",
+      "precondition": [
+        "moving"
+      ],
+      "postcondition": [
+        "at_rest"
+      ],
+      "relative_duration": 0.5,
+      "priority": 2,
+      "rationale": "The seesaw reaches its tilt limit and stops."
+    },
+    {
+      "id": "object_1#0",
+      "object": "object_1",
+      "index": 0,
+      "primitive": "rest",
+      "target": null,
+      "interaction": "none",
+      "velocity_profile": "constant",
+      "precondition": [
+        "supported",
+        "at_rest"
+      ],
+      "postcondition": [
+        "at_rest"
+      ],
+      "relative_duration": 2.5,
+      "priority": 2,
+      "rationale": "object_1 stays stationary on the right end of the seesaw."
+    },
+    {
+      "id": "object_2#0",
+      "object": "object_2",
+      "index": 0,
+      "primitive": "rest",
+      "target": null,
+      "interaction": "none",
+      "velocity_profile": "constant",
+      "precondition": [
+        "supported",
+        "at_rest"
+      ],
+      "postcondition": [
+        "at_rest"
+      ],
+      "relative_duration": 1.0,
+      "priority": 1,
+      "rationale": "object_2 rests on the left end of the seesaw before tipping."
+    },
+    {
+      "id": "object_2#1",
+      "object": "object_2",
+      "index": 1,
+      "primitive": "launch",
+      "target": null,
+      "interaction": "none",
+      "velocity_profile": "accelerate",
+      "precondition": [
+        "supported",
+        "has_momentum"
+      ],
+      "postcondition": [
+        "airborne",
+        "moving"
+      ],
+      "relative_duration": 0.5,
+      "priority": 1,
+      "rationale": "The upward swing of the left side launches object_2 into the air."
+    },
+    {
+      "id": "object_2#2",
+      "object": "object_2",
+      "index": 2,
+      "primitive": "fall",
+      "target": null,
+      "interaction": "none",
+      "velocity_profile": "ballistic",
+      "precondition": [
+        "airborne"
+      ],
+      "postcondition": [
+        "in_contact"
+      ],
+      "relative_duration": 1.0,
+      "priority": 1,
+      "rationale": "object_2 flies in a ballistic arc before landing."
+    }
+  ],
+  "edges": [
+    {
+      "id": "ball#0->ball#1:sequence",
+      "kind": "sequence",
+      "src": "ball#0",
+      "dst": "ball#1",
+      "min_delay": 0.0,
+      "max_delay": null,
+      "relation": "follows"
+    },
+    {
+      "id": "ball#1->ball#2:sequence",
+      "kind": "sequence",
+      "src": "ball#1",
+      "dst": "ball#2",
+      "min_delay": 0.0,
+      "max_delay": null,
+      "relation": "follows"
+    },
+    {
+      "id": "object_2#0->object_2#1:sequence",
+      "kind": "sequence",
+      "src": "object_2#0",
+      "dst": "object_2#1",
+      "min_delay": 0.0,
+      "max_delay": null,
+      "relation": "follows"
+    },
+    {
+      "id": "object_2#1->object_2#2:sequence",
+      "kind": "sequence",
+      "src": "object_2#1",
+      "dst": "object_2#2",
+      "min_delay": 0.0,
+      "max_delay": null,
+      "relation": "follows"
+    },
+    {
+      "id": "seesaw#0->seesaw#1:sequence",
+      "kind": "sequence",
+      "src": "seesaw#0",
+      "dst": "seesaw#1",
+      "min_delay": 0.0,
+      "max_delay": null,
+      "relation": "follows"
+    },
+    {
+      "id": "seesaw#1->seesaw#2:sequence",
+      "kind": "sequence",
+      "src": "seesaw#1",
+      "dst": "seesaw#2",
+      "min_delay": 0.0,
+      "max_delay": null,
+      "relation": "follows"
+    },
+    {
+      "id": "ball#1->seesaw#1:causal",
+      "kind": "causal",
+      "src": "ball#1",
+      "dst": "seesaw#1",
+      "min_delay": 0.0,
+      "max_delay": null,
+      "relation": "triggers"
+    },
+    {
+      "id": "seesaw#1->object_2#1:causal",
+      "kind": "causal",
+      "src": "seesaw#1",
+      "dst": "object_2#1",
+      "min_delay": 0.0,
+      "max_delay": null,
+      "relation": "triggers"
+    }
+  ],
+  "sample_id": 0,
+  "temperature": 0.2,
+  "seed": 11,
+  "model": "gemini-flash-latest",
+  "notes": "The ball drops on the right end of the seesaw, causing the seesaw to swing and launching object_2 off the left end."
+}

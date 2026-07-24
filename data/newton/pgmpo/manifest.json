@@ -1,0 +1,40 @@
+{
+  "sketch": "newton",
+  "stages": {
+    "scene": {
+      "status": "ok",
+      "objects": 2,
+      "surfaces": 6
+    },
+    "plan": {
+      "status": "llm",
+      "nodes": 5,
+      "chosen": 0
+    },
+    "schedule": {
+      "status": "ok",
+      "gravity": 0.0046
+    },
+    "compile": {
+      "status": "ok",
+      "constraints": 13,
+      "params": 5
+    },
+    "initialize": {
+      "status": "ok"
+    },
+    "rollout": {
+      "status": "ok",
+      "events": 1
+    },
+    "reason": {
+      "status": "optimized",
+      "before": 2.562,
+      "after": 1.84
+    },
+    "project": {
+      "status": "ok"
+    }
+  },
+  "stop_after": 9
+}

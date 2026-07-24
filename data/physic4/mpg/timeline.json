@@ -1,0 +1,80 @@
+{
+  "sketch": "physic4",
+  "num_frames": 20,
+  "scale": {
+    "unit_px": 40.08801854918749,
+    "basis": "median_object_extent",
+    "gravity_px_per_frame2": 0.7800554016620499,
+    "confidence": 1.0
+  },
+  "windows": [
+    {
+      "object": "wall",
+      "phase_index": 0,
+      "t_start": 0.0,
+      "t_end": 10.0,
+      "t0": 0,
+      "t1": 10,
+      "min_frames": 3,
+      "fixed": false
+    },
+    {
+      "object": "wall",
+      "phase_index": 1,
+      "t_start": 10.0,
+      "t_end": 19.0,
+      "t0": 10,
+      "t1": 19,
+      "min_frames": 3,
+      "fixed": false
+    },
+    {
+      "object": "person",
+      "phase_index": 0,
+      "t_start": 0.0,
+      "t_end": 19.0,
+      "t0": 0,
+      "t1": 19,
+      "min_frames": 2,
+      "fixed": false
+    },
+    {
+      "object": "ball",
+      "phase_index": 0,
+      "t_start": 0.0,
+      "t_end": 19.0,
+      "t0": 0,
+      "t1": 19,
+      "min_frames": 2,
+      "fixed": false
+    }
+  ],
+  "anchors": [
+    {
+      "id": "wall#1:landing",
+      "kind": "landing",
+      "objects": [
+        "wall"
+      ],
+      "t_nominal": 19.0,
+      "t_sigma": 1.5,
+      "position_px": null,
+      "position_sigma_px": 10.022004637296872,
+      "hardness": "soft",
+      "source": "program"
+    }
+  ],
+  "dynamics_class": {
+    "wall#0": "PASSIVE",
+    "wall#1": "PASSIVE",
+    "person#0": "PASSIVE",
+    "ball#0": "ACTIVE"
+  },
+  "breakpoints": {
+    "wall": [
+      10
+    ],
+    "person": [],
+    "ball": []
+  }
+}

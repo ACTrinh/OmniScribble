@@ -1,0 +1,1529 @@
+{
+  "sketch": "physic2",
+  "num_frames": 30,
+  "substeps": 8,
+  "frames": [
+    {
+      "time": 0.0,
+      "bodies": {
+        "ball": {
+          "object": "ball",
+          "position": [
+            1.843669379563338,
+            4.58985688059789
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "attached",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "skateboard": {
+          "object": "skateboard",
+          "position": [
+            1.6601006298456182,
+            4.14959154442606
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "attached",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9237444444444445,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.011772101956924916
+    },
+    {
+      "time": 1.0,
+      "bodies": {
+        "ball": {
+          "object": "ball",
+          "position": [
+            1.8447525917455334,
+            4.58923129814883
+          ],
+          "velocity": [
+            0.0013989643648929303,
+            -0.0007298827470568143
+          ],
+          "orientation": 0.001377494072273397,
+          "angular_velocity": 0.0016170050171445906,
+          "mode": "attached",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "skateboard": {
+          "object": "skateboard",
+          "position": [
+            1.661228118886971,
+            4.149047863978724
+          ],
+          "velocity": [
+            0.0013295514091900401,
+            -0.0005968272549546612
+          ],
+          "orientation": -0.000023425868949013652,
+          "angular_velocity": -0.00003544998415609475,
+          "mode": "attached",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9237444444444445,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.011772101956924916
+    },
+    {
+      "time": 2.0,
+      "bodies": {
+        "ball": {
+          "object": "ball",
+          "position": [
+            1.847236975327557,
+            4.588073298328681
+          ],
+          "velocity": [
+            0.003142238698667967,
+            -0.0015144431418856613
+          ],
+          "orientation": 0.0027548742724863937,
+          "angular_velocity": 0.0013879810489169028,
+          "mode": "attached",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "skateboard": {
+          "object": "skateboard",
+          "position": [
+            1.66370195221715,
+            4.147899880685918
+          ],
+          "velocity": [
+            0.0025875395162210076,
+            -0.0011615301942282093
+          ],
+          "orientation": -0.00007862202233085805,
+          "angular_velocity": -0.0000759398270247283,
+          "mode": "attached",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9237444444444445,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.011772101956924916
+    },
+    {
+      "time": 3.0,
+      "bodies": {
+        "ball": {
+          "object": "ball",
+          "position": [
+            1.8506446885122967,
+            4.58621938160326
+          ],
+          "velocity": [
+            0.004148537809611198,
+            -0.0021872863961319884
+          ],
+          "orientation": 0.004647161708934015,
+          "angular_velocity": 0.0025598215528842816,
+          "mode": "attached",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "skateboard": {
+          "object": "skateboard",
+          "position": [
+            1.6676005520798296,
+            4.146112266230473
+          ],
+          "velocity": [
+            0.003998241577846999,
+            -0.0017947854660285171
+          ],
+          "orientation": -0.0001622019302222186,
+          "angular_velocity": -0.00017504963151843145,
+          "mode": "attached",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9237444444444445,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.011772101956924916
+    },
+    {
+      "time": 4.0,
+      "bodies": {
+        "ball": {
+          "object": "ball",
+          "position": [
+            1.8558779845927567,
+            4.583913386255977
+          ],
+          "velocity": [
+            0.005042266357560027,
+            -0.0026906096528282377
+          ],
+          "orientation": 0.006182626285559733,
+          "angular_velocity": 0.004765353189149179,
+          "mode": "attached",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "skateboard": {
+          "object": "skateboard",
+          "position": [
+            1.6727699987489315,
+            4.143753832043816
+          ],
+          "velocity": [
+            0.005445547877822066,
+            -0.002444472149914571
+          ],
+          "orientation": -0.00040280685097807833,
+          "angular_velocity": -0.00030116199394795913,
+          "mode": "attached",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9237444444444445,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.011772101956924916
+    },
+    {
+      "time": 5.0,
+      "bodies": {
+        "ball": {
+          "object": "ball",
+          "position": [
+            1.8627631328072796,
+            4.580948075394743
+          ],
+          "velocity": [
+            0.006821835172482774,
+            -0.00333980574210689
+          ],
+          "orientation": 0.008539101592672025,
+          "angular_velocity": 0.002852799253083734,
+          "mode": "attached",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "skateboard": {
+          "object": "skateboard",
+          "position": [
+            1.6792257505821948,
+            4.14081710546809
+          ],
+          "velocity": [
+            0.006708283475094072,
+            -0.0030113062076607845
+          ],
+          "orientation": -0.0007909379822619194,
+          "angular_velocity": -0.00044373725862489617,
+          "mode": "attached",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9237444444444445,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.011772101956924916
+    },
+    {
+      "time": 6.0,
+      "bodies": {
+        "ball": {
+          "object": "ball",
+          "position": [
+            1.870641722369057,
+            4.5773036359749595
+          ],
+          "velocity": [
+            0.00864318593898129,
+            -0.003936943803354242
+          ],
+          "orientation": 0.011142131062301632,
+          "angular_velocity": 0.002459753027691044,
+          "mode": "attached",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "skateboard": {
+          "object": "skateboard",
+          "position": [
+            1.6870936661086928,
+            4.137245167837481
+          ],
+          "velocity": [
+            0.007967446590038502,
+            -0.003576536600587267
+          ],
+          "orientation": -0.0012432659574712491,
+          "angular_velocity": -0.000457299550720473,
+          "mode": "attached",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9237444444444445,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.011772101956924916
+    },
+    {
+      "time": 7.0,
+      "bodies": {
+        "ball": {
+          "object": "ball",
+          "position": [
+            1.8798708162993305,
+            4.573022467522894
+          ],
+          "velocity": [
+            0.009894073326887517,
+            -0.004568304610091115
+          ],
+          "orientation": 0.013375509322207704,
+          "angular_velocity": 0.0020100819194448036,
+          "mode": "attached",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "skateboard": {
+          "object": "skateboard",
+          "position": [
+            1.6963081188396039,
+            4.133067361876436
+          ],
+          "velocity": [
+            0.00933430764387167,
+            -0.0041901119200708934
+          ],
+          "orientation": -0.0017085508993938071,
+          "angular_velocity": -0.00047316610113036403,
+          "mode": "attached",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9237444444444445,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.011772101956924916
+    },
+    {
+      "time": 8.0,
+      "bodies": {
+        "ball": {
+          "object": "ball",
+          "position": [
+            1.8904073386935003,
+            4.5680544958085845
+          ],
+          "velocity": [
+            0.011277302295723723,
+            -0.005162776207122221
+          ],
+          "orientation": 0.014689037203509695,
+          "angular_velocity": 0.0007225230183422856,
+          "mode": "attached",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "skateboard": {
+          "object": "skateboard",
+          "position": [
+            1.7068736587354039,
+            4.128283127054906
+          ],
+          "velocity": [
+            0.010678705201369256,
+            -0.004793603517509642
+          ],
+          "orientation": -0.0022097982988112806,
+          "angular_velocity": -0.0005243585209786559,
+          "mode": "attached",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9237444444444445,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.011772101956924916
+    },
+    {
+      "time": 9.0,
+      "bodies": {
+        "ball": {
+          "object": "ball",
+          "position": [
+            1.9022688790651339,
+            4.562472546614187
+          ],
+          "velocity": [
+            0.012501519917506143,
+            -0.005713445475631735
+          ],
+          "orientation": 0.01542536958727041,
+          "angular_velocity": 0.0005991064830738496,
+          "mode": "attached",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "skateboard": {
+          "object": "skateboard",
+          "position": [
+            1.7187940886575792,
+            4.12289309279524
+          ],
+          "velocity": [
+            0.01205776818834067,
+            -0.005412656207939365
+          ],
+          "orientation": -0.002755132344929043,
+          "angular_velocity": -0.0005725163606570874,
+          "mode": "attached",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9237444444444445,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.011772101956924916
+    },
+    {
+      "time": 10.0,
+      "bodies": {
+        "ball": {
+          "object": "ball",
+          "position": [
+            1.915543357927628,
+            4.556286697051042
+          ],
+          "velocity": [
+            0.013877712956589723,
+            -0.006322457353395887
+          ],
+          "orientation": 0.01585679109415795,
+          "angular_velocity": 0.0005613745636759437,
+          "mode": "attached",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "skateboard": {
+          "object": "skateboard",
+          "position": [
+            1.732053301100379,
+            4.116904684399941
+          ],
+          "velocity": [
+            0.01340226447801133,
+            -0.006016192125628856
+          ],
+          "orientation": -0.0033473049590762942,
+          "angular_velocity": -0.0006154285117700715,
+          "mode": "attached",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9237444444444445,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.011772101956924916
+    },
+    {
+      "time": 11.0,
+      "bodies": {
+        "ball": {
+          "object": "ball",
+          "position": [
+            1.930115424405993,
+            4.549486822499641
+          ],
+          "velocity": [
+            0.015207714500507046,
+            -0.006927965834784736
+          ],
+          "orientation": 0.01654752111956403,
+          "angular_velocity": 0.0006722318589197632,
+          "mode": "attached",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "skateboard": {
+          "object": "skateboard",
+          "position": [
+            1.746672859736627,
+            4.110308397773725
+          ],
+          "velocity": [
+            0.014756027730325172,
+            -0.006623887924491704
+          ],
+          "orientation": -0.003982505067620606,
+          "angular_velocity": -0.0006621169215764157,
+          "mode": "attached",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9237444444444445,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.011772101956924916
+    },
+    {
+      "time": 12.0,
+      "bodies": {
+        "ball": {
+          "object": "ball",
+          "position": [
+            1.9460741738994105,
+            4.542079283042301
+          ],
+          "velocity": [
+            0.0165866886275206,
+            -0.007539792526878279
+          ],
+          "orientation": 0.017137056006637275,
+          "angular_velocity": 0.0005839696134331442,
+          "mode": "attached",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "skateboard": {
+          "object": "skateboard",
+          "position": [
+            1.7626360990791698,
+            4.103111891798938
+          ],
+          "velocity": [
+            0.016099739298968324,
+            -0.007227071585853598
+          ],
+          "orientation": -0.00466557162790403,
+          "angular_velocity": -0.0007092161237000237,
+          "mode": "attached",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9237444444444445,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.011772101956924916
+    },
+    {
+      "time": 13.0,
+      "bodies": {
+        "ball": {
+          "object": "ball",
+          "position": [
+            1.9633395156216085,
+            4.531554581487104
+          ],
+          "velocity": [
+            0.018429308757236328,
+            -0.0098036335560129
+          ],
+          "orientation": 0.016342378835332804,
+          "angular_velocity": -0.0027175023787606055,
+          "mode": "attached",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "skateboard": {
+          "object": "skateboard",
+          "position": [
+            1.7791922305338832,
+            4.094186033720782
+          ],
+          "velocity": [
+            0.01720961913283497,
+            -0.007725289653991108
+          ],
+          "orientation": -0.005531941943688669,
+          "angular_velocity": -0.00112801633902338,
+          "mode": "attached",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9237444444444445,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.011772101956924916
+    },
+    {
+      "time": 14.0,
+      "bodies": {
+        "ball": {
+          "object": "ball",
+          "position": [
+            1.9826043961219446,
+            4.520071383492396
+          ],
+          "velocity": [
+            0.02039613723113922,
+            -0.010574652501718164
+          ],
+          "orientation": 0.012384307435245023,
+          "angular_velocity": -0.005390373259851103,
+          "mode": "attached",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "skateboard": {
+          "object": "skateboard",
+          "position": [
+            1.7969399238362087,
+            4.084721119174791
+          ],
+          "velocity": [
+            0.01842541372984833,
+            -0.008271052192324421
+          ],
+          "orientation": -0.006865851912629668,
+          "angular_velocity": -0.0015961872189408626,
+          "mode": "attached",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9237444444444445,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.011772101956924916
+    },
+    {
+      "time": 15.0,
+      "bodies": {
+        "ball": {
+          "object": "ball",
+          "position": [
+            2.003732617400365,
+            4.507853257043641
+          ],
+          "velocity": [
+            0.022210206414833455,
+            -0.011322915317279296
+          ],
+          "orientation": 0.006077389883783163,
+          "angular_velocity": -0.007457635024238659,
+          "mode": "attached",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "skateboard": {
+          "object": "skateboard",
+          "position": [
+            1.8167069700168061,
+            4.07643837383931
+          ],
+          "velocity": [
+            0.019672827805166687,
+            -0.008831008515350399
+          ],
+          "orientation": -0.008662350890207936,
+          "angular_velocity": -0.002051178638901957,
+          "mode": "attached",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9237444444444445,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.011772101956924916
+    },
+    {
+      "time": 16.0,
+      "bodies": {
+        "ball": {
+          "object": "ball",
+          "position": [
+            2.0266480152470168,
+            4.494928566501173
+          ],
+          "velocity": [
+            0.023978772848474057,
+            -0.012070111845224586
+          ],
+          "orientation": -0.002249576871552601,
+          "angular_velocity": -0.009420222705753966,
+          "mode": "attached",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "skateboard": {
+          "object": "skateboard",
+          "position": [
+            1.8382205108100378,
+            4.068683787627881
+          ],
+          "velocity": [
+            0.020929162963240107,
+            -0.00939496945624608
+          ],
+          "orientation": -0.010906622493375765,
+          "angular_velocity": -0.002489311862065971,
+          "mode": "attached",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9237444444444445,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.011772101956924916
+    },
+    {
+      "time": 17.0,
+      "bodies": {
+        "ball": {
+          "object": "ball",
+          "position": [
+            2.0513043966159,
+            4.481294143530612
+          ],
+          "velocity": [
+            0.025699576805026894,
+            -0.012815792053687639
+          ],
+          "orientation": -0.012475204809522364,
+          "angular_velocity": -0.011228962244893802,
+          "mode": "attached",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "skateboard": {
+          "object": "skateboard",
+          "position": [
+            1.8611343971318821,
+            4.060662995171921
+          ],
+          "velocity": [
+            0.022194896819313067,
+            -0.009963149413486999
+          ],
+          "orientation": -0.013581395172801117,
+          "angular_velocity": -0.0029098125249144365,
+          "mode": "attached",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9237444444444445,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.011772101956924916
+    },
+    {
+      "time": 18.0,
+      "bodies": {
+        "ball": {
+          "object": "ball",
+          "position": [
+            2.0776475756904627,
+            4.466949900393154
+          ],
+          "velocity": [
+            0.02736669088010312,
+            -0.013559996150107865
+          ],
+          "orientation": -0.02443248888428934,
+          "angular_velocity": -0.012859630105530002,
+          "mode": "attached",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "skateboard": {
+          "object": "skateboard",
+          "position": [
+            1.8854528973221487,
+            4.052357386849105
+          ],
+          "velocity": [
+            0.02347117587718529,
+            -0.01053606304540894
+          ],
+          "orientation": -0.016668543249664672,
+          "angular_velocity": -0.0033115150739856385,
+          "mode": "attached",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9237444444444445,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.011772101956924916
+    },
+    {
+      "time": 19.0,
+      "bodies": {
+        "ball": {
+          "object": "ball",
+          "position": [
+            2.1056220892073627,
+            4.451896933399886
+          ],
+          "velocity": [
+            0.028980048346302446,
+            -0.014302898993771148
+          ],
+          "orientation": -0.037941286691637696,
+          "angular_velocity": -0.014310192807232579,
+          "mode": "attached",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "skateboard": {
+          "object": "skateboard",
+          "position": [
+            1.9111802098086348,
+            4.043747257903076
+          ],
+          "velocity": [
+            0.024757997854108517,
+            -0.011113709327300582
+          ],
+          "orientation": -0.020148767443875764,
+          "angular_velocity": -0.0036933143415954282,
+          "mode": "attached",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9237444444444445,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.011772101956924916
+    },
+    {
+      "time": 20.0,
+      "bodies": {
+        "ball": {
+          "object": "ball",
+          "position": [
+            2.1359799971350317,
+            4.437779737112108
+          ],
+          "velocity": [
+            0.029431570147017697,
+            -0.017737760731337822
+          ],
+          "orientation": -0.053640186923479,
+          "angular_velocity": -0.024029464032732553,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "skateboard": {
+          "object": "skateboard",
+          "position": [
+            1.9382802034832434,
+            4.034799551552465
+          ],
+          "velocity": [
+            0.026035784991448433,
+            -0.01168729992659869
+          ],
+          "orientation": -0.023965542087438303,
+          "angular_velocity": -0.0038375072177834553,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9237444444444445,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.011772101956924916
+    },
+    {
+      "time": 21.0,
+      "bodies": {
+        "ball": {
+          "object": "ball",
+          "position": [
+            2.16541156728205,
+            4.41342016903
+          ],
+          "velocity": [
+            0.029431570147017697,
+            -0.02950986268826273
+          ],
+          "orientation": -0.07766965095621155,
+          "angular_velocity": -0.024029464032732553,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "skateboard": {
+          "object": "skateboard",
+          "position": [
+            1.9663517784434374,
+            4.025427261743672
+          ],
+          "velocity": [
+            0.026675066169583476,
+            -0.011974269221695711
+          ],
+          "orientation": -0.02780304930522175,
+          "angular_velocity": -0.0038375072177834553,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9237444444444445,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.011772101956924916
+    },
+    {
+      "time": 22.0,
+      "bodies": {
+        "ball": {
+          "object": "ball",
+          "position": [
+            2.1948431374290682,
+            4.377288498990967
+          ],
+          "velocity": [
+            0.029431570147017697,
+            -0.04128196464518764
+          ],
+          "orientation": -0.10169911498894409,
+          "angular_velocity": -0.024029464032732553,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "skateboard": {
+          "object": "skateboard",
+          "position": [
+            1.9950603979505013,
+            4.0157630200988095
+          ],
+          "velocity": [
+            0.027314347347718516,
+            -0.012261238516792734
+          ],
+          "orientation": -0.0316405565230052,
+          "angular_velocity": -0.0038375072177834553,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9237444444444445,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.011772101956924916
+    },
+    {
+      "time": 23.0,
+      "bodies": {
+        "ball": {
+          "object": "ball",
+          "position": [
+            2.2242747075760865,
+            4.32938472699501
+          ],
+          "velocity": [
+            0.029431570147017697,
+            -0.053054066602112544
+          ],
+          "orientation": -0.12572857902167664,
+          "angular_velocity": -0.024029464032732553,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "skateboard": {
+          "object": "skateboard",
+          "position": [
+            2.0244060442723706,
+            4.005806787116178
+          ],
+          "velocity": [
+            0.027953628525853556,
+            -0.012548207811889756
+          ],
+          "orientation": -0.03547806374078868,
+          "angular_velocity": -0.0038375072177834553,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9237444444444445,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.011772101956924916
+    },
+    {
+      "time": 24.0,
+      "bodies": {
+        "ball": {
+          "object": "ball",
+          "position": [
+            2.2537062777231047,
+            4.269708853042126
+          ],
+          "velocity": [
+            0.029431570147017697,
+            -0.06482616855903746
+          ],
+          "orientation": -0.14975804305440918,
+          "angular_velocity": -0.024029464032732553,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "skateboard": {
+          "object": "skateboard",
+          "position": [
+            2.0543886997101786,
+            3.995558523368033
+          ],
+          "velocity": [
+            0.0285929097039886,
+            -0.01283517710698678
+          ],
+          "orientation": -0.03931557095857215,
+          "angular_velocity": -0.0038375072177834553,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9237444444444445,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.011772101956924916
+    },
+    {
+      "time": 25.0,
+      "bodies": {
+        "ball": {
+          "object": "ball",
+          "position": [
+            2.283137847870123,
+            4.19826087713232
+          ],
+          "velocity": [
+            0.029431570147017697,
+            -0.07659827051596237
+          ],
+          "orientation": -0.17378750708714172,
+          "angular_velocity": -0.024029464032732553,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "skateboard": {
+          "object": "skateboard",
+          "position": [
+            2.085008346598517,
+            3.9850181895011656
+          ],
+          "velocity": [
+            0.029232190882123667,
+            -0.013122146402083812
+          ],
+          "orientation": -0.04315307817635563,
+          "angular_velocity": -0.0038375072177834553,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9237444444444445,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.011772101956924916
+    },
+    {
+      "time": 26.0,
+      "bodies": {
+        "ball": {
+          "object": "ball",
+          "position": [
+            2.312569418017141,
+            4.115040799265586
+          ],
+          "velocity": [
+            0.029431570147017697,
+            -0.08837037247288727
+          ],
+          "orientation": -0.19781697111987426,
+          "angular_velocity": -0.024029464032732553,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "skateboard": {
+          "object": "skateboard",
+          "position": [
+            2.1162649673056997,
+            3.974185746237486
+          ],
+          "velocity": [
+            0.029871472060258735,
+            -0.013409115697180847
+          ],
+          "orientation": -0.046990585394139105,
+          "angular_velocity": -0.0038375072177834553,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9237444444444445,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.011772101956924916
+    },
+    {
+      "time": 27.0,
+      "bodies": {
+        "ball": {
+          "object": "ball",
+          "position": [
+            2.3420009881641595,
+            4.02004861944193
+          ],
+          "velocity": [
+            0.029431570147017697,
+            -0.10014247442981218
+          ],
+          "orientation": -0.2218464351526068,
+          "angular_velocity": -0.024029464032732553,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "skateboard": {
+          "object": "skateboard",
+          "position": [
+            2.1481585442340183,
+            3.963061154374598
+          ],
+          "velocity": [
+            0.030510753238393803,
+            -0.013696084992277882
+          ],
+          "orientation": -0.05082809261192258,
+          "angular_velocity": -0.0038375072177834553,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9237444444444445,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.011772101956924916
+    },
+    {
+      "time": 28.0,
+      "bodies": {
+        "ball": {
+          "object": "ball",
+          "position": [
+            2.3714325583111777,
+            3.9132843376613478
+          ],
+          "velocity": [
+            0.029431570147017697,
+            -0.11191457638673709
+          ],
+          "orientation": -0.24587589918533934,
+          "angular_velocity": -0.024029464032732553,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "skateboard": {
+          "object": "skateboard",
+          "position": [
+            2.180689059820002,
+            3.95164437478638
+          ],
+          "velocity": [
+            0.031150034416528864,
+            -0.013983054287374914
+          ],
+          "orientation": -0.054665599829706056,
+          "angular_velocity": -0.0038375072177834553,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9237444444444445,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.011772101956924916
+    },
+    {
+      "time": 29.0,
+      "bodies": {
+        "ball": {
+          "object": "ball",
+          "position": [
+            2.400864128458196,
+            3.7947479539238405
+          ],
+          "velocity": [
+            0.07023621355605278,
+            -0.03152859396433962
+          ],
+          "orientation": -0.26990536321807207,
+          "angular_velocity": -0.024029464032732553,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "skateboard": {
+          "object": "skateboard",
+          "position": [
+            2.2138564965346785,
+            3.9399353684235576
+          ],
+          "velocity": [
+            0.03178931559466395,
+            -0.014270023582471956
+          ],
+          "orientation": -0.05850310704748953,
+          "angular_velocity": -0.0038375072177834553,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.9237444444444445,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.011772101956924916
+    }
+  ],
+  "events": [
+    {
+      "id": "collision:ball|skateboard@0.000",
+      "kind": "collision",
+      "objects": [
+        "ball",
+        "skateboard"
+      ],
+      "time": -0.0625,
+      "normal": [
+        -0.39598615396194475,
+        -0.9182564815292223
+      ],
+      "impulse": 0.0,
+      "restitution": 0.2,
+      "friction": 0.35
+    }
+  ],
+  "stage": "rolled",
+  "meta": {
+    "gravity": 0.011772101956924916
+  }
+}

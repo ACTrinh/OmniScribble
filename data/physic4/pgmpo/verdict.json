@@ -1,0 +1,11 @@
+{
+  "verdict": "semantic_conflict",
+  "detector": "iis",
+  "certificate": [
+    "c007_at_rest"
+  ],
+  "affected_primitives": [
+    "ball#3"
+  ],
+  "explanation": "the plan's semantic constraints cannot hold: at_rest"
+}

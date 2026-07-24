@@ -1,0 +1,167 @@
+{
+  "sketch": "newton",
+  "constraints": [
+    {
+      "id": "c0",
+      "kind": "inside_canvas",
+      "objects": [
+        "leftmost_ball"
+      ],
+      "window": null,
+      "hardness": "soft",
+      "weight": 1.0,
+      "params": {
+        "margin_px": 0.0
+      },
+      "provenance": "universal",
+      "source_phase": null
+    },
+    {
+      "id": "c1",
+      "kind": "inside_canvas",
+      "objects": [
+        "rightmost_ball"
+      ],
+      "window": null,
+      "hardness": "soft",
+      "weight": 1.0,
+      "params": {
+        "margin_px": 0.0
+      },
+      "provenance": "universal",
+      "source_phase": null
+    },
+    {
+      "id": "c2",
+      "kind": "above_surface",
+      "objects": [
+        "leftmost_ball"
+      ],
+      "window": null,
+      "hardness": "soft",
+      "weight": 1.0,
+      "params": {
+        "p0": [
+          1.460688389389972,
+          201.7360392522624
+        ],
+        "p1": [
+          234.16396629374478,
+          199.60313545884927
+        ],
+        "normal": [
+          -0.00916538101349863,
+          -0.9999579970133133
+        ],
+        "downhill": [
+          -0.9999579970133133,
+          0.00916538101349863
+        ],
+        "incline_deg": 0.5251450022762436,
+        "surface_id": "surf_0"
+      },
+      "provenance": "surface",
+      "source_phase": null
+    },
+    {
+      "id": "c3",
+      "kind": "above_surface",
+      "objects": [
+        "rightmost_ball"
+      ],
+      "window": null,
+      "hardness": "soft",
+      "weight": 1.0,
+      "params": {
+        "p0": [
+          154.79833541731807,
+          197.51148221504704
+        ],
+        "p1": [
+          238.41447487254243,
+          204.7001109472615
+        ],
+        "normal": [
+          0.08565581997249479,
+          -0.9963247866558573
+        ],
+        "downhill": [
+          0.9963247866558573,
+          0.08565581997249479
+        ],
+        "incline_deg": 4.913738130003633,
+        "surface_id": "surf_5"
+      },
+      "provenance": "surface",
+      "source_phase": null
+    },
+    {
+      "id": "c4",
+      "kind": "pivot",
+      "objects": [
+        "leftmost_ball"
+      ],
+      "window": null,
+      "hardness": "hard",
+      "weight": 1.0,
+      "params": {
+        "pivot": [
+          68.30855,
+          16.1692
+        ],
+        "length_px": 78.80305
+      },
+      "provenance": "program",
+      "source_phase": "leftmost_ball#0"
+    },
+    {
+      "id": "c5",
+      "kind": "pivot",
+      "objects": [
+        "rightmost_ball"
+      ],
+      "window": null,
+      "hardness": "hard",
+      "weight": 1.0,
+      "params": {
+        "pivot": [
+          167.8925,
+          7.1316
+        ],
+        "length_px": 82.1314
+      },
+      "provenance": "program",
+      "source_phase": "rightmost_ball#1"
+    },
+    {
+      "id": "c6",
+      "kind": "contact_at",
+      "objects": [
+        "leftmost_ball",
+        "rightmost_ball"
+      ],
+      "window": null,
+      "hardness": "soft",
+      "weight": 1.0,
+      "params": {
+        "margin_px": 3.0
+      },
+      "provenance": "program",
+      "source_phase": null
+    }
+  ],
+  "footprints_px": {
+    "leftmost_ball": [
+      28.7363,
+      157.6061
+    ],
+    "rightmost_ball": [
+      37.579,
+      164.2628
+    ]
+  },
+  "mass_proxy": {
+    "leftmost_ball": 4529.024065760859,
+    "rightmost_ball": 6172.830428921167
+  }
+}

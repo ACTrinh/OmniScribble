@@ -1,0 +1,64 @@
+{
+  "sketch": "physic9",
+  "caption": "A ball rolls down the steep ramp and continues along the ground.",
+  "nodes": [
+    {
+      "id": "ball#0",
+      "object": "ball",
+      "index": 0,
+      "primitive": "roll",
+      "target": null,
+      "interaction": "none",
+      "velocity_profile": "accelerate",
+      "precondition": [
+        "supported",
+        "at_rest"
+      ],
+      "postcondition": [
+        "supported",
+        "moving",
+        "has_momentum"
+      ],
+      "relative_duration": 1.0,
+      "priority": 1,
+      "rationale": "The ball rolls down the steep ramp, accelerating under gravity."
+    },
+    {
+      "id": "ball#1",
+      "object": "ball",
+      "index": 1,
+      "primitive": "roll",
+      "target": null,
+      "interaction": "none",
+      "velocity_profile": "decelerate",
+      "precondition": [
+        "supported",
+        "moving",
+        "has_momentum"
+      ],
+      "postcondition": [
+        "supported",
+        "moving"
+      ],
+      "relative_duration": 1.2,
+      "priority": 1,
+      "rationale": "The ball continues rolling along the flat ground surface, gradually decelerating due to rolling resistance."
+    }
+  ],
+  "edges": [
+    {
+      "id": "ball#0->ball#1:sequence",
+      "kind": "sequence",
+      "src": "ball#0",
+      "dst": "ball#1",
+      "min_delay": 0.0,
+      "max_delay": null,
+      "relation": "follows"
+    }
+  ],
+  "sample_id": 0,
+  "temperature": 0.2,
+  "seed": 11,
+  "model": "gemini-flash-latest",
+  "notes": "The ball rolls down the steep ramp (surf_1) and transitions smoothly to rolling along the ground (surf_2)."
+}

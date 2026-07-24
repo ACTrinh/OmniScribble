@@ -1,0 +1,332 @@
+{
+  "sketch": "physic7",
+  "iteration": 0,
+  "violations": [
+    {
+      "constraint_id": "c001_inside_canvas",
+      "constraint": "inside_canvas",
+      "status": "pass",
+      "scope": [
+        "airplane"
+      ],
+      "reference": null,
+      "frames": [
+        0
+      ],
+      "worst_frame": 0,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "airplane#0",
+        "primitive": "fly",
+        "rule": "R_FLY_0",
+        "layer": "render"
+      }
+    },
+    {
+      "constraint_id": "c002_attach",
+      "constraint": "attach",
+      "status": "pass",
+      "scope": [
+        "bomb",
+        "airplane"
+      ],
+      "reference": null,
+      "frames": [
+        0
+      ],
+      "worst_frame": 0,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "hard",
+      "projectable": true,
+      "provenance": {
+        "node": "bomb#0",
+        "primitive": "carry",
+        "rule": "R_CARRY_0",
+        "layer": "kinematic"
+      }
+    },
+    {
+      "constraint_id": "c003_gravity_load",
+      "constraint": "gravity_load",
+      "status": "pass",
+      "scope": [
+        "bomb"
+      ],
+      "reference": null,
+      "frames": [
+        28
+      ],
+      "worst_frame": 28,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "bomb#1",
+        "primitive": "fall",
+        "rule": "R_FALL_0",
+        "layer": "dynamic"
+      }
+    },
+    {
+      "constraint_id": "c004_airborne",
+      "constraint": "airborne",
+      "status": "pass",
+      "scope": [
+        "bomb"
+      ],
+      "reference": null,
+      "frames": [
+        28
+      ],
+      "worst_frame": 28,
+      "severity": 0.0,
+      "residual": -0.0,
+      "residual_px_equivalent": -0.0,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "bomb#1",
+        "primitive": "fall",
+        "rule": "R_FALL_1",
+        "layer": "temporal"
+      }
+    },
+    {
+      "constraint_id": "c005_energy_non_increase",
+      "constraint": "energy_non_increase",
+      "status": "pass",
+      "scope": [
+        "bomb"
+      ],
+      "reference": null,
+      "frames": [
+        28
+      ],
+      "worst_frame": 28,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "bomb#1",
+        "primitive": "fall",
+        "rule": "R_FALL_2",
+        "layer": "dynamic"
+      }
+    },
+    {
+      "constraint_id": "c006_continuous_support",
+      "constraint": "continuous_support",
+      "status": "pass",
+      "scope": [
+        "car"
+      ],
+      "reference": "surf_0",
+      "frames": [
+        2
+      ],
+      "worst_frame": 2,
+      "severity": 0.2296880639489538,
+      "residual": 0.014908769629511043,
+      "residual_px_equivalent": 0.8396656135060576,
+      "hardness": "hard",
+      "projectable": true,
+      "provenance": {
+        "node": "car#0",
+        "primitive": "roll",
+        "rule": "R_ROLL_0",
+        "layer": "kinematic"
+      }
+    },
+    {
+      "constraint_id": "c007_non_sliding",
+      "constraint": "non_sliding",
+      "status": "pass",
+      "scope": [
+        "car"
+      ],
+      "reference": "surf_0",
+      "frames": [
+        0
+      ],
+      "worst_frame": 0,
+      "severity": 0.3972155619120915,
+      "residual": 0.032948392228911744,
+      "residual_px_equivalent": 1.8556616449532422,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "car#0",
+        "primitive": "roll",
+        "rule": "R_ROLL_1",
+        "layer": "dynamic"
+      }
+    },
+    {
+      "constraint_id": "c008_gravity_load",
+      "constraint": "gravity_load",
+      "status": "pass",
+      "scope": [
+        "car"
+      ],
+      "reference": null,
+      "frames": [
+        0
+      ],
+      "worst_frame": 0,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "car#0",
+        "primitive": "roll",
+        "rule": "R_ROLL_2",
+        "layer": "dynamic"
+      }
+    },
+    {
+      "constraint_id": "c009_stay_on_segment",
+      "constraint": "stay_on_segment",
+      "status": "warn",
+      "scope": [
+        "car"
+      ],
+      "reference": "surf_0",
+      "frames": [
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "worst_frame": 29,
+      "severity": 0.5992324395112715,
+      "residual": 0.0747605967384834,
+      "residual_px_equivalent": 4.210535402079079,
+      "hardness": "hard",
+      "projectable": true,
+      "provenance": {
+        "node": "car#0",
+        "primitive": "roll",
+        "rule": "R_ROLL_3",
+        "layer": "kinematic"
+      }
+    },
+    {
+      "constraint_id": "c010_no_penetrate",
+      "constraint": "no_penetrate",
+      "status": "pass",
+      "scope": [
+        "airplane",
+        "bomb"
+      ],
+      "reference": null,
+      "frames": [
+        0
+      ],
+      "worst_frame": 0,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "hard",
+      "projectable": true,
+      "provenance": {
+        "node": "scene:airplane|bomb",
+        "primitive": "rest",
+        "rule": "R_SCENE_NOPEN",
+        "layer": "kinematic"
+      }
+    },
+    {
+      "constraint_id": "c011_no_penetrate",
+      "constraint": "no_penetrate",
+      "status": "pass",
+      "scope": [
+        "car",
+        "bomb"
+      ],
+      "reference": null,
+      "frames": [
+        0
+      ],
+      "worst_frame": 0,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "hard",
+      "projectable": true,
+      "provenance": {
+        "node": "scene:car|bomb",
+        "primitive": "rest",
+        "rule": "R_SCENE_NOPEN",
+        "layer": "kinematic"
+      }
+    },
+    {
+      "constraint_id": "c012_no_penetrate",
+      "constraint": "no_penetrate",
+      "status": "pass",
+      "scope": [
+        "car",
+        "airplane"
+      ],
+      "reference": null,
+      "frames": [
+        0
+      ],
+      "worst_frame": 0,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "hard",
+      "projectable": true,
+      "provenance": {
+        "node": "scene:car|airplane",
+        "primitive": "rest",
+        "rule": "R_SCENE_NOPEN",
+        "layer": "kinematic"
+      }
+    }
+  ],
+  "interaction_discrepancies": [
+    {
+      "type": "edge_missing",
+      "edge": "airplane|bomb",
+      "a": "airplane",
+      "b": "bomb",
+      "planned_frame": 27,
+      "realized_frame": null,
+      "delta": 0
+    },
+    {
+      "type": "edge_spurious",
+      "edge": "bomb|car",
+      "a": "bomb",
+      "b": "car",
+      "planned_frame": null,
+      "realized_frame": 29,
+      "delta": 0
+    }
+  ],
+  "confidence": {
+    "car": 0.41992767602610914,
+    "airplane": 0.7,
+    "bomb": 3.8774846788212907e-38
+  },
+  "derived_aggregate": {
+    "hard_failures": 0.0,
+    "total_severity": 1.2261360653723168,
+    "score": 1.0
+  }
+}

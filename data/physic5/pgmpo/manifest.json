@@ -1,0 +1,40 @@
+{
+  "sketch": "physic5",
+  "stages": {
+    "scene": {
+      "status": "ok",
+      "objects": 3,
+      "surfaces": 1
+    },
+    "plan": {
+      "status": "llm",
+      "nodes": 6,
+      "chosen": 0
+    },
+    "schedule": {
+      "status": "ok",
+      "gravity": 0.2014
+    },
+    "compile": {
+      "status": "ok",
+      "constraints": 19,
+      "params": 1
+    },
+    "initialize": {
+      "status": "ok"
+    },
+    "rollout": {
+      "status": "ok",
+      "events": 2
+    },
+    "reason": {
+      "status": "semantic_conflict",
+      "hard_failures": 0,
+      "total_severity": 2.438
+    },
+    "project": {
+      "status": "ok"
+    }
+  },
+  "stop_after": 9
+}

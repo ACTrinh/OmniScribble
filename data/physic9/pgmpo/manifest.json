@@ -1,0 +1,40 @@
+{
+  "sketch": "physic9",
+  "stages": {
+    "scene": {
+      "status": "ok",
+      "objects": 1,
+      "surfaces": 3
+    },
+    "plan": {
+      "status": "llm",
+      "nodes": 2,
+      "chosen": 0
+    },
+    "schedule": {
+      "status": "ok",
+      "gravity": 0.0513
+    },
+    "compile": {
+      "status": "ok",
+      "constraints": 8,
+      "params": 1
+    },
+    "initialize": {
+      "status": "ok"
+    },
+    "rollout": {
+      "status": "ok",
+      "events": 0
+    },
+    "reason": {
+      "status": "clean",
+      "hard_failures": 0,
+      "total_severity": 1.277
+    },
+    "project": {
+      "status": "ok"
+    }
+  },
+  "stop_after": 9
+}

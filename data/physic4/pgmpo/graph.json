@@ -1,0 +1,159 @@
+{
+  "sketch": "physic4",
+  "caption": "A ball flies toward the wall, bounces off it and falls back to the ground while the person stands still.",
+  "nodes": [
+    {
+      "id": "person#0",
+      "object": "person",
+      "index": 0,
+      "primitive": "rest",
+      "target": null,
+      "interaction": "none",
+      "velocity_profile": "constant",
+      "precondition": [
+        "supported",
+        "at_rest"
+      ],
+      "postcondition": [
+        "supported",
+        "at_rest"
+      ],
+      "relative_duration": 2.5,
+      "priority": 1,
+      "rationale": "The person remains standing still throughout the entire animation."
+    },
+    {
+      "id": "wall#0",
+      "object": "wall",
+      "index": 0,
+      "primitive": "rest",
+      "target": null,
+      "interaction": "none",
+      "velocity_profile": "constant",
+      "precondition": [
+        "supported",
+        "at_rest"
+      ],
+      "postcondition": [
+        "supported",
+        "at_rest"
+      ],
+      "relative_duration": 2.5,
+      "priority": 1,
+      "rationale": "The wall is an immovable structure resting on the ground."
+    },
+    {
+      "id": "ball#0",
+      "object": "ball",
+      "index": 0,
+      "primitive": "fly",
+      "target": null,
+      "interaction": "none",
+      "velocity_profile": "ballistic",
+      "precondition": [
+        "airborne"
+      ],
+      "postcondition": [
+        "collision_possible",
+        "moving"
+      ],
+      "relative_duration": 1.0,
+      "priority": 1,
+      "rationale": "The ball flies through the air towards the wall."
+    },
+    {
+      "id": "ball#1",
+      "object": "ball",
+      "index": 1,
+      "primitive": "bounce",
+      "target": "wall",
+      "interaction": "collide",
+      "velocity_profile": "impulsive",
+      "precondition": [
+        "collision_possible",
+        "moving"
+      ],
+      "postcondition": [
+        "separated",
+        "has_momentum"
+      ],
+      "relative_duration": 0.2,
+      "priority": 1,
+      "rationale": "The ball collides with the wall and bounces off."
+    },
+    {
+      "id": "ball#2",
+      "object": "ball",
+      "index": 2,
+      "primitive": "fall",
+      "target": null,
+      "interaction": "none",
+      "velocity_profile": "ballistic",
+      "precondition": [
+        "airborne",
+        "has_momentum"
+      ],
+      "postcondition": [
+        "in_contact",
+        "supported"
+      ],
+      "relative_duration": 1.0,
+      "priority": 1,
+      "rationale": "The ball falls back down under gravity toward the ground."
+    },
+    {
+      "id": "ball#3",
+      "object": "ball",
+      "index": 3,
+      "primitive": "stop",
+      "target": null,
+      "interaction": "none",
+      "velocity_profile": "decelerate",
+      "precondition": [
+        "in_contact",
+        "supported"
+      ],
+      "postcondition": [
+        "at_rest",
+        "supported"
+      ],
+      "relative_duration": 0.3,
+      "priority": 1,
+      "rationale": "The ball comes to rest on the ground surface."
+    }
+  ],
+  "edges": [
+    {
+      "id": "ball#0->ball#1:sequence",
+      "kind": "sequence",
+      "src": "ball#0",
+      "dst": "ball#1",
+      "min_delay": 0.0,
+      "max_delay": null,
+      "relation": "follows"
+    },
+    {
+      "id": "ball#1->ball#2:sequence",
+      "kind": "sequence",
+      "src": "ball#1",
+      "dst": "ball#2",
+      "min_delay": 0.0,
+      "max_delay": null,
+      "relation": "follows"
+    },
+    {
+      "id": "ball#2->ball#3:sequence",
+      "kind": "sequence",
+      "src": "ball#2",
+      "dst": "ball#3",
+      "min_delay": 0.0,
+      "max_delay": null,
+      "relation": "follows"
+    }
+  ],
+  "sample_id": 1,
+  "temperature": 0.7,
+  "seed": 22,
+  "model": "gemini-flash-latest",
+  "notes": "Ball flies, bounces off the stationary wall, and falls to the ground while person remains still."
+}

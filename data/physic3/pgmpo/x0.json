@@ -1,0 +1,50 @@
+{
+  "time": 0.0,
+  "bodies": {
+    "car": {
+      "object": "car",
+      "position": [
+        2.110634885331479,
+        2.2270155689243163
+      ],
+      "velocity": [
+        0.11735816354612166,
+        -0.00047200098618919257
+      ],
+      "orientation": 0.0,
+      "angular_velocity": 0.09290195044836433,
+      "mode": "supported",
+      "support_ref": "surf_0",
+      "contacts": [],
+      "confidence": 0.8,
+      "acceleration": [
+        0.0,
+        0.0
+      ],
+      "angular_acceleration": 0.0
+    },
+    "ball": {
+      "object": "ball",
+      "position": [
+        2.202665600689883,
+        2.937291698254032
+      ],
+      "velocity": [
+        0.0,
+        0.0
+      ],
+      "orientation": 0.0,
+      "angular_velocity": 0.0,
+      "mode": "free",
+      "support_ref": null,
+      "contacts": [],
+      "confidence": 0.9,
+      "acceleration": [
+        0.0,
+        0.0
+      ],
+      "angular_acceleration": 0.0
+    }
+  },
+  "gravity": 0.03458207958123406
+}

@@ -1,0 +1,46 @@
+{
+  "sketch": "physic9",
+  "num_frames": 30,
+  "windows": [
+    {
+      "node": "ball#0",
+      "t0": 0,
+      "t1": 13,
+      "t_lo": -0.0,
+      "t_hi": 27.0,
+      "min_frames": 2
+    },
+    {
+      "node": "ball#1",
+      "t0": 13,
+      "t1": 29,
+      "t_lo": 1.0,
+      "t_hi": 28.0,
+      "min_frames": 2
+    }
+  ],
+  "events": [],
+  "gravity": {
+    "g_hat": 0.05131063561183903,
+    "log_spread": 0.2076393647782444,
+    "confidence": 0.8125000000000001,
+    "n_witnesses": 2,
+    "consistent": true,
+    "witnesses": [
+      {
+        "source": "ball#0",
+        "distance": 4.440622631654422,
+        "frames": 13,
+        "sin_incline": 0.8321529060397528,
+        "weight": 0.7
+      },
+      {
+        "source": "ball#1",
+        "distance": 4.440622631654422,
+        "frames": 16,
+        "sin_incline": 0.8321529060397528,
+        "weight": 0.7
+      }
+    ]
+  }
+}

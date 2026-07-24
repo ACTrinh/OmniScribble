@@ -1,0 +1,94 @@
+{
+  "time": 0.0,
+  "bodies": {
+    "object_1": {
+      "object": "object_1",
+      "position": [
+        3.854123864082675,
+        7.777983771495444
+      ],
+      "velocity": [
+        0.0,
+        -0.01
+      ],
+      "orientation": 0.0,
+      "angular_velocity": 0.0,
+      "mode": "free",
+      "support_ref": null,
+      "contacts": [],
+      "confidence": 0.8,
+      "acceleration": [
+        0.0,
+        0.0
+      ],
+      "angular_acceleration": 0.0
+    },
+    "object_2": {
+      "object": "object_2",
+      "position": [
+        7.997536192314091,
+        4.106579612013487
+      ],
+      "velocity": [
+        0.0,
+        -0.01
+      ],
+      "orientation": 0.0,
+      "angular_velocity": 0.0,
+      "mode": "free",
+      "support_ref": null,
+      "contacts": [],
+      "confidence": 0.8,
+      "acceleration": [
+        0.0,
+        0.0
+      ],
+      "angular_acceleration": 0.0
+    },
+    "object_3": {
+      "object": "object_3",
+      "position": [
+        1.3219488520209135,
+        7.250317668146882
+      ],
+      "velocity": [
+        0.0,
+        0.0
+      ],
+      "orientation": 0.0,
+      "angular_velocity": 0.0,
+      "mode": "free",
+      "support_ref": null,
+      "contacts": [],
+      "confidence": 0.6,
+      "acceleration": [
+        0.0,
+        0.0
+      ],
+      "angular_acceleration": 0.0
+    },
+    "object_4": {
+      "object": "object_4",
+      "position": [
+        7.693564273425128,
+        6.454718017194102
+      ],
+      "velocity": [
+        0.0,
+        -0.01
+      ],
+      "orientation": 0.0,
+      "angular_velocity": 0.0,
+      "mode": "free",
+      "support_ref": null,
+      "contacts": [],
+      "confidence": 0.8,
+      "acceleration": [
+        0.0,
+        0.0
+      ],
+      "angular_acceleration": 0.0
+    }
+  },
+  "gravity": 0.0013024494981626505
+}

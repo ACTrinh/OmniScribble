@@ -1,0 +1,12 @@
+{
+  "verdict": "geometric",
+  "detector": "none",
+  "certificate": [
+    "c001_continuous_support",
+    "c004_stay_on_segment"
+  ],
+  "affected_primitives": [
+    "object_1#0"
+  ],
+  "explanation": "only projectable geometric constraints are violated"
+}

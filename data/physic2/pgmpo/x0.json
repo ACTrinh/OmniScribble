@@ -1,0 +1,50 @@
+{
+  "time": 0.0,
+  "bodies": {
+    "ball": {
+      "object": "ball",
+      "position": [
+        1.843669379563338,
+        4.58985688059789
+      ],
+      "velocity": [
+        0.0,
+        0.0
+      ],
+      "orientation": 0.0,
+      "angular_velocity": 0.0,
+      "mode": "free",
+      "support_ref": null,
+      "contacts": [],
+      "confidence": 0.9,
+      "acceleration": [
+        0.0,
+        0.0
+      ],
+      "angular_acceleration": 0.0
+    },
+    "skateboard": {
+      "object": "skateboard",
+      "position": [
+        1.6601006298456182,
+        4.14959154442606
+      ],
+      "velocity": [
+        0.0,
+        0.0
+      ],
+      "orientation": 0.0,
+      "angular_velocity": 0.0,
+      "mode": "supported",
+      "support_ref": "surf_0",
+      "contacts": [],
+      "confidence": 0.9237444444444445,
+      "acceleration": [
+        0.0,
+        0.0
+      ],
+      "angular_acceleration": 0.0
+    }
+  },
+  "gravity": 0.011772101956924916
+}

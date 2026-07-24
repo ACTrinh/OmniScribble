@@ -1,0 +1,68 @@
+{
+  "sketch": "newton",
+  "num_frames": 30,
+  "windows": [
+    {
+      "node": "leftmost_ball#0",
+      "t0": 0,
+      "t1": 14,
+      "t_lo": -0.0,
+      "t_hi": 27.0,
+      "min_frames": 2
+    },
+    {
+      "node": "leftmost_ball#1",
+      "t0": 14,
+      "t1": 14,
+      "t_lo": 1.0,
+      "t_hi": 28.0,
+      "min_frames": 1
+    },
+    {
+      "node": "leftmost_ball#2",
+      "t0": 14,
+      "t1": 29,
+      "t_lo": 1.0,
+      "t_hi": 28.0,
+      "min_frames": 2
+    },
+    {
+      "node": "rightmost_ball#0",
+      "t0": 0,
+      "t1": 14,
+      "t_lo": -0.0,
+      "t_hi": 27.0,
+      "min_frames": 2
+    },
+    {
+      "node": "rightmost_ball#1",
+      "t0": 14,
+      "t1": 29,
+      "t_lo": 1.0,
+      "t_hi": 28.0,
+      "min_frames": 2
+    }
+  ],
+  "events": [
+    {
+      "id": "leftmost_ball#1:collide",
+      "node": "leftmost_ball#1",
+      "kind": "collision",
+      "objects": [
+        "leftmost_ball",
+        "rightmost_ball"
+      ],
+      "t_nominal": 14.0,
+      "t_lo": 1.0,
+      "t_hi": 28.0
+    }
+  ],
+  "gravity": {
+    "g_hat": 0.004591075163507421,
+    "log_spread": 0.0,
+    "confidence": 0.3,
+    "n_witnesses": 0,
+    "consistent": true,
+    "witnesses": []
+  }
+}

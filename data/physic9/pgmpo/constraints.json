@@ -1,0 +1,235 @@
+{
+  "gravity": 0.05131063561183903,
+  "constraints": [
+    {
+      "id": "c001_continuous_support",
+      "kind": "continuous_support",
+      "scope": [
+        "ball"
+      ],
+      "reference": "surf_1",
+      "support": {
+        "t0": 0,
+        "t1": 13,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "eq",
+      "hardness": "hard",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {},
+      "provenance": {
+        "node": "ball#0",
+        "primitive": "roll",
+        "rule": "R_ROLL_0",
+        "layer": "kinematic"
+      },
+      "projectable": true
+    },
+    {
+      "id": "c002_non_sliding",
+      "kind": "non_sliding",
+      "scope": [
+        "ball"
+      ],
+      "reference": "surf_1",
+      "support": {
+        "t0": 0,
+        "t1": 13,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "eq",
+      "hardness": "soft",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {},
+      "provenance": {
+        "node": "ball#0",
+        "primitive": "roll",
+        "rule": "R_ROLL_1",
+        "layer": "dynamic"
+      },
+      "projectable": false
+    },
+    {
+      "id": "c003_gravity_load",
+      "kind": "gravity_load",
+      "scope": [
+        "ball"
+      ],
+      "reference": null,
+      "support": {
+        "t0": 0,
+        "t1": 13,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "eq",
+      "hardness": "soft",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {},
+      "provenance": {
+        "node": "ball#0",
+        "primitive": "roll",
+        "rule": "R_ROLL_2",
+        "layer": "dynamic"
+      },
+      "projectable": false
+    },
+    {
+      "id": "c004_stay_on_segment",
+      "kind": "stay_on_segment",
+      "scope": [
+        "ball"
+      ],
+      "reference": "surf_1",
+      "support": {
+        "t0": 0,
+        "t1": 13,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "geq",
+      "hardness": "hard",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {},
+      "provenance": {
+        "node": "ball#0",
+        "primitive": "roll",
+        "rule": "R_ROLL_3",
+        "layer": "kinematic"
+      },
+      "projectable": true
+    },
+    {
+      "id": "c005_continuous_support",
+      "kind": "continuous_support",
+      "scope": [
+        "ball"
+      ],
+      "reference": "surf_1",
+      "support": {
+        "t0": 13,
+        "t1": 29,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "eq",
+      "hardness": "hard",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {},
+      "provenance": {
+        "node": "ball#1",
+        "primitive": "roll",
+        "rule": "R_ROLL_0",
+        "layer": "kinematic"
+      },
+      "projectable": true
+    },
+    {
+      "id": "c006_non_sliding",
+      "kind": "non_sliding",
+      "scope": [
+        "ball"
+      ],
+      "reference": "surf_1",
+      "support": {
+        "t0": 13,
+        "t1": 29,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "eq",
+      "hardness": "soft",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {},
+      "provenance": {
+        "node": "ball#1",
+        "primitive": "roll",
+        "rule": "R_ROLL_1",
+        "layer": "dynamic"
+      },
+      "projectable": false
+    },
+    {
+      "id": "c007_gravity_load",
+      "kind": "gravity_load",
+      "scope": [
+        "ball"
+      ],
+      "reference": null,
+      "support": {
+        "t0": 13,
+        "t1": 29,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "eq",
+      "hardness": "soft",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {},
+      "provenance": {
+        "node": "ball#1",
+        "primitive": "roll",
+        "rule": "R_ROLL_2",
+        "layer": "dynamic"
+      },
+      "projectable": false
+    },
+    {
+      "id": "c008_stay_on_segment",
+      "kind": "stay_on_segment",
+      "scope": [
+        "ball"
+      ],
+      "reference": "surf_1",
+      "support": {
+        "t0": 13,
+        "t1": 29,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "geq",
+      "hardness": "hard",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {},
+      "provenance": {
+        "node": "ball#1",
+        "primitive": "roll",
+        "rule": "R_ROLL_3",
+        "layer": "kinematic"
+      },
+      "projectable": true
+    }
+  ],
+  "parameters": {
+    "specs": [
+      {
+        "name": "scene.gravity",
+        "group": "scene",
+        "node": null,
+        "size": 1,
+        "lower": [
+          -3.9698572264254146
+        ],
+        "upper": [
+          -1.9698572264254146
+        ],
+        "prior": [
+          -2.9698572264254146
+        ],
+        "sigma": [
+          0.3
+        ]
+      }
+    ]
+  }
+}

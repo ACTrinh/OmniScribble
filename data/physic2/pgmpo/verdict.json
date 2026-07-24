@@ -1,0 +1,11 @@
+{
+  "verdict": "geometric",
+  "detector": "none",
+  "certificate": [
+    "c013_attach"
+  ],
+  "affected_primitives": [
+    "skateboard#1"
+  ],
+  "explanation": "only projectable geometric constraints are violated"
+}

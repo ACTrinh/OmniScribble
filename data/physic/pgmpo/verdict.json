@@ -1,0 +1,11 @@
+{
+  "verdict": "physical",
+  "detector": "none",
+  "certificate": [
+    "c009_contact_maintained"
+  ],
+  "affected_primitives": [
+    "ball#2"
+  ],
+  "explanation": "physical constraints are violated but the plan is consistent"
+}

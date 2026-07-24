@@ -1,0 +1,467 @@
+{
+  "sketch": "physic3",
+  "iteration": 0,
+  "violations": [
+    {
+      "constraint_id": "c001_gravity_load",
+      "constraint": "gravity_load",
+      "status": "pass",
+      "scope": [
+        "ball"
+      ],
+      "reference": null,
+      "frames": [
+        0
+      ],
+      "worst_frame": 0,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "ball#0",
+        "primitive": "fall",
+        "rule": "R_FALL_0",
+        "layer": "dynamic"
+      }
+    },
+    {
+      "constraint_id": "c002_airborne",
+      "constraint": "airborne",
+      "status": "pass",
+      "scope": [
+        "ball"
+      ],
+      "reference": null,
+      "frames": [
+        0
+      ],
+      "worst_frame": 0,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "ball#0",
+        "primitive": "fall",
+        "rule": "R_FALL_1",
+        "layer": "temporal"
+      }
+    },
+    {
+      "constraint_id": "c003_energy_non_increase",
+      "constraint": "energy_non_increase",
+      "status": "pass",
+      "scope": [
+        "ball"
+      ],
+      "reference": null,
+      "frames": [
+        0
+      ],
+      "worst_frame": 0,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "ball#0",
+        "primitive": "fall",
+        "rule": "R_FALL_2",
+        "layer": "dynamic"
+      }
+    },
+    {
+      "constraint_id": "c004_gravity_load",
+      "constraint": "gravity_load",
+      "status": "pass",
+      "scope": [
+        "ball"
+      ],
+      "reference": null,
+      "frames": [
+        17
+      ],
+      "worst_frame": 17,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "ball#1",
+        "primitive": "bounce",
+        "rule": "R_BOUNCE_0",
+        "layer": "dynamic"
+      }
+    },
+    {
+      "constraint_id": "c005_energy_non_increase",
+      "constraint": "energy_non_increase",
+      "status": "pass",
+      "scope": [
+        "ball"
+      ],
+      "reference": null,
+      "frames": [
+        17
+      ],
+      "worst_frame": 17,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "ball#1",
+        "primitive": "bounce",
+        "rule": "R_BOUNCE_1",
+        "layer": "dynamic"
+      }
+    },
+    {
+      "constraint_id": "c006_gravity_load",
+      "constraint": "gravity_load",
+      "status": "pass",
+      "scope": [
+        "ball"
+      ],
+      "reference": null,
+      "frames": [
+        22
+      ],
+      "worst_frame": 22,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "ball#2",
+        "primitive": "fall",
+        "rule": "R_FALL_0",
+        "layer": "dynamic"
+      }
+    },
+    {
+      "constraint_id": "c007_airborne",
+      "constraint": "airborne",
+      "status": "pass",
+      "scope": [
+        "ball"
+      ],
+      "reference": null,
+      "frames": [
+        22
+      ],
+      "worst_frame": 22,
+      "severity": 1.1102230246251554e-15,
+      "residual": 5.551115123125783e-17,
+      "residual_px_equivalent": 2.377520521800762e-15,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "ball#2",
+        "primitive": "fall",
+        "rule": "R_FALL_1",
+        "layer": "temporal"
+      }
+    },
+    {
+      "constraint_id": "c008_energy_non_increase",
+      "constraint": "energy_non_increase",
+      "status": "pass",
+      "scope": [
+        "ball"
+      ],
+      "reference": null,
+      "frames": [
+        22
+      ],
+      "worst_frame": 22,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "ball#2",
+        "primitive": "fall",
+        "rule": "R_FALL_2",
+        "layer": "dynamic"
+      }
+    },
+    {
+      "constraint_id": "c009_at_rest",
+      "constraint": "at_rest",
+      "status": "pass",
+      "scope": [
+        "ball"
+      ],
+      "reference": null,
+      "frames": [
+        29
+      ],
+      "worst_frame": 29,
+      "severity": 1.4125994931139568e-17,
+      "residual": 7.062997465569784e-19,
+      "residual_px_equivalent": 3.025053713957795e-17,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "ball#3",
+        "primitive": "stop",
+        "rule": "R_STOP_0",
+        "layer": "semantic"
+      }
+    },
+    {
+      "constraint_id": "c010_energy_non_increase",
+      "constraint": "energy_non_increase",
+      "status": "pass",
+      "scope": [
+        "ball"
+      ],
+      "reference": null,
+      "frames": [
+        26
+      ],
+      "worst_frame": 26,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "ball#3",
+        "primitive": "stop",
+        "rule": "R_STOP_1",
+        "layer": "dynamic"
+      }
+    },
+    {
+      "constraint_id": "c011_continuous_support",
+      "constraint": "continuous_support",
+      "status": "pass",
+      "scope": [
+        "car"
+      ],
+      "reference": "surf_0",
+      "frames": [
+        24,
+        25,
+        26
+      ],
+      "worst_frame": 26,
+      "severity": 0.4126647694242982,
+      "residual": 0.035130258491373585,
+      "residual_px_equivalent": 1.5046149944080998,
+      "hardness": "hard",
+      "projectable": true,
+      "provenance": {
+        "node": "car#0",
+        "primitive": "roll",
+        "rule": "R_ROLL_0",
+        "layer": "kinematic"
+      }
+    },
+    {
+      "constraint_id": "c012_non_sliding",
+      "constraint": "non_sliding",
+      "status": "pass",
+      "scope": [
+        "car"
+      ],
+      "reference": "surf_0",
+      "frames": [
+        23,
+        24,
+        25,
+        26
+      ],
+      "worst_frame": 25,
+      "severity": 0.3699888625297802,
+      "residual": 0.029363676332410025,
+      "residual_px_equivalent": 1.2576345748079034,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "car#0",
+        "primitive": "roll",
+        "rule": "R_ROLL_1",
+        "layer": "dynamic"
+      }
+    },
+    {
+      "constraint_id": "c013_gravity_load",
+      "constraint": "gravity_load",
+      "status": "pass",
+      "scope": [
+        "car"
+      ],
+      "reference": null,
+      "frames": [
+        0
+      ],
+      "worst_frame": 0,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "car#0",
+        "primitive": "roll",
+        "rule": "R_ROLL_2",
+        "layer": "dynamic"
+      }
+    },
+    {
+      "constraint_id": "c014_stay_on_segment",
+      "constraint": "stay_on_segment",
+      "status": "pass",
+      "scope": [
+        "car"
+      ],
+      "reference": "surf_0",
+      "frames": [
+        0
+      ],
+      "worst_frame": 0,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "hard",
+      "projectable": true,
+      "provenance": {
+        "node": "car#0",
+        "primitive": "roll",
+        "rule": "R_ROLL_3",
+        "layer": "kinematic"
+      }
+    },
+    {
+      "constraint_id": "c015_at_rest",
+      "constraint": "at_rest",
+      "status": "pass",
+      "scope": [
+        "car"
+      ],
+      "reference": null,
+      "frames": [
+        29
+      ],
+      "worst_frame": 29,
+      "severity": 0.32756203235585646,
+      "residual": 0.024356301110082718,
+      "residual_px_equivalent": 1.0431706862489476,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "car#1",
+        "primitive": "stop",
+        "rule": "R_STOP_0",
+        "layer": "semantic"
+      }
+    },
+    {
+      "constraint_id": "c016_energy_non_increase",
+      "constraint": "energy_non_increase",
+      "status": "pass",
+      "scope": [
+        "car"
+      ],
+      "reference": null,
+      "frames": [
+        26
+      ],
+      "worst_frame": 26,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "car#1",
+        "primitive": "stop",
+        "rule": "R_STOP_1",
+        "layer": "dynamic"
+      }
+    },
+    {
+      "constraint_id": "c017_continuous_support",
+      "constraint": "continuous_support",
+      "status": "warn",
+      "scope": [
+        "car"
+      ],
+      "reference": "surf_0",
+      "frames": [
+        26,
+        27,
+        28,
+        29
+      ],
+      "worst_frame": 28,
+      "severity": 0.7450679080377994,
+      "residual": 0.14613066215066253,
+      "residual_px_equivalent": 6.25871812097999,
+      "hardness": "hard",
+      "projectable": true,
+      "provenance": {
+        "node": "car#1",
+        "primitive": "stop",
+        "rule": "R_STOP_2",
+        "layer": "kinematic"
+      }
+    },
+    {
+      "constraint_id": "c018_no_penetrate",
+      "constraint": "no_penetrate",
+      "status": "pass",
+      "scope": [
+        "car",
+        "ball"
+      ],
+      "reference": null,
+      "frames": [
+        2
+      ],
+      "worst_frame": 2,
+      "severity": 0.15471826435120078,
+      "residual": 0.016473375922313238,
+      "residual_px_equivalent": 0.7055481367243628,
+      "hardness": "hard",
+      "projectable": true,
+      "provenance": {
+        "node": "scene:car|ball",
+        "primitive": "rest",
+        "rule": "R_SCENE_NOPEN",
+        "layer": "kinematic"
+      }
+    }
+  ],
+  "interaction_discrepancies": [
+    {
+      "type": "edge_spurious",
+      "edge": "ball|car",
+      "a": "ball",
+      "b": "car",
+      "planned_frame": null,
+      "realized_frame": 0,
+      "delta": 0
+    }
+  ],
+  "confidence": {
+    "car": 0.8,
+    "ball": 0.9
+  },
+  "derived_aggregate": {
+    "hard_failures": 0.0,
+    "total_severity": 2.0100018366989363,
+    "score": 1.0
+  }
+}
