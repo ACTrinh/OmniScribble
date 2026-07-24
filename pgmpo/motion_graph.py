@@ -222,6 +222,13 @@ def predicate_conflicts(graph: MotionGraph) -> list[GraphError]:
     a plan that asserts an object is airborne and, in the same breath, that the
     next phase begins with it supported, with nothing in between to land it.
 
+    A sequence conflict is *excused* when the successor has an incoming causal
+    edge: an external cause — a collision transferring momentum, say — is exactly
+    what legitimately produces a discontinuous state change, so "at rest, then
+    struck, then moving" is sound rather than contradictory. Newton's cradle
+    depends on this: the rightmost ball goes from rest to swinging only because
+    the leftmost ball strikes it.
+
     This is the second of the three infeasibility detectors, and the cheapest
     one that can classify a failure as *semantic* rather than physical.
 
@@ -232,6 +239,7 @@ def predicate_conflicts(graph: MotionGraph) -> list[GraphError]:
         One entry per conflicting pair, in a stable order.
     """
     out: list[GraphError] = []
+    caused = {e.dst for e in graph.edges if e.kind is EdgeKind.CAUSAL}
 
     for node in graph.nodes:
         for field, preds in (
@@ -253,6 +261,8 @@ def predicate_conflicts(graph: MotionGraph) -> list[GraphError]:
         src, dst = graph.node(edge.src), graph.node(edge.dst)
         if src is None or dst is None:
             continue
+        if dst.id in caused:
+            continue  # an external cause explains the state change
         for a in src.postcondition:
             for b in dst.precondition:
                 if frozenset({a, b}) in CONTRADICTORY:

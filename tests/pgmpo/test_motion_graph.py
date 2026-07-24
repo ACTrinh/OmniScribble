@@ -508,3 +508,32 @@ def test_a_push_driven_phase_does_not_witness_gravity(scene):
     sched = motion_graph.solve_stn(graph, scene, cfg)
     witnesses = motion_graph.gravity_witnesses(graph, scene, sched.windows, cfg)
     assert all(w.source != "box#1" for w in witnesses)
+
+
+def test_a_caused_state_change_is_not_a_predicate_conflict():
+    """Newton's cradle: rest -> struck -> moving is sound, not contradictory.
+
+    The rightmost ball goes from at_rest to has_momentum only because the
+    leftmost ball strikes it — an incoming causal edge explains the discontinuity,
+    so the sequence conflict must be excused.
+    """
+    graph = MotionGraph(
+        sketch="newton",
+        nodes=[
+            _node("a", 0, PrimitiveType.SWING, postcondition=[Predicate.MOVING]),
+            _node("a", 1, PrimitiveType.COLLIDE, target="b",
+                  interaction=InteractionKind.COLLIDE),
+            _node("b", 0, PrimitiveType.REST, postcondition=[Predicate.AT_REST]),
+            _node("b", 1, PrimitiveType.SWING, precondition=[Predicate.HAS_MOMENTUM]),
+        ],
+        edges=[
+            _edge(EdgeKind.SEQUENCE, "a#0", "a#1"),
+            _edge(EdgeKind.SEQUENCE, "b#0", "b#1"),
+            _edge(EdgeKind.CAUSAL, "a#1", "b#1", relation="transfers_momentum"),
+        ],
+    )
+    assert motion_graph.predicate_conflicts(graph) == []
+
+    # remove the causal edge and the same transition is now a genuine conflict
+    graph.edges = [e for e in graph.edges if e.kind is not EdgeKind.CAUSAL]
+    assert any(c.code == "predicate_conflict" for c in motion_graph.predicate_conflicts(graph))

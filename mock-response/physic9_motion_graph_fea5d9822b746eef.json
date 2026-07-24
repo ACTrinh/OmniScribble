@@ -1,0 +1,7 @@
+{
+  "response": "{\"objects\":[{\"object\":\"ball\",\"primitives\":[{\"primitive\":\"roll\",\"target\":\"\",\"interaction\":\"none\",\"velocity_profile\":\"accelerate\",\"precondition\":[\"supported\",\"at_rest\"],\"postcondition\":[\"supported\",\"moving\",\"has_momentum\"],\"relative_duration\":1.0,\"priority\":1,\"rationale\":\"The ball accelerates rolling down the steep ramp under gravity.\"},{\"primitive\":\"roll\",\"target\":\"\",\"interaction\":\"none\",\"velocity_profile\":\"decelerate\",\"precondition\":[\"supported\",\"moving\",\"has_momentum\"],\"postcondition\":[\"supported\",\"moving\"],\"relative_duration\":1.2,\"priority\":1,\"rationale\":\"The ball transitions to the flat ground and continues rolling while gradually slowing down due to friction.\"}]}],\"causal_links\":[],\"notes\":\"The ball rolls down the steep ramp surf_1 and continues onto flat ground surf_2.\"}",
+  "meta": {
+    "temperature": 1.0,
+    "seed": 33
+  }
+}
