@@ -272,8 +272,8 @@ def test_realized_interactions_track_the_actual_collision(pipeline):
     """The realized graph must show the ball-box collision the rollout produced."""
     cfg, _, graph, _, cgraph, x0 = pipeline
     result = state_rollout.rollout(x0, graph, cgraph, None, cfg)
-    frame = ig._first_frames(result.interactions)
-    assert any({a, b} == {"ball", "box"} for _, (a, b, _, _) in frame.items())
+    first = ig._first_frames(result.interactions)  # keyed by unordered pair
+    assert frozenset({"ball", "box"}) in first
 
 
 # --- physical realism regressions (from review feedback) ------------------

@@ -244,16 +244,33 @@ def coupling_blocks(g: InteractionGraph, movable: set[str] | None = None) -> lis
 # ==========================================================================
 
 
+# Edge types that a plan actually predicts as *events*, so they are comparable
+# against what the rollout realised. Support is ambient geometry — always present
+# under a resting object — not something the plan schedules, so it is excluded.
+_TRACKABLE: frozenset[InteractionEdgeType] = frozenset(
+    {
+        InteractionEdgeType.COLLISION,
+        InteractionEdgeType.CONTACT,
+        InteractionEdgeType.PUSH,
+        InteractionEdgeType.ATTACH,
+        InteractionEdgeType.PIVOT,
+    }
+)
+
+
 def compare(
     planned: InteractionGraphSeries, realized: InteractionGraphSeries
 ) -> list[EdgeDiscrepancy]:
     """Diff the planned and realized interaction series into typed discrepancies.
 
-    For every edge the plan expects, report whether it appeared, and if so
-    whether on time; report realized edges the plan never called for as
-    spurious. The timing tolerance is one frame, matching the schedule's
-    resolution. Each discrepancy maps directly onto a temporal/causal constraint
-    violation, so this function *is* the ordering verifier.
+    Interactions are matched by unordered object **pair**, not by exact type: a
+    planned ``push`` and a realised ``contact`` between the same two objects are
+    the same physical coupling seen from different phases, so the pair either
+    interacted or it did not. A pair that never realises is ``edge_missing``; one
+    that realises more than a frame after it was planned is ``edge_late``; a pair
+    that couples without being planned is ``edge_spurious``. Support edges are
+    excluded — they are ambient, not predicted. Each discrepancy maps onto a
+    temporal/causal constraint, so this function *is* the ordering verifier.
 
     Args:
         planned: The expected series, from :func:`planned`.
@@ -267,24 +284,25 @@ def compare(
 
     out: list[EdgeDiscrepancy] = []
 
-    for key, (a, b, kind, p_frame) in sorted(planned_first.items()):
-        r = realized_first.get(key)
+    for pair, (a, b, p_frame) in sorted(planned_first.items()):
+        r = realized_first.get(pair)
+        edge = f"{a}|{b}"
         if r is None:
             out.append(
-                EdgeDiscrepancy(type="edge_missing", edge=key, a=a, b=b,
+                EdgeDiscrepancy(type="edge_missing", edge=edge, a=a, b=b,
                                 planned_frame=p_frame, realized_frame=None)
             )
-        elif r[3] - p_frame > 1:
+        elif r[2] - p_frame > 1:
             out.append(
-                EdgeDiscrepancy(type="edge_late", edge=key, a=a, b=b,
-                                planned_frame=p_frame, realized_frame=r[3],
-                                delta=r[3] - p_frame)
+                EdgeDiscrepancy(type="edge_late", edge=edge, a=a, b=b,
+                                planned_frame=p_frame, realized_frame=r[2],
+                                delta=r[2] - p_frame)
             )
 
-    for key, (a, b, kind, r_frame) in sorted(realized_first.items()):
-        if key not in planned_first:
+    for pair, (a, b, r_frame) in sorted(realized_first.items()):
+        if pair not in planned_first:
             out.append(
-                EdgeDiscrepancy(type="edge_spurious", edge=key, a=a, b=b,
+                EdgeDiscrepancy(type="edge_spurious", edge=f"{a}|{b}", a=a, b=b,
                                 planned_frame=None, realized_frame=r_frame)
             )
 
@@ -294,11 +312,15 @@ def compare(
 
 def _first_frames(
     series: InteractionGraphSeries,
-) -> dict[str, tuple[str, str, InteractionEdgeType, int]]:
-    """Earliest frame each edge appears, keyed by its order-independent id."""
-    out: dict[str, tuple[str, str, InteractionEdgeType, int]] = {}
+) -> dict[frozenset[str], tuple[str, str, int]]:
+    """Earliest frame each trackable object pair first interacts, keyed by pair."""
+    out: dict[frozenset[str], tuple[str, str, int]] = {}
     for t, g in enumerate(series.graphs):
         for e in g.edges:
-            if e.id not in out:
-                out[e.id] = (e.a, e.b, e.type, t)
+            if e.type not in _TRACKABLE:
+                continue
+            pair = frozenset({e.a, e.b})
+            if pair not in out:
+                lo, hi = sorted((e.a, e.b))
+                out[pair] = (lo, hi, t)
     return out
