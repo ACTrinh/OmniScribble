@@ -429,12 +429,19 @@ def _no_penetrate_project(c: Constraint, X: WorldState, ctx: _Context) -> WorldS
 
 @register_residual(ConstraintKind.NO_PENETRATE, projection=_no_penetrate_project)
 def _no_penetrate(c: Constraint, X: WorldState, ctx: _Context) -> float:
-    """Exact convex-decomposition distance between two bodies. Negative overlaps."""
+    """Exact convex-decomposition distance between two bodies. Negative overlaps.
+
+    A cutoff of a few tolerances skips the exact query when the bodies are far
+    apart: a non-penetration constraint whose bodies are nowhere near each other
+    is satisfied, and its exact separation does not matter to the severity, so
+    the bounding-box lower bound is returned instead. This is what keeps the
+    verifier and the MPPI inner loop affordable across a full rollout.
+    """
     a, b = _body(X, c.scope[0]), _body(X, c.scope[1])
     pa, pb = ctx.parts_world(a), ctx.parts_world(b)
     if not pa or not pb:
         return 0.0
-    return geom.body_distance(pa, pb).distance
+    return geom.body_distance(pa, pb, cutoff=8.0 * c.tolerance).distance
 
 
 def _pivot_project(c: Constraint, X: WorldState, ctx: _Context) -> WorldState | None:

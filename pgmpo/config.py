@@ -119,13 +119,17 @@ class PGConfig:
     """Severity above which a constraint is WARN, and 1.0 above which it FAILs."""
 
     # -- stage 7: optimizer ------------------------------------------------
-    outer_iters: int = 6
-    mppi_iters: int = 24
-    mppi_samples: int = 256
+    # Each MPPI sample is a full state rollout (~0.2 s), so the budget is sized
+    # for a tractable per-scene wall-clock rather than the hundreds of samples a
+    # differentiable problem would allow. Projection restoration carries the
+    # cheap deterministic repairs; MPPI handles the rest.
+    outer_iters: int = 3
+    mppi_iters: int = 3
+    mppi_samples: int = 16
     mppi_temperature: float = 0.35
-    mppi_sigma_decay: float = 0.94
+    mppi_sigma_decay: float = 0.9
     mppi_sigma_floor: float = 0.15
-    mppi_patience: int = 5
+    mppi_patience: int = 3
     al_rho0: float = 1.0
     al_rho_growth: float = 4.0
     al_rho_max: float = 1e4

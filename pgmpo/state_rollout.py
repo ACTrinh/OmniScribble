@@ -60,6 +60,11 @@ _HOLONOMIC = frozenset(
 )
 # Velocity-level (nonholonomic) constraints, enforced by projection each substep.
 _VELOCITY = frozenset({ConstraintKind.NON_SLIDING})
+# Holonomic constraints whose Jacobian does not depend on configuration, so
+# their contribution to J-dot q-dot is exactly zero.
+_CONSTANT_JAC = frozenset(
+    {ConstraintKind.CONTINUOUS_SUPPORT, ConstraintKind.STAY_ON_SEGMENT}
+)
 # Kinds that generate impulsive events when their guard is crossed.
 _COLLISION = frozenset({ConstraintKind.NO_PENETRATE})
 # Constraint kinds whose body is legitimately leaving a surface, so ground
@@ -296,9 +301,17 @@ def _jdot_qdot(
     acceleration ``J q̈ + J̇ q̇ = 0`` correct to first order without hand-deriving
     each Hessian, which matters because a wrong ``J̇ q̇`` shows up as spurious
     drift the Baumgarte term then has to fight.
+
+    Support and stay-on-segment have configuration-*constant* Jacobians (a fixed
+    surface normal and axis), so their ``J̇`` is exactly zero. When every active
+    constraint is of that kind — the common resting/rolling case — the whole term
+    vanishes and the expensive state copy is skipped entirely.
     """
     if not constraints:
         return np.zeros(0)
+    if all(c.kind in _CONSTANT_JAC for c in constraints):
+        return np.zeros(len(constraints))
+
     qdot = _stack_velocity(X, order)
     h = 1e-6
     nudged = X.model_copy(deep=True)
@@ -427,7 +440,9 @@ def _resolve_collisions(
         pa, pb = ctx.parts_world(a), ctx.parts_world(b)
         if not pa or not pb:
             continue
-        query = geom.body_distance(pa, pb)
+        # only the near field matters for a collision; skip the exact query when
+        # the bodies are clearly apart
+        query = geom.body_distance(pa, pb, cutoff=4.0 * cfg.contact_eps)
         pair = frozenset({a_name, b_name})
         approaching = _closing(a, b, query.normal) < 0.0
         touching = query.distance <= cfg.contact_eps
@@ -632,20 +647,26 @@ def _debit_confidence(state: WorldState, dv: dict[str, float], cfg: PGConfig) ->
 
 
 def _snapshot(state: WorldState, cg: ConstraintGraph, ctx: _Context, frame: int) -> WorldState:
-    """Copy the state and label each body's contact mode from its active set."""
+    """Copy the state and label each body's contact mode from its active set.
+
+    The active set is computed once for the frame and shared across bodies,
+    rather than re-evaluated per body — the residuals it needs are the expensive
+    part of a rollout.
+    """
     snap = state.model_copy(deep=True)
+    active = cg.active_set(snap, frame)
     for name, body in snap.bodies.items():
-        body.mode = _mode_of(name, cg, snap, frame)
+        body.mode = _mode_of(name, active)
     return snap
 
 
-def _mode_of(name: str, cg: ConstraintGraph, X: WorldState, frame: int) -> ContactMode:
+def _mode_of(name: str, active: list[Constraint]) -> ContactMode:
     """Derive an object's contact mode from which constraint kinds bind on it.
 
     The mode is never authored: it is the label of the active constraint subset,
     so it follows the physics rather than dictating it.
     """
-    kinds = {c.kind for c in cg.active_set(X, frame) if name in c.scope}
+    kinds = {c.kind for c in active if name in c.scope}
     if ConstraintKind.ATTACH in kinds:
         return ContactMode.ATTACHED
     if ConstraintKind.PIVOT in kinds:

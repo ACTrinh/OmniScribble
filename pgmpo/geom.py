@@ -265,21 +265,47 @@ def convex_distance(a: np.ndarray, b: np.ndarray) -> ContactQuery:
         point = 0.5 * (ca + cb)
         return ContactQuery(-depth, axis, point)
 
-    best = np.inf
-    wa = pa.mean(axis=0)
-    wb = pb.mean(axis=0)
-    for i in range(pa.shape[0]):
-        a0, a1 = pa[i], pa[(i + 1) % pa.shape[0]]
-        for j in range(pb.shape[0]):
-            b0, b1 = pb[j], pb[(j + 1) % pb.shape[0]]
-            d, p, q = _closest_pair(a0, a1, b0, b1)
-            if d < best:
-                best, wa, wb = d, p, q
+    # Disjoint: the closest points lie on the boundaries. Each vertex of one
+    # polygon is projected onto every edge of the other in one vectorised pass,
+    # which replaces the O(nm) Python double loop over edge pairs.
+    da, pa_foot, wa_a = _vertices_to_edges(pa, pb)  # a's vertices onto b's edges
+    db, pb_foot, wb_b = _vertices_to_edges(pb, pa)  # b's vertices onto a's edges
+    if da <= db:
+        wa, wb = wa_a, pa_foot
+    else:
+        wa, wb = pb_foot, wb_b
+    best = min(da, db)
 
     delta = wb - wa
     norm = float(np.linalg.norm(delta))
     normal = delta / norm if norm > EPS else np.array([1.0, 0.0])
     return ContactQuery(best, normal, 0.5 * (wa + wb))
+
+
+def _vertices_to_edges(
+    verts: np.ndarray, poly: np.ndarray
+) -> tuple[float, np.ndarray, np.ndarray]:
+    """Minimum distance from any vertex of ``verts`` to any edge of ``poly``.
+
+    Vectorised over all vertex-edge pairs at once. Returns ``(distance, foot,
+    vertex)`` where ``foot`` is the closest point on ``poly``'s boundary and
+    ``vertex`` is the ``verts`` point achieving the minimum.
+    """
+    e0 = poly
+    e1 = np.roll(poly, -1, axis=0)
+    edge = e1 - e0  # (m, 2)
+    denom = np.einsum("ij,ij->i", edge, edge)  # (m,)
+    denom = np.where(denom < EPS, 1.0, denom)
+
+    # for every vertex v (n) and edge (m): projection parameter t in [0,1]
+    diff = verts[:, None, :] - e0[None, :, :]  # (n, m, 2)
+    t = np.clip(np.einsum("nmj,mj->nm", diff, edge) / denom[None, :], 0.0, 1.0)
+    foot = e0[None, :, :] + t[:, :, None] * edge[None, :, :]  # (n, m, 2)
+    d = np.linalg.norm(verts[:, None, :] - foot, axis=2)  # (n, m)
+
+    idx = int(np.argmin(d))
+    i, j = divmod(idx, poly.shape[0])
+    return float(d[i, j]), foot[i, j], verts[i]
 
 
 def _closest_pair(
@@ -347,7 +373,7 @@ def aabb_distance(a: np.ndarray, b: np.ndarray) -> float:
 
 
 def body_distance(
-    parts_a: list[np.ndarray], parts_b: list[np.ndarray]
+    parts_a: list[np.ndarray], parts_b: list[np.ndarray], cutoff: float | None = None
 ) -> ContactQuery:
     """Exact signed distance between two bodies given as convex parts.
 
@@ -362,9 +388,20 @@ def body_distance(
     and the verifier would then report a violation that is an artefact of the
     shape approximation rather than of the motion.
 
+    When ``cutoff`` is given and the bodies' bounding boxes are separated by more
+    than it, the exact query is skipped and the admissible, positive bounding-box
+    lower bound is returned instead. A caller that only cares whether the bodies
+    are *near* — a non-penetration residual far from violation, or a collision
+    test — passes a cutoff and so avoids the O(nm) edge loop on the many frames
+    where the two bodies are nowhere near each other. Sign and near-field
+    accuracy are unaffected, because the cutoff fires only when the bodies are
+    provably far apart.
+
     Args:
         parts_a: Convex, counter-clockwise polygons whose union is body ``a``.
         parts_b: Convex, counter-clockwise polygons whose union is body ``b``.
+        cutoff: Distance beyond which an exact query is unnecessary, or ``None``
+            for always-exact.
 
     Returns:
         The closest (or deepest-penetrating) :class:`ContactQuery`, whose normal
@@ -375,6 +412,16 @@ def body_distance(
     """
     if not parts_a or not parts_b:
         raise ValueError("body_distance needs at least one part per body")
+
+    if cutoff is not None:
+        ua, ub = np.vstack(parts_a), np.vstack(parts_b)
+        lb = aabb_distance(ua, ub)
+        if lb > cutoff:
+            ca, cb = ua.mean(axis=0), ub.mean(axis=0)
+            d = cb - ca
+            norm = float(np.linalg.norm(d))
+            normal = d / norm if norm > EPS else np.array([1.0, 0.0])
+            return ContactQuery(lb, normal, 0.5 * (ca + cb))
 
     best: ContactQuery | None = None
     for pa in parts_a:
