@@ -115,7 +115,11 @@ def run(cfg: PGConfig) -> Artifacts:
     sem = cfg.path("_semantic.txt")
     assignment = mio.parse_semantic(sem.read_text()) if sem.exists() else None
     stat = cfg.path("_static.txt")
-    static = mio.parse_static(stat.read_text()) if stat.exists() else set()
+    static = (
+        mio.parse_static(stat.read_text())
+        if stat.exists() and not cfg.ignore_static
+        else set()
+    )
     art.scene = scene_graph.build(
         cfg, assignment, caption=cfg.caption, static=static
     )
@@ -321,6 +325,13 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="PG-MPO forward-model pipeline")
     p.add_argument("--sketch", required=True)
     p.add_argument("--caption", default="")
+    p.add_argument("--data_dir", default=None,
+                   help="folder holding <sketch>/ (default: data)")
+    p.add_argument("--output_dir", default=None,
+                   help="where artifacts and <sketch>_traj.txt are written "
+                        "(default: alongside the inputs)")
+    p.add_argument("--ignore_static", action="store_true",
+                   help="ignore <sketch>_static.txt, to show what it prevents")
     p.add_argument("--num_frames", type=int, default=20)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--k", type=int, default=3, dest="k_candidates")
@@ -334,6 +345,12 @@ def main(argv: list[str] | None = None) -> int:
 
     load_env()
 
+    extra: dict = {}
+    if args.data_dir:
+        extra["data_dir"] = Path(args.data_dir)
+    if args.output_dir:
+        extra["output_dir"] = Path(args.output_dir)
+
     cfg = PGConfig(
         sketch=args.sketch,
         caption=args.caption,
@@ -344,6 +361,8 @@ def main(argv: list[str] | None = None) -> int:
         stop_after=args.stop_after,
         write=not args.no_write,
         oriented_bbox=args.oriented_bbox,
+        ignore_static=args.ignore_static,
+        **extra,
     )
     art = run(cfg)
     print(json.dumps(art.manifest, indent=2))

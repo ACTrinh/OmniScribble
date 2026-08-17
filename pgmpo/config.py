@@ -33,6 +33,13 @@ class PGConfig:
     write: bool = True
     stop_after: int = 9
 
+    ignore_static: bool = False
+    """Pretend ``<sketch>_static.txt`` is absent.
+
+    Only useful for demonstrating what it buys: with the declaration ignored, a
+    semantic map that names the ground yields no support surfaces and the whole
+    scene free-falls together."""
+
     stroke_samples: int = 24
     """Points sampled per stroke when discretising the SVG."""
 
