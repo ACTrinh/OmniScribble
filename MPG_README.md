@@ -178,6 +178,22 @@ have no field a coordinate could hide in (`test_program_verify.py`).
 - **Scene Understanding uses the existing `_semantic.txt`** stroke assignment.
   A GroundingDINO + SAM2 rung is specified but not installed; it is not needed
   while the semantic files are present.
+- **Declare the scenery.** Support surfaces are fitted from strokes no dynamic
+  object claims. If `_semantic.txt` names the ground (`surface`, `ground`,
+  `table`, `ceiling`, `ramp`, `track`…), that stroke is claimed, no surface is
+  fitted, nothing rests on anything, and **the whole scene free-falls as a
+  block**. Add a `<sketch>_static.txt` next to it, one object name per line:
+
+  ```
+  surface
+  ```
+
+  Its strokes then feed surface fitting, and the object itself is pinned: exempt
+  from gravity, immovable in collisions, and emitted as a constant row in
+  `_traj.txt`. A scene with no `_static.txt` behaves exactly as before.
+  `python scripts/propose_static.py --data <dir>` proposes candidates (add
+  `--write` to create the files); Stage 1 prints a loud warning whenever a scene
+  ends up with objects but no surfaces at all.
 - **`physic4` is the weakest scene** (0.70): the person's box drifts below its
   support. Multi-surface scenes can have the optimizer and the validator resolve
   different supporting surfaces.

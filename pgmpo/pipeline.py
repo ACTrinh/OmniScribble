@@ -58,7 +58,6 @@ from .types import VerdictClass
 
 __all__ = ["Artifacts", "run", "main"]
 
-# Stage numbers, matching the design's data-flow diagram.
 _STAGES = {
     1: "scene",
     2: "plan",
@@ -113,20 +112,23 @@ def run(cfg: PGConfig) -> Artifacts:
         manifest["stages"][_STAGES[stage]] = {"status": status, **extra}
         print(f"[PG-MPO] stage {stage} ({_STAGES[stage]}): {status}", flush=True)
 
-    # -- Stage 1: scene graph --------------------------------------------
     sem = cfg.path("_semantic.txt")
     assignment = mio.parse_semantic(sem.read_text()) if sem.exists() else None
-    art.scene = scene_graph.build(cfg, assignment, caption=cfg.caption)
-    note(1, "ok", objects=len(art.scene.objects), surfaces=len(art.scene.surfaces))
+    stat = cfg.path("_static.txt")
+    static = mio.parse_static(stat.read_text()) if stat.exists() else set()
+    art.scene = scene_graph.build(
+        cfg, assignment, caption=cfg.caption, static=static
+    )
+    note(1, "ok", objects=len(art.scene.objects), surfaces=len(art.scene.surfaces),
+         static=sorted(art.scene.static_names))
+    _warn_if_unsupported(art.scene, manifest)
 
-    # -- Stage 2: motion plan (LLM) --------------------------------------
     if cfg.stop_after >= 2:
         art.graph, plan_report = motion_planner.plan(cfg, art.scene)
         note(2, plan_report.source, nodes=len(art.graph.nodes), chosen=plan_report.chosen)
     else:
         return _finish(cfg, art, manifest)
 
-    # -- Stage 2b: schedule ----------------------------------------------
     if cfg.stop_after >= 3:
         art.schedule = motion_graph.solve_stn(art.graph, art.scene, cfg)
         if isinstance(art.schedule, TemporalConflict):
@@ -136,7 +138,6 @@ def run(cfg: PGConfig) -> Artifacts:
     else:
         return _finish(cfg, art, manifest)
 
-    # -- Stage 3: compile constraints ------------------------------------
     if cfg.stop_after >= 4:
         art.constraints = constraint_compiler.compile(
             art.graph, art.scene, art.schedule, cfg
@@ -146,7 +147,6 @@ def run(cfg: PGConfig) -> Artifacts:
     else:
         return _finish(cfg, art, manifest)
 
-    # -- Stage 4: initial state ------------------------------------------
     if cfg.stop_after >= 5:
         art.initial = state_initializer.initialize(
             art.scene, art.graph, art.schedule, art.constraints, cfg
@@ -155,7 +155,6 @@ def run(cfg: PGConfig) -> Artifacts:
     else:
         return _finish(cfg, art, manifest)
 
-    # -- Stage 5: rollout ------------------------------------------------
     if cfg.stop_after >= 6:
         art.rollout = state_rollout.rollout(
             art.initial, art.graph, art.constraints, None, cfg
@@ -165,7 +164,6 @@ def run(cfg: PGConfig) -> Artifacts:
     else:
         return _finish(cfg, art, manifest)
 
-    # -- Stages 6-8: the closed reasoning loop ---------------------------
     if cfg.stop_after >= 7:
         _reason(cfg, art, note)
     else:
@@ -173,7 +171,6 @@ def run(cfg: PGConfig) -> Artifacts:
             art.constraints, art.rollout, art.schedule, cfg
         )
 
-    # -- Stage 9: projection (the external contract) ---------------------
     trajectory = (
         art.optimize.trajectory if art.optimize is not None else art.rollout.trajectory
     )
@@ -181,6 +178,28 @@ def run(cfg: PGConfig) -> Artifacts:
     note(9, "ok")
 
     return _finish(cfg, art, manifest)
+
+
+def _warn_if_unsupported(scene: SceneGraph, manifest: dict) -> None:
+    """Say so loudly when nothing in the scene can hold anything up.
+
+    A scene with objects but no surfaces makes every body unsupported, so the
+    planner gives every one of them ``FALL`` and the whole drawing free-falls
+    together. That used to happen silently whenever a semantic map named the
+    ground as an object, because surfaces were fitted only to *unclaimed*
+    strokes. The fix is to declare it in ``_static.txt``; this is the check that
+    tells you to.
+    """
+    if not scene.objects or scene.surfaces:
+        return
+    undeclared = sorted(set(scene.objects) - scene.static_names)
+    warning = (
+        "no support surface was found, so every body is unsupported and will "
+        "free-fall. If this sketch draws a ground/table/ramp, name it in "
+        f"{scene.sketch}_static.txt — candidates: {undeclared}"
+    )
+    manifest["stages"]["scene"]["warning"] = warning
+    print(f"[PG-MPO] WARNING: {warning}", flush=True)
 
 
 def _reason(cfg: PGConfig, art: Artifacts, note) -> None:
@@ -217,8 +236,6 @@ def _reason(cfg: PGConfig, art: Artifacts, note) -> None:
         art.report = art.optimize.report
         return
 
-    # semantic conflict: one bounded surgical replanning round, then re-run the
-    # deterministic stages on the patched plan
     for attempt in range(1, cfg.max_replans + 1):
         patched, failure, changed = adaptive_replanner.replan(
             cfg, art.scene, art.graph, art.report, art.verdict, attempt=attempt
@@ -246,7 +263,6 @@ def _reason(cfg: PGConfig, art: Artifacts, note) -> None:
         )
         note(7, f"replanned:{attempt}", total_severity=round(art.report.total_severity(), 3))
         if art.verdict.verdict is not VerdictClass.SEMANTIC_CONFLICT:
-            # the contradiction is resolved; let a later call handle any residual
             break
 
 

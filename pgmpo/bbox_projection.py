@@ -22,6 +22,12 @@ from .units import Camera
 
 __all__ = ["Camera", "project", "project_state", "drawn_box_offset_px"]
 
+_MIN_SIDE_PX = 2.0
+"""Floor on a projected box side, in pixels.
+
+The external contract requires strictly positive width and height, and a drawn
+straight line has one of them exactly zero."""
+
 
 def drawn_box_offset_px(scene: SceneGraph, name: str) -> np.ndarray:
     """Pixel offset from an object's centroid to its drawn box centre.
@@ -58,6 +64,12 @@ def project_state(
       rotated polygon. Size varies with orientation, which is physically
       honest and visually correct for a tumbling object.
 
+    A single straight stroke — a drawn ceiling, a ground line — has a drawn box
+    of zero height, which the downstream contract rejects. Both modes therefore
+    floor each side at :data:`_MIN_SIDE_PX`, mirroring the extent floor
+    ``pgmpo.scene_graph._nondegenerate_body`` already applies to the polygon, so
+    the box and the body agree about how thin a drawn line is.
+
     Args:
         scene: Provides the body polygon and the drawn box.
         cam: The world-to-pixel map.
@@ -75,17 +87,20 @@ def project_state(
         _, _, w, h = obj.bbox_px
         centre = cam.to_pixels(np.asarray(position, dtype=np.float64))
         centre = centre + drawn_box_offset_px(scene, name)
+        w, h = max(float(w), _MIN_SIDE_PX), max(float(h), _MIN_SIDE_PX)
         return [
             float(centre[0] - w / 2.0),
             float(centre[1] - h / 2.0),
-            float(w),
-            float(h),
+            w,
+            h,
         ]
 
     world_poly = geom.transform(obj.body.poly_array(), np.asarray(position), orientation)
     px = cam.to_pixels(world_poly)
     x0, y0, x1, y1 = geom.aabb(px)
-    return [float(x0), float(y0), float(x1 - x0), float(y1 - y0)]
+    w, h = max(float(x1 - x0), _MIN_SIDE_PX), max(float(y1 - y0), _MIN_SIDE_PX)
+    cx, cy = 0.5 * (x0 + x1), 0.5 * (y0 + y1)
+    return [float(cx - w / 2.0), float(cy - h / 2.0), w, h]
 
 
 def project(
@@ -99,6 +114,10 @@ def project(
     Every object present in the scene appears in the output, including ones the
     trajectory never moved, because the downstream animation step requires one
     entry per semantic object.
+
+    Declared scenery is projected from its drawn pose rather than from the
+    trajectory, so its row is the sketch repeated. The rollout already pins it;
+    this makes the guarantee independent of anything upstream ever touching it.
 
     Args:
         trajectory: World-coordinate states, one entry per frame.
@@ -121,6 +140,16 @@ def project(
     plan: MotionPlan = {}
 
     for name, obj in scene.objects.items():
+        if obj.static:
+            box = project_state(
+                scene, cam, name,
+                np.asarray(obj.position, dtype=np.float64),
+                obj.orientation,
+                oriented=cfg.oriented_bbox,
+            )
+            plan[name] = [list(box) for _ in range(num_frames)]
+            continue
+
         boxes: list[list[float]] = []
         for t in range(num_frames):
             frame = trajectory.frames[min(t, len(trajectory.frames) - 1)]

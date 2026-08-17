@@ -46,9 +46,6 @@ def physic():
     return scene_graph.build(cfg, _assignment(cfg), caption="A ball rolls down the ramp.")
 
 
-# --- structure ------------------------------------------------------------
-
-
 def test_objects_come_from_the_semantic_map(physic):
     assert set(physic.objects) == {"ball", "box"}
     assert physic.provenance["objects"] == "semantic"
@@ -73,9 +70,6 @@ def test_stage_one_carries_no_temporal_or_dynamic_field(physic):
 
     for model in (SceneGraph, SceneObject, Surface):
         assert not (banned & set(model.model_fields)), model.__name__
-
-
-# --- world frame ----------------------------------------------------------
 
 
 def test_characteristic_length_is_the_median_object_extent(physic):
@@ -112,9 +106,6 @@ def test_surface_normals_are_unit_length(physic):
     for s in physic.surfaces:
         assert float(np.linalg.norm(s.normal)) == pytest.approx(1.0)
         assert float(np.linalg.norm(s.downhill)) == pytest.approx(1.0)
-
-
-# --- mass properties: the no-branching claim ------------------------------
 
 
 def test_every_body_has_positive_mass(physic):
@@ -162,9 +153,6 @@ def test_orientation_is_zero_because_the_body_frame_is_the_drawn_pose(physic):
         assert obj.orientation == 0.0
 
 
-# --- support --------------------------------------------------------------
-
-
 def test_the_ball_rests_on_a_surface(physic):
     rel = next(r for r in physic.supports if r.object == "ball")
     assert rel.resting
@@ -201,9 +189,6 @@ def test_find_support_ignores_surfaces_that_are_far_away(physic):
     assert gap == float("inf")
 
 
-# --- interactions ---------------------------------------------------------
-
-
 def test_interaction_candidates_are_geometric_only(physic):
     """No verb and no likelihood may appear: Stage 2 decides what happens."""
     from pgmpo.contracts import InteractionCandidate
@@ -233,9 +218,6 @@ def test_interaction_gap_is_an_exact_convex_distance(physic):
 def test_interactions_are_sorted_by_proximity(physic):
     gaps = [c.gap for c in physic.interactions]
     assert gaps == sorted(gaps)
-
-
-# --- projection: the external contract ------------------------------------
 
 
 def _identity_trajectory(scene, num_frames: int = 20) -> StateTrajectory:
@@ -311,9 +293,6 @@ def test_empty_trajectory_is_rejected(physic):
         bbox_projection.project(StateTrajectory(frames=[]), physic, cfg=_cfg())
 
 
-# --- all shipped scenes ---------------------------------------------------
-
-
 @pytest.mark.parametrize("sketch", SCENES)
 def test_every_scene_lifts_and_projects(sketch):
     cfg = _cfg(sketch)
@@ -347,9 +326,6 @@ def test_scene_without_a_semantic_map_falls_back_to_components():
     scene = scene_graph.build(cfg, assignment=None)
     assert scene.provenance["objects"] == "connected_components"
     assert scene.objects
-
-
-# --- convex decomposition (P1b) -------------------------------------------
 
 
 @pytest.fixture(scope="module")
@@ -425,3 +401,49 @@ def test_parts_are_expressed_in_the_body_frame(physic):
     for obj in physic.objects.values():
         stacked = np.vstack(obj.body.parts_arrays())
         assert np.all(np.abs(stacked) <= obj.body.radius + 1e-6)
+
+
+def test_declaring_scenery_static_recovers_the_surfaces_it_would_otherwise_hide():
+    """The invariant the "everything falls" bug broke.
+
+    Surfaces are fitted from strokes nothing dynamic claims. A semantic map that
+    leaves the ground unassigned and one that names it and declares it static
+    must therefore describe the same physical scene: same surfaces, same
+    supports. Without the static declaration the named ground swallows its own
+    strokes, no surface is fitted, nothing rests on anything, and every body is
+    planned as a free fall.
+    """
+    cfg = _cfg("physic")
+    unassigned = _assignment(cfg)
+    named = {**unassigned, "ground": [1, 9, 11, 13, 19, 24, 25, 28, 29, 30, 31, 32]}
+
+    loose = scene_graph.build(cfg, unassigned)
+    hidden = scene_graph.build(cfg, named)
+    declared = scene_graph.build(cfg, named, static={"ground"})
+
+    assert not hidden.surfaces, "naming the ground must be what hides the surfaces"
+    assert not hidden.supports
+
+    assert len(declared.surfaces) == len(loose.surfaces)
+    assert {s.kind for s in declared.surfaces} == {s.kind for s in loose.surfaces}
+    assert {r.object for r in declared.supports if r.resting} == {
+        r.object for r in loose.supports if r.resting
+    }
+
+
+def test_declared_scenery_is_flagged_and_kept_out_of_the_interactions():
+    """Scenery supports through its fitted lines, never through a filled outline.
+
+    Its convex outline is a slab other bodies are drawn inside, so pairing it for
+    non-penetration would project them out of the scene.
+    """
+    cfg = _cfg("physic")
+    named = {**_assignment(cfg), "ground": [1, 9, 11, 13, 19, 24, 25, 28, 29, 30, 31, 32]}
+    sg = scene_graph.build(cfg, named, static={"ground"})
+
+    assert sg.static_names == {"ground"}
+    assert sg.objects["ground"].static
+    assert "ground" in sg.objects, "scenery still needs a trajectory row downstream"
+    assert sorted(sg.dynamic_names) == ["ball", "box"]
+    assert all("ground" not in (c.a, c.b) for c in sg.interactions)
+    assert all(r.object != "ground" for r in sg.supports)

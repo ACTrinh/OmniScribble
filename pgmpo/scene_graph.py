@@ -49,15 +49,11 @@ _MIN_EXTENT_FRAC = 0.02
 """Floor on a degenerate object's extent, as a fraction of the canvas width."""
 
 
-# ==========================================================================
-# public API
-# ==========================================================================
-
-
 def build(
     cfg: PGConfig,
     assignment: dict[str, list[int]] | None = None,
     caption: str = "",
+    static: set[str] | None = None,
 ) -> SceneGraph:
     """Extract a scene graph from ``<sketch>.svg``.
 
@@ -67,6 +63,10 @@ def build(
             When omitted, objects are recovered as connected components of the
             strokes that are not part of a support surface.
         caption: The author's description, carried through for Stage 2.
+        static: Object names declared immovable scenery in ``_static.txt``.
+            Their strokes feed surface fitting *in addition to* the unclaimed
+            ones, which is what lets a semantic map that names the ground still
+            produce the surfaces every other body rests on.
 
     Returns:
         A :class:`~pgmpo.contracts.SceneGraph` in world coordinates.
@@ -91,18 +91,24 @@ def build(
     if not assignment:
         raise ValueError(f"no objects could be formed from {cfg.path('.svg')}")
 
-    # The characteristic length must be known before anything is lifted, since
-    # it *defines* the world unit.
+    static_names = {n for n in (static or set()) if n in assignment}
+    provenance["static"] = ",".join(sorted(static_names)) if static_names else "none"
+
     length_px = characteristic_length_px(strokes, assignment, cfg.canvas_px)
     camera = Camera(canvas_px=cfg.canvas_px, length_px=length_px)
 
     claimed = {i for ids in assignment.values() for i in ids}
     residual = [i for i in range(len(strokes)) if i not in claimed]
-    surfaces = _lift_surfaces(cfg, strokes, residual, camera)
-    provenance["surfaces"] = f"svg_residual:{len(residual)}->{len(surfaces)}"
+    structural = sorted({i for n in static_names for i in assignment[n]})
+    surfaces = _lift_surfaces(cfg, strokes, sorted(residual + structural), camera)
+    provenance["surfaces"] = (
+        f"svg_residual:{len(residual)}+static:{len(structural)}->{len(surfaces)}"
+    )
 
     objects = {
-        name: _lift_object(cfg, strokes, camera, name, ids, source)
+        name: _lift_object(
+            cfg, strokes, camera, name, ids, source, static=name in static_names
+        )
         for name, ids in assignment.items()
     }
     for rank, name in enumerate(
@@ -217,11 +223,6 @@ def find_support(
     return surface, gap
 
 
-# ==========================================================================
-# lifting
-# ==========================================================================
-
-
 def _lift_object(
     cfg: PGConfig,
     strokes: Strokes,
@@ -229,6 +230,7 @@ def _lift_object(
     name: str,
     ids: list[int],
     source: str,
+    static: bool = False,
 ) -> SceneObject:
     """Lift one stroke group into a world-space rigid body."""
     pts_px = strokes.points[ids].reshape(-1, 2)
@@ -237,9 +239,6 @@ def _lift_object(
     centroid = geom.polygon_centroid(outline)
     body_poly = outline - centroid
 
-    # Mass properties integrate the outline, not the parts: the shoelace and
-    # Green integrals are exact for any simple polygon, so a concave body needs
-    # no summation over parts and no parallel-axis bookkeeping.
     area = abs(geom.polygon_area(body_poly))
     second_moment = geom.polygon_second_moment(body_poly)
     radius = float(np.linalg.norm(body_poly, axis=1).max())
@@ -261,7 +260,8 @@ def _lift_object(
         stroke_ids=sorted(ids),
         elongation=_elongation(pts_px),
         bbox_px=[round(v, 4) for v in strokes.bbox(ids)],
-        source=source,  # type: ignore[arg-type]
+        source=source,
+        static=static,
     )
 
 
@@ -379,17 +379,18 @@ def _unit(v: np.ndarray) -> np.ndarray:
     return v / n if n > 1e-12 else np.array([0.0, 1.0])
 
 
-# ==========================================================================
-# relations
-# ==========================================================================
-
-
 def _support_relations(
     cfg: PGConfig, objects: dict[str, SceneObject], surfaces: list[Surface]
 ) -> list[SupportRelation]:
-    """Which object rests on which surface, by exact polygon clearance."""
+    """Which object rests on which surface, by exact polygon clearance.
+
+    Declared scenery is skipped: it *is* the support, so asking what holds it up
+    is not a question the scene graph answers.
+    """
     out: list[SupportRelation] = []
     for name, obj in objects.items():
+        if obj.static:
+            continue
         poly = geom.transform(
             obj.body.poly_array(), np.asarray(obj.position), obj.orientation
         )
@@ -417,8 +418,14 @@ def _interaction_candidates(
     Carries geometry only — gap, approach axis, shared support. Deciding what
     *happens* between a pair is Stage 2's job, so no likelihood is attached
     here.
+
+    Declared scenery is excluded. Its collision geometry is the *lines* fitted
+    from its strokes, which contact resolution already handles; the filled
+    outline of those same strokes is a solid slab that other bodies are drawn
+    inside, so pairing against it would have the non-penetration projection
+    eject them out of the scene.
     """
-    names = list(objects)
+    names = [n for n in objects if not objects[n].static]
     polys = {
         n: geom.transform(
             objects[n].body.poly_array(),
@@ -478,11 +485,6 @@ def _boxes_overlap(a: list[float], b: list[float]) -> bool:
         and a[1] < b[1] + b[3]
         and b[1] < a[1] + a[3]
     )
-
-
-# ==========================================================================
-# fallback object discovery
-# ==========================================================================
 
 
 def _components_fallback(cfg: PGConfig, strokes: Strokes) -> dict[str, list[int]]:

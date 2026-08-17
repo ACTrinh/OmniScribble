@@ -30,3 +30,6 @@ kagglehub
 python-multipart
 opencv-python
 addict
+google-genai
+pydantic
+pytest

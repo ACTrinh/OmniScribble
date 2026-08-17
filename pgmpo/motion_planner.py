@@ -62,11 +62,6 @@ from .types import (
 __all__ = ["plan", "geometry_plan", "patch", "verify_and_select", "describe_scene"]
 
 
-# ==========================================================================
-# the response schema — the closed vocabulary, as a type
-# ==========================================================================
-
-
 class _LLMPrimitive(BaseModel):
     """One motion primitive. Every field is a symbol; none is a measurement."""
 
@@ -142,11 +137,6 @@ Rules you must respect:
 """
 
 
-# ==========================================================================
-# scene description
-# ==========================================================================
-
-
 def describe_scene(scene: SceneGraph) -> str:
     """Render a scene graph as prose for the planner.
 
@@ -182,7 +172,18 @@ def describe_scene(scene: SceneGraph) -> str:
         )
         shape = "elongated" if obj.elongation > 0.75 else "compact"
         detail = "" if len(obj.body.parts) <= 1 else ", with a concave outline"
-        lines.append(f"  - {name}: {size} {shape} object, {vertical} on the {horizontal}{detail}.")
+        scenery = " FIXED SCENERY - it never moves" if obj.static else ""
+        lines.append(
+            f"  - {name}: {size} {shape} object, {vertical} on the {horizontal}{detail}.{scenery}"
+        )
+
+    static_names = sorted(scene.static_names)
+    if static_names:
+        lines += [
+            "",
+            "Static scenery (never moves; give each of these exactly one 'rest' phase):",
+        ]
+        lines += [f"  - {n}" for n in static_names]
 
     if scene.surfaces:
         lines += ["", "Surfaces (immovable):"]
@@ -209,11 +210,6 @@ def describe_scene(scene: SceneGraph) -> str:
                 near = " and they share a support surface" if c.shares_support else ""
                 lines.append(f"  - {c.a} and {c.b} are close{near}.")
     return "\n".join(lines)
-
-
-# ==========================================================================
-# planning
-# ==========================================================================
 
 
 def plan(
@@ -305,13 +301,15 @@ def _normalize(
     for entry in raw.objects:
         if entry.object not in names:
             continue
+        if scene.is_static(entry.object):
+            continue
         for item in entry.primitives:
             index = len([n for n in nodes if n.object == entry.object])
             target = (item.target or "").strip()
             if target not in names or target == entry.object:
                 target = ""
             if item.primitive in REQUIRES_TARGET and not target:
-                continue  # ill-typed; drop rather than invent a target
+                continue
 
             nodes.append(
                 MotionNode(
@@ -339,8 +337,16 @@ def _normalize(
                     object=name,
                     index=0,
                     primitive=PrimitiveType.REST,
+                    precondition=(
+                        [Predicate.SUPPORTED] if scene.is_static(name) else []
+                    ),
                     postcondition=[Predicate.AT_REST],
-                    rationale="unmentioned by the plan; holds position",
+                    velocity_profile=VelocityProfile.CONSTANT,
+                    rationale=(
+                        "declared static scenery; holds position"
+                        if scene.is_static(name)
+                        else "unmentioned by the plan; holds position"
+                    ),
                 )
             )
             continue
@@ -389,11 +395,6 @@ def _unique(preds: list[Predicate]) -> list[Predicate]:
     """Deduplicate predicates while preserving the planner's order."""
     seen: set[Predicate] = set()
     return [p for p in preds if not (p in seen or seen.add(p))]
-
-
-# ==========================================================================
-# the verifier bank
-# ==========================================================================
 
 
 def verify_and_select(
@@ -588,11 +589,6 @@ def _agreement(candidates: list[MotionGraph]) -> float:
     return len(common) / len(union) if union else 1.0
 
 
-# ==========================================================================
-# the LLM-free fallback
-# ==========================================================================
-
-
 def geometry_plan(scene: SceneGraph) -> MotionGraph:
     """Plan from geometry alone, with no language model.
 
@@ -616,7 +612,12 @@ def geometry_plan(scene: SceneGraph) -> MotionGraph:
 
     for name in sorted(scene.objects):
         surface = scene.support_of(name)
-        if surface is None:
+        if scene.is_static(name):
+            primitive = PrimitiveType.REST
+            pre, post = [Predicate.SUPPORTED], [Predicate.AT_REST]
+            profile = VelocityProfile.CONSTANT
+            why = "it is declared static scenery"
+        elif surface is None:
             primitive = PrimitiveType.FALL
             pre, post = [Predicate.AIRBORNE], [Predicate.MOVING]
             profile = VelocityProfile.BALLISTIC
@@ -653,11 +654,6 @@ def geometry_plan(scene: SceneGraph) -> MotionGraph:
         model="geometry",
         notes="geometry fallback: no language model was used",
     )
-
-
-# ==========================================================================
-# surgical replanning (used by Stage 8)
-# ==========================================================================
 
 
 def patch(
@@ -724,7 +720,7 @@ def patch(
         if edit.op not in allowed:
             continue
         if edit.node is not None and edit.node not in editable:
-            continue  # out of scope: the certificate did not implicate it
+            continue
         edits.append(edit)
 
     return EditBatch(edits=edits, rationale=raw.rationale[:240])

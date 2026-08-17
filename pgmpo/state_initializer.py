@@ -57,6 +57,9 @@ def initialize(
         cg: The compiled constraints; supplies the scene gravity.
         cfg: Supplies the world-unit motion threshold and resting gap.
 
+    Declared scenery starts and stays exactly as drawn: no support query and no
+    velocity solve, because it is the thing other bodies rest on.
+
     Returns:
         The world state at ``t = 0``. Its ``gravity`` is the compiled estimate,
         and every body carries a contact mode, a support reference and a
@@ -65,6 +68,19 @@ def initialize(
     bodies: dict[str, BodyState] = {}
 
     for name, obj in scene.objects.items():
+        if obj.static:
+            bodies[name] = BodyState(
+                object=name,
+                position=list(obj.position),
+                velocity=[0.0, 0.0],
+                orientation=obj.orientation,
+                angular_velocity=0.0,
+                mode=ContactMode.SUPPORTED,
+                support_ref=None,
+                confidence=1.0,
+            )
+            continue
+
         first = graph.nodes_of(name)
         node = first[0] if first else None
         surface = scene.support_of(name)
@@ -116,7 +132,7 @@ def _pivot_length(cg: ConstraintGraph, name: str) -> float | None:
     for c in cg.constraints:
         if c.kind is ConstraintKind.PIVOT and c.scope and c.scope[0] == name:
             if c.params.get("anchor_only"):
-                return None  # an inert lever anchor: no pendulum arm to swing on
+                return None
             length = c.params.get("length")
             return float(length) if length is not None else None
     return None
@@ -166,61 +182,40 @@ def _initial_velocity(
     profile = node.velocity_profile
     radius = max(scene.objects[name].body.radius, 1e-6)
 
-    # 1. Rolling or sliding along a support surface.
     if prim in (PrimitiveType.ROLL, PrimitiveType.SLIDE) and surface is not None:
         if profile is VelocityProfile.CONSTANT:
-            # self-propelled drive: prescribe a cruise that crosses the runway
             direction, runway = _surface_drive(scene, name, surface)
             speed = _cruise_speed(runway, frames, cfg)
         else:
-            # accelerate/decelerate: gravity drives it from a small seed
             direction = np.asarray(surface.downhill, dtype=np.float64)
             speed = float(cfg.motion_threshold)
-        # only a round body rolls; an elongated one (a car, a skateboard)
-        # translates level, so it gets no body spin to tumble on.
         round_body = scene.objects[name].elongation <= cfg.round_elongation_max
         spin = speed / radius if (prim is PrimitiveType.ROLL and round_body) else 0.0
         return direction * speed, spin, 0.8
 
-    # 2. Self-propelled or launched flight (no support underfoot).
     if prim in (PrimitiveType.FLY, PrimitiveType.LAUNCH):
         target = node.target or _lookahead_target(graph, node, scene)
-        gravity_acts = prim is PrimitiveType.LAUNCH  # FLY is gravity-exempt
+        gravity_acts = prim is PrimitiveType.LAUNCH
         if target and target in scene.objects:
             here = np.asarray(scene.objects[name].position, dtype=np.float64)
             there = np.asarray(scene.objects[target].position, dtype=np.float64)
             delta = there - here
             dist = float(np.linalg.norm(delta))
             if dist > 1e-9:
-                # Travel to just short of the target: subtract only the flyer's own
-                # radius (and a contact margin). The target's bounding radius is
-                # not subtracted — for an elongated target such as a wall it is
-                # dominated by the height and would leave the flyer well short of
-                # the face it must strike.
                 gap = max(dist - radius - cfg.contact_eps, 0.25 * dist)
                 v = delta / dist * (gap / frames)
                 if gravity_acts:
                     v = v.copy()
                     v[1] += 0.5 * gravity * frames
                 return v, 0.0, 0.8
-        # no target to aim at: cruise horizontally across the free runway
         direction, runway = _canvas_drive(scene, name)
         speed = _cruise_speed(runway, frames, cfg)
         return direction * speed, 0.0, 0.7
 
-    # 3. Fall: straight down; gravity supplies the speed.
     if prim is PrimitiveType.FALL:
         return np.array([0.0, -float(cfg.motion_threshold)]), 0.0, 0.8
 
-    # 3b. Swing: a tangential kick along the pivot circle so the pendulum leaves
-    #     its rest point; the direction is toward the scene centre so a cradle
-    #     swings inward, and gravity governs the arc thereafter. The speed is
-    #     capped at the pendulum energy for a ~50° amplitude so the bob swings
-    #     rather than whirling over the top of its pivot.
     if prim is PrimitiveType.SWING:
-        # A lever with no compiled pivot (a seesaw on its fulcrum) is left at rest —
-        # a tangential kick would drift it away with no restoring force. Only a real
-        # pendulum, which has a compiled arm length, gets a swing.
         if pivot_length is None:
             return zero, 0.0, 0.6
         x_min, _, x_max, _ = scene.camera.canvas_world
@@ -233,8 +228,6 @@ def _initial_velocity(
             speed = min(speed, math.sqrt(2.0 * gravity * pivot_length * amp))
         return np.array([sign * speed, 0.0]), 0.0, 0.6
 
-    # 4. Any other moving first-node with an interaction target: aim at it slowly
-    #    and let the dynamics take over.
     if node.target and node.target in scene.objects:
         here = np.asarray(scene.objects[name].position, dtype=np.float64)
         there = np.asarray(scene.objects[node.target].position, dtype=np.float64)

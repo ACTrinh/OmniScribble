@@ -85,11 +85,6 @@ def register_rule(primitive: PrimitiveType) -> Callable[[Rule], Rule]:
     return wrap
 
 
-# ==========================================================================
-# compilation context
-# ==========================================================================
-
-
 class _Ctx:
     """Everything a rule needs to lower a primitive, resolved once per compile.
 
@@ -243,14 +238,22 @@ def _closest_point_on_segment(pt: np.ndarray, surf) -> np.ndarray:
     return p0 + t * ab
 
 
-# ==========================================================================
-# the rule table — the physics of the system, in one place
-# ==========================================================================
-
-
 @register_rule(PrimitiveType.REST)
 def _rest(ctx: _Ctx, node: MotionNode) -> list[Constraint]:
-    """At rest on a support: stays in contact, does not move, feels gravity."""
+    """At rest on a support: stays in contact, does not move, feels gravity.
+
+    Declared scenery rests differently: it is held over the whole clip as a hard
+    requirement and is loaded by nothing, because it is what holds everything
+    else up rather than a body the dynamics integrate.
+    """
+    if ctx.scene.is_static(node.object):
+        whole = TemporalSupport(t0=0, t1=ctx.cfg.num_frames - 1)
+        return [
+            ctx.make(ConstraintKind.AT_REST, node, [node.object], support=whole,
+                     relation=Relation.EQ, hardness=Hardness.HARD, projectable=True,
+                     layer=ConstraintLayer.SEMANTIC, rule="R_REST_STATIC"),
+        ]
+
     surf = ctx.support_surface(node.object)
     out = [ctx.make(ConstraintKind.AT_REST, node, [node.object],
                     relation=Relation.EQ, hardness=Hardness.SOFT,
@@ -291,7 +294,7 @@ def _roll(ctx: _Ctx, node: MotionNode) -> list[Constraint]:
     """
     surf = ctx.support_surface(node.object)
     if surf is None:
-        return _fall(ctx, node)  # nothing to roll on; degrade to a fall
+        return _fall(ctx, node)
     out = [
         ctx.make(ConstraintKind.CONTINUOUS_SUPPORT, node, [node.object],
                  reference=surf, hardness=Hardness.HARD, projectable=True, rule="R_ROLL_0"),
@@ -301,11 +304,6 @@ def _roll(ctx: _Ctx, node: MotionNode) -> list[Constraint]:
                  relation=Relation.GEQ, hardness=Hardness.HARD, projectable=True,
                  rule="R_ROLL_3"),
     ]
-    # Rolling-without-slip ties body spin to speed — a *round* body's law. An
-    # elongated body (a car, a skateboard) has wheels that roll while the body
-    # translates level; coupling its whole body to spin would cartwheel it. So the
-    # NON_SLIDING row is emitted only for a round body; the distinction is the
-    # measured shape, never the object's name.
     if ctx.scene.objects[node.object].elongation <= ctx.cfg.round_elongation_max:
         out.insert(
             1,
@@ -379,9 +377,6 @@ def _collide(ctx: _Ctx, node: MotionNode) -> list[Constraint]:
     instant = TemporalSupport(instant=ctx.event_instant(node))
     full = TemporalSupport(t0=0, t1=ctx.cfg.num_frames - 1)
     return [
-        # non-penetration is a *persistent* guard over the whole clip: the bodies
-        # must never overlap, whichever frame they actually meet on. Only the
-        # momentum and restitution are anchored to the located event instant.
         ctx.make(ConstraintKind.NO_PENETRATE, node, [node.object, node.target],
                  support=full, relation=Relation.GEQ, hardness=Hardness.HARD,
                  projectable=True, rule="R_COLLIDE_0"),
@@ -485,7 +480,6 @@ def _swing(ctx: _Ctx, node: MotionNode) -> list[Constraint]:
                  relation=Relation.GEQ, layer=ConstraintLayer.DYNAMIC, rule="R_SWING_2"),
     ]
     if pivot is not None and overhead:
-        # a genuine pendulum: circle constraint plus the gravity that drives it
         out.insert(
             0,
             ctx.make(ConstraintKind.PIVOT, node, [node.object],
@@ -498,11 +492,6 @@ def _swing(ctx: _Ctx, node: MotionNode) -> list[Constraint]:
                      layer=ConstraintLayer.DYNAMIC, rule="R_SWING_1"),
         )
     elif pivot is not None:
-        # a lever on a fulcrum (not overhead): the point-mass model cannot tip it,
-        # so it is held as an immovable anchor rather than simulated. The
-        # ``anchor_only`` pivot keeps it fixed by projection and lets a struck body
-        # rebound off it, but is kept out of the stiff KKT dynamics a near-zero
-        # radius would destabilise, and out of the initializer's swing kick.
         whole = TemporalSupport(t0=0, t1=ctx.cfg.num_frames - 1)
         out.insert(
             0,
@@ -558,11 +547,6 @@ def _stop(ctx: _Ctx, node: MotionNode) -> list[Constraint]:
                      reference=surf, hardness=Hardness.HARD, projectable=True, rule="R_STOP_2")
         )
     return out
-
-
-# ==========================================================================
-# control-parameter schema
-# ==========================================================================
 
 
 def _parameters(ctx: _Ctx) -> ParameterSchema:
@@ -627,11 +611,6 @@ def _parameters(ctx: _Ctx) -> ParameterSchema:
             )
 
     return ParameterSchema(specs=specs)
-
-
-# ==========================================================================
-# the compiler
-# ==========================================================================
 
 
 def compile(
@@ -708,8 +687,6 @@ def _scene_non_penetration(ctx: _Ctx, existing: list[Constraint]) -> list[Constr
         if pair in covered:
             continue
         covered.add(pair)
-        # A synthetic provenance node id; these constraints belong to the scene,
-        # not to a primitive, so they carry the pair rather than a node.
         pseudo = MotionNode(
             id=f"scene:{cand.a}|{cand.b}", object=cand.a, index=0,
             primitive=PrimitiveType.REST,

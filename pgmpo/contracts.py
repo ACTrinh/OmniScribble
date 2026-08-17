@@ -49,11 +49,6 @@ class _Model(BaseModel):
     model_config = ConfigDict(extra="forbid", validate_assignment=True)
 
 
-# ==========================================================================
-# Layer 0 — scene
-# ==========================================================================
-
-
 class BodyProperties(_Model):
     """Physical properties, computed as integrals of the drawn geometry.
 
@@ -96,7 +91,7 @@ class BodyProperties(_Model):
 
 
 class SceneObject(_Model):
-    """One movable object, lifted into world coordinates.
+    """One object, lifted into world coordinates.
 
     Deliberately carries no temporal and no dynamic field: Stage 1 performs no
     temporal reasoning and no physics (design section, Stage 1).
@@ -119,6 +114,15 @@ class SceneObject(_Model):
     """As drawn. Retained for the projection round-trip and for reporting only."""
 
     source: Literal["semantic", "connected_components", "detector"] = "semantic"
+
+    static: bool = False
+    """Declared immovable scenery — the ground, a table, a ceiling, a ramp.
+
+    Set from ``<sketch>_static.txt``, never inferred from the name. A static
+    object's strokes also feed surface fitting, so it both supports other bodies
+    and is excluded from the dynamics itself. This is a *declared input*, not a
+    category the code branched on, so it does not violate the design's
+    no-category-branching rule."""
 
 
 class Surface(_Model):
@@ -208,10 +212,20 @@ class SceneGraph(_Model):
         )
         return self.surface(rel.surface) if rel else None
 
+    @property
+    def static_names(self) -> set[str]:
+        """Names of the objects declared immovable scenery."""
+        return {n for n, o in self.objects.items() if o.static}
 
-# ==========================================================================
-# Layer 1 — executable motion graph
-# ==========================================================================
+    def is_static(self, name: str) -> bool:
+        """Whether ``name`` is declared immovable scenery."""
+        obj = self.objects.get(name)
+        return bool(obj and obj.static)
+
+    @property
+    def dynamic_names(self) -> list[str]:
+        """Names of the objects the dynamics may move, in scene order."""
+        return [n for n, o in self.objects.items() if not o.static]
 
 
 class MotionNode(_Model):
@@ -429,11 +443,6 @@ class EditBatch(_Model):
     rationale: str = ""
 
 
-# ==========================================================================
-# Layer 2 — constraints
-# ==========================================================================
-
-
 class Provenance(_Model):
     """Which primitive and which compiler rule produced a constraint.
 
@@ -499,11 +508,6 @@ class Constraint(_Model):
     provenance: Provenance = Field(default_factory=Provenance)
     projectable: bool = False
     """True when a closed-form projection onto this constraint's set exists."""
-
-
-# ==========================================================================
-# Layer 3 — physical state
-# ==========================================================================
 
 
 class ContactRecord(_Model):
@@ -631,11 +635,6 @@ class RolloutResult(_Model):
     error: str = ""
 
 
-# ==========================================================================
-# Layer 3b — interaction graph
-# ==========================================================================
-
-
 class InteractionEdge(_Model):
     """A typed coupling between two vertices at one instant."""
 
@@ -707,11 +706,6 @@ class EdgeDiscrepancy(_Model):
     delta: int = 0
 
 
-# ==========================================================================
-# Layer 4 — verification
-# ==========================================================================
-
-
 class ConstraintViolation(_Model):
     """One constraint's verdict over its temporal support.
 
@@ -766,11 +760,6 @@ class ViolationReport(_Model):
         return (len(self.hard_failures()), self.total_severity())
 
 
-# ==========================================================================
-# Layer 5 — replanning
-# ==========================================================================
-
-
 class Verdict(_Model):
     """Deterministic triage outcome (design section 9.2)."""
 
@@ -811,11 +800,6 @@ class FailureReport(_Model):
     scope: dict[str, list[str]] = Field(default_factory=dict)
     attempt: int = 1
     max_attempts: int = 2
-
-
-# ==========================================================================
-# Layer 6 — optimization parameters
-# ==========================================================================
 
 
 class ParameterSpec(_Model):

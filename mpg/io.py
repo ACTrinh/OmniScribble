@@ -114,6 +114,23 @@ def parse_semantic(text: str) -> dict[str, list[int]]:
         ]
     return out
 
+def format_static(names: set[str] | list[str]) -> str:
+    return "\n".join(sorted(names))
+
+def parse_static(text: str) -> set[str]:
+    """Object names declared as immovable scenery, one per line.
+
+    Kept in its own file rather than as a marker inside ``_semantic.txt`` because
+    that format is parsed in several places that would break on a new sigil.
+    ``#`` starts a comment so a generated file can explain itself.
+    """
+    out: set[str] = set()
+    for line in text.splitlines():
+        line = line.split("#", 1)[0].strip()
+        if line:
+            out.add(line)
+    return out
+
 def dump_model(path: Path, model: BaseModel) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(model.model_dump_json(indent=2), encoding="utf-8")

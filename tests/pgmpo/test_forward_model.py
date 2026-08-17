@@ -57,9 +57,6 @@ def pipeline():
     return cfg, scene, graph, sched, cgraph, x0
 
 
-# --- the initializer ------------------------------------------------------
-
-
 def test_initial_state_is_world_coordinates_only(pipeline):
     _, _, _, _, _, x0 = pipeline
     assert isinstance(x0, WorldState)
@@ -69,7 +66,6 @@ def test_initial_state_is_world_coordinates_only(pipeline):
 
 def test_a_resting_object_starts_supported(pipeline):
     _, _, _, _, _, x0 = pipeline
-    # the box is drawn on the ground
     assert x0.bodies["box"].mode is ContactMode.SUPPORTED
 
 
@@ -92,9 +88,6 @@ def test_a_rolling_ball_starts_with_matched_spin(pipeline):
     if speed > 0.0:
         r = scene.objects["ball"].body.radius
         assert abs(ball.angular_velocity) == pytest.approx(speed / r, rel=1e-6)
-
-
-# --- the rollout: purity and determinism ----------------------------------
 
 
 def test_rollout_is_a_pure_deterministic_function(pipeline):
@@ -126,16 +119,12 @@ def test_batch_matches_the_single_rollout(pipeline):
     assert batch[0].trajectory.model_dump_json() == single.trajectory.model_dump_json()
 
 
-# --- the rollout: the physics is real -------------------------------------
-
-
 def test_the_ball_rolls_down_and_reaches_the_box(pipeline):
     """The end-to-end forward-model claim, with no optimizer in the loop."""
     cfg, scene, graph, _, cgraph, x0 = pipeline
     traj = state_rollout.rollout(x0, graph, cgraph, None, cfg).trajectory
     ball = traj.positions("ball")
 
-    # it descends (world y is up) and moves horizontally toward the box
     assert ball[-1][1] < ball[0][1] - 1.0, "the ball did not descend"
     box_x = scene.objects["box"].position[0]
     assert ball[:, 0].max() >= box_x - 1.0, "the ball never reached the box"
@@ -159,7 +148,6 @@ def test_a_sustained_contact_records_one_event_not_many(pipeline):
     traj = state_rollout.rollout(x0, graph, cgraph, None, cfg).trajectory
     ball_box = [e for e in traj.events
                 if set(e.objects) == {"ball", "box"}]
-    # far fewer than the substep count, which would be dozens
     assert len(ball_box) <= 3
 
 
@@ -176,9 +164,6 @@ def test_gravity_parameter_changes_the_descent(pipeline):
     y_lo = state_rollout.rollout(x0, graph, cgraph, lo, cfg).trajectory.positions("ball")[-1][1]
     y_hi = state_rollout.rollout(x0, graph, cgraph, hi, cfg).trajectory.positions("ball")[-1][1]
     assert y_hi < y_lo, "higher gravity must drop the ball further"
-
-
-# --- the interaction graph ------------------------------------------------
 
 
 def test_detected_support_edges_appear_for_resting_objects(pipeline):
@@ -217,9 +202,6 @@ def test_a_collision_couples_two_objects_into_one_block():
         edges=[InteractionEdge(id="e", type=InteractionEdgeType.COLLISION, a="a", b="b")],
     )
     assert ig.coupling_blocks(g) == [["a", "b"]]
-
-
-# --- planned vs realized (the ordering verifier) --------------------------
 
 
 def test_planned_series_comes_from_the_schedule(pipeline):
@@ -272,11 +254,8 @@ def test_realized_interactions_track_the_actual_collision(pipeline):
     """The realized graph must show the ball-box collision the rollout produced."""
     cfg, _, graph, _, cgraph, x0 = pipeline
     result = state_rollout.rollout(x0, graph, cgraph, None, cfg)
-    first = ig._first_frames(result.interactions)  # keyed by unordered pair
+    first = ig._first_frames(result.interactions)
     assert frozenset({"ball", "box"}) in first
-
-
-# --- physical realism regressions (from review feedback) ------------------
 
 
 def test_a_struck_box_stays_on_the_ground_and_does_not_hop(pipeline):
@@ -315,12 +294,9 @@ def test_the_ball_ends_resting_on_a_surface_not_in_free_fall(pipeline):
     traj = state_rollout.rollout(x0, graph, cgraph, None, cfg).trajectory
     ball_y = traj.positions("ball")[:, 1]
     _, y_min, _, _ = scene.camera.canvas_world
-    # it settles well above the canvas floor rather than plunging off-frame
     assert ball_y[-1] > y_min, "the ball fell through the world"
     assert abs(ball_y[-1] - ball_y[-3]) < 0.2, "the ball is still falling at the end"
 
-
-# --- P6b: driven motion, flight, carriers, pivots (visual-review fixes) ----
 
 _CAPTIONS = {
     "physic3": "A ball falls to the ground while the car drives along beside it.",
@@ -372,7 +348,6 @@ def test_a_flier_is_not_teleported_back_by_a_wall():
     ball_x = traj.positions("ball")[:, 0]
     start = x0.bodies["ball"].position[0]
     assert ball_x.max() > start + 1.5, "the ball never crossed toward the wall"
-    # no large backward jump between consecutive frames (a teleport)
     assert np.diff(ball_x).min() > -0.5, "the ball was teleported backward"
 
 
@@ -384,7 +359,6 @@ def test_a_carried_body_rides_its_carrier():
     off0 = np.asarray(x0.bodies["bomb"].position) - np.asarray(x0.bodies["airplane"].position)
     bomb = traj.positions("bomb")
     plane = traj.positions("airplane")
-    # while carried (early frames) the offset is preserved
     assert np.linalg.norm((bomb[2] - plane[2]) - off0) < 0.3, "the bomb slipped off"
 
 
@@ -398,8 +372,6 @@ def test_a_lever_and_pendulum_scene_stay_bounded():
             p = traj.positions(name)
             assert np.abs(p).max() < 10 * span, f"{sketch}:{name} diverged"
 
-
-# --- P6c: visual-review round 2 (level driving, release, knock, land-on-lever) --
 
 def test_a_driven_vehicle_stays_level_and_does_not_tumble():
     """A car drives level: it neither cartwheels (round-body roll) nor climbs.
@@ -440,7 +412,6 @@ def test_a_released_carried_body_falls_before_the_end():
     bomb_y = traj.positions("bomb")[:, 1]
     start = x0.bodies["bomb"].position[1]
     assert bomb_y.min() < start - 1.0, "the bomb never fell"
-    # it is already low by the time two-thirds of the clip has elapsed
     two_thirds = int(0.67 * len(bomb_y))
     assert bomb_y[two_thirds] < start - 0.5, "the bomb released too late"
 
@@ -454,6 +425,38 @@ def test_a_body_lands_on_the_frozen_lever_not_through_it():
     _, scene, _, _, _, _, traj = _forward("physic6")
     plank_y = scene.objects["seesaw"].position[1]
     ball_y = traj.positions("ball")[:, 1]
-    # the ball rests on top of the plank for a stretch rather than passing below it
     on_plank = np.sum(ball_y > plank_y)
     assert on_plank > 5, "the ball fell straight through the plank"
+
+
+def test_declared_scenery_never_moves_through_the_forward_model():
+    """The user-visible property behind the "everything falls" bug.
+
+    A ground named in the semantic map and declared static must come out of the
+    rollout, and out of the projection, byte-identical in every frame — while the
+    bodies resting on it still move.
+    """
+    from pgmpo import bbox_projection
+
+    cfg = _cfg()
+    named = {
+        **mio.parse_semantic(cfg.path("_semantic.txt").read_text()),
+        "ground": [1, 9, 11, 13, 19, 24, 25, 28, 29, 30, 31, 32],
+    }
+    scene = scene_graph.build(cfg, named, caption="A ball rolls down the ramp.",
+                              static={"ground"})
+    graph = motion_planner.geometry_plan(scene)
+    sched = motion_graph.solve_stn(graph, scene, cfg)
+    cgraph = cc.compile(graph, scene, sched, cfg)
+    x0 = state_initializer.initialize(scene, graph, sched, cgraph, cfg)
+    result = state_rollout.rollout(x0, graph, cgraph, None, cfg)
+    assert result.ok
+
+    for frame in result.trajectory.frames:
+        body = frame.bodies["ground"]
+        assert body.position == x0.bodies["ground"].position
+        assert body.velocity == [0.0, 0.0]
+
+    plan = bbox_projection.project(result.trajectory, scene, cfg=cfg)
+    assert len({tuple(box) for box in plan["ground"]}) == 1
+    assert len({tuple(box) for box in plan["ball"]}) > 1

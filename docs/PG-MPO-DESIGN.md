@@ -125,6 +125,20 @@ surfaces and interaction candidates.
 3. **Depth order becomes a partial order** with explicit evidence (occlusion from
    stroke overlap, support transitivity), rather than a total order induced by a
    sort key (`scene.py:112-116`).
+**Static scenery.** Support surfaces are fitted from strokes no *dynamic* object
+claims. Originally that meant the unclaimed strokes alone, which silently assumed
+the ground was never a named object — an assumption every re-segmented dataset
+breaks, with the whole scene free-falling as the symptom. `<sketch>_static.txt`
+lifts the assumption into a declared input: one object name per line, read into
+`SceneObject.static`. A static object's strokes feed surface fitting alongside the
+unclaimed ones; it is excluded from interaction candidates (its filled outline is a
+slab other bodies are drawn inside, so pairing it for non-penetration would eject
+them); it is exempt from gravity, immovable in collisions and pinned to its drawn
+pose; and it still receives a constant `_traj.txt` row, because the external
+contract needs one per semantic object. `scripts/propose_static.py` proposes
+candidates by running the surface fitter over each object's strokes in isolation.
+Nothing branches on a name at any point — the declaration is data.
+
 4. **Removed:** no temporal or physical field of any kind, per the spec. `scene.py`
    currently leaks `interactions` scored by a distance heuristic; PG-MPO keeps
    interaction *candidates* (which the spec requires) but they carry only geometry
@@ -550,7 +564,7 @@ No module appears in its own transitive closure. `physics_dynamics` cannot reach
 ## 3. Data flow
 
 ```
-data/<sketch>/<sketch>.svg  +  <sketch>_semantic.txt  +  caption
+data/<sketch>/<sketch>.svg  +  <sketch>_semantic.txt  +  <sketch>_static.txt  +  caption
         │
         ▼  scene_graph.build()                              [deterministic]
 SceneGraph                    objects{polygon, mass, inertia, support, depth}, surfaces, camera
@@ -1417,8 +1431,14 @@ bodies (roll, are knocked) from elongated ones (translate, are scenery).
 5. **An implicit-ground / off-screen catch** keeps any unsupported body on frame.
 
 Care items surfaced too: an external tool augments the `_semantic.txt` files with
-a `surface` object entry, which the pipeline must *not* see (surfaces are
-unclaimed strokes it detects, and it never branches on a name); the render path
+a `surface` object entry. Stage 1 fitted surfaces from *unclaimed* strokes only,
+so a semantic map that names the ground left the scene with no surfaces at all —
+nothing rested on anything, `geometry_plan` gave every object `FALL`, and the whole
+drawing free-fell as a block. This is now resolved by declaration rather than by
+hiding the entry: `<sketch>_static.txt` names the immovable scenery, its strokes
+feed surface fitting alongside the unclaimed ones, and it is pinned out of the
+dynamics. Nothing branches on a name — the file is an input. See
+"Static scenery" below. The render path
 (`animate.py`) is read-only and the renderer script now backs up and restores the
 semantic as insurance. `physic8` (a rope-and-pulley system) renders best-effort:
 string tension is outside the constraint vocabulary, so the weight falls but the
