@@ -11,51 +11,39 @@ class DynamicType(str, Enum):
 
 class MotionVerb(str, Enum):
 
-    # State
     REST = "rest"
     STOP = "stop"
 
-    # Generic translation
     MOVE = "move"
 
-    # Gravity / airborne
     FALL = "fall"
     LAUNCH = "launch"
     FLY = "fly"
     LAND = "land"
     BOUNCE = "bounce"
 
-    # Surface motion
     ROLL = "roll"
     SLIDE = "slide"
 
-    # Rotational / constrained
     SWING = "swing"
     ROTATE = "rotate"
     ORBIT = "orbit"
 
-    # Directed motion
     APPROACH = "approach"
     RETREAT = "retreat"
     HOVER = "hover"
 
-    # Interactions
     COLLIDE = "collide"
     PUSH = "push"
     GRASP = "grasp"
     RELEASE = "release"
 
-    # Carrier relationships
     CARRY = "carry"
     RIDE = "ride"
 
-    # Shape change
     DEFORM = "deform"
 
 VERB_ALIASES: dict[str, MotionVerb] = {
-    # ---------------------------------------------------------
-    # Generic movement
-    # ---------------------------------------------------------
     "move": MotionVerb.MOVE,
     "moves": MotionVerb.MOVE,
     "moving": MotionVerb.MOVE,
@@ -64,7 +52,6 @@ VERB_ALIASES: dict[str, MotionVerb] = {
     "traveling": MotionVerb.MOVE,
     "travelling": MotionVerb.MOVE,
 
-    # Powered ground vehicles
     "drive": MotionVerb.MOVE,
     "drives": MotionVerb.MOVE,
     "driving": MotionVerb.MOVE,
@@ -72,9 +59,6 @@ VERB_ALIASES: dict[str, MotionVerb] = {
     "accelerates": MotionVerb.MOVE,
     "accelerating": MotionVerb.MOVE,
 
-    # ---------------------------------------------------------
-    # Surface
-    # ---------------------------------------------------------
     "rolling": MotionVerb.ROLL,
     "rolls": MotionVerb.ROLL,
 
@@ -83,18 +67,12 @@ VERB_ALIASES: dict[str, MotionVerb] = {
     "slip": MotionVerb.SLIDE,
     "slips": MotionVerb.SLIDE,
 
-    # ---------------------------------------------------------
-    # Gravity
-    # ---------------------------------------------------------
     "falling": MotionVerb.FALL,
     "falls": MotionVerb.FALL,
     "dropping": MotionVerb.FALL,
     "drop": MotionVerb.FALL,
     "drops": MotionVerb.FALL,
 
-    # ---------------------------------------------------------
-    # Airborne
-    # ---------------------------------------------------------
     "flying": MotionVerb.FLY,
     "flies": MotionVerb.FLY,
     "flutter": MotionVerb.FLY,
@@ -107,9 +85,6 @@ VERB_ALIASES: dict[str, MotionVerb] = {
     "thrown": MotionVerb.LAUNCH,
     "jump": MotionVerb.LAUNCH,
 
-    # ---------------------------------------------------------
-    # Rotation
-    # ---------------------------------------------------------
     "swinging": MotionVerb.SWING,
     "swings": MotionVerb.SWING,
     "oscillate": MotionVerb.SWING,
@@ -124,9 +99,6 @@ VERB_ALIASES: dict[str, MotionVerb] = {
     "orbiting": MotionVerb.ORBIT,
     "revolve": MotionVerb.ORBIT,
 
-    # ---------------------------------------------------------
-    # Collision
-    # ---------------------------------------------------------
     "colliding": MotionVerb.COLLIDE,
     "collision": MotionVerb.COLLIDE,
     "hit": MotionVerb.COLLIDE,
@@ -136,25 +108,16 @@ VERB_ALIASES: dict[str, MotionVerb] = {
     "struck": MotionVerb.COLLIDE,
     "impact": MotionVerb.COLLIDE,
 
-    # ---------------------------------------------------------
-    # Push
-    # ---------------------------------------------------------
     "pushing": MotionVerb.PUSH,
     "pushes": MotionVerb.PUSH,
     "shove": MotionVerb.PUSH,
 
-    # ---------------------------------------------------------
-    # Carrier semantics
-    # ---------------------------------------------------------
     "carrying": MotionVerb.CARRY,
     "carries": MotionVerb.CARRY,
 
     "riding": MotionVerb.RIDE,
     "rides": MotionVerb.RIDE,
 
-    # ---------------------------------------------------------
-    # State transitions
-    # ---------------------------------------------------------
     "releasing": MotionVerb.RELEASE,
     "releases": MotionVerb.RELEASE,
     "released": MotionVerb.RELEASE,
@@ -170,17 +133,11 @@ VERB_ALIASES: dict[str, MotionVerb] = {
     "halt": MotionVerb.STOP,
     "decelerate": MotionVerb.STOP,
 
-    # ---------------------------------------------------------
-    # Static
-    # ---------------------------------------------------------
     "static": MotionVerb.REST,
     "stationary": MotionVerb.REST,
     "idle": MotionVerb.REST,
     "still": MotionVerb.REST,
 
-    # ---------------------------------------------------------
-    # Other
-    # ---------------------------------------------------------
     "hovering": MotionVerb.HOVER,
     "approaching": MotionVerb.APPROACH,
     "retreating": MotionVerb.RETREAT,

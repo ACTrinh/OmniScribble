@@ -55,9 +55,6 @@ from .types import (
 __all__ = ["triage", "failure_report", "replan", "extract_iis"]
 
 
-# Constraint kinds whose violation is *semantic*: the plan asked for something
-# contradictory, and no amount of optimization can satisfy it. These are the
-# post/precondition and causal-ordering constraints, not the physical ones.
 _SEMANTIC_KINDS = frozenset(
     {
         ConstraintKind.PRE_CONTACT_REST,
@@ -67,11 +64,6 @@ _SEMANTIC_KINDS = frozenset(
         ConstraintKind.AT_REST,
     }
 )
-
-
-# ==========================================================================
-# triage — deterministic
-# ==========================================================================
 
 
 def triage(
@@ -100,7 +92,6 @@ def triage(
         A deterministic :class:`~pgmpo.contracts.Verdict` with its detector,
         certificate, and the primitives it implicates.
     """
-    # detector 1: the temporal network was already contradictory
     if isinstance(schedule, TemporalConflict):
         return Verdict(
             verdict=VerdictClass.SEMANTIC_CONFLICT,
@@ -110,7 +101,6 @@ def triage(
             explanation=schedule.explanation,
         )
 
-    # detector 2: predicate lattice conflict, exact and O(E)
     conflicts = motion_graph.predicate_conflicts(graph)
     if conflicts:
         nodes = sorted({c.node for c in conflicts if c.node})
@@ -126,8 +116,6 @@ def triage(
     if not failing:
         return Verdict(verdict=VerdictClass.CLEAN, detector=DetectorKind.NONE)
 
-    # detector 3: a failing *semantic* constraint means the plan asked for
-    # something contradictory — route to the LLM even without a full IIS
     semantic = [v for v in failing if v.constraint in _SEMANTIC_KINDS]
     if semantic:
         certificate = extract_iis(report, cg) or [v.constraint_id for v in semantic]
@@ -139,7 +127,6 @@ def triage(
             explanation=_semantic_explanation(semantic),
         )
 
-    # detector 4: everything failing is projectable geometry
     if all(v.projectable for v in failing):
         return Verdict(
             verdict=VerdictClass.GEOMETRIC,
@@ -149,7 +136,6 @@ def triage(
             explanation="only projectable geometric constraints are violated",
         )
 
-    # otherwise: a physical violation the optimizer should chase
     return Verdict(
         verdict=VerdictClass.PHYSICAL,
         detector=DetectorKind.NONE,
@@ -179,14 +165,8 @@ def extract_iis(report: ViolationReport, cg: ConstraintGraph) -> list[str]:
     hard = report.hard_failures()
     semantic = [v for v in report.failing() if v.constraint in _SEMANTIC_KINDS]
     conflict = hard + [v for v in semantic if v not in hard]
-    # keep the highest-severity representatives so the certificate stays minimal
     conflict.sort(key=lambda v: -v.severity)
     return [v.constraint_id for v in conflict[:4]]
-
-
-# ==========================================================================
-# failure report — what the LLM receives
-# ==========================================================================
 
 
 def failure_report(
@@ -245,11 +225,6 @@ def failure_report(
     )
 
 
-# ==========================================================================
-# the replanning loop
-# ==========================================================================
-
-
 def replan(
     cfg: PGConfig,
     scene: SceneGraph,
@@ -288,17 +263,11 @@ def replan(
 
     patched = motion_graph.apply_edits(graph, batch.edits)
     if motion_graph.wellformed(patched, scene) or motion_graph.predicate_conflicts(patched):
-        # the edit made the plan ill-typed or still contradictory: reject it
         return graph, fr, False
     if isinstance(motion_graph.solve_stn(patched, scene, cfg), TemporalConflict):
         return graph, fr, False
 
     return patched, fr, True
-
-
-# ==========================================================================
-# helpers
-# ==========================================================================
 
 
 def _worst_violation(report: ViolationReport) -> ConstraintViolation | None:

@@ -99,7 +99,7 @@ def constraint_violation(
     if c.relation is Relation.EQ:
         agg = float(np.sqrt(np.mean(arr**2)))
         worst_local = int(np.argmax(np.abs(arr)))
-    else:  # geq: a violation is negative residual; measure the deepest
+    else:
         deficit = np.maximum(0.0, -arr)
         agg = float(deficit.max())
         worst_local = int(np.argmax(deficit))
@@ -184,16 +184,10 @@ def verify(
     return report
 
 
-# ==========================================================================
-# helpers
-# ==========================================================================
-
-
 def _signed(c: Constraint, g: float) -> float:
     """The residual as the verifier reads it: 0 when satisfied for either sense."""
     if c.relation is Relation.EQ:
         return g
-    # geq: satisfied at g >= 0; report the signed value so >=0 means slack
     return g
 
 

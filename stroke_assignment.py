@@ -16,14 +16,12 @@ sys.path.append(os.path.join(os.getcwd(), "GroundingDINO"))
 sys.path.append(os.path.join(os.getcwd(), "segment_anything"))
 
 
-# Grounding DINO
 import GroundingDINO.groundingdino.datasets.transforms as T
 from GroundingDINO.groundingdino.models import build_model
 from GroundingDINO.groundingdino.util.slconfig import SLConfig
 from GroundingDINO.groundingdino.util.utils import clean_state_dict, get_phrases_from_posmap
 
 
-# segment anything
 from segment_anything import (
     sam_model_registry,
     sam_hq_model_registry,
@@ -35,8 +33,7 @@ import matplotlib.pyplot as plt
 
 
 def load_image(image_path):
-    # load image
-    image_pil = Image.open(image_path).convert("RGB")  # load image
+    image_pil = Image.open(image_path).convert("RGB")
 
     transform = T.Compose(
         [
@@ -45,7 +42,7 @@ def load_image(image_path):
             T.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225]),
         ]
     )
-    image, _ = transform(image_pil, None)  # 3, h, w
+    image, _ = transform(image_pil, None)
     return image_pil, image
 
 
@@ -70,22 +67,19 @@ def get_grounding_output(model, image, caption, box_threshold, text_threshold, w
     image = image.to(device)
     with torch.no_grad():
         outputs = model(image[None], captions=[caption])
-    logits = outputs["pred_logits"].cpu().sigmoid()[0]  # (nq, 256)
-    boxes = outputs["pred_boxes"].cpu()[0]  # (nq, 4)
+    logits = outputs["pred_logits"].cpu().sigmoid()[0]
+    boxes = outputs["pred_boxes"].cpu()[0]
     logits.shape[0]
 
-    # filter output
     logits_filt = logits.clone()
     boxes_filt = boxes.clone()
     filt_mask = logits_filt.max(dim=1)[0] > box_threshold
-    logits_filt = logits_filt[filt_mask]  # num_filt, 256
-    boxes_filt = boxes_filt[filt_mask]  # num_filt, 4
+    logits_filt = logits_filt[filt_mask]
+    boxes_filt = boxes_filt[filt_mask]
     logits_filt.shape[0]
 
-    # get phrase
     tokenlizer = model.tokenizer
     tokenized = tokenlizer(caption)
-    # build pred
     pred_phrases = []
     for logit, box in zip(logits_filt, boxes_filt):
         pred_phrase = get_phrases_from_posmap(logit > text_threshold, tokenized, tokenlizer)
@@ -152,20 +146,16 @@ def read_svg(svg_path):
     with open(svg_path, 'r') as f:
         content = f.read()
 
-    # Extract all d="..." attributes
     path_pattern = re.compile(r'<path\s+d="([^"]+)"', re.IGNORECASE)
     matches = path_pattern.findall(content)
 
     for d in matches:
-        # Extract all numbers from the path data
         numbers = re.findall(r'[-+]?\d*\.?\d+(?:[eE][-+]?\d+)?', d)
         numbers = [float(n) for n in numbers]
 
-        # Expected: M x0 y0 C x1 y1 x2 y2 x3 y3 → 8 numbers
         if len(numbers) >= 8:
-            point_xy = numbers[:8]  # [x0,y0, x1,y1, x2,y2, x3,y3]
+            point_xy = numbers[:8]
         elif len(numbers) >= 4:
-            # Fallback: linear segment M x0 y0 L x1 y1
             x0, y0, x1, y1 = numbers[:4]
             point_xy = [x0, y0, x1, y1, x1, y1, x1, y1]
         else:
@@ -190,15 +180,14 @@ def stroke_seg(points, sam_result):
     (start point OR end point) fall inside O's mask.
     Fallback: bbox containment, then nearest centroid.
     """
-    # Build pixel-level mask image (higher area = painted last → higher priority for small objects)
     sam_result_by_area = sorted(sam_result, key=lambda x: -x[4])
     mask_h, mask_w = sam_result_by_area[0][1].shape[-2:]
     mask_img = torch.zeros((mask_h, mask_w), dtype=torch.long)
-    pixel_dict = {}       # mask_img value → object name
-    seg_stroke_dict = {}  # object name → list of stroke indices
+    pixel_dict = {}
+    seg_stroke_dict = {}
 
     for idx, obj in enumerate(sam_result_by_area):
-        mask_np = obj[1].cpu().numpy()[0]  # (H, W) bool
+        mask_np = obj[1].cpu().numpy()[0]
         mask_img[mask_np == True] = idx + 1
         pixel_dict[idx + 1] = obj[3]
 
@@ -206,7 +195,6 @@ def stroke_seg(points, sam_result):
         if obj[3] not in seg_stroke_dict:
             seg_stroke_dict[obj[3]] = []
 
-    # Sort by area ascending for fallback bbox search (smaller objects checked first)
     sam_result_asc = sorted(sam_result, key=lambda x: x[4])
 
     def get_mask_value(x, y):
@@ -224,14 +212,13 @@ def stroke_seg(points, sam_result):
     stroke_seg_list = []
 
     for i in range(points.shape[0]):
-        x0, y0 = points[i][0], points[i][1]   # start
-        x3, y3 = points[i][6], points[i][7]   # end
-        cx = (points[i][0] + points[i][2] + points[i][4] + points[i][6]) / 4  # center x
-        cy = (points[i][1] + points[i][3] + points[i][5] + points[i][7]) / 4  # center y
+        x0, y0 = points[i][0], points[i][1]
+        x3, y3 = points[i][6], points[i][7]
+        cx = (points[i][0] + points[i][2] + points[i][4] + points[i][6]) / 4
+        cy = (points[i][1] + points[i][3] + points[i][5] + points[i][7]) / 4
 
         assigned = None
 
-        # --- Primary: center inside mask AND (start OR end) inside same mask ---
         center_val = get_mask_value(cx, cy)
         if center_val > 0:
             center_obj = pixel_dict[center_val]
@@ -240,7 +227,6 @@ def stroke_seg(points, sam_result):
             if start_in or end_in:
                 assigned = center_obj
 
-        # --- Fallback 1: any single point (start/center/end) inside a mask ---
         if assigned is None:
             for px, py in [(x0, y0), (cx, cy), (x3, y3)]:
                 val = get_mask_value(px, py)
@@ -248,7 +234,6 @@ def stroke_seg(points, sam_result):
                     assigned = pixel_dict[val]
                     break
 
-        # --- Fallback 2: bbox containment (smallest bbox first) ---
         if assigned is None:
             for obj in sam_result_asc:
                 bx1, by1, bx2, by2 = obj[2][0], obj[2][1], obj[2][2], obj[2][3]
@@ -256,7 +241,6 @@ def stroke_seg(points, sam_result):
                     assigned = obj[3]
                     break
 
-        # --- Fallback 3: nearest object centroid ---
         if assigned is None:
             min_dist = float('inf')
             for obj in sam_result_asc:
@@ -308,7 +292,7 @@ def rewrite_svg(svg_path, new_svg_path, stroke_seg_list, obj_list):
 
 
 def save_mask_data(output_dir, mask_list, box_list, label_list):
-    value = 0  # 0 for background
+    value = 0
     mask_img = torch.zeros(mask_list.shape[-2:])
     for idx, mask in enumerate(mask_list):
         mask_img[mask.cpu().numpy()[0] == True] = value + idx + 1
@@ -324,7 +308,7 @@ def save_mask_data(output_dir, mask_list, box_list, label_list):
     for label, box in zip(label_list, box_list):
         value += 1
         name, logit = label.split('(')
-        logit = logit[:-1] # the last is ')'
+        logit = logit[:-1]
         json_data.append({
             'value': value,
             'label': name,
@@ -368,9 +352,8 @@ def main():
     parser.add_argument("--iou_w", type=float, required=True)
     args = parser.parse_args()
 
-    # cfg
-    config_file = args.config  # change the path of the model config file
-    grounded_checkpoint = args.grounded_checkpoint  # change the path of the model
+    config_file = args.config
+    grounded_checkpoint = args.grounded_checkpoint
     sketch_dir = args.sketch_dir
     sam_version = args.sam_version
     sam_checkpoint = args.sam_checkpoint
@@ -386,18 +369,13 @@ def main():
     iou_w = args.iou_w
     svg_path = image_path.split('.')[0] + '.svg'
 
-    # make dir
     os.makedirs(sketch_dir, exist_ok=True)
-    # load image
     image_pil, image = load_image(image_path)
-    # load model
     model = load_model(config_file, grounded_checkpoint, bert_base_uncased_path, device=device)
-    # run grounding dino model
     boxes_filt, pred_phrases = get_grounding_output(
         model, image, text_prompt, box_threshold, text_threshold, device=device
     )
 
-    # initialize SAM
     if use_sam_hq:
         predictor = SamPredictor(sam_hq_model_registry[sam_version](checkpoint=sam_hq_checkpoint).to(device))
     else:
@@ -423,7 +401,6 @@ def main():
         multimask_output = False,
     )
 
-    # get valid grounded for svg sketch
     object_list = [obj.strip() for obj in text_prompt.lower().split(',')]
     obj_cadi_dict = {}
     for obj in object_list:
@@ -522,14 +499,12 @@ def main():
     new_svg_path = svg_path.split('.')[0] + '_color.svg'
     rewrite_svg(svg_path, new_svg_path, stroke_seg_list, new_obj_list)
 
-    # save_semantic
     save_semantic_txt = svg_path.split('.')[0] + '_semantic.txt'
     with open(save_semantic_txt, 'w') as save_file:
         for k, v in seg_stroke_dict.items():
             str_v = [str(i) for i in v]
             save_file.write(k + '\t')
             save_file.write(','.join(str_v) + '\n')
-    # save_bbox
     save_bbox_txt = svg_path.split('.')[0] + '_bbox.txt'
     with open(save_bbox_txt, 'w') as save_file:
         for k, v in seg_stroke_dict.items():
@@ -546,7 +521,6 @@ def main():
             save_file.write(k + '\t')
             save_file.write(bbox_str + '\n')
 
-    # draw output image
     plt.figure(figsize=(10, 10))
     plt.imshow(image)
     for obj in best_sam:

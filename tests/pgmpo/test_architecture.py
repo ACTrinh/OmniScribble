@@ -20,9 +20,6 @@ sys.path.insert(0, str(BASE))
 
 PKG = BASE / "pgmpo"
 
-# --- design section 2: the permitted import DAG ---------------------------
-# Value = pgmpo modules that key may import. Absent key = not yet implemented.
-
 ALLOWED: dict[str, set[str]] = {
     "types": set(),
     "units": set(),
@@ -31,8 +28,6 @@ ALLOWED: dict[str, set[str]] = {
     "contracts": {"types", "units"},
     "scene_graph": {"contracts", "config", "types", "units", "geom"},
     "motion_planner": {"contracts", "config", "types", "motion_graph"},
-    # geom is a domain-free leaf; motion_graph needs it to measure the drop and
-    # travel distances that witness gravity, which is a temporal quantity.
     "motion_graph": {"contracts", "types", "config", "units", "geom"},
     "constraint_compiler": {
         "contracts", "types", "config", "motion_graph", "constraint_graph", "units", "geom",
@@ -64,24 +59,16 @@ ALLOWED: dict[str, set[str]] = {
     "io": {"contracts", "types", "config"},
     "__init__": {"contracts", "config", "units", "types"},
 }
-# The orchestrator is the one module allowed to reach everywhere.
 ALLOWED["pipeline"] = set(ALLOWED)
 
-# Modules permitted to depend on the legacy package (shared perception and LLM
-# infrastructure). Everything else must be free of it.
 MAY_IMPORT_MPG: set[str] = {"scene_graph", "motion_planner", "adaptive_replanner", "io", "pipeline"}
 
-# Design rule R2: only these may reach an LLM.
 MAY_CALL_LLM: set[str] = {"motion_planner", "adaptive_replanner"}
 
-# Design rule R3: only these may read a pixel-valued field. ``contracts`` is
-# included because it *declares* the boundary types; that its state models stay
-# pixel-free is checked separately and more precisely below.
 MAY_TOUCH_PIXELS: set[str] = {
     "scene_graph", "bbox_projection", "renderer", "units", "config", "io", "contracts",
 }
 
-# Design rule R4 (extended): the physics core must stay free of the optimizer.
 NO_TORCH: set[str] = {
     "physics_dynamics", "state_rollout", "constraint_verifier", "scene_graph",
     "motion_graph", "constraint_compiler", "constraint_graph", "interaction_graph",
@@ -104,7 +91,6 @@ def _imports(name: str) -> set[str]:
             out.update(a.name.split(".")[0] for a in node.names)
         elif isinstance(node, ast.ImportFrom):
             if node.level and node.level > 0:
-                # relative: `from .geom import x` or `from . import geom`
                 if node.module:
                     out.add("pgmpo:" + node.module.split(".")[0])
                 else:
@@ -120,9 +106,6 @@ def _internal(name: str) -> set[str]:
 
 def _source(name: str) -> str:
     return (PKG / f"{name}.py").read_text(encoding="utf-8")
-
-
-# --- the DAG --------------------------------------------------------------
 
 
 def test_every_module_is_declared_in_the_dependency_table():
@@ -155,8 +138,6 @@ def test_the_import_graph_is_acyclic():
         visit(m, [])
 
 
-# --- R1: no category branching -------------------------------------------
-
 _CATEGORY_BRANCH = re.compile(
     r"""==\s*["'](ball|box|bird|butterfly|car|person|ramp|ground)["']"""
     r"""|["'](ball|box|bird|butterfly|car|person)["']\s*==""",
@@ -178,11 +159,8 @@ def test_physics_modules_do_not_import_object_categories(module):
     src = _source(module)
     for symbol in ("PrimitiveType.", "SurfaceKind."):
         if module in {"constraint_compiler", "motion_graph", "state_initializer"}:
-            continue  # the compiler's rule table is keyed by primitive by design
+            continue
         assert symbol not in src, f"pgmpo/{module}.py dispatches on {symbol}"
-
-
-# --- R2: LLM containment --------------------------------------------------
 
 
 @pytest.mark.parametrize("module", _modules())
@@ -192,9 +170,6 @@ def test_only_the_planner_and_replanner_reach_an_llm(module):
     src = _source(module)
     for marker in ("GeminiClient", "genai", "llm.client", "structured("):
         assert marker not in src, f"pgmpo/{module}.py must not call an LLM ({marker})"
-
-
-# --- R3: pixel containment ------------------------------------------------
 
 
 @pytest.mark.parametrize("module", _modules())
@@ -223,9 +198,6 @@ def test_the_state_layer_has_no_pixel_field():
         assert offenders == [], f"{model.__name__}: {offenders}"
 
 
-# --- R4: the physics core stays a leaf ------------------------------------
-
-
 @pytest.mark.parametrize("module", sorted(NO_TORCH))
 def test_the_physics_core_does_not_import_torch(module):
     """MPPI is the optimizer, not the physics engine. Enforced, not promised."""
@@ -245,9 +217,6 @@ def test_only_designated_modules_depend_on_the_legacy_package():
         if module in MAY_IMPORT_MPG:
             continue
         assert "mpg" not in _imports(module), f"pgmpo/{module}.py must not import mpg"
-
-
-# --- documentation discipline --------------------------------------------
 
 
 @pytest.mark.parametrize("module", _modules())

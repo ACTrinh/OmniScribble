@@ -21,16 +21,14 @@ def read_traj(traj_txt, all_point, semantic_index_dict, frame_num):
                 
                 object_xywh_list = line_list[1][1:-1].replace(' ', '').replace('\n', '').split('],[')
                 
-                # Parse origin parameters (frame 0)
                 vals0 = [float(v) for v in object_xywh_list[0].split(',') if v.strip()]
                 origin_object_w = vals0[2]
                 origin_object_h = vals0[3]
                 origin_object_x = vals0[0]
                 origin_object_y = vals0[1]
-                object_origin_center = torch.tensor([origin_object_x, origin_object_y], dtype=all_point.dtype, device=all_point.device).unsqueeze(0) # 1, 2
+                object_origin_center = torch.tensor([origin_object_x, origin_object_y], dtype=all_point.dtype, device=all_point.device).unsqueeze(0)
                 
                 for i in range(frame_num):
-                    # Parse current frame values
                     vals = [float(v) for v in object_xywh_list[i].split(',') if v.strip()]
                     object_x = vals[0]
                     object_y = vals[1]
@@ -46,7 +44,7 @@ def read_traj(traj_txt, all_point, semantic_index_dict, frame_num):
                         pivot_x = object_x
                         pivot_y = object_y
                         
-                    original_points = all_point[index] # group_size, 4, 2
+                    original_points = all_point[index]
                     
                     pivot = torch.tensor(
                         [pivot_x, pivot_y],
@@ -75,14 +73,11 @@ def read_traj(traj_txt, all_point, semantic_index_dict, frame_num):
                     scales = torch.tensor([obj_scale_w, obj_scale_h], dtype=original_points.dtype, device=original_points.device)
                     
                     if abs(angle_deg) > 1e-3:
-                        # Rotate original points around original pivot
                         relative = original_points - pivot.unsqueeze(0).unsqueeze(1)
                         scaled = relative * scales.unsqueeze(0).unsqueeze(1)
-                        # Rotate relative
                         rotated = torch.matmul(scaled, R.T)
                         transformed = rotated + pivot.unsqueeze(0).unsqueeze(1)
                     else:
-                        # Scale relative to center, translate to new center (non-rotating)
                         relative = original_points - object_origin_center.unsqueeze(0)
                         scaled = relative * scales.unsqueeze(0).unsqueeze(1)
                         transformed = scaled + torch.tensor([object_x, object_y], dtype=original_points.dtype, device=original_points.device).unsqueeze(0).unsqueeze(1)
@@ -114,10 +109,8 @@ def render_animation(sketch_dir, sketch_name, frame_num=20):
                 for i in index:
                     semantic_index_dict[semantic].append(int(i))
 
-    # init the canvas_width, canvas_height
     canvas_width, canvas_height, shapes_init_, shape_groups_init = pydiffvg.svg_to_scene(start_svg_path)
 
-    # init the canvas_width, canvas_height
     canvas_width, canvas_height, shapes_init_, shape_groups_init = pydiffvg.svg_to_scene(start_svg_path)
     
     stroke_num = len(shapes_init_)
@@ -155,8 +148,7 @@ def render_animation(sketch_dir, sketch_name, frame_num=20):
 
     all_points_ = torch.vstack(all_points_).reshape(-1, 4, 2) 
 
-    # read traj
-    points_allframe = read_traj(traj_txt, all_points_, semantic_index_dict, frame_num)  # frame, num, 4, 2
+    points_allframe = read_traj(traj_txt, all_points_, semantic_index_dict, frame_num)
     frames_init, frames_svg = [], []
     for i in range(frame_num):
         new_shapes, new_shape_groups = [], []
@@ -186,7 +178,6 @@ def render_animation(sketch_dir, sketch_name, frame_num=20):
         cur_im = (cur_im * 255).astype(np.uint8)
         frames_output.append(cur_im)
 
-    # save
     temp_dir = tempfile.mkdtemp(prefix='render_', dir=sketch_dir)
     try:
         for i in range(len(frames_svg)):

@@ -86,9 +86,6 @@ def _ball_rolls_into_box() -> MotionGraph:
     return MotionGraph(sketch="physic", nodes=nodes, edges=edges)
 
 
-# --- typing ---------------------------------------------------------------
-
-
 def test_a_sound_plan_typechecks(scene):
     assert motion_graph.wellformed(_ball_rolls_into_box(), scene) == []
 
@@ -160,9 +157,6 @@ def test_errors_are_reported_in_a_stable_order(scene):
     assert a == b and a
 
 
-# --- predicate conflicts (detector 2) -------------------------------------
-
-
 def test_a_self_contradictory_precondition_is_caught():
     graph = MotionGraph(
         nodes=[_node("ball", 0, PrimitiveType.FALL,
@@ -196,9 +190,6 @@ def test_the_contradiction_lattice_is_symmetric():
         assert len(pair) == 2
 
 
-# --- ordering -------------------------------------------------------------
-
-
 def test_execution_order_respects_causality():
     order = motion_graph.execution_order(_ball_rolls_into_box())
     assert order.index("ball#1") < order.index("box#1")
@@ -214,9 +205,6 @@ def test_execution_order_returns_every_node_even_when_cyclic():
     graph = _ball_rolls_into_box()
     graph.edges.append(_edge(EdgeKind.CAUSAL, "box#1", "ball#0"))
     assert set(motion_graph.execution_order(graph)) == {n.id for n in graph.nodes}
-
-
-# --- the temporal network -------------------------------------------------
 
 
 def test_a_feasible_plan_gets_a_schedule(scene):
@@ -308,9 +296,6 @@ def test_solving_is_deterministic(scene):
     assert a.model_dump_json() == b.model_dump_json()
 
 
-# --- the certificate (detector 1) -----------------------------------------
-
-
 def test_collision_before_contact_yields_a_negative_cycle(scene):
     """The brief's own example of a semantic conflict, proved impossible.
 
@@ -372,9 +357,6 @@ def test_the_certificate_is_deterministic(scene):
     assert a.cycle == b.cycle
 
 
-# --- events ---------------------------------------------------------------
-
-
 def test_interactions_become_scheduled_events(scene):
     sched = motion_graph.solve_stn(_ball_rolls_into_box(), scene, _cfg())
     event = sched.event("ball#1")
@@ -386,9 +368,6 @@ def test_interactions_become_scheduled_events(scene):
 def test_primitives_without_an_interaction_have_no_event(scene):
     sched = motion_graph.solve_stn(_ball_rolls_into_box(), scene, _cfg())
     assert sched.event("ball#0") is None
-
-
-# --- gravity --------------------------------------------------------------
 
 
 def test_gravity_is_estimated_from_the_scene_not_assumed(scene):
@@ -414,9 +393,6 @@ def test_gravity_falls_back_when_nothing_witnesses_it(scene):
     assert sched.gravity.n_witnesses == 0
     assert sched.gravity.g_hat > 0.0
     assert sched.gravity.confidence < 1.0, "a guess must not claim full confidence"
-
-
-# --- edits ----------------------------------------------------------------
 
 
 def test_set_field_changes_only_the_named_field():
@@ -497,13 +473,12 @@ def test_a_slide_on_flat_ground_does_not_witness_gravity(scene):
     cfg = _cfg()
     sched = motion_graph.solve_stn(graph, scene, cfg)
     witnesses = motion_graph.gravity_witnesses(graph, scene, sched.windows, cfg)
-    # the box rests on flat ground in physic; it must not appear as a witness
     assert all(w.source != "box#0" for w in witnesses)
 
 
 def test_a_push_driven_phase_does_not_witness_gravity(scene):
     """A phase moved by a causal impact is not falling, so it witnesses nothing."""
-    graph = _ball_rolls_into_box()  # box#1 slide is caused by ball#1 collide
+    graph = _ball_rolls_into_box()
     cfg = _cfg()
     sched = motion_graph.solve_stn(graph, scene, cfg)
     witnesses = motion_graph.gravity_witnesses(graph, scene, sched.windows, cfg)
@@ -534,6 +509,5 @@ def test_a_caused_state_change_is_not_a_predicate_conflict():
     )
     assert motion_graph.predicate_conflicts(graph) == []
 
-    # remove the causal edge and the same transition is now a genuine conflict
     graph.edges = [e for e in graph.edges if e.kind is not EdgeKind.CAUSAL]
     assert any(c.code == "predicate_conflict" for c in motion_graph.predicate_conflicts(graph))

@@ -20,9 +20,6 @@ def cam() -> Camera:
     return Camera(canvas_px=(256.0, 256.0), length_px=32.0)
 
 
-# --- the camera is an exact involution ------------------------------------
-
-
 def test_pixel_world_round_trip_is_exact(cam):
     p_px = np.array([[0.0, 0.0], [255.0, 12.5], [128.0, 256.0], [7.25, 199.75]])
     back = cam.to_pixels(cam.to_world(p_px))
@@ -71,9 +68,6 @@ def test_canvas_bounds_in_world(cam):
     assert (x1, y1) == pytest.approx((8.0, 8.0))
 
 
-# --- equivariance: the claim that the pipeline is scale-independent -------
-
-
 def test_geometry_is_scale_equivariant():
     """The same sketch at two resolutions yields identical world coordinates."""
     small = Camera(canvas_px=(256.0, 256.0), length_px=32.0)
@@ -81,9 +75,6 @@ def test_geometry_is_scale_equivariant():
     p_small = np.array([[64.0, 192.0], [200.0, 40.0]])
     p_large = p_small * 4.0
     assert np.allclose(small.to_world(p_small), large.to_world(p_large))
-
-
-# --- gravity consensus ----------------------------------------------------
 
 
 def test_single_witness_is_reproduced_exactly():
@@ -107,8 +98,8 @@ def test_agreeing_witnesses_give_confidence_one():
 def test_consensus_is_between_the_witnesses_not_the_maximum():
     """The regression this replaces: mpg.temporal._solve_gravity took max()."""
     ws = [
-        GravityWitness(source="a", distance=1.0, frames=10),  # 0.02
-        GravityWitness(source="b", distance=4.0, frames=10),  # 0.08
+        GravityWitness(source="a", distance=1.0, frames=10),
+        GravityWitness(source="b", distance=4.0, frames=10),
     ]
     est = solve_gravity(ws, default=0.1)
     assert 0.02 < est.g_hat < 0.08

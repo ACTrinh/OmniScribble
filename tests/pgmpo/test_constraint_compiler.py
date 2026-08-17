@@ -71,9 +71,6 @@ def _rest_state(scene) -> WorldState:
     )
 
 
-# --- the rule table is total ----------------------------------------------
-
-
 @pytest.mark.parametrize("primitive", list(PrimitiveType))
 def test_every_primitive_has_a_compilation_rule(primitive):
     """The vocabulary and the physics knowledge base must not drift apart."""
@@ -84,16 +81,10 @@ def test_the_rule_table_covers_exactly_the_vocabulary():
     assert set(cc.RULES) == set(PrimitiveType)
 
 
-# --- the residual registry is total ---------------------------------------
-
-
 @pytest.mark.parametrize("kind", list(ConstraintKind))
 def test_every_constraint_kind_has_a_residual(kind):
     """Every compiled kind must be evaluable, or the verifier would be blind to it."""
     assert kind in cg_mod._RESIDUALS, f"no residual for {kind.value}"
-
-
-# --- the compiler is a pure, byte-stable function -------------------------
 
 
 def test_compilation_is_byte_identical_across_runs(scene):
@@ -126,17 +117,14 @@ def test_constraint_ids_are_unique(compiled):
     assert len(ids) == len(set(ids))
 
 
-# --- the physics is where the design says it is ---------------------------
-
-
 def test_the_physic_plan_compiles_the_expected_physics(compiled):
     """The ball rolls, collides and the box is pushed — as constraints."""
     kinds = {c.kind for c in compiled.constraints}
-    assert ConstraintKind.CONTINUOUS_SUPPORT in kinds  # rolling on the ramp
-    assert ConstraintKind.NON_SLIDING in kinds         # without slipping
-    assert ConstraintKind.NO_PENETRATE in kinds        # collision
-    assert ConstraintKind.MOMENTUM_TRANSFER in kinds   # the transfer
-    assert ConstraintKind.PRE_CONTACT_REST in kinds    # box waits for the ball
+    assert ConstraintKind.CONTINUOUS_SUPPORT in kinds
+    assert ConstraintKind.NON_SLIDING in kinds
+    assert ConstraintKind.NO_PENETRATE in kinds
+    assert ConstraintKind.MOMENTUM_TRANSFER in kinds
+    assert ConstraintKind.PRE_CONTACT_REST in kinds
 
 
 def test_roll_and_slide_differ_only_by_the_non_sliding_row(scene):
@@ -148,7 +136,6 @@ def test_roll_and_slide_differ_only_by_the_non_sliding_row(scene):
     only_slide = slide_kinds - roll_kinds
     assert ConstraintKind.NON_SLIDING in only_roll
     assert ConstraintKind.FRICTION_CONE in only_slide
-    # everything else — support, gravity, stay-on-segment — is shared
     assert roll_kinds & slide_kinds >= {
         ConstraintKind.CONTINUOUS_SUPPORT,
         ConstraintKind.GRAVITY_LOAD,
@@ -174,17 +161,12 @@ def test_a_primitive_with_no_support_degrades_rather_than_failing(scene):
 
 
 def _kinds_for_unsupported(scene, cfg):
-    # an object placed high with no support under it
     node = MotionNode(id="ball#0", object="ball", index=0, primitive=PrimitiveType.ROLL)
     graph = MotionGraph(sketch="physic", nodes=[node])
-    # strip supports so the ball has nothing to roll on
     bare = scene.model_copy(deep=True)
     bare.supports = []
     sched = motion_graph.solve_stn(graph, bare, cfg)
     return {c.kind for c in cc.compile(graph, bare, sched, cfg).constraints}
-
-
-# --- one definition of correctness (the structural fix) -------------------
 
 
 def test_the_graph_evaluates_residuals_through_the_registry(compiled, scene):
@@ -202,7 +184,7 @@ def test_support_residual_is_zero_when_the_object_sits_on_its_surface(compiled, 
                 if c.kind is ConstraintKind.CONTINUOUS_SUPPORT and "ball" in c.scope]
     assert supports
     for c in supports:
-        assert abs(compiled.residual(c, state)) < 0.3  # within a fraction of a unit
+        assert abs(compiled.residual(c, state)) < 0.3
 
 
 def test_non_penetration_residual_is_positive_for_separated_bodies(compiled, scene):
@@ -210,7 +192,7 @@ def test_non_penetration_residual_is_positive_for_separated_bodies(compiled, sce
     nopen = [c for c in compiled.constraints if c.kind is ConstraintKind.NO_PENETRATE]
     assert nopen
     for c in nopen:
-        assert compiled.residual(c, state) > -0.5  # not deeply interpenetrating as drawn
+        assert compiled.residual(c, state) > -0.5
 
 
 def test_a_missing_body_makes_a_residual_vacuous_not_a_crash(compiled):
@@ -221,13 +203,9 @@ def test_a_missing_body_makes_a_residual_vacuous_not_a_crash(compiled):
         assert cg_mod.residual(c, empty, ctx) == 0.0
 
 
-# --- projections ----------------------------------------------------------
-
-
 def test_projecting_support_snaps_the_object_onto_its_surface(compiled, scene):
     """A projectable support constraint must drive its own residual to zero."""
     state = _rest_state(scene)
-    # lift the ball well above the ramp, then project it back
     state.bodies["ball"].position = [
         state.bodies["ball"].position[0], state.bodies["ball"].position[1] + 1.0
     ]
@@ -247,13 +225,9 @@ def test_projectable_constraints_have_a_registered_projection(compiled):
             assert c.kind in cg_mod._PROJECTIONS, f"{c.kind.value} is marked projectable but has no projection"
 
 
-# --- the interaction safety net -------------------------------------------
-
-
 def test_near_pairs_get_a_non_penetration_guard(scene):
     """Even pairs the plan never mentions touching cannot pass through each other."""
     cfg = _cfg()
-    # a plan where nothing collides
     graph = motion_planner.geometry_plan(scene)
     sched = motion_graph.solve_stn(graph, scene, cfg)
     compiled = cc.compile(graph, scene, sched, cfg)
@@ -266,9 +240,6 @@ def test_no_duplicate_non_penetration_for_a_collided_pair(compiled):
     pairs = [frozenset(c.scope) for c in compiled.constraints
              if c.kind is ConstraintKind.NO_PENETRATE]
     assert len(pairs) == len(set(pairs))
-
-
-# --- the parameter schema -------------------------------------------------
 
 
 def test_the_schema_exposes_a_gravity_parameter(compiled):

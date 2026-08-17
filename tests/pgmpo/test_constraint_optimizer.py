@@ -69,9 +69,6 @@ def _report(violations) -> ViolationReport:
     return ViolationReport(sketch="physic", violations=violations)
 
 
-# --- the objective: repair only what is violated --------------------------
-
-
 def test_a_satisfied_constraint_exerts_no_force():
     """The heart of 'repair only the violated constraints': ghat=0 contributes 0."""
     cfg = _cfg()
@@ -84,7 +81,6 @@ def test_a_satisfied_constraint_exerts_no_force():
 
     l_pass = co.augmented_lagrangian(passing, theta, prior, mult, pen, cfg)
     l_fail = co.augmented_lagrangian(failing, theta, prior, mult, pen, cfg)
-    # the failing report costs strictly more; the passing one adds only task cost
     assert l_fail > l_pass
 
 
@@ -104,10 +100,7 @@ def test_the_objective_has_no_pixel_term():
     prior = np.zeros(3)
     near = co.augmented_lagrangian(_report([]), np.zeros(3), prior, {}, {}, cfg)
     far = co.augmented_lagrangian(_report([]), np.array([2.0, 0, 0]), prior, {}, {}, cfg)
-    assert far > near  # moving theta from its prior costs, independent of pixels
-
-
-# --- the multiplier update: the feedback loop -----------------------------
+    assert far > near
 
 
 def test_the_multiplier_update_escalates_a_persistent_violation():
@@ -119,7 +112,6 @@ def test_the_multiplier_update_escalates_a_persistent_violation():
     co._update_multipliers(report, None, mult, pen, cfg)
     assert mult["c"] > 0.0, "a violated constraint must gain a multiplier"
 
-    # a second round with the violation still present escalates the penalty
     p0 = pen["c"]
     co._update_multipliers(report, None, mult, pen, cfg)
     assert pen["c"] >= p0
@@ -133,15 +125,12 @@ def test_a_satisfied_constraint_keeps_its_multiplier_at_zero():
     assert mult["c"] == 0.0
 
 
-# --- projection restoration -----------------------------------------------
-
-
 def test_restore_projects_a_violated_geometric_constraint(bundle):
     """A ball lifted off its support is snapped back by projection restoration."""
     cfg, _, graph, sched, cgraph, x0 = bundle
     rollout = state_rollout.rollout(x0, graph, cgraph, None, cfg)
     X = rollout.trajectory.model_copy(deep=True)
-    for f in X.frames:  # lift the ball a unit above everything
+    for f in X.frames:
         b = f.bodies["ball"]
         b.position = [b.position[0], b.position[1] + 1.0]
 
@@ -151,7 +140,6 @@ def test_restore_projects_a_violated_geometric_constraint(bundle):
 
     restored = co.restore(X, report, cgraph, cfg)
     assert restored is not None
-    # after restoration the worst support residual is smaller
     rep2 = cv.verify(
         cgraph,
         RolloutResult(trajectory=restored, interactions=rollout.interactions),
@@ -168,13 +156,9 @@ def test_restore_returns_none_when_nothing_is_projectable(bundle):
     """With no projectable failure, restoration bows out so MPPI takes over."""
     cfg, _, graph, sched, cgraph, x0 = bundle
     rollout = state_rollout.rollout(x0, graph, cgraph, None, cfg)
-    # a report whose only failure is a non-projectable soft constraint
     v = _violation("cX", 0.8, Status.FAIL)
     v.projectable = False
     assert co.restore(rollout.trajectory, _report([v]), cgraph, cfg) is None
-
-
-# --- the outer loop: monotone, terminating, deterministic -----------------
 
 
 @pytest.fixture(scope="module")

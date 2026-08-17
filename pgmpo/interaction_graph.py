@@ -49,11 +49,6 @@ __all__ = [
 ]
 
 
-# ==========================================================================
-# the planned series — what the schedule says should happen
-# ==========================================================================
-
-
 def planned(schedule: Schedule) -> InteractionGraphSeries:
     """Build the planned interaction series from the schedule's events.
 
@@ -89,11 +84,6 @@ def edge_id(kind: InteractionEdgeType, a: str, b: str) -> str:
     return f"{kind.value}:{lo}|{hi}"
 
 
-# ==========================================================================
-# detection — geometry only
-# ==========================================================================
-
-
 def detect(X: WorldState, scene: SceneGraph, cfg: PGConfig) -> InteractionGraph:
     """Detect the coupling edges present at one instant, from geometry alone.
 
@@ -120,7 +110,6 @@ def detect(X: WorldState, scene: SceneGraph, cfg: PGConfig) -> InteractionGraph:
 
     names = sorted(X.bodies)
     for i, a in enumerate(names):
-        # object-object
         for bname in names[i + 1 :]:
             pa, pb = parts[a], parts[bname]
             if not pa or not pb:
@@ -140,7 +129,6 @@ def detect(X: WorldState, scene: SceneGraph, cfg: PGConfig) -> InteractionGraph:
                         distance=float(query.distance),
                     )
                 )
-        # object-surface support
         for surface in scene.surfaces:
             gap = geom.plane_gap(
                 np.vstack(parts[a]),
@@ -192,11 +180,6 @@ def _closing_speed(a, b, normal: np.ndarray) -> float:
     return float(rel @ np.asarray(normal, dtype=np.float64))
 
 
-# ==========================================================================
-# coupling structure — where independence comes from
-# ==========================================================================
-
-
 def coupling_blocks(g: InteractionGraph, movable: set[str] | None = None) -> list[list[str]]:
     """Connected components of the movable vertices — the KKT solve's blocks.
 
@@ -229,7 +212,7 @@ def coupling_blocks(g: InteractionGraph, movable: set[str] | None = None) -> lis
 
     for e in g.edges:
         if e.type is InteractionEdgeType.SUPPORT:
-            continue  # a surface does not couple two objects
+            continue
         if e.a in parent and e.b in parent:
             parent[find(e.a)] = find(e.b)
 
@@ -239,14 +222,6 @@ def coupling_blocks(g: InteractionGraph, movable: set[str] | None = None) -> lis
     return sorted((sorted(members) for members in blocks.values()), key=lambda b: b[0])
 
 
-# ==========================================================================
-# planned vs realized — the ordering verifier
-# ==========================================================================
-
-
-# Edge types that a plan actually predicts as *events*, so they are comparable
-# against what the rollout realised. Support is ambient geometry — always present
-# under a resting object — not something the plan schedules, so it is excluded.
 _TRACKABLE: frozenset[InteractionEdgeType] = frozenset(
     {
         InteractionEdgeType.COLLISION,

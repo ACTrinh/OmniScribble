@@ -24,9 +24,6 @@ from pgmpo import physics_dynamics as pd
 from pgmpo.contracts import BodyState
 
 
-# --- mass matrix ----------------------------------------------------------
-
-
 def test_mass_matrix_is_block_diagonal():
     M = pd.mass_matrix(np.array([2.0, 3.0]), np.array([0.5, 1.5]))
     assert M.shape == (6, 6)
@@ -38,9 +35,6 @@ def test_uncoupled_bodies_do_not_share_inertia():
     """Block-diagonality *is* independence; there is no code that enforces it."""
     M = pd.mass_matrix(np.array([1.0, 1.0]), np.array([1.0, 1.0]))
     assert M[0, 3] == 0.0 and M[2, 4] == 0.0
-
-
-# --- free flight = the KKT solve with no constraints ----------------------
 
 
 def test_free_fall_matches_half_g_t_squared():
@@ -60,7 +54,6 @@ def test_free_fall_matches_half_g_t_squared():
 
     t = steps * dt
     expected = -0.5 * g * t * t
-    # semi-implicit Euler has O(dt) drop bias; check to a couple percent
     assert q[1] == pytest.approx(expected, rel=0.03)
 
 
@@ -84,19 +77,15 @@ def test_horizontal_velocity_is_untouched_by_gravity():
     assert qdot[0] == pytest.approx(1.3)
 
 
-# --- a constraint is just a row in J --------------------------------------
-
-
 def test_a_horizontal_support_constraint_cancels_vertical_acceleration():
     """Support is one row of J; the KKT solve zeroes the normal acceleration."""
     g, m = 0.6, 1.0
     M = pd.mass_matrix(np.array([m]), np.array([1.0]))
     f = pd.gravity_forces(np.array([m]), g, np.array([True]))
-    J = np.array([[0.0, 1.0, 0.0]])  # constrain y
+    J = np.array([[0.0, 1.0, 0.0]])
     b = np.zeros(1)
     qddot, lam = pd.kkt_accel(M, f, J, b)
     assert qddot[1] == pytest.approx(0.0, abs=1e-9)
-    # the reaction force on the body is -Jᵀλ; it must be the upward normal g*m
     reaction = -(J.T @ lam)
     assert reaction[1] == pytest.approx(g * m, rel=1e-9)
 
@@ -109,14 +98,11 @@ def test_pendulum_conserves_energy_within_one_percent():
     f = pd.gravity_forces(np.array([m]), g, np.array([True]))
     centre = np.array([0.0, 0.0])
 
-    # start at the horizontal, at rest
     q = np.array([L, 0.0, 0.0])
     qdot = np.zeros(3)
     dt = 1.0 / 200.0
 
     def energy(q, qdot):
-        # measure height from the lowest point of the swing so the reference
-        # energy is strictly positive
         return pd.kinetic_energy(m, inertia, qdot[:2], qdot[2]) + pd.potential_energy(
             m, g, q[1] + L
         )
@@ -128,9 +114,8 @@ def test_pendulum_conserves_energy_within_one_percent():
         d = p - centre
         dist = float(np.linalg.norm(d))
         J = np.zeros((1, 3))
-        J[0, :2] = d / dist  # d/dq of (|p-c| - L)
+        J[0, :2] = d / dist
         residual = np.array([dist - L])
-        # Jdot qdot for |p-c|: (|v|^2 - (d.v/|d|)^2)/|d|
         v = qdot[:2]
         jdot_qdot = np.array([(v @ v - (d @ v) ** 2 / dist**2) / dist])
         b = pd.baumgarte_rhs(jdot_qdot, J, qdot, residual, beta)
@@ -138,18 +123,15 @@ def test_pendulum_conserves_energy_within_one_percent():
         q, qdot = pd.integrate_semi_implicit(q, qdot, qddot, dt)
 
     assert abs(energy(q, qdot) - e0) / abs(e0) < 0.01
-    # and it stayed on the circle
     assert float(np.linalg.norm(q[:2] - centre)) == pytest.approx(L, rel=0.02)
 
 
 def test_rolling_without_slipping_is_a_constraint_not_a_formula():
     """A rolling row v_t - omega r = 0 makes the disc spin as it translates."""
-    m, r, inertia = 1.0, 1.0, 0.5  # a unit disc: I = 1/2 m r^2
+    m, r, inertia = 1.0, 1.0, 0.5
     M = pd.mass_matrix(np.array([m]), np.array([inertia]))
     tangent = np.array([1.0, 0.0])
-    # rolling constraint on (vx, vy, omega): vx - omega r = 0  ->  J row [1,0,-r]
     J = np.array([[1.0, 0.0, -r]])
-    # apply a tangential force; the constraint must couple translation to spin
     f = np.array([2.0, 0.0, 0.0])
     q, qdot = np.zeros(3), np.zeros(3)
     dt = 1.0 / 64.0
@@ -157,10 +139,7 @@ def test_rolling_without_slipping_is_a_constraint_not_a_formula():
         b = pd.baumgarte_rhs(np.zeros(1), J, qdot, np.array([qdot[0] - qdot[2] * r]), 10.0)
         qddot, _ = pd.kkt_accel(M, f, J, b)
         q, qdot = pd.integrate_semi_implicit(q, qdot, qddot, dt)
-    assert qdot[0] == pytest.approx(qdot[2] * r, rel=1e-3)  # v_t = omega r
-
-
-# --- the KKT residual is actually satisfied -------------------------------
+    assert qdot[0] == pytest.approx(qdot[2] * r, rel=1e-3)
 
 
 def test_the_kkt_solution_satisfies_its_own_constraint_row():
@@ -177,13 +156,10 @@ def test_redundant_constraints_do_not_crash():
     """A duplicated constraint makes the saddle matrix singular; lstsq recovers."""
     M = pd.mass_matrix(np.array([1.0]), np.array([1.0]))
     f = np.array([0.0, -1.0, 0.0])
-    J = np.array([[0.0, 1.0, 0.0], [0.0, 1.0, 0.0]])  # identical rows
+    J = np.array([[0.0, 1.0, 0.0], [0.0, 1.0, 0.0]])
     b = np.zeros(2)
     qddot, lam = pd.kkt_accel(M, f, J, b)
     assert qddot[1] == pytest.approx(0.0, abs=1e-9)
-
-
-# --- impulses -------------------------------------------------------------
 
 
 def _still(name, pos, vel=(0.0, 0.0), omega=0.0):
@@ -201,9 +177,9 @@ def test_head_on_elastic_impact_conserves_momentum_and_energy():
     )
     va = np.array(a.velocity) + dv_a
     vb = np.array(b.velocity) + dv_b
-    assert np.allclose(va, [0.0, 0.0], atol=1e-9)   # a stops
-    assert np.allclose(vb, [1.0, 0.0], atol=1e-9)   # b takes the velocity
-    assert np.allclose(va + vb, [1.0, 0.0])          # momentum conserved
+    assert np.allclose(va, [0.0, 0.0], atol=1e-9)
+    assert np.allclose(vb, [1.0, 0.0], atol=1e-9)
+    assert np.allclose(va + vb, [1.0, 0.0])
 
 
 def test_inelastic_impact_dissipates_energy_but_conserves_momentum():
@@ -214,24 +190,24 @@ def test_inelastic_impact_dissipates_energy_but_conserves_momentum():
         a, b, n, np.array([1.0, 0.0]), 1.0, 1.0, 1.0, 1.0, restitution=0.0, friction=0.0
     )
     va, vb = np.array(a.velocity) + dv_a, np.array(b.velocity) + dv_b
-    assert np.allclose(va, vb, atol=1e-9)            # move together
+    assert np.allclose(va, vb, atol=1e-9)
     ke0 = 0.5 * 1.0
     ke1 = 0.5 * (va @ va) + 0.5 * (vb @ vb)
-    assert ke1 < ke0                                  # energy lost
-    assert np.allclose(va + vb, [1.0, 0.0])           # momentum kept
+    assert ke1 < ke0
+    assert np.allclose(va + vb, [1.0, 0.0])
 
 
 def test_an_immovable_surface_reflects_without_moving():
     """Infinite mass: the ball bounces, the ground does not budge."""
     ball = _still("ball", (0.0, 1.0), vel=(0.0, -1.0))
     ground = _still("ground", (0.0, 0.0))
-    n = np.array([0.0, 1.0])  # points up, from ground toward ball
+    n = np.array([0.0, 1.0])
     dv_a, _, dv_b, _ = pd.resolve_impulse(
         ground, ball, n, np.array([0.0, 0.0]),
         math.inf, 1.0, math.inf, 1.0, restitution=1.0, friction=0.0
     )
-    assert np.allclose(dv_a, [0.0, 0.0])              # ground immovable
-    assert (np.array(ball.velocity) + dv_b)[1] == pytest.approx(1.0)  # reflected
+    assert np.allclose(dv_a, [0.0, 0.0])
+    assert (np.array(ball.velocity) + dv_b)[1] == pytest.approx(1.0)
 
 
 def test_off_centre_impact_produces_spin():
@@ -239,7 +215,7 @@ def test_off_centre_impact_produces_spin():
     a = _still("a", (0.0, 0.0), vel=(1.0, 0.0))
     b = _still("b", (2.0, 0.0))
     n = np.array([1.0, 0.0])
-    contact = np.array([1.0, 0.8])  # above b's centre line
+    contact = np.array([1.0, 0.8])
     _, _, _, dw_b = pd.resolve_impulse(
         a, b, n, contact, 1.0, 1.0, 0.3, 0.3, restitution=0.5, friction=0.0
     )
@@ -247,7 +223,7 @@ def test_off_centre_impact_produces_spin():
 
 
 def test_separating_bodies_receive_no_impulse():
-    a = _still("a", (0.0, 0.0), vel=(-1.0, 0.0))  # moving away from b
+    a = _still("a", (0.0, 0.0), vel=(-1.0, 0.0))
     b = _still("b", (2.0, 0.0), vel=(1.0, 0.0))
     dv_a, dw_a, dv_b, dw_b = pd.resolve_impulse(
         a, b, np.array([1.0, 0.0]), np.array([1.0, 0.0]),
@@ -258,14 +234,13 @@ def test_separating_bodies_receive_no_impulse():
 
 def test_friction_impulse_stays_in_the_cone():
     """Tangential impulse is clamped to mu * jn — never more."""
-    a = _still("a", (0.0, 0.0), vel=(1.0, -1.0))  # oblique approach
+    a = _still("a", (0.0, 0.0), vel=(1.0, -1.0))
     b = _still("b", (0.0, -1.0))
     n = np.array([0.0, 1.0])
     dv_a, _, dv_b, _ = pd.resolve_impulse(
         a, b, n, np.array([0.0, -0.5]), 1.0, math.inf, 1.0, math.inf,
         restitution=0.0, friction=0.2
     )
-    # normal impulse magnitude
     jn = abs(dv_a[1]) * 1.0
     jt = abs(dv_a[0]) * 1.0
     assert jt <= 0.2 * jn + 1e-9

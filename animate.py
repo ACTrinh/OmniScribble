@@ -19,27 +19,26 @@ def read_traj(traj_txt, all_point, semantic_index_dict, frame_num):
                 object_xywh_list = line_list[1][1:-1].replace(' ', '').replace('\n', '').split('],[')
                 origin_object_w = float(object_xywh_list[0].split(',')[2])
                 origin_object_h = float(object_xywh_list[0].split(',')[3])
-                origin_object_x = float(object_xywh_list[0].split(',')[0])  # already center_x
-                origin_object_y = float(object_xywh_list[0].split(',')[1])  # already center_y
-                object_origin_center = torch.tensor([origin_object_x, origin_object_y]).unsqueeze(0)  # 1, 2
+                origin_object_x = float(object_xywh_list[0].split(',')[0])
+                origin_object_y = float(object_xywh_list[0].split(',')[1])
+                object_origin_center = torch.tensor([origin_object_x, origin_object_y]).unsqueeze(0)
                 obj_centers = []
                 obj_scales = []
                 for i in range(frame_num):
                     object_w = float(object_xywh_list[i].split(',')[2])
                     object_h = float(object_xywh_list[i].split(',')[3])
-                    object_x = float(object_xywh_list[i].split(',')[0])  # already center_x
-                    object_y = float(object_xywh_list[i].split(',')[1])  # already center_y
+                    object_x = float(object_xywh_list[i].split(',')[0])
+                    object_y = float(object_xywh_list[i].split(',')[1])
                     obj_centers.append(torch.Tensor([object_x, object_y]).unsqueeze(0))
                     obj_scale_w = object_w / origin_object_w
                     obj_scale_h = object_h / origin_object_h
                     obj_scales.append(torch.Tensor([obj_scale_w, obj_scale_h]).unsqueeze(0))
-                obj_centers = torch.cat(obj_centers, dim=0)  # frame_num, 2
-                obj_scales = torch.cat(obj_scales, dim=0)  # frame_num, 2
-                # 计算
-                object_delta = all_point[index] - object_origin_center.unsqueeze(0)  # group_size, 4, 2
+                obj_centers = torch.cat(obj_centers, dim=0)
+                obj_scales = torch.cat(obj_scales, dim=0)
+                object_delta = all_point[index] - object_origin_center.unsqueeze(0)
                 object_delta_strike = object_delta.unsqueeze(0).repeat(frame_num, 1, 1, 1) \
-                                      * obj_scales.unsqueeze(1).unsqueeze(1)  # frame, group_size, 4, 2
-                object_strike = object_delta_strike + obj_centers.unsqueeze(1).unsqueeze(1)  # strike, group_size, 4, 2
+                                      * obj_scales.unsqueeze(1).unsqueeze(1)
+                object_strike = object_delta_strike + obj_centers.unsqueeze(1).unsqueeze(1)
                 points_allframe[:, index] = object_strike
 
     return points_allframe
@@ -67,10 +66,8 @@ def render_animation(sketch_dir, sketch_name, frame_num=20):
                 for i in index:
                     semantic_index_dict[semantic].append(int(i))
 
-    # init the canvas_width, canvas_height
     canvas_width, canvas_height, shapes_init_, shape_groups_init = pydiffvg.svg_to_scene(start_svg_path)
 
-    # init the canvas_width, canvas_height
     canvas_width, canvas_height, shapes_init_, shape_groups_init = pydiffvg.svg_to_scene(start_svg_path)
     
     stroke_num = len(shapes_init_)
@@ -108,8 +105,7 @@ def render_animation(sketch_dir, sketch_name, frame_num=20):
 
     all_points_ = torch.vstack(all_points_).reshape(-1, 4, 2) 
 
-    # read traj
-    points_allframe = read_traj(traj_txt, all_points_, semantic_index_dict, frame_num)  # frame, num, 4, 2
+    points_allframe = read_traj(traj_txt, all_points_, semantic_index_dict, frame_num)
     frames_init, frames_svg = [], []
     for i in range(frame_num):
         new_shapes, new_shape_groups = [], []
@@ -139,7 +135,6 @@ def render_animation(sketch_dir, sketch_name, frame_num=20):
         cur_im = (cur_im * 255).astype(np.uint8)
         frames_output.append(cur_im)
 
-    # save
     temp_dir = tempfile.mkdtemp(prefix='render_', dir=sketch_dir)
     try:
         for i in range(len(frames_svg)):

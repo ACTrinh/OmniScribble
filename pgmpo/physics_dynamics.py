@@ -45,11 +45,6 @@ __all__ = [
 ]
 
 
-# ==========================================================================
-# mass and forces
-# ==========================================================================
-
-
 def mass_matrix(masses: np.ndarray, inertias: np.ndarray) -> np.ndarray:
     """Block-diagonal generalised mass matrix for ``n`` planar bodies.
 
@@ -94,11 +89,6 @@ def gravity_forces(masses: np.ndarray, gravity: float, loaded: np.ndarray) -> np
     f = np.zeros(3 * m.shape[0], dtype=np.float64)
     f[1::3] = -gravity * m * mask
     return f
-
-
-# ==========================================================================
-# the one law — Gauss's principle as a KKT solve
-# ==========================================================================
 
 
 def kkt_accel(
@@ -189,11 +179,6 @@ def baumgarte_rhs(
     return -jdot_qdot - 2.0 * beta * j_qdot - beta * beta * g
 
 
-# ==========================================================================
-# integration
-# ==========================================================================
-
-
 def integrate_semi_implicit(
     q: np.ndarray, qdot: np.ndarray, qddot: np.ndarray, dt: float
 ) -> tuple[np.ndarray, np.ndarray]:
@@ -215,11 +200,6 @@ def integrate_semi_implicit(
     qdot_next = np.asarray(qdot, dtype=np.float64) + dt * np.asarray(qddot, dtype=np.float64)
     q_next = np.asarray(q, dtype=np.float64) + dt * qdot_next
     return q_next, qdot_next
-
-
-# ==========================================================================
-# impulsive events — the one collision law
-# ==========================================================================
 
 
 def resolve_impulse(
@@ -269,20 +249,17 @@ def resolve_impulse(
     va = np.asarray(a.velocity, dtype=np.float64)
     vb = np.asarray(b.velocity, dtype=np.float64)
 
-    # relative velocity at the contact point, including the lever-arm terms
     v_contact_a = va + a.angular_velocity * _perp(ra)
     v_contact_b = vb + b.angular_velocity * _perp(rb)
     v_rel = v_contact_b - v_contact_a
     v_rel_n = float(v_rel @ n)
 
     if v_rel_n >= 0.0:
-        # already separating; no impulse
         return np.zeros(2), 0.0, np.zeros(2), 0.0
 
     inv_ma, inv_mb = _inv(ma), _inv(mb)
     inv_ia, inv_ib = _inv(ia), _inv(ib)
 
-    # effective mass along a direction d, including rotational contribution
     def k(d: np.ndarray) -> float:
         cross_a = float(np.cross(ra, d))
         cross_b = float(np.cross(rb, d))
@@ -290,7 +267,6 @@ def resolve_impulse(
 
     jn = -(1.0 + restitution) * v_rel_n / max(k(n), 1e-12)
 
-    # Coulomb friction along the tangent, clamped to the cone |jt| <= mu jn
     v_rel_t = float(v_rel @ tangent)
     jt = -v_rel_t / max(k(tangent), 1e-12)
     jt = float(np.clip(jt, -friction * abs(jn), friction * abs(jn)))
@@ -303,11 +279,6 @@ def resolve_impulse(
     return dv_a, dw_a, dv_b, dw_b
 
 
-# ==========================================================================
-# energy — for the passive-energy constraint and for diagnostics
-# ==========================================================================
-
-
 def kinetic_energy(mass: float, inertia: float, velocity: np.ndarray, omega: float) -> float:
     """Translational plus rotational kinetic energy of one body."""
     v = np.asarray(velocity, dtype=np.float64)
@@ -317,11 +288,6 @@ def kinetic_energy(mass: float, inertia: float, velocity: np.ndarray, omega: flo
 def potential_energy(mass: float, gravity: float, height: float) -> float:
     """Gravitational potential energy ``m g h`` in the y-up world frame."""
     return float(mass * gravity * height)
-
-
-# ==========================================================================
-# helpers
-# ==========================================================================
 
 
 def _unit(v: np.ndarray) -> np.ndarray:

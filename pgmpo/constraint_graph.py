@@ -49,10 +49,6 @@ __all__ = [
 ]
 
 
-# ==========================================================================
-# the registry
-# ==========================================================================
-
 ResidualFn = Callable[[Constraint, WorldState, "_Context"], float]
 JacobianFn = Callable[[Constraint, WorldState, "_Context"], np.ndarray]
 ProjectFn = Callable[[Constraint, WorldState, "_Context"], WorldState | None]
@@ -93,11 +89,6 @@ def register_residual(
         return fn
 
     return wrap
-
-
-# ==========================================================================
-# evaluation context — the geometry a residual needs, resolved once
-# ==========================================================================
 
 
 class _Context:
@@ -152,11 +143,6 @@ class _Context:
     def radius(self, name: str) -> float:
         obj = self.scene.objects.get(name)
         return obj.body.radius if obj else 1.0
-
-
-# ==========================================================================
-# public evaluation entry points
-# ==========================================================================
 
 
 def residual(c: Constraint, X: WorldState, ctx: _Context) -> float:
@@ -270,24 +256,12 @@ def _perturb(X: WorldState, name: str, axis: int, delta: float) -> WorldState:
     return out
 
 
-# ==========================================================================
-# residual definitions — the physics vocabulary, one place
-# ==========================================================================
-#
-# Each residual is a statement of physical fact in world units. Together they
-# are the target machine the compiler lowers to; the compiler decides *which*
-# constraints hold and *when*, this module decides what each one *means*.
-
-
 def _body(X: WorldState, name: str) -> BodyState:
     return X.bodies[name]
 
 
 def _n(v) -> np.ndarray:
     return np.asarray(v, dtype=np.float64)
-
-
-# --- kinematic / geometric (projectable) ----------------------------------
 
 
 def _support_project(c: Constraint, X: WorldState, ctx: _Context) -> WorldState | None:
@@ -366,7 +340,7 @@ def _segment_jacobian(c: Constraint, X: WorldState, ctx: _Context) -> np.ndarray
         return np.zeros(3)
     unit = axis / span
     t = float((_n(body.position) - p0) @ unit)
-    direction = unit if t <= span - t else -unit  # gradient of the active min branch
+    direction = unit if t <= span - t else -unit
     return np.array([direction[0], direction[1], 0.0])
 
 
@@ -419,7 +393,7 @@ def _no_penetrate_project(c: Constraint, X: WorldState, ctx: _Context) -> WorldS
         return None
     query = geom.body_distance(pa, pb)
     if query.distance >= 0.0:
-        return X  # already separated
+        return X
     out = X.model_copy(deep=True)
     shift = 0.5 * (-query.distance) * query.normal
     out.bodies[c.scope[0]].position = list(_n(a.position) - shift)
@@ -505,7 +479,7 @@ def _orbit_jacobian(c: Constraint, X: WorldState, ctx: _Context) -> np.ndarray:
         return np.zeros(3 * len(c.scope))
     u = d / dist
     local = [u[0], u[1], 0.0]
-    if len(c.scope) > 1:  # the centre body, if it is one, feels the reaction
+    if len(c.scope) > 1:
         local += [-u[0], -u[1], 0.0]
     return np.array(local)
 
@@ -534,9 +508,9 @@ def _attach_project(c: Constraint, X: WorldState, ctx: _Context) -> WorldState |
     m_a = ctx.scene.objects[a_name].body.mass if a_name in ctx.scene.objects else 1.0
     m_b = ctx.scene.objects[b_name].body.mass if b_name in ctx.scene.objects else 1.0
     out = X.model_copy(deep=True)
-    if m_b >= m_a:  # b heavier: move a (lighter) to b + offset
+    if m_b >= m_a:
         out.bodies[a_name].position = list(_n(b.position) + offset)
-    else:  # a heavier: move b to a - offset
+    else:
         out.bodies[b_name].position = list(_n(a.position) - offset)
     return out
 
@@ -559,9 +533,6 @@ def _attach(c: Constraint, X: WorldState, ctx: _Context) -> float:
     a, b = _body(X, c.scope[0]), _body(X, c.scope[1])
     offset = _n(c.params.get("offset", [0.0, 0.0]))
     return float(np.linalg.norm((_n(a.position) - _n(b.position)) - offset))
-
-
-# --- dynamic --------------------------------------------------------------
 
 
 @register_residual(ConstraintKind.NON_SLIDING)
@@ -616,9 +587,6 @@ def _energy_non_increase(c: Constraint, X: WorldState, ctx: _Context) -> float:
     power_kinetic = m * float(v @ a)
     power_potential = m * ctx.gravity * float(body.velocity[1])
     return float(-(power_kinetic + power_potential))
-
-
-# --- temporal / causal ----------------------------------------------------
 
 
 @register_residual(ConstraintKind.EVENT_ORDER)
@@ -690,9 +658,6 @@ def _reach_at(c: Constraint, X: WorldState, ctx: _Context) -> float:
     return float(np.linalg.norm(_n(body.position) - target))
 
 
-# --- event-anchored (momentum / restitution) ------------------------------
-
-
 @register_residual(ConstraintKind.MOMENTUM_TRANSFER)
 def _momentum_transfer(c: Constraint, X: WorldState, ctx: _Context) -> float:
     """Total linear momentum of the pair minus its recorded pre-event value.
@@ -722,9 +687,6 @@ def _restitution_law(c: Constraint, X: WorldState, ctx: _Context) -> float:
     return float(v_after + e * v_before)
 
 
-# --- semantic (from postconditions) ---------------------------------------
-
-
 @register_residual(ConstraintKind.AT_REST)
 def _at_rest(c: Constraint, X: WorldState, ctx: _Context) -> float:
     """Speed of a body that its plan says should be at rest over the window."""
@@ -750,11 +712,6 @@ def _displacement(c: Constraint, X: WorldState, ctx: _Context) -> float:
     start = _n(c.params.get("start", body.position))
     required = float(c.params.get("distance", 0.0))
     return float(np.linalg.norm(_n(body.position) - start) - required)
-
-
-# ==========================================================================
-# the graph
-# ==========================================================================
 
 
 class ConstraintGraph:
@@ -784,13 +741,9 @@ class ConstraintGraph:
         self.gravity = float(gravity)
         self._ctx = _Context(scene, gravity)
 
-    # -- context ----------------------------------------------------------
-
     def context(self) -> _Context:
         """The shared evaluation context, so residual caches persist across calls."""
         return self._ctx
-
-    # -- evaluation -------------------------------------------------------
 
     def residual(self, c: Constraint, X: WorldState) -> float:
         """Signed residual of one constraint, using the graph's cached context."""
@@ -801,8 +754,6 @@ class ConstraintGraph:
         g = self.residual(c, X)
         tol = c.tolerance * scale
         return abs(g) <= tol if c.relation is Relation.EQ else g >= -tol
-
-    # -- queries ----------------------------------------------------------
 
     def for_object(self, name: str) -> list[Constraint]:
         """Constraints that scope a given object."""

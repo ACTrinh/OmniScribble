@@ -18,15 +18,11 @@ from torch.nn import functional as nnf
 import os
 
 
-# =============================================
-# ===== Helper function for SDS gradients =====
-# =============================================
 class SpecifyGradient(torch.autograd.Function):
     @staticmethod
     @custom_fwd
     def forward(ctx, input_tensor, gt_grad):
         ctx.save_for_backward(gt_grad)
-        # we return a dummy value 1, which will be scaled by amp's scaler so we get the scale in backward.
         return torch.ones([1], device=input_tensor.device, dtype=input_tensor.dtype)
 
     @staticmethod
@@ -37,9 +33,6 @@ class SpecifyGradient(torch.autograd.Function):
         return gt_grad, None
 
 
-# ========================================================
-# ===== Basic class to extend with SDS loss variants =====
-# ========================================================
 class SDSLossBase(nn.Module):
 
     _global_pipe = None
@@ -50,7 +43,6 @@ class SDSLossBase(nn.Module):
         self.cfg = cfg
         self.device = device
 
-        # initiate a diffusion pipeline if we don't already have one / don't want to reuse it for both paths
         self.maybe_init_pipe(reuse_pipe) 
 
         self.alphas = self.pipe.scheduler.alphas_cumprod.to(self.device)
@@ -59,10 +51,8 @@ class SDSLossBase(nn.Module):
         if cfg.use_xformers:
             self.pipe.enable_xformers_memory_efficient_attention()
 
-        # scene_text_prompt
         self.text_embeddings = {}
         self.text_embeddings[self.cfg.caption] = self.embed_text(self.cfg.caption)
-        # node_edge_prompt
         sketch_name = cfg.input_folder.split('/')[-1]
         _vf = getattr(cfg, 'variant_folder', cfg.input_folder)
         prompt_txt = os.path.join(_vf, f'{sketch_name}_decomp.txt')
@@ -79,7 +69,6 @@ class SDSLossBase(nn.Module):
             del self.pipe.text_encoder
 
     def maybe_init_pipe(self, reuse_pipe):
-        # Use local model path instead of trying to download from Hub
         local_model_path = "/workspace/MoSketch/text-to-video-ms-1.7b"
         
         if reuse_pipe:
@@ -92,7 +81,6 @@ class SDSLossBase(nn.Module):
             self.pipe = self.pipe.to(self.device)
 
     def embed_text(self, caption):
-        # tokenizer and embed text
         text_input = self.pipe.tokenizer(caption, padding="max_length",
                                          max_length=self.pipe.tokenizer.model_max_length,
                                          truncation=True, return_tensors="pt")
@@ -110,30 +98,28 @@ class SDSLossBase(nn.Module):
 
         
     def prepare_latents(self, x_aug):
-        x = x_aug * 2. - 1. # encode rendered image, values should be in [-1, 1]
+        x = x_aug * 2. - 1.
         
         with torch.cuda.amp.autocast():
-            batch_size, num_frames, channels, height, width = x.shape # [1, K, 3, 256, 256], for K frames
-            x = x.reshape(batch_size * num_frames, channels, height, width) # [K, 3, 256, 256], for the VAE encoder
-            init_latent_z = (self.pipe.vae.encode(x).latent_dist.sample()) # [K, 4, 32, 32]
+            batch_size, num_frames, channels, height, width = x.shape
+            x = x.reshape(batch_size * num_frames, channels, height, width)
+            init_latent_z = (self.pipe.vae.encode(x).latent_dist.sample())
             frames, channel, h_, w_ = init_latent_z.shape
-            init_latent_z = init_latent_z[None, :].reshape(batch_size, num_frames, channel, h_, w_).permute(0, 2, 1, 3, 4) # [1, 4, K, 32, 32] for the video model
+            init_latent_z = init_latent_z[None, :].reshape(batch_size, num_frames, channel, h_, w_).permute(0, 2, 1, 3, 4)
             
-        latent_z = self.pipe.vae.config.scaling_factor * init_latent_z  # scaling_factor * init_latents
+        latent_z = self.pipe.vae.config.scaling_factor * init_latent_z
 
         return latent_z
 
     def add_noise_to_latents(self, latent_z, timestep, return_noise=True, eps=None):
         
-        # sample noise if not given some as an input
         if eps is None:
-            if self.cfg.same_noise_for_frames: # This works badly. Do not use.
-                eps = torch.randn_like(latent_z[:, :, 0, :, :]) # create noise for single frame
+            if self.cfg.same_noise_for_frames:
+                eps = torch.randn_like(latent_z[:, :, 0, :, :])
                 eps = einops.repeat(eps, 'b c h w -> b c f h w', f=latent_z.shape[2])
             else:
                 eps = torch.randn_like(latent_z)
 
-        # zt = alpha_t * latent_z + sigma_t * eps
         noised_latent_zt = self.pipe.scheduler.add_noise(latent_z, eps, timestep)
 
         if return_noise:
@@ -141,7 +127,6 @@ class SDSLossBase(nn.Module):
 
         return noised_latent_zt
     
-    # overload this if inheriting for VSD etc.
     def get_sds_eps_to_subract(self, eps_orig, z_in, timestep_in):
         return eps_orig
 
@@ -155,18 +140,15 @@ class SDSLossBase(nn.Module):
     def sds_grads(self, latent_z, prompt, **sds_kwargs):
 
         with torch.no_grad():
-            # sample timesteps
             timestep = torch.randint(
                 low=self.cfg.sds_timestep_low,
-                high=min(950, self.cfg.timesteps) - 1,  # avoid highest timestep | diffusion.timesteps=1000
+                high=min(950, self.cfg.timesteps) - 1,
                 size=(latent_z.shape[0],),
                 device=self.device, dtype=torch.long)
 
-            # add noise
             noised_latent_zt, eps = self.add_noise_to_latents(latent_z, timestep, return_noise=True)
 
-            # denoise
-            z_in = torch.cat([noised_latent_zt] * 2)  # expand latents for classifier free guidance
+            z_in = torch.cat([noised_latent_zt] * 2)
             timestep_in = torch.cat([timestep] * 2)
             with torch.autocast(device_type="cuda", dtype=torch.float16):
                 eps_t_uncond, eps_t = self.pipe.unet(z_in, timestep_in, encoder_hidden_states=self.text_embeddings[prompt]).sample.float().chunk(2)
@@ -182,9 +164,6 @@ class SDSLossBase(nn.Module):
 
         return grad_z
 
-# =======================================
-# =========== Basic SDS loss  ===========
-# =======================================
 class SDSVideoLoss(SDSLossBase):
     def __init__(self, cfg, device, reuse_pipe=True):
         super(SDSVideoLoss, self).__init__(cfg, device, reuse_pipe=reuse_pipe)

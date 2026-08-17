@@ -61,12 +61,9 @@ def report(bundle):
     return cv.verify(cgraph, rollout, sched, cfg)
 
 
-# --- severity -------------------------------------------------------------
-
-
 def test_severity_is_bounded_and_monotone():
     assert cv.severity(0.0, 0.05) == 0.0
-    assert cv.severity(0.05, 0.05) == pytest.approx(0.5)  # at tolerance -> 0.5
+    assert cv.severity(0.05, 0.05) == pytest.approx(0.5)
     assert 0.0 < cv.severity(0.5, 0.05) < 1.0
     assert cv.severity(10.0, 0.05) > cv.severity(1.0, 0.05)
     assert cv.severity(1e9, 0.05) < 1.0
@@ -75,9 +72,6 @@ def test_severity_is_bounded_and_monotone():
 def test_severity_is_commensurable_across_tolerances():
     """A residual at 2x tolerance scores the same whatever the tolerance is."""
     assert cv.severity(0.1, 0.05) == pytest.approx(cv.severity(1.0, 0.5))
-
-
-# --- structure: a report, not a score -------------------------------------
 
 
 def test_the_report_has_one_record_per_constraint(report, bundle):
@@ -104,9 +98,6 @@ def test_records_carry_a_human_pixel_echo_never_read_by_a_decision(report):
         assert v.residual_px_equivalent >= 0.0
 
 
-# --- one definition of correctness (the structural fix) -------------------
-
-
 def test_the_verifier_residual_is_the_constraint_graphs_residual(bundle):
     """Verification and enforcement cannot disagree: same function, same number."""
     cfg, _, _, _, cgraph, _, rollout = bundle
@@ -115,12 +106,7 @@ def test_the_verifier_residual_is_the_constraint_graphs_residual(bundle):
         frames = c.support.frames(X.num_frames)
         for t in frames[:3]:
             direct = cgraph.residual(c, X.frames[t])
-            # the verifier aggregates these very residuals; a single-frame
-            # window must reproduce the graph's own value
             assert isinstance(direct, float)
-
-
-# --- the feasible case ----------------------------------------------------
 
 
 def test_the_forward_model_has_no_hard_failures(report):
@@ -132,16 +118,13 @@ def test_a_feasible_scene_scores_well(report):
     assert report.derived_aggregate["score"] > 0.0
 
 
-# --- the broken case: named constraints ------------------------------------
-
-
 def _sink_ball_through_ground(bundle) -> RolloutResult:
     """A trajectory where the ball is driven far below the ramp — a support break."""
     cfg, scene, _, _, cgraph, _, rollout = bundle
     X = rollout.trajectory.model_copy(deep=True)
     for f in X.frames:
         b = f.bodies["ball"]
-        b.position = [b.position[0], b.position[1] - 2.0]  # 2 world units under
+        b.position = [b.position[0], b.position[1] - 2.0]
     return RolloutResult(
         trajectory=X,
         interactions=interaction_graph.detect_series(X, scene, cfg),
@@ -158,7 +141,6 @@ def test_a_ball_sunk_through_the_ground_fails_continuous_support(bundle):
         if v.constraint is ConstraintKind.CONTINUOUS_SUPPORT and "ball" in v.scope
     ]
     assert support_fails, "sinking the ball did not fail its support constraint"
-    # and the failure is named, framed, and severe
     v = support_fails[0]
     assert v.severity > 0.9
     assert v.frames
@@ -180,9 +162,6 @@ def test_verification_is_deterministic(bundle):
     assert a.model_dump_json() == b.model_dump_json()
 
 
-# --- interaction ordering -------------------------------------------------
-
-
 def test_a_realised_collision_is_not_a_discrepancy(report):
     """The ball and box do meet, on time, so there is no missing/late edge."""
     assert all(d.type != "edge_missing" for d in report.interaction_discrepancies)
@@ -192,16 +171,13 @@ def test_a_never_realised_interaction_is_reported_missing(bundle):
     """Freeze the ball away from the box: the planned collision never happens."""
     cfg, scene, _, sched, cgraph, _, rollout = bundle
     X = rollout.trajectory.model_copy(deep=True)
-    for f in X.frames:  # pin the ball at the top of the ramp
+    for f in X.frames:
         f.bodies["ball"].position = list(X.frames[0].bodies["ball"].position)
     frozen = RolloutResult(
         trajectory=X, interactions=interaction_graph.detect_series(X, scene, cfg)
     )
     rep = cv.verify(cgraph, frozen, sched, cfg)
     assert any(d.type == "edge_missing" for d in rep.interaction_discrepancies)
-
-
-# --- confidence -----------------------------------------------------------
 
 
 def test_confidence_is_reported_per_object(report, bundle):

@@ -37,9 +37,6 @@ def _rect(w: float, h: float, centre=(0.0, 0.0)) -> np.ndarray:
     )
 
 
-# --- convex hull ----------------------------------------------------------
-
-
 def test_hull_of_a_square_with_interior_noise_is_the_square():
     pts = np.vstack([_rect(2.0, 2.0), np.random.default_rng(0).uniform(-0.5, 0.5, (50, 2))])
     hull = geom.convex_hull(pts)
@@ -66,9 +63,6 @@ def test_hull_of_collinear_points_degrades_gracefully():
     assert geom.polygon_area(hull) == pytest.approx(0.0, abs=1e-9)
 
 
-# --- mass properties ------------------------------------------------------
-
-
 def test_rectangle_area_and_centroid():
     r = _rect(4.0, 2.0, centre=(5.0, -3.0))
     assert geom.polygon_area(r) == pytest.approx(8.0)
@@ -85,7 +79,7 @@ def test_disc_inertia_is_half_m_r_squared():
     poly = _disc(r)
     area = geom.polygon_area(poly)
     j = geom.polygon_second_moment(poly)
-    mass = area  # unit density
+    mass = area
     assert j / mass == pytest.approx(0.5 * r * r, rel=1e-3)
 
 
@@ -118,9 +112,6 @@ def test_degenerate_polygon_has_zero_inertia_not_a_crash():
     assert np.allclose(geom.polygon_centroid(line), [0.5, 0.0])
 
 
-# --- transforms -----------------------------------------------------------
-
-
 def test_transform_places_the_body_in_the_world():
     poly = _rect(2.0, 2.0)
     out = geom.transform(poly, np.array([10.0, 5.0]), math.pi / 2)
@@ -132,9 +123,6 @@ def test_aabb_of_a_rotated_square_grows_by_root_two():
     poly = geom.transform(_rect(2.0, 2.0), np.zeros(2), math.pi / 4)
     x0, y0, x1, y1 = geom.aabb(poly)
     assert (x1 - x0) == pytest.approx(2.0 * math.sqrt(2.0), rel=1e-9)
-
-
-# --- distances ------------------------------------------------------------
 
 
 def test_point_segment_distance_clamps_to_the_endpoints():
@@ -159,9 +147,6 @@ def test_parallel_segments_distance():
         np.array([0.0, 3.0]), np.array([1.0, 3.0]),
     )
     assert d == pytest.approx(3.0)
-
-
-# --- convex distance: the NoPenetrate residual ----------------------------
 
 
 def test_disjoint_squares_report_the_true_gap():
@@ -216,9 +201,6 @@ def test_convex_distance_is_symmetric_in_magnitude():
     )
 
 
-# --- support function -----------------------------------------------------
-
-
 def test_support_extent_of_a_square_along_an_axis():
     assert geom.support_extent(_rect(4.0, 2.0), np.array([1.0, 0.0])) == pytest.approx(2.0)
 
@@ -257,9 +239,6 @@ def test_support_extent_of_a_rotated_rectangle():
     poly = geom.transform(_rect(6.0, 1.0), np.zeros(2), math.pi / 4)
     exact = geom.support_extent(poly, np.array([1.0, 0.0]))
     assert exact == pytest.approx(3.5 / math.sqrt(2.0))
-
-
-# --- shape recovery: alpha-shape, triangulation, convex decomposition -----
 
 
 def _sample_edges(verts, per: int = 16) -> np.ndarray:
@@ -311,7 +290,7 @@ def test_alpha_shape_is_deterministic_under_input_permutation():
 def test_ear_clip_triangulates_without_steiner_points():
     poly = np.array(_L_SHAPE)
     tris = geom.ear_clip(poly)
-    assert len(tris) == poly.shape[0] - 2  # n-2 triangles for a simple polygon
+    assert len(tris) == poly.shape[0] - 2
     total = sum(abs(geom.polygon_area(poly[list(t)])) for t in tris)
     assert total == pytest.approx(abs(geom.polygon_area(poly)), rel=1e-9)
 
@@ -347,9 +326,6 @@ def test_decomposition_is_deterministic_under_input_permutation():
     assert np.allclose(a_out, b_out)
     assert len(a_parts) == len(b_parts)
     assert all(np.allclose(x, y) for x, y in zip(a_parts, b_parts))
-
-
-# --- simplification -------------------------------------------------------
 
 
 def test_simplification_collapses_sampling_noise_but_keeps_the_corners():
@@ -390,9 +366,6 @@ def test_simplified_disc_still_integrates_to_half_m_r_squared():
     )
 
 
-# --- part-wise contact ----------------------------------------------------
-
-
 def test_body_distance_matches_convex_distance_for_single_part_bodies():
     a = [_rect(2.0, 2.0)]
     b = [_rect(2.0, 2.0, centre=(5.0, 0.0))]
@@ -405,7 +378,7 @@ def test_body_distance_sees_the_gap_a_hull_would_fill():
     """The concavity payoff: a body nested in an L's notch is not in contact."""
     l_pts = _sample_edges(_L_SHAPE, per=24)
     _, l_parts = geom.decompose(l_pts, 0.45, 0.03)
-    probe = _rect(1.2, 1.2, centre=(2.2, 2.2))  # sits inside the notch
+    probe = _rect(1.2, 1.2, centre=(2.2, 2.2))
 
     hull_d = geom.convex_distance(geom.convex_hull(l_pts), probe).distance
     parts_d = geom.body_distance(l_parts, [probe]).distance

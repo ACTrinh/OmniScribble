@@ -36,9 +36,6 @@ def _round_trip(model):
     return type(model).model_validate_json(model.model_dump_json())
 
 
-# --- the vocabulary -------------------------------------------------------
-
-
 def test_every_legacy_verb_maps_to_a_primitive():
     """The 22 mpg verbs must all survive the collapse to ~13 primitives."""
     from mpg.types import MotionVerb
@@ -55,9 +52,6 @@ def test_coerce_rejects_nonsense_rather_than_guessing():
 def test_coerce_is_case_and_separator_insensitive():
     assert coerce_primitive("ROLL") is PrimitiveType.ROLL
     assert coerce_primitive(" Rolling ") is PrimitiveType.ROLL
-
-
-# --- scene layer ----------------------------------------------------------
 
 
 @pytest.fixture
@@ -115,9 +109,6 @@ def test_body_polygon_is_an_array(body):
 def test_mass_must_be_positive():
     with pytest.raises(ValidationError):
         C.BodyProperties(polygon=[[0.0, 0.0]], mass=0.0, inertia=1.0, area=1.0, radius=1.0)
-
-
-# --- motion graph ---------------------------------------------------------
 
 
 @pytest.fixture
@@ -179,9 +170,6 @@ def test_relative_duration_must_be_positive():
         )
 
 
-# --- schedule -------------------------------------------------------------
-
-
 def test_schedule_lookup_by_node():
     s = C.Schedule(
         num_frames=20,
@@ -198,9 +186,6 @@ def test_temporal_support_frames_are_clipped():
 
 def test_event_support_is_a_single_frame():
     assert C.TemporalSupport(instant=7.4).frames(20) == [7]
-
-
-# --- constraints ----------------------------------------------------------
 
 
 def test_constraint_round_trips():
@@ -220,9 +205,6 @@ def test_constraint_round_trips():
 def test_constraint_tolerance_must_be_positive():
     with pytest.raises(ValidationError):
         C.Constraint(id="c", kind=ConstraintKind.NO_PENETRATE, tolerance=0.0)
-
-
-# --- state ----------------------------------------------------------------
 
 
 def test_body_state_generalised_coordinates():
@@ -262,9 +244,6 @@ def test_confidence_is_bounded():
         C.BodyState(object="a", position=[0.0, 0.0], confidence=1.5)
 
 
-# --- interaction graph ----------------------------------------------------
-
-
 def test_first_frame_with_edge_finds_the_collision():
     series = C.InteractionGraphSeries(
         graphs=[
@@ -290,9 +269,6 @@ def test_neighbours_are_symmetric():
     )
     assert g.neighbours("a") == ["b"]
     assert g.neighbours("b") == ["a"]
-
-
-# --- violation report -----------------------------------------------------
 
 
 def _violation(vid: str, status: Status, severity: float, hard: bool) -> C.ConstraintViolation:
@@ -332,9 +308,6 @@ def test_report_round_trips():
     assert _round_trip(r) == r
 
 
-# --- failure report -------------------------------------------------------
-
-
 def test_failure_report_round_trips():
     f = C.FailureReport(
         failure_type=VerdictClass.SEMANTIC_CONFLICT,
@@ -348,9 +321,6 @@ def test_failure_report_round_trips():
         scope={"editable_nodes": ["box#0"], "frozen_nodes": ["ball#0"]},
     )
     assert _round_trip(f) == f
-
-
-# --- parameter schema -----------------------------------------------------
 
 
 @pytest.fixture

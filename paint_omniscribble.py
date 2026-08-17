@@ -54,8 +54,8 @@ class Painter(torch.nn.Module):
             all_semantic_stroke_ids.update(ids)
 
         total_strokes = self.stroke_input.shape[0]
-        self.foreground_ids = sorted(all_semantic_stroke_ids)  # tham gia optimization
-        self.background_ids = [i for i in range(total_strokes) if i not in all_semantic_stroke_ids]  # bị freeze
+        self.foreground_ids = sorted(all_semantic_stroke_ids)
+        self.background_ids = [i for i in range(total_strokes) if i not in all_semantic_stroke_ids]
 
         print(f"Foreground strokes (optimized): {len(self.foreground_ids)}")
         print(f"Background strokes (frozen):    {len(self.background_ids)}")
@@ -65,11 +65,9 @@ class Painter(torch.nn.Module):
         self.model.to(device)
 
     def init_shapes(self, args):
-        # init the canvas_width, canvas_height
         self.canvas_width, self.canvas_height, shapes_init_, shape_groups_init = pydiffvg.svg_to_scene(self.svg_path)
         if len(shape_groups_init) != len(shapes_init_):
             print(f"[WARN] {len(shapes_init_)} shapes vs {len(shape_groups_init)} groups — rebuilding 1-to-1")
-            # create a shape_id → group table to inherit the colors
             shape_to_group = {}
             for sg in shape_groups_init:
                 for sid in sg.shape_ids.tolist():
@@ -90,30 +88,26 @@ class Painter(torch.nn.Module):
         for s_ in shapes_init_:
             self.points_per_frame += s_.points.shape[0]
             all_points_.append(s_.points)
-        all_points_ = torch.vstack(all_points_) # num*4, 2
-        center_g = all_points_.mean(dim=0, keepdim=True) # 1, 2
+        all_points_ = torch.vstack(all_points_)
+        center_g = all_points_.mean(dim=0, keepdim=True)
         print(f"A single frame contains {self.points_per_frame} points")
 
         self.frames_shapes = shapes_init_
         self.frames_shapes_group = shape_groups_init
 
-        # save the original center
         self.original_center = center_g.clone()
         self.original_center.requires_grad = False
         self.original_center = self.original_center.to(self.device)
 
-        # =========================================================================================================
-        # stroke features  ########################################################################################
-        deltas_from_center = (all_points_ - center_g).to(self.device) # num*4, 2
-        self.stroke_point = deltas_from_center.reshape(-1, 4, 2) # num, 4, 2
-        self.stroke_center = self.stroke_point.mean(dim=1, keepdim=True) # num, 1, 2
-        self.stroke_input = torch.cat((self.stroke_point, self.stroke_center), dim=1).flatten(1) / self.canvas_height  # num, 10
+        deltas_from_center = (all_points_ - center_g).to(self.device)
+        self.stroke_point = deltas_from_center.reshape(-1, 4, 2)
+        self.stroke_center = self.stroke_point.mean(dim=1, keepdim=True)
+        self.stroke_input = torch.cat((self.stroke_point, self.stroke_center), dim=1).flatten(1) / self.canvas_height
 
-        # semantic_strokeindex #################################################################################
         print(f"Reading semantic-stroke index from {self.semantic_txt}...")
         with open(self.semantic_txt, 'r', encoding='gb18030', errors='ignore') as f:
             lines = f.readlines()
-        self.semantic_index = {}  # key: object, value: strokes' ids
+        self.semantic_index = {}
         for line in lines:
             line = line.strip()
             object_name = line.split('\t')[0]
@@ -123,7 +117,6 @@ class Painter(torch.nn.Module):
                 group_index.append(int(i_))
             self.semantic_index[object_name] = group_index
 
-        # decomposted instructions ##################################################################################
         print(f"Reading decomposed instructions from {self.prompt_txt}...")
         with open(self.prompt_txt, 'r', encoding='gb18030', errors='ignore') as f:
             lines = f.readlines()
@@ -143,37 +136,33 @@ class Painter(torch.nn.Module):
             else:
                 raise NotImplementedError("have wrong in prompt-index process.")
 
-        # motion planning results #######################################################################
         semantic_traj_dict = {}
         print(f"Reading semantic trajectories from {self.traj_txt}...")
         with open(self.traj_txt, 'r') as file:
             for line in file:
                 if len(line.strip()) != 0:
                     semantic = line.strip().split('\t')[0]
-                    traj_th = utils.read_traj(line.strip().split('\t')[1])  # fr, 6
+                    traj_th = utils.read_traj(line.strip().split('\t')[1])
                     semantic_traj_dict[semantic] = traj_th[:args.num_frames]
 
-        # objects' center and width and height of all frames  #################################################
         self.semantic_center = {}
         self.semantic_wh = {}
         self.semantic_scales = {}
         for name in self.semantic_index.keys():
-            self.semantic_center[name] = (semantic_traj_dict[name][:, :2] - center_g).to(self.device)  # fr, 2
-            self.semantic_wh[name] = semantic_traj_dict[name][:, 4:6].to(self.device)  # fr, 2
-            self.semantic_scales[name] = semantic_traj_dict[name][:, 2:4].to(self.device)  # fr, 2
+            self.semantic_center[name] = (semantic_traj_dict[name][:, :2] - center_g).to(self.device)
+            self.semantic_wh[name] = semantic_traj_dict[name][:, 4:6].to(self.device)
+            self.semantic_scales[name] = semantic_traj_dict[name][:, 2:4].to(self.device)
 
-        # object input features  #############################################################################
         semantic_input_xywh = []
         semantic_input_scale = []
         self.semanticinput_index = []
         for name, xy in self.semantic_center.items():
-            semantic_input_xywh.append(torch.cat((xy, self.semantic_wh[name]), dim=1).unsqueeze(0)) # 1, fr, 4
-            semantic_input_scale.append(self.semantic_scales[name].unsqueeze(0)) # 1, fr, 2
+            semantic_input_xywh.append(torch.cat((xy, self.semantic_wh[name]), dim=1).unsqueeze(0))
+            semantic_input_scale.append(self.semantic_scales[name].unsqueeze(0))
             self.semanticinput_index.append(self.semantic_index[name])
-        self.semantic_input = torch.cat(semantic_input_xywh, dim=0) / self.canvas_height  # obj, fr, 4
-        self.semantic_scale = torch.cat(semantic_input_scale, dim=0)  # obj, fr, 2
+        self.semantic_input = torch.cat(semantic_input_xywh, dim=0) / self.canvas_height
+        self.semantic_scale = torch.cat(semantic_input_scale, dim=0)
 
-        # position encodings #################################################################################
         rpe_src_tgt = np.array(torch.cat((self.semantic_input[:, 0, :2],
                                  self.stroke_input[:, 8:]), dim=0).cpu())
         rpe_int_a_, rpe_int_d_ = utils.get_polar_rpe(rpe_src_tgt,
@@ -186,7 +175,6 @@ class Painter(torch.nn.Module):
         self.rpe_int_a = torch.LongTensor(rpe_int_a_).to(self.device)
         self.rpe_int_d = torch.LongTensor(rpe_int_d_).to(self.device)
 
-        # mask
         obj_num = self.semantic_input.shape[0]
         st_num = self.stroke_input.shape[0]
         mask_mat1 = torch.zeros(obj_num, obj_num).to(self.device)
@@ -205,9 +193,6 @@ class Painter(torch.nn.Module):
         self.mask = torch.cat((torch.cat((mask_mat1, mask_mat2), dim=1),
                                torch.cat((mask_mat3, mask_mat4), dim=1)), dim=0)
 
-    # -----------------------------------------------------------------------
-    # THAY ĐỔI 1: thêm step + num_iter vào signature
-    # -----------------------------------------------------------------------
     def render_frames_to_tensor(self, index=None, step: int = 0, num_iter: int = 0):
         """
         index    : strokes' ids, used when computing compositional SDS
@@ -216,9 +201,8 @@ class Painter(torch.nn.Module):
         """
         frames_init, frames_svg, all_new_points = [], [], []
 
-        prev_points = self.stroke_input[:, :8].reshape(-1, 4, 2).clone() * self.canvas_height + self.original_center.unsqueeze(0) # st_num, 4, 2
+        prev_points = self.stroke_input[:, :8].reshape(-1, 4, 2).clone() * self.canvas_height + self.original_center.unsqueeze(0)
 
-        # pass step + num_iter to the model
         delta_prediction = self.model(self.semantic_input.unsqueeze(0),
                                       self.semantic_scale.unsqueeze(0),
                                       self.stroke_input.unsqueeze(0),
@@ -227,22 +211,19 @@ class Painter(torch.nn.Module):
                                       self.mask.unsqueeze(0),
                                       self.semanticinput_index,
                                       step=step,
-                                      num_iter=num_iter)  # st_num, frame, 4, 2
+                                      num_iter=num_iter)
 
-        # Delta Z_c in paper
-        traj_delta = torch.zeros_like(delta_prediction)  # st_num, frame, 4, 2
+        traj_delta = torch.zeros_like(delta_prediction)
         for i, strokes_ids in enumerate(self.semanticinput_index):
-            traj_dxy = (self.semantic_input.unsqueeze(0)[:, i, :, :2] - self.semantic_input.unsqueeze(0)[:, i, [0], :2])  # 1, fr, 2
+            traj_dxy = (self.semantic_input.unsqueeze(0)[:, i, :, :2] - self.semantic_input.unsqueeze(0)[:, i, [0], :2])
             traj_delta[strokes_ids] = traj_dxy.unsqueeze(2).repeat(len(strokes_ids), 1, 4, 1)
 
-        # rendering svg frame by frame
         for i in range(self.num_frames):
             shapes, shapes_groups = self.frames_shapes, self.frames_shapes_group
             new_shapes, new_shape_groups, frame_new_points = [], [], []
-            # points_cur_frame = prev_points + delta_prediction[:, i] * self.move_scale + traj_delta[:, i] * self.canvas_height
             delta_i = delta_prediction[:, i] * self.move_scale + traj_delta[:, i] * self.canvas_height
             if self.background_ids:
-                delta_i = delta_i.clone()          # avoid in-place on computation graph
+                delta_i = delta_i.clone()
                 delta_i[self.background_ids] = 0.0
             points_cur_frame = prev_points + delta_i
             for j in range(len(shapes)):
@@ -338,7 +319,6 @@ class Painter(torch.nn.Module):
         for transformer in self.model.transformers:
             transformers_p += list(transformer.parameters())
         local_proj_p = list(self.model.local_proj.parameters())
-        # Nhóm 1 extra params
         extra = []
         if self.model.use_residual:
             extra += list(self.model.residual_proj.parameters())
@@ -364,7 +344,6 @@ class Painter(torch.nn.Module):
         print(f"Model saved to {output_path}/model.pt")
 
 
-# ==============================================================================
 class FourierBasis(nn.Module):
     """
     Nội suy trajectory từ Fourier coefficients.
@@ -381,13 +360,12 @@ class FourierBasis(nn.Module):
         for k in range(1, n_freqs + 1):
             basis.append(torch.cos(2 * math.pi * k * t))
             basis.append(torch.sin(2 * math.pi * k * t))
-        self.register_buffer("basis", torch.stack(basis, dim=1))  # (F, 1+2*n_freqs)
+        self.register_buffer("basis", torch.stack(basis, dim=1))
 
     def forward(self, coeff):
         return torch.einsum("fc,...cd->...fd", self.basis, coeff)
 
 
-# ==============================================================================
 class Transformer(nn.Module):
 
     def __init__(self, in_nfths, head_num, att_nfths, ffn_nfths, att_dropout=0., ffn_dropout=0.):
@@ -428,7 +406,6 @@ class Transformer(nn.Module):
         return x_input
 
 
-# ==============================================================================
 class MotionRefinement(nn.Module):
 
     def __init__(self, num_frames, objects, hidden_dim, rpr_angle, rpr_dis,
@@ -454,7 +431,6 @@ class MotionRefinement(nn.Module):
 
         obj_num = len(objects)
 
-        # input projection
         self.project_stroke = nn.Sequential(nn.Linear(2, hidden_dim),
                                             nn.LayerNorm(hidden_dim),
                                             nn.LeakyReLU())
@@ -462,16 +438,13 @@ class MotionRefinement(nn.Module):
                                             nn.LayerNorm(hidden_dim),
                                             nn.LeakyReLU())
 
-        # positional encoding
         self.rpe_enc_a = nn.Embedding(rpr_angle, head_num)
         self.rpe_enc_d = nn.Embedding(rpr_dis + 1, head_num)
 
-        # transformers
         self.transformers = nn.ModuleList([
             Transformer(hidden_dim, head_num, att_dim, int(4 * hidden_dim))
             for _ in range(layer_num)])
 
-        # External Motion Refinement
         self.rotation_weight    = rotation_weight
         self.scale_weight       = scale_weight
         self.shear_weight       = shear_weight
@@ -509,7 +482,6 @@ class MotionRefinement(nn.Module):
                           nn.Linear(hidden_dim, self.num_frames * 2))
             for _ in range(obj_num)])
 
-        # Internal Motion Modeling
         K_bern = bern_degree + 1
         self.local_proj = nn.ModuleList([
             nn.Sequential(nn.Linear(int(len(objects[ii]) * 4 * hidden_dim), hidden_dim),
@@ -553,7 +525,6 @@ class MotionRefinement(nn.Module):
                 nn.init.zeros_(mlp[-1].weight)
                 nn.init.zeros_(mlp[-1].bias)
 
-    # Annealing schedule
     def _anneal_weights(self, step: int, num_iter: int):
         """
         Return w_free, w_smooth: float
@@ -568,8 +539,8 @@ class MotionRefinement(nn.Module):
         if step <= warmup_end:
             return 1.0, 0.0
         t        = float(np.clip((step - warmup_end) / max(num_iter - warmup_end, 1), 0.0, 1.0))
-        w_free   = 0.5 * (1.0 + math.cos(math.pi * t))   # 1 → 0
-        w_smooth = 1.0 - w_free                            # 0 → 1
+        w_free   = 0.5 * (1.0 + math.cos(math.pi * t))
+        w_smooth = 1.0 - w_free
         return w_free, w_smooth
 
     def forward(self, obj_input, obj_scale, st_input0, rpe_a, rpe_d, mask, semantic_index,
@@ -579,12 +550,11 @@ class MotionRefinement(nn.Module):
             Nếu num_iter=0 (mặc định) → không anneal, giữ hành vi Nhóm 1 gốc.
         """
         obj_num  = obj_input.shape[1]
-        st_input = st_input0[:, :, :8].reshape(1, -1, 2)  # 1, st_num*4, 2
+        st_input = st_input0[:, :, :8].reshape(1, -1, 2)
         obj_emb  = self.project_group(obj_input.flatten(2))
         st_emb   = self.project_stroke(st_input)
-        obj_st_emb = torch.cat((obj_emb, st_emb), dim=1)  # 1, obj_num+st_num*4, d
+        obj_st_emb = torch.cat((obj_emb, st_emb), dim=1)
 
-        # rpe_refine
         rpe_a_1 = rpe_a[:, :obj_num, :obj_num]
         rpe_a_2 = rpe_a[:, :obj_num, obj_num:].unsqueeze(3).repeat(1, 1, 1, 4).flatten(2)
         rpe_a_3 = rpe_a[:, obj_num:, :obj_num].unsqueeze(2).repeat(1, 1, 4, 1).flatten(1, 2)
@@ -603,7 +573,6 @@ class MotionRefinement(nn.Module):
         rpe_emb_d = self.rpe_enc_d(rpe_d_refine)
         polar_emb = rpe_emb_a + rpe_emb_d
 
-        # mask_refine
         mask1 = mask[:, :obj_num, :obj_num]
         mask2 = mask[:, :obj_num, obj_num:].unsqueeze(3).repeat(1, 1, 1, 4).flatten(2)
         mask3 = mask[:, obj_num:, :obj_num].unsqueeze(2).repeat(1, 1, 4, 1).flatten(1, 2)
@@ -614,7 +583,6 @@ class MotionRefinement(nn.Module):
         for transformer in self.transformers:
             obj_st_emb = transformer(obj_st_emb, polar_emb, mask_refine)
 
-        # External Motion Refinement (Delta Z_o)
         obj_h_emb    = obj_st_emb[0, :obj_num]
         st_delta_obj = torch.zeros_like(st_input0[0][:, :8]).reshape(-1, 1, 4, 2).repeat(1, self.num_frames, 1, 1)
 
@@ -643,7 +611,7 @@ class MotionRefinement(nn.Module):
             l2 = torch.cat([scale_x*(sin_theta + cos_theta*shear_x),
                              scale_y*(sin_theta*shear_y + cos_theta), dy], dim=-1)
             l3 = torch.cat([torch.zeros_like(dx), torch.zeros_like(dx), torch.ones_like(dx)], dim=-1)
-            transform_mat = torch.stack([l1, l2, l3], dim=-2)  # 1, F, 3, 3
+            transform_mat = torch.stack([l1, l2, l3], dim=-2)
 
             st_in_obj = st_input0[0][index][:, :8].reshape(-1, 2)
             st_in_obj_with_z = torch.cat([st_in_obj, torch.ones_like(st_in_obj)[:, 0:1]], dim=-1) \
@@ -654,12 +622,9 @@ class MotionRefinement(nn.Module):
                 .reshape(self.num_frames, len(index), 4, 2).permute(1, 0, 2, 3)
             st_delta_obj[index] = st_in_obj_trans - st_in_obj.reshape(-1, 1, 4, 2)
 
-        # Internal Motion Modeling (Delta Z_p) — 3.1 Annealing
-        # w_free   ~ residual/fourier freely explore at the beginning, then decay to 0
-        # w_smooth ~ Bernstein smoothly interpolate at the beginning, then increase to 1
         w_free, w_smooth = self._anneal_weights(step, num_iter)
 
-        st_h_emb   = obj_st_emb[0, obj_num:]  # st_num*4, dim
+        st_h_emb   = obj_st_emb[0, obj_num:]
         st_delta_p = torch.zeros_like(st_input0[0][:, :8]).reshape(-1, 1, 4, 2).repeat(1, self.num_frames, 1, 1)
 
         for i, index in enumerate(semantic_index):
@@ -667,17 +632,15 @@ class MotionRefinement(nn.Module):
             n_st_i = len(index)
             feat_i = st_h_emb.reshape(-1, 4, self.hidden_dim)[index].reshape(1, -1)
 
-            # Smooth branch: Bernstein
             ctrl      = self.local_proj[i](feat_i).reshape(n_st_i, 4, K_bern, 2)
-            bern_traj = self.bern(ctrl).permute(0, 2, 1, 3)   # [n, F, 4, 2]
+            bern_traj = self.bern(ctrl).permute(0, 2, 1, 3)
 
-            # Free branch: Fourier + Residual
             free_delta = torch.zeros_like(bern_traj)
 
             if self.use_fourier:
                 K_four  = 1 + 2 * self.fourier_basis.n_freqs
                 f_coeff = self.fourier_proj[i](feat_i).reshape(n_st_i, 4, K_four, 2)
-                f_traj  = self.fourier_basis(f_coeff).permute(0, 2, 1, 3)   # [n, F, 4, 2]
+                f_traj  = self.fourier_basis(f_coeff).permute(0, 2, 1, 3)
                 free_delta = free_delta + f_traj
 
             if self.use_residual:
@@ -686,11 +649,9 @@ class MotionRefinement(nn.Module):
 
             st_delta_p[index] = w_smooth * bern_traj + w_free * free_delta
 
-        # Delta Z_o + Delta Z_p
         return st_delta_obj + st_delta_p
 
 
-# ==============================================================================
 class PainterOptimizer:
     def __init__(self, args, painter):
         self.painter        = painter

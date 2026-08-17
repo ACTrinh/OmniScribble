@@ -25,7 +25,6 @@ from .types import Status
 
 __all__ = ["render_boxes", "render_overlay", "frames_for"]
 
-# object colours, RGB
 _PALETTE = [
     (220, 40, 40), (40, 120, 220), (30, 170, 80), (200, 140, 20),
     (150, 60, 200), (0, 150, 150), (200, 80, 140), (120, 120, 40),
@@ -118,7 +117,6 @@ def render_overlay(
     frames = frames_for(trajectory, scene, cfg)
     plan = bbox_projection.project(trajectory, scene, cfg=cfg)
 
-    # index the failing violations by the frames they touch
     by_frame: dict[int, list] = {}
     for v in report.violations:
         if v.status is Status.PASS:

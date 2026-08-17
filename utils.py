@@ -20,7 +20,6 @@ import xml.etree.ElementTree as ET
 import re
 import shutil
 
-# Let this module act as a package so `utils.files` imports resolve alongside the helper functions below.
 __path__ = [str(Path(__file__).with_name("utils"))]
 
 def get_ln_rpe_check(alpha, beta, gamma, regionum):
@@ -37,7 +36,6 @@ def get_ln_rpe_check(alpha, beta, gamma, regionum):
 def read_traj(traj_str):
     object_xywh_list = traj_str[1:-1].replace(' ', '').split('],[')
     frame_num = len(object_xywh_list)
-    # pdb.set_trace()
     origin_object_w = float(object_xywh_list[0].split(',')[2])
     origin_object_h = float(object_xywh_list[0].split(',')[3])
     obj_centers = []
@@ -53,9 +51,9 @@ def read_traj(traj_str):
         obj_scale_h = object_h / origin_object_h
         obj_scales.append(torch.Tensor([obj_scale_w, obj_scale_h]).unsqueeze(0))
         obj_whs.append(torch.Tensor([object_w, object_h]).unsqueeze(0))
-    obj_centers = torch.cat(obj_centers, dim=0)  # frame_num, 2
-    obj_scales = torch.cat(obj_scales, dim=0)  # frame_num, 2
-    obj_whs = torch.cat(obj_whs, dim=0)  # frame_num, 2
+    obj_centers = torch.cat(obj_centers, dim=0)
+    obj_scales = torch.cat(obj_scales, dim=0)
+    obj_whs = torch.cat(obj_whs, dim=0)
 
     return torch.cat((obj_centers, obj_scales, obj_whs), dim=1)
 
@@ -70,15 +68,13 @@ def get_polar_rpe(src_nodes, tgt_nodes, rpr_dis_alpha, rpr_dis_beta, rpr_dis_gam
     num_2 = tgt_nodes.shape[0]
     src_nodes_repeat = np.repeat(np.expand_dims(src_nodes, axis=1), num_2, axis=1)
     tgt_nodes_repeat = np.repeat(np.expand_dims(tgt_nodes, axis=0), num_1, axis=0)
-    rpe_mat = tgt_nodes_repeat - src_nodes_repeat  # num1, num2, 2
+    rpe_mat = tgt_nodes_repeat - src_nodes_repeat
     rpe_mat_x = rpe_mat[:, :, 0]
     rpe_mat_y = rpe_mat[:, :, 1]
-    # angle
     rpe_mat_angle = np.arctan2(rpe_mat_y, rpe_mat_x)
     rpe_mat_angle_norm = (rpe_mat_angle + np.pi) * rpr_angle / (2 * np.pi)
-    rpe_angle_int = rpe_mat_angle_norm.astype(int) # num1, num2
+    rpe_angle_int = rpe_mat_angle_norm.astype(int)
     rpe_angle_int = np.where(rpe_angle_int > rpr_angle-1, rpr_angle-1, rpe_angle_int)
-    # distance
     rpe_mat_dis = np.linalg.norm(rpe_mat, axis=2, keepdims=False)
     rpe_mat_dis_region = rpe_mat_dis * rpr_dis_regionnum
     rpe_dis_check = get_ln_rpe_check(rpr_dis_alpha, rpr_dis_beta, rpr_dis_gamma, rpr_dis_regionnum)
@@ -127,7 +123,6 @@ def render_frames_to_tensor(frames_shapes, frames_shapes_grous, w, h, render, de
     return torch.stack(frames_init)
 
 def save_mp4_from_tensor(frames_tensor, output_vid_path):
-    # input is a [16, 256, 256, 3] video
     frames_copy = frames_tensor.clone()
     frames_output = []
     for i in range(frames_copy.shape[0]):
@@ -288,12 +283,9 @@ def save_semantic_gif_from_svgs(path_to_svg_files, semantic_txt_path, output_gif
     
     print(f"Congrats! Generated GIF: [{output_gif_path}]")
 
-# Parse generated content from VLM
-
 def parse_vlm_output_with_grid(vlm_text):
     parsed_data = {}
     
-    # 1. Parse Identified Cells
     cells_section = re.search(r"Identified Cells:\s*\n(.*?)(?=\n\n|\nBounding[_ ]Box:)", vlm_text, re.DOTALL | re.IGNORECASE)
     if cells_section:
         for line in cells_section.group(1).strip().split('\n'):
@@ -312,7 +304,6 @@ def parse_vlm_output_with_grid(vlm_text):
                     parsed_data[obj_name] = {}
                 parsed_data[obj_name]['cells'] = coords
 
-    # 2. Parse Bounding Box
     bbox_section = re.search(r"Bounding[_ ]Box:\s*\n(.*)", vlm_text, re.DOTALL | re.IGNORECASE)
     if bbox_section:
         for line in bbox_section.group(1).strip().split('\n'):
@@ -430,7 +421,6 @@ def save_bbox_to_txt(parsed_data, save_path):
     Scale bounding box from [ymin, xmin, ymax, xmax] to [x, y, w, h] (divide by 4) 
     and save as a text file in the format: object\t[x, y, w, h]
     """
-    # Automatically create directory if it doesn't exist
     output_dir = os.path.dirname(save_path)
     if output_dir and not os.path.exists(output_dir):
         os.makedirs(output_dir, exist_ok=True)
@@ -453,12 +443,9 @@ def save_bbox_to_txt(parsed_data, save_path):
                         str(per_points_h)
                     ]
                     
-                    # Format string '[x,y,w,h]'
                     bbox_str = '[' + ','.join(xywh) + ']'
                     
-                    # Write to file in the format object\t[x, y, w, h]
                     f.write(f"{obj_name}\t{bbox_str}\n")
                     
-        # print(f"[SUCCESS] Saved scaled bounding box file at: {save_path}")
     except Exception as e:
         print(f"[Error] {e}")

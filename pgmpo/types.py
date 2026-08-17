@@ -64,7 +64,6 @@ class PrimitiveType(str, Enum):
 
 
 PRIMITIVE_ALIASES: dict[str, PrimitiveType] = {
-    # legacy mpg.types.MotionVerb values and common English variants
     "rolling": PrimitiveType.ROLL,
     "falling": PrimitiveType.FALL,
     "drop": PrimitiveType.FALL,
@@ -257,7 +256,6 @@ class ConstraintKind(str, Enum):
     ``pgmpo/constraint_graph.py``.
     """
 
-    # --- kinematic / geometric (projectable) ---
     CONTINUOUS_SUPPORT = "continuous_support"
     STAY_ON_SEGMENT = "stay_on_segment"
     INSIDE_CANVAS = "inside_canvas"
@@ -266,7 +264,6 @@ class ConstraintKind(str, Enum):
     ORBIT = "orbit"
     NO_PENETRATE = "no_penetrate"
 
-    # --- dynamic ---
     GRAVITY_LOAD = "gravity_load"
     NON_SLIDING = "non_sliding"
     FRICTION_CONE = "friction_cone"
@@ -274,14 +271,12 @@ class ConstraintKind(str, Enum):
     RESTITUTION_LAW = "restitution_law"
     ENERGY_NON_INCREASE = "energy_non_increase"
 
-    # --- temporal / causal ---
     EVENT_ORDER = "event_order"
     PRE_CONTACT_REST = "pre_contact_rest"
     CONTACT_MAINTAINED = "contact_maintained"
     AIRBORNE = "airborne"
     REACH_AT = "reach_at"
 
-    # --- semantic (from postconditions) ---
     DISPLACEMENT = "displacement"
     TARGET_VELOCITY = "target_velocity"
     AT_REST = "at_rest"
@@ -363,10 +358,6 @@ class SurfaceKind(str, Enum):
     WALL = "wall"
     UNKNOWN = "unknown"
 
-
-# --- primitive properties -------------------------------------------------
-# These sets are structural facts about the vocabulary, not physics. Physics
-# lives in the compiler rule table (pgmpo/constraint_compiler.py).
 
 INSTANTANEOUS: frozenset[PrimitiveType] = frozenset({PrimitiveType.COLLIDE})
 """Primitives that occupy a single event rather than a window."""

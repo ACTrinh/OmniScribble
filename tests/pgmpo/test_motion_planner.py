@@ -44,9 +44,6 @@ def scene():
     return scene_graph.build(cfg, asg, caption=CAPTION)
 
 
-# --- scene description ----------------------------------------------------
-
-
 def test_scene_description_is_qualitative_and_has_no_pixels(scene):
     text = motion_planner.describe_scene(scene)
     assert "ball" in text and "box" in text
@@ -61,9 +58,6 @@ def test_scene_description_is_deterministic(scene):
 def test_scene_description_names_a_concave_outline(scene):
     """The box is concave; the planner is told so, since it changes contact."""
     assert "concave" in motion_planner.describe_scene(scene)
-
-
-# --- planning (offline, cached) -------------------------------------------
 
 
 def test_planning_physic_offline_reproduces_a_committed_graph(scene):
@@ -86,7 +80,6 @@ def test_the_plan_carries_no_coordinate_or_frame(scene):
     for node in graph.nodes:
         assert isinstance(node.primitive, PrimitiveType)
         assert isinstance(node.velocity_profile, VelocityProfile)
-        # the one scalar the planner may set is a unitless duration weight
         assert 0.0 < node.relative_duration <= 10.0
 
 
@@ -105,9 +98,6 @@ def test_the_report_records_every_candidate(scene):
     assert all(c.scores for c in report.candidates)
 
 
-# --- the verifier bank: admissibility is a gate, not a score --------------
-
-
 def _node(obj, i, prim, **kw):
     return MotionNode(id=MotionNode.make_id(obj, i), object=obj, index=i, primitive=prim, **kw)
 
@@ -121,7 +111,7 @@ def test_an_ill_typed_candidate_is_never_selected(scene):
     )
     ill = MotionGraph(
         sketch="physic", sample_id=1,
-        nodes=[_node("ball", 0, PrimitiveType.COLLIDE)],  # missing target
+        nodes=[_node("ball", 0, PrimitiveType.COLLIDE)],
     )
     winner, report = motion_planner.verify_and_select(_cfg(), scene, [good, ill])
     assert winner.sample_id == 0
@@ -148,16 +138,13 @@ def test_a_temporally_contradictory_candidate_is_inadmissible(scene):
     )
     _, report = motion_planner.verify_and_select(_cfg(), scene, [graph])
     assert not report.candidates[0].admissible
-    assert report.source == "geometry"  # nothing admissible -> fallback
+    assert report.source == "geometry"
 
 
 def test_selection_is_deterministic(scene):
     _, r1 = motion_planner.plan(_cfg(), scene)
     _, r2 = motion_planner.plan(_cfg(), scene)
     assert r1.chosen == r2.chosen
-
-
-# --- the geometry fallback ------------------------------------------------
 
 
 def test_geometry_plan_is_llm_free_and_deterministic(scene):
@@ -189,9 +176,6 @@ def test_every_scene_gets_a_geometry_plan():
         graph = motion_planner.geometry_plan(sg)
         assert motion_graph.wellformed(graph, sg) == []
         assert set(graph.objects) == set(sg.objects)
-
-
-# --- surgical replanning (patch) ------------------------------------------
 
 
 def _failure_report(editable, allowed) -> FailureReport:

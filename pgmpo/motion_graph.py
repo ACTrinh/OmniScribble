@@ -71,10 +71,6 @@ __all__ = [
 ]
 
 
-# ==========================================================================
-# typing
-# ==========================================================================
-
 CONTRADICTORY: frozenset[frozenset[Predicate]] = frozenset(
     {
         frozenset({Predicate.SUPPORTED, Predicate.AIRBORNE}),
@@ -122,7 +118,7 @@ def wellformed(graph: MotionGraph, scene: SceneGraph) -> list[GraphError]:
     has_surface = bool(scene.surfaces)
 
     def err(code: str, message: str, **kw: str | None) -> None:
-        errors.append(GraphError(code=code, message=message, **kw))  # type: ignore[arg-type]
+        errors.append(GraphError(code=code, message=message, **kw))
 
     if not graph.nodes:
         err("empty_graph", "the graph has no primitives")
@@ -262,7 +258,7 @@ def predicate_conflicts(graph: MotionGraph) -> list[GraphError]:
         if src is None or dst is None:
             continue
         if dst.id in caused:
-            continue  # an external cause explains the state change
+            continue
         for a in src.postcondition:
             for b in dst.precondition:
                 if frozenset({a, b}) in CONTRADICTORY:
@@ -288,11 +284,6 @@ def _contradictions(preds: list[Predicate]) -> list[tuple[Predicate, Predicate]]
             if frozenset({a, b}) in CONTRADICTORY:
                 out.append((a, b))
     return out
-
-
-# ==========================================================================
-# ordering
-# ==========================================================================
 
 
 def execution_order(graph: MotionGraph) -> list[str]:
@@ -364,11 +355,6 @@ def _cycle_present(graph: MotionGraph) -> bool:
         return False
 
     return any(visit(n) for n in sorted(nodes))
-
-
-# ==========================================================================
-# the Simple Temporal Network
-# ==========================================================================
 
 
 class _STN:
@@ -462,7 +448,6 @@ class _STN:
             cursor = prev
             if cursor == node:
                 break
-        # de-duplicate while preserving the cycle's order
         seen: set[str] = set()
         return [lab for lab in reversed(labels) if not (lab in seen or seen.add(lab))]
 
@@ -526,7 +511,6 @@ def solve_stn(
             continue
         label = f"edge:{edge.id}"
         if edge.kind is EdgeKind.SEQUENCE:
-            # Phases of one object partition its timeline: contiguous by default.
             stn.between(
                 end(edge.src),
                 start(edge.dst),
@@ -538,7 +522,7 @@ def solve_stn(
             stn.between(
                 end(edge.src), start(edge.dst), edge.min_delay, edge.max_delay, label
             )
-        else:  # SYNC — the same physical event seen from two objects
+        else:
             stn.between(start(edge.src), start(edge.dst), 0.0, 0.0, label)
 
     solved = stn.solve()
@@ -686,11 +670,6 @@ _EVENT_KIND: dict[InteractionKind, InteractionEdgeType] = {
 }
 
 
-# ==========================================================================
-# gravity
-# ==========================================================================
-
-
 def gravity_witnesses(
     graph: MotionGraph,
     scene: SceneGraph,
@@ -739,12 +718,6 @@ def gravity_witnesses(
                 )
         elif node.primitive in (PrimitiveType.ROLL, PrimitiveType.SLIDE):
             surface = scene.support_of(node.object)
-            # only a genuinely inclined surface witnesses gravity: on flat
-            # ground the driving component is perpendicular to the motion, so
-            # ``2d/(n^2 sin a)`` would divide by a near-zero sine and amplify
-            # measurement noise into an absurd value (the flat-ground box-slide
-            # that reported g_hat = 84). A push-driven slide down a ramp is also
-            # excluded, since its motion comes from the impact, not gravity.
             min_incline = math.radians(cfg.ground_incline_max_deg)
             if surface is None or surface.incline <= min_incline:
                 continue
@@ -759,7 +732,7 @@ def gravity_witnesses(
                         distance=travel,
                         frames=frames,
                         sin_incline=sin_a,
-                        weight=0.7,  # an incline measurement is noisier than a drop
+                        weight=0.7,
                     )
                 )
     return out
@@ -789,7 +762,7 @@ def _drop_height(scene: SceneGraph, name: str) -> float:
     for surface in scene.surfaces:
         normal = np.asarray(surface.normal, dtype=np.float64)
         if normal[1] <= 0.0:
-            continue  # not a floor
+            continue
         gap = geom.plane_gap(poly, np.asarray(surface.p0, dtype=np.float64), normal)
         if gap > 0.0 and (best == 0.0 or gap < best):
             best = gap
@@ -823,11 +796,6 @@ def _fallback_gravity(scene: SceneGraph, cfg: PGConfig) -> float:
     _, y_min, _, y_max = scene.camera.canvas_world
     span = cfg.fall_fraction * abs(y_max - y_min)
     return max(1e-4, 2.0 * span / float(max(cfg.num_frames - 1, 1)) ** 2)
-
-
-# ==========================================================================
-# edits
-# ==========================================================================
 
 
 def apply_edits(graph: MotionGraph, edits: list[GraphEdit]) -> MotionGraph:
@@ -887,8 +855,8 @@ def _set_field(node: MotionNode, field: str, value: object) -> None:
         "primitive": lambda v: type(node.primitive)(str(v)),
         "interaction": lambda v: type(node.interaction)(str(v)),
         "target": lambda v: str(v) or None,
-        "relative_duration": lambda v: max(1e-3, float(v)),  # type: ignore[arg-type]
-        "priority": lambda v: int(min(3, max(1, int(v)))),  # type: ignore[arg-type]
+        "relative_duration": lambda v: max(1e-3, float(v)),
+        "priority": lambda v: int(min(3, max(1, int(v)))),
         "rationale": lambda v: str(v)[:240],
     }
     if field not in coercions:

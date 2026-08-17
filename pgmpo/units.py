@@ -53,8 +53,6 @@ class Camera(BaseModel):
             return np.asarray(self.origin_px, dtype=np.float64)
         return np.array([0.0, float(self.canvas_px[1])], dtype=np.float64)
 
-    # -- point maps --------------------------------------------------------
-
     def to_world(self, p_px: np.ndarray) -> np.ndarray:
         """Map pixel points ``(..., 2)`` to world points ``(..., 2)``."""
         p = np.asarray(p_px, dtype=np.float64)
@@ -68,8 +66,6 @@ class Camera(BaseModel):
         p[..., 1] = -p[..., 1]
         return p * self.length_px + self.origin
 
-    # -- vector maps (no translation) --------------------------------------
-
     def vec_to_world(self, v_px: np.ndarray) -> np.ndarray:
         """Map a pixel *displacement* to world. Flips y, does not translate."""
         v = np.array(v_px, dtype=np.float64, copy=True) / self.length_px
@@ -82,8 +78,6 @@ class Camera(BaseModel):
         v[..., 1] = -v[..., 1]
         return v * self.length_px
 
-    # -- scalar maps -------------------------------------------------------
-
     def len_to_world(self, d_px: float) -> float:
         """Map a pixel length to world units."""
         return float(d_px) / self.length_px
@@ -91,8 +85,6 @@ class Camera(BaseModel):
     def len_to_pixels(self, d_world: float) -> float:
         """Map a world length to pixels."""
         return float(d_world) * self.length_px
-
-    # -- domain ------------------------------------------------------------
 
     @property
     def canvas_world(self) -> tuple[float, float, float, float]:

@@ -25,10 +25,10 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE))
 
-from mpg import io as mio  # noqa: E402
-from pgmpo import pipeline  # noqa: E402
-from pgmpo.config import PGConfig  # noqa: E402
-from pgmpo.types import Status  # noqa: E402
+from mpg import io as mio
+from pgmpo import pipeline
+from pgmpo.config import PGConfig
+from pgmpo.types import Status
 
 CAPTIONS = json.loads((BASE / "scripts" / "captions.json").read_text())
 
@@ -47,7 +47,7 @@ def run_one(sketch: str, caption: str, optimize: bool, num_frames: int) -> dict:
     contract_ok = True
     try:
         mio.check_traj_contract(art.motion_plan, num_frames, set(art.motion_plan))
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         contract_ok = False
         contract_err = str(exc)
     else:
@@ -96,7 +96,6 @@ def write_report(rows: list[dict], out: Path, optimize: bool) -> None:
             f"| {'ok' if r['contract_ok'] else 'FAIL'} | {r['seconds']} |"
         )
 
-    # per-constraint-class aggregate across scenes
     agg: dict[str, dict] = defaultdict(lambda: {"n": 0, "fail": 0, "severity": 0.0})
     for r in rows:
         for kind, rec in r["per_kind"].items():
@@ -140,7 +139,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[sweep] {sketch} ...", flush=True)
         try:
             rows.append(run_one(sketch, caption, args.optimize, args.num_frames))
-        except Exception:  # noqa: BLE001
+        except Exception:
             traceback.print_exc()
             rows.append({
                 "sketch": sketch, "source": "error", "verdict": "error", "objects": 0,

@@ -22,7 +22,7 @@ import numpy as np
 BASE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE))
 
-from mpg import io as mio  # noqa: E402
+from mpg import io as mio
 
 
 def render(sketch: str, data_dir: Path, out: Path) -> Path:

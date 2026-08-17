@@ -85,9 +85,6 @@ def _schedule() -> Schedule:
     return Schedule(sketch="physic", num_frames=30)
 
 
-# --- triage: the deterministic routing ------------------------------------
-
-
 def test_a_clean_report_is_clean(scene):
     v = ar.triage(_report([]), None, _plan(), _schedule())
     assert v.verdict is VerdictClass.CLEAN
@@ -157,9 +154,6 @@ def test_triage_is_deterministic():
     assert a.model_dump_json() == b.model_dump_json()
 
 
-# --- the failure report: surgical scope -----------------------------------
-
-
 def test_failure_report_freezes_everything_outside_the_certificate():
     report = _report([_viol(ConstraintKind.PRE_CONTACT_REST, 0.9, node="box#1")])
     verdict = ar.triage(report, None, _plan(), _schedule())
@@ -177,9 +171,6 @@ def test_failure_report_carries_a_certificate_and_evidence():
     assert fr.certificate.constraints
     assert fr.evidence.get("severity") == pytest.approx(0.9)
     assert fr.suggestion
-
-
-# --- the replanning loop: accept only a type-checked patch ----------------
 
 
 class _EditingClient:
@@ -207,7 +198,6 @@ def test_an_ill_typed_patch_is_rejected(scene):
     graph = _plan()
     report = _report([_viol(ConstraintKind.PRE_CONTACT_REST, 0.9, node="box#1")])
     verdict = ar.triage(report, None, graph, _schedule())
-    # retarget box#1 at a non-existent object — must be rejected on re-typecheck
     client = _EditingClient([
         {"op": "set_field", "node": "box#1", "field": "target", "value": "dragon"}
     ])

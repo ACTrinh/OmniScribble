@@ -96,20 +96,17 @@ def optimize(
 
     for _ in range(cfg.outer_iters):
         if not best.report.failing():
-            break  # nothing left to repair
+            break
 
-        # 1. restoration: closed-form projection of geometric violations
         restored = restore(best.trajectory, best.report, cg, cfg)
         if restored is not None:
             cand = _reverify(restored, x0, graph, cg, schedule, cfg, best)
             best, best_key = _accept(cand, best, best_key)
 
-        # 2. MPPI on theta, driven by the augmented Lagrangian
         theta = _mppi_step(theta, x0, graph, cg, schedule, cfg, multipliers, penalties, rng)
         cand = _evaluate(theta, x0, graph, cg, schedule, cfg)
         best, best_key = _accept(cand, best, best_key)
 
-        # 3. the feedback loop: multipliers and penalties from the report
         _update_multipliers(best.report, cg, multipliers, penalties, cfg)
         history.append(best.report.total_severity())
 
@@ -123,11 +120,6 @@ def optimize(
         penalties=penalties,
         converged=not best.report.failing(),
     )
-
-
-# ==========================================================================
-# the augmented Lagrangian objective
-# ==========================================================================
 
 
 def augmented_lagrangian(
@@ -163,11 +155,9 @@ def augmented_lagrangian(
     for v in report.violations:
         g = _severity_residual(v)
         if g <= 0.0:
-            continue  # satisfied: exerts no force on the solution
+            continue
         lam = multipliers.get(v.constraint_id, 0.0)
         rho = penalties.get(v.constraint_id, cfg.al_rho0)
-        # a hard constraint costs more than a soft one, so the optimizer spends
-        # its budget on physical impossibilities before cosmetic imperfections
         weight = _HARD_WEIGHT if v.hardness is Hardness.HARD else 1.0
         lag += weight * (lam * g + 0.5 * rho * g * g)
     return float(task + lag)
@@ -184,11 +174,6 @@ def _task_cost(theta: np.ndarray, prior: np.ndarray, cfg: PGConfig) -> float:
 def _severity_residual(v) -> float:
     """The report severity a violation contributes, 0 when it passes."""
     return v.severity if v.status is not Status.PASS else 0.0
-
-
-# ==========================================================================
-# restoration by projection
-# ==========================================================================
 
 
 def restore(
@@ -254,11 +239,6 @@ def _debit(before: WorldState, after: WorldState, scope: list[str], cfg: PGConfi
             continue
         shift = float(np.linalg.norm(np.asarray(b1.position) - np.asarray(b0.position)))
         b1.confidence = float(b1.confidence * np.exp(-shift / scale))
-
-
-# ==========================================================================
-# MPPI on theta
-# ==========================================================================
 
 
 def _mppi_step(
@@ -353,11 +333,6 @@ def _softmax(x: np.ndarray) -> np.ndarray:
     return e / s if s > 0 else np.full_like(x, 1.0 / len(x))
 
 
-# ==========================================================================
-# the multiplier update — the feedback loop
-# ==========================================================================
-
-
 def _update_multipliers(
     report: ViolationReport,
     cg: ConstraintGraph,
@@ -383,11 +358,6 @@ def _update_multipliers(
                 cfg.al_rho_max, penalties[v.constraint_id] * cfg.al_rho_growth
             )
     _update_multipliers._prev = {v.constraint_id: _severity_residual(v) for v in report.violations}
-
-
-# ==========================================================================
-# candidate bookkeeping
-# ==========================================================================
 
 
 class _Candidate:

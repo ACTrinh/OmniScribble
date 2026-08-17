@@ -22,7 +22,6 @@ MOCK_RESPONSE_DIR = BASE_DIR / "mock-response"
 class PGConfig:
     """Settings for one PG-MPO run."""
 
-    # -- identity ----------------------------------------------------------
     sketch: str = ""
     caption: str = ""
     data_dir: Path = DATA_DIR
@@ -34,7 +33,6 @@ class PGConfig:
     write: bool = True
     stop_after: int = 9
 
-    # -- stage 1: scene graph ---------------------------------------------
     stroke_samples: int = 24
     """Points sampled per stroke when discretising the SVG."""
 
@@ -66,7 +64,6 @@ class PGConfig:
     resting_gap: float = 0.09
     """World-unit clearance below which an object counts as resting on a surface."""
 
-    # -- stage 2: planner --------------------------------------------------
     model: str = "gemini-flash-latest"
     use_mock: bool = False
     k_candidates: int = 3
@@ -74,7 +71,6 @@ class PGConfig:
     program_seeds: tuple[int, ...] = (11, 22, 33)
     max_output_tokens: int = 8192
 
-    # -- stage 2b: temporal network ---------------------------------------
     min_window_frames: int = 2
     event_slack_frames: float = 1.5
     gravity_log_tolerance: float = math.log(3.0)
@@ -83,7 +79,6 @@ class PGConfig:
     fall_fraction: float = 0.55
     """Fallback drop height, as a fraction of canvas height, when no witness exists."""
 
-    # -- stage 3: compiler -------------------------------------------------
     contact_eps: float = 0.09
     """World-unit gap at which two bodies count as touching."""
 
@@ -100,7 +95,6 @@ class PGConfig:
     tol_order: float = 0.5
     """Default constraint tolerances, in world units (frames for ordering)."""
 
-    # -- stage 5: rollout --------------------------------------------------
     substeps: int = 8
     """Integration substeps per frame. Events are bisected inside a substep."""
 
@@ -128,15 +122,9 @@ class PGConfig:
     max_speed: float = 3.0
     """World units per frame. Bounds the impulse search space."""
 
-    # -- stage 6: verifier -------------------------------------------------
     warn_fraction: float = 0.5
     """Severity above which a constraint is WARN, and 1.0 above which it FAILs."""
 
-    # -- stage 7: optimizer ------------------------------------------------
-    # Each MPPI sample is a full state rollout (~0.2 s), so the budget is sized
-    # for a tractable per-scene wall-clock rather than the hundreds of samples a
-    # differentiable problem would allow. Projection restoration carries the
-    # cheap deterministic repairs; MPPI handles the rest.
     outer_iters: int = 3
     mppi_iters: int = 3
     mppi_samples: int = 16
@@ -160,19 +148,15 @@ class PGConfig:
         }
     )
 
-    # -- stage 8: replanner ------------------------------------------------
     max_replans: int = 2
     iis_budget: int = 24
     """Feasibility-oracle calls allowed per deletion-filter pass."""
 
-    # -- stage 9: projection -----------------------------------------------
     oriented_bbox: bool = False
     """When False, project the unrotated footprint, preserving the OmniScribble
     contract's constant per-object box size. True opts into rotation-aware boxes."""
 
     accept_threshold: float = 0.70
-
-    # -- paths -------------------------------------------------------------
 
     @property
     def sketch_dir(self) -> Path:

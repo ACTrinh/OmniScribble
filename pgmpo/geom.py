@@ -34,11 +34,6 @@ import numpy as np
 EPS = 1e-12
 
 
-# --------------------------------------------------------------------------
-# convex hull
-# --------------------------------------------------------------------------
-
-
 def convex_hull(points: np.ndarray) -> np.ndarray:
     """Convex hull by Andrew's monotone chain, counter-clockwise.
 
@@ -75,11 +70,6 @@ def convex_hull(points: np.ndarray) -> np.ndarray:
 
 def _cross(o: np.ndarray, a: np.ndarray, b: np.ndarray) -> float:
     return float((a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]))
-
-
-# --------------------------------------------------------------------------
-# mass properties  (Green's theorem on the polygon boundary)
-# --------------------------------------------------------------------------
 
 
 def polygon_area(poly: np.ndarray) -> float:
@@ -131,11 +121,6 @@ def polygon_second_moment(poly: np.ndarray) -> float:
     return abs(ixx + iyy)
 
 
-# --------------------------------------------------------------------------
-# rigid transforms
-# --------------------------------------------------------------------------
-
-
 def rotation(angle: float) -> np.ndarray:
     """2x2 rotation matrix for ``angle`` radians, counter-clockwise."""
     c, s = float(np.cos(angle)), float(np.sin(angle))
@@ -158,11 +143,6 @@ def aabb(poly: np.ndarray) -> tuple[float, float, float, float]:
         float(p[:, 0].max()),
         float(p[:, 1].max()),
     )
-
-
-# --------------------------------------------------------------------------
-# distances and contact
-# --------------------------------------------------------------------------
 
 
 def point_segment_distance(
@@ -229,7 +209,7 @@ class ContactQuery:
         self.normal = np.asarray(normal, dtype=np.float64)
         self.point = np.asarray(point, dtype=np.float64)
 
-    def __repr__(self) -> str:  # pragma: no cover - debugging aid
+    def __repr__(self) -> str:
         return (
             f"ContactQuery(distance={self.distance:.5f}, "
             f"normal=({self.normal[0]:.3f}, {self.normal[1]:.3f}))"
@@ -265,11 +245,8 @@ def convex_distance(a: np.ndarray, b: np.ndarray) -> ContactQuery:
         point = 0.5 * (ca + cb)
         return ContactQuery(-depth, axis, point)
 
-    # Disjoint: the closest points lie on the boundaries. Each vertex of one
-    # polygon is projected onto every edge of the other in one vectorised pass,
-    # which replaces the O(nm) Python double loop over edge pairs.
-    da, pa_foot, wa_a = _vertices_to_edges(pa, pb)  # a's vertices onto b's edges
-    db, pb_foot, wb_b = _vertices_to_edges(pb, pa)  # b's vertices onto a's edges
+    da, pa_foot, wa_a = _vertices_to_edges(pa, pb)
+    db, pb_foot, wb_b = _vertices_to_edges(pb, pa)
     if da <= db:
         wa, wb = wa_a, pa_foot
     else:
@@ -293,15 +270,14 @@ def _vertices_to_edges(
     """
     e0 = poly
     e1 = np.roll(poly, -1, axis=0)
-    edge = e1 - e0  # (m, 2)
-    denom = np.einsum("ij,ij->i", edge, edge)  # (m,)
+    edge = e1 - e0
+    denom = np.einsum("ij,ij->i", edge, edge)
     denom = np.where(denom < EPS, 1.0, denom)
 
-    # for every vertex v (n) and edge (m): projection parameter t in [0,1]
-    diff = verts[:, None, :] - e0[None, :, :]  # (n, m, 2)
+    diff = verts[:, None, :] - e0[None, :, :]
     t = np.clip(np.einsum("nmj,mj->nm", diff, edge) / denom[None, :], 0.0, 1.0)
-    foot = e0[None, :, :] + t[:, :, None] * edge[None, :, :]  # (n, m, 2)
-    d = np.linalg.norm(verts[:, None, :] - foot, axis=2)  # (n, m)
+    foot = e0[None, :, :] + t[:, :, None] * edge[None, :, :]
+    d = np.linalg.norm(verts[:, None, :] - foot, axis=2)
 
     idx = int(np.argmin(d))
     i, j = divmod(idx, poly.shape[0])
@@ -426,9 +402,6 @@ def body_distance(
     best: ContactQuery | None = None
     for pa in parts_a:
         for pb in parts_b:
-            # Admissible only while nothing has penetrated yet: once best is
-            # negative the bound says nothing, because every overlapping pair
-            # scores zero here and one of them may be the deeper overlap.
             if (
                 best is not None
                 and best.distance >= 0.0
@@ -440,11 +413,6 @@ def body_distance(
                 best = q
     assert best is not None
     return best
-
-
-# --------------------------------------------------------------------------
-# shape recovery:  alpha-shape -> triangulation -> convex decomposition
-# --------------------------------------------------------------------------
 
 
 def alpha_shape(points: np.ndarray, alpha: float) -> np.ndarray:
@@ -477,12 +445,12 @@ def alpha_shape(points: np.ndarray, alpha: float) -> np.ndarray:
 
     try:
         from scipy.spatial import Delaunay
-    except ImportError:  # pragma: no cover - scipy is a declared dependency
+    except ImportError:
         return convex_hull(pts)
 
     try:
         tri = Delaunay(pts)
-    except Exception:  # pragma: no cover - degenerate (collinear) input
+    except Exception:
         return convex_hull(pts)
 
     simplices = np.asarray(tri.simplices, dtype=np.int64)
@@ -587,7 +555,7 @@ def _boundary_ring(pts: np.ndarray, kept: np.ndarray) -> np.ndarray | None:
     rings: list[list[int]] = []
     unvisited = set(adjacency)
     while unvisited:
-        start = min(unvisited)  # stable: smallest index starts each ring
+        start = min(unvisited)
         ring = [start]
         unvisited.discard(start)
         previous, current = start, adjacency[start][0]
@@ -732,7 +700,7 @@ def ear_clip(poly: np.ndarray) -> list[tuple[int, int, int]]:
 def _is_ear(p: np.ndarray, remaining: list[int], i: int, j: int, m: int) -> bool:
     """True when triangle ``(i, j, m)`` is a convex, empty ear of the polygon."""
     if _cross(p[i], p[j], p[m]) <= EPS:
-        return False  # reflex or degenerate
+        return False
     for v in remaining:
         if v in (i, j, m):
             continue
@@ -816,8 +784,8 @@ def _merge_faces(
         j = _edge_index(f2, b, a)
         if i is None or j is None:
             continue
-        r1 = f1[i + 1 :] + f1[: i + 1]  # starts at b, ends at a
-        r2 = f2[j + 1 :] + f2[: j + 1]  # starts at a, ends at b
+        r1 = f1[i + 1 :] + f1[: i + 1]
+        r2 = f2[j + 1 :] + f2[: j + 1]
         return r1 + r2[1:-1]
     return None
 

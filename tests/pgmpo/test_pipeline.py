@@ -38,9 +38,6 @@ def forward():
     return pipeline.run(_cfg(stop_after=6))
 
 
-# --- the forward path -----------------------------------------------------
-
-
 def test_the_pipeline_runs_end_to_end(forward):
     assert forward.scene is not None
     assert forward.graph is not None
@@ -77,15 +74,11 @@ def test_the_run_is_deterministic_offline():
     assert a.motion_plan == b.motion_plan
 
 
-# --- the closed loop ------------------------------------------------------
-
-
 def test_the_loop_triages_and_repairs():
     """A physic run has a physical soft failure, so the optimizer path fires."""
     art = pipeline.run(_cfg(stop_after=9, outer_iters=1, mppi_iters=1, mppi_samples=6))
     assert art.verdict is not None
     assert art.report is not None
-    # the physic forward model has no hard failures either way
     assert len(art.report.hard_failures()) == 0
     mio.check_traj_contract(art.motion_plan, 30, set(art.motion_plan))
 
@@ -100,8 +93,6 @@ def test_the_repair_never_worsens_the_report():
 def test_a_clean_scene_skips_repair(monkeypatch):
     """When the verifier reports nothing failing, triage is CLEAN and no repair runs."""
     art = pipeline.run(_cfg(stop_after=6))
-    # physic has a soft failure, so assert the mechanism instead: a report with
-    # no failures triages CLEAN
     from pgmpo import adaptive_replanner
     empty = ViolationReport(sketch="physic")
     verdict = adaptive_replanner.triage(empty, art.constraints, art.graph, art.schedule)

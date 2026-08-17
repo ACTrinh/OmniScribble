@@ -15,11 +15,6 @@ from mpg.runner import run
 from mpg.validate import validate
 
 def _cfg(**kw):
-    # use_mock keeps validation offline and deterministic. Without it the `art`
-    # fixture validates through a live LLM client (runner._validate_stage builds
-    # one whenever use_mock is False) while the tests below re-validate without
-    # one, so the caption-consistency metric falls back to neutral and the
-    # weighted final_score moves between two runs over identical boxes.
     base = dict(sketch="physic", write=False, mppi_device="cpu",
                mppi_samples=96, mppi_iters=20, seed=0, use_mock=True)
     base.update(kw)
