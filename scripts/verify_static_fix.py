@@ -202,6 +202,18 @@ def run_one(scene: str, caption: str, cfg_kw: dict, render_dir: Path | None) -> 
     }
 
 
+def _captions(data: Path) -> dict[str, str]:
+    """Captions for the folder, preferring one shipped beside the scenes.
+
+    A dataset can carry its own ``captions.json``; otherwise the repo-wide
+    ``scripts/captions.json`` is used, so ``--data data`` works without one.
+    """
+    for candidate in (data / "captions.json", BASE / "scripts" / "captions.json"):
+        if candidate.is_file():
+            return json.loads(candidate.read_text())
+    return {}
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--data", default="data_new")
@@ -219,7 +231,7 @@ def main(argv: list[str] | None = None) -> int:
     data = BASE / args.data
     out = BASE / args.out
     out.mkdir(parents=True, exist_ok=True)
-    caps = json.loads((data / "captions.json").read_text())
+    caps = _captions(data)
 
     wanted = [s.strip() for s in args.scenes.split(",") if s.strip()]
     scenes = sorted(
