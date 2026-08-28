@@ -8,12 +8,16 @@ from pathlib import Path
 import numpy as np
 from pydantic import BaseModel
 
-def format_traj(motion_plan: dict[str, list[list[float]]]) -> str:
+def format_traj(
+    motion_plan: dict[str, list[list[float]]], precision: int = 2
+) -> str:
 
     lines = []
     for name, frames in motion_plan.items():
         pts = ",".join(
-            f"[{f[0]:.2f},{f[1]:.2f},{f[2]:.2f},{f[3]:.2f}]" for f in frames
+            f"[{f[0]:.{precision}f},{f[1]:.{precision}f},"
+            f"{f[2]:.{precision}f},{f[3]:.{precision}f}]"
+            for f in frames
         )
         lines.append(f"{name}\t{pts}")
     return "\n".join(lines)
@@ -70,10 +74,13 @@ def write_traj(
     motion_plan: dict[str, list[list[float]]],
     num_frames: int,
     required_names: set[str] | None = None,
+    precision: int = 4,
 ) -> None:
     check_traj_contract(motion_plan, num_frames, required_names)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(format_traj(motion_plan) + "\n", encoding="utf-8")
+    path.write_text(
+        format_traj(motion_plan, precision=precision) + "\n", encoding="utf-8"
+    )
 
 def read_traj_file(path: Path | str) -> dict[str, list[list[float]]]:
     return parse_traj(Path(path).read_text(encoding="utf-8"))

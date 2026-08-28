@@ -220,7 +220,7 @@ def test_interactions_are_sorted_by_proximity(physic):
     assert gaps == sorted(gaps)
 
 
-def _identity_trajectory(scene, num_frames: int = 20) -> StateTrajectory:
+def _identity_trajectory(scene, num_frames: int = 40) -> StateTrajectory:
     """A trajectory in which nothing moves, for round-trip checks."""
     frames = [
         WorldState(
@@ -246,7 +246,7 @@ def test_projection_reproduces_the_drawn_boxes(physic):
 
 def test_projection_satisfies_the_external_contract(physic):
     plan = bbox_projection.project(_identity_trajectory(physic), physic, cfg=_cfg())
-    mio.check_traj_contract(plan, 20, required_names={"ball", "box"})
+    mio.check_traj_contract(plan, 40, required_names={"ball", "box"})
 
 
 def test_unoriented_boxes_keep_a_constant_size(physic):
@@ -306,7 +306,7 @@ def test_every_scene_lifts_and_projects(sketch):
         assert np.isfinite(obj.position).all()
 
     plan = bbox_projection.project(_identity_trajectory(scene), scene, cfg=cfg)
-    mio.check_traj_contract(plan, 20)
+    mio.check_traj_contract(plan, 40)
     for name, obj in scene.objects.items():
         assert np.allclose(plan[name][0], obj.bbox_px, atol=1e-6), f"{sketch}/{name}"
 

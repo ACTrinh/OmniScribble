@@ -1,0 +1,2 @@
+A block slides down the inclined plane.	block,inclined_plane
+A ball is pulled upward through the pulley as the block slides down.	ball,pulley,block,string,string_2

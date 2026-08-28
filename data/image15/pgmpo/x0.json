@@ -1,0 +1,50 @@
+{
+  "time": 0.0,
+  "bodies": {
+    "ball": {
+      "object": "ball",
+      "position": [
+        0.16437900654737378,
+        0.5497476512165004
+      ],
+      "velocity": [
+        0.11049283230422241,
+        -0.0001186684466839983
+      ],
+      "orientation": 0.0,
+      "angular_velocity": 0.882747092024808,
+      "mode": "supported",
+      "support_ref": "surf_0",
+      "contacts": [],
+      "confidence": 0.6825222222222223,
+      "acceleration": [
+        0.0,
+        0.0
+      ],
+      "angular_acceleration": 0.0
+    },
+    "ramp": {
+      "object": "ramp",
+      "position": [
+        1.7064212512817916,
+        0.906767407067688
+      ],
+      "velocity": [
+        0.0,
+        0.0
+      ],
+      "orientation": 0.0,
+      "angular_velocity": 0.0,
+      "mode": "supported",
+      "support_ref": null,
+      "contacts": [],
+      "confidence": 1.0,
+      "acceleration": [
+        0.0,
+        0.0
+      ],
+      "angular_acceleration": 0.0
+    }
+  },
+  "gravity": 0.03164593858491787
+}

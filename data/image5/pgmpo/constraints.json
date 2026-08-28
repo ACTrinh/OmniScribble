@@ -1,0 +1,273 @@
+{
+  "gravity": 0.016061462209200197,
+  "constraints": [
+    {
+      "id": "c001_continuous_support",
+      "kind": "continuous_support",
+      "scope": [
+        "car"
+      ],
+      "reference": "surf_0",
+      "support": {
+        "t0": 0,
+        "t1": 39,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "eq",
+      "hardness": "hard",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {},
+      "provenance": {
+        "node": "car#0",
+        "primitive": "slide",
+        "rule": "R_SLIDE_0",
+        "layer": "kinematic"
+      },
+      "projectable": true
+    },
+    {
+      "id": "c002_friction_cone",
+      "kind": "friction_cone",
+      "scope": [
+        "car"
+      ],
+      "reference": "surf_0",
+      "support": {
+        "t0": 0,
+        "t1": 39,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "geq",
+      "hardness": "soft",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {
+        "friction": 0.35
+      },
+      "provenance": {
+        "node": "car#0",
+        "primitive": "slide",
+        "rule": "R_SLIDE_1",
+        "layer": "dynamic"
+      },
+      "projectable": false
+    },
+    {
+      "id": "c003_gravity_load",
+      "kind": "gravity_load",
+      "scope": [
+        "car"
+      ],
+      "reference": null,
+      "support": {
+        "t0": 0,
+        "t1": 39,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "eq",
+      "hardness": "soft",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {},
+      "provenance": {
+        "node": "car#0",
+        "primitive": "slide",
+        "rule": "R_SLIDE_2",
+        "layer": "dynamic"
+      },
+      "projectable": false
+    },
+    {
+      "id": "c004_stay_on_segment",
+      "kind": "stay_on_segment",
+      "scope": [
+        "car"
+      ],
+      "reference": "surf_0",
+      "support": {
+        "t0": 0,
+        "t1": 39,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "geq",
+      "hardness": "hard",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {},
+      "provenance": {
+        "node": "car#0",
+        "primitive": "slide",
+        "rule": "R_SLIDE_3",
+        "layer": "kinematic"
+      },
+      "projectable": true
+    },
+    {
+      "id": "c005_at_rest",
+      "kind": "at_rest",
+      "scope": [
+        "ground"
+      ],
+      "reference": null,
+      "support": {
+        "t0": 0,
+        "t1": 39,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "eq",
+      "hardness": "hard",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {},
+      "provenance": {
+        "node": "ground#0",
+        "primitive": "rest",
+        "rule": "R_REST_STATIC",
+        "layer": "semantic"
+      },
+      "projectable": true
+    },
+    {
+      "id": "c007_pivot",
+      "kind": "pivot",
+      "scope": [
+        "pendulum",
+        "car"
+      ],
+      "reference": "car",
+      "support": {
+        "t0": 0,
+        "t1": 39,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "eq",
+      "hardness": "hard",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {
+        "pivot": [
+          3.2790410375739314,
+          3.215453435705491
+        ],
+        "length": 0.6017653460779849,
+        "align_body": 1.0,
+        "initial_angle": -1.5519954723162719,
+        "initial_orientation": 0.0,
+        "pivot_offset": [
+          0.00024445458755018024,
+          1.3221503427546102
+        ]
+      },
+      "provenance": {
+        "node": "pendulum#0",
+        "primitive": "swing",
+        "rule": "R_SWING_0",
+        "layer": "kinematic"
+      },
+      "projectable": true
+    },
+    {
+      "id": "c008_gravity_load",
+      "kind": "gravity_load",
+      "scope": [
+        "pendulum"
+      ],
+      "reference": null,
+      "support": {
+        "t0": 0,
+        "t1": 39,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "eq",
+      "hardness": "soft",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {},
+      "provenance": {
+        "node": "pendulum#0",
+        "primitive": "swing",
+        "rule": "R_SWING_1",
+        "layer": "dynamic"
+      },
+      "projectable": false
+    },
+    {
+      "id": "c006_energy_non_increase",
+      "kind": "energy_non_increase",
+      "scope": [
+        "pendulum"
+      ],
+      "reference": null,
+      "support": {
+        "t0": 0,
+        "t1": 39,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "geq",
+      "hardness": "soft",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {},
+      "provenance": {
+        "node": "pendulum#0",
+        "primitive": "swing",
+        "rule": "R_SWING_2",
+        "layer": "dynamic"
+      },
+      "projectable": false
+    }
+  ],
+  "parameters": {
+    "specs": [
+      {
+        "name": "scene.gravity",
+        "group": "scene",
+        "node": null,
+        "size": 1,
+        "lower": [
+          -5.131332527957942
+        ],
+        "upper": [
+          -3.131332527957942
+        ],
+        "prior": [
+          -4.131332527957942
+        ],
+        "sigma": [
+          0.3
+        ]
+      },
+      {
+        "name": "impulse.pendulum#0",
+        "group": "impulse",
+        "node": "pendulum#0",
+        "size": 2,
+        "lower": [
+          -3.0,
+          -3.0
+        ],
+        "upper": [
+          3.0,
+          3.0
+        ],
+        "prior": [
+          0.0,
+          0.0
+        ],
+        "sigma": [
+          1.2000000000000002,
+          1.2000000000000002
+        ]
+      }
+    ]
+  }
+}

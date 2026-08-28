@@ -1,0 +1,4652 @@
+{
+  "sketch": "image2",
+  "num_frames": 40,
+  "substeps": 8,
+  "frames": [
+    {
+      "time": 0.0,
+      "bodies": {
+        "black_box": {
+          "object": "black_box",
+          "position": [
+            7.202323249131033,
+            5.070287553058602
+          ],
+          "velocity": [
+            0.0002355684332457885,
+            -0.005431016809765052
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "white_box": {
+          "object": "white_box",
+          "position": [
+            5.101924279049414,
+            6.887634536280598
+          ],
+          "velocity": [
+            0.0010083896012161692,
+            0.005357123687912052
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string": {
+          "object": "string",
+          "position": [
+            7.0720457325396815,
+            8.503452623641591
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string_2": {
+          "object": "string_2",
+          "position": [
+            5.168597810624696,
+            9.48574952964984
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "pulley": {
+          "object": "pulley",
+          "position": [
+            6.26242949390989,
+            11.857968633762288
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.04171521940102097
+    },
+    {
+      "time": 1.0,
+      "bodies": {
+        "black_box": {
+          "object": "black_box",
+          "position": [
+            7.202569150382011,
+            5.064617036308319
+          ],
+          "velocity": [
+            0.0007139768259696219,
+            -0.016468251530907956
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0009811148830579652,
+            -0.02265512400688993
+          ],
+          "angular_acceleration": 0.0
+        },
+        "white_box": {
+          "object": "white_box",
+          "position": [
+            5.102976833205057,
+            6.893228001705589
+          ],
+          "velocity": [
+            0.0030559014169119765,
+            0.016244736189054518
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.004197968092461489,
+            0.02234927064061099
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string": {
+          "object": "string",
+          "position": [
+            7.0720457325396815,
+            8.503452623641591
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string_2": {
+          "object": "string_2",
+          "position": [
+            5.168597810624696,
+            9.48574952964984
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "pulley": {
+          "object": "pulley",
+          "position": [
+            6.26242949390989,
+            11.857968633762288
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.04171521940102097
+    },
+    {
+      "time": 2.0,
+      "bodies": {
+        "black_box": {
+          "object": "black_box",
+          "position": [
+            7.203047798623482,
+            5.053569498492166
+          ],
+          "velocity": [
+            0.0011910765165065275,
+            -0.027505108183504292
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0009776460765269501,
+            -0.02265411632590117
+          ],
+          "angular_acceleration": 0.0
+        },
+        "white_box": {
+          "object": "white_box",
+          "position": [
+            5.105025119720098,
+            6.9041260627482535
+          ],
+          "velocity": [
+            0.005096238541447718,
+            0.027133864631237285
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.004178906331573362,
+            0.02235330930518186
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string": {
+          "object": "string",
+          "position": [
+            7.0720457325396815,
+            8.503452623641591
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string_2": {
+          "object": "string_2",
+          "position": [
+            5.168597810624696,
+            9.48574952964984
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "pulley": {
+          "object": "pulley",
+          "position": [
+            6.26242949390989,
+            11.857968633762288
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.04171521940102097
+    },
+    {
+      "time": 3.0,
+      "bodies": {
+        "black_box": {
+          "object": "black_box",
+          "position": [
+            7.203758318209968,
+            5.03714519432062
+          ],
+          "velocity": [
+            0.0016660004615186063,
+            -0.0385413298093065
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0009724087459249389,
+            -0.02265258371191627
+          ],
+          "angular_acceleration": 0.0
+        },
+        "white_box": {
+          "object": "white_box",
+          "position": [
+            5.108064317914734,
+            6.920329740381718
+          ],
+          "velocity": [
+            0.00712455867781265,
+            0.038025538623125674
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.004149865477522975,
+            0.02235945469377237
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string": {
+          "object": "string",
+          "position": [
+            7.0720457325396815,
+            8.503452623641591
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string_2": {
+          "object": "string_2",
+          "position": [
+            5.168597810624696,
+            9.48574952964984
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "pulley": {
+          "object": "pulley",
+          "position": [
+            6.26242949390989,
+            11.857968633762288
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.04171521940102097
+    },
+    {
+      "time": 4.0,
+      "bodies": {
+        "black_box": {
+          "object": "black_box",
+          "position": [
+            7.2046994148649,
+            5.0153445028666095
+          ],
+          "velocity": [
+            0.002137896221059233,
+            -0.0495766625818959
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0009654379478742575,
+            -0.022650533382764446
+          ],
+          "angular_acceleration": 0.0
+        },
+        "white_box": {
+          "object": "white_box",
+          "position": [
+            5.112087234595439,
+            6.941840554999443
+          ],
+          "velocity": [
+            0.009135967323227719,
+            0.04892077947242911
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.00411071894705469,
+            0.02236768776375706
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string": {
+          "object": "string",
+          "position": [
+            7.0720457325396815,
+            8.503452623641591
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string_2": {
+          "object": "string_2",
+          "position": [
+            5.168597810624696,
+            9.48574952964984
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "pulley": {
+          "object": "pulley",
+          "position": [
+            6.26242949390989,
+            11.857968633762288
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.04171521940102097
+    },
+    {
+      "time": 5.0,
+      "bodies": {
+        "black_box": {
+          "object": "black_box",
+          "position": [
+            7.205869384329503,
+            4.988167925811526
+          ],
+          "velocity": [
+            0.0026059315197565257,
+            -0.06061085660995985
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0009567799106922477,
+            -0.022647974011776362
+          ],
+          "angular_acceleration": 0.0
+        },
+        "white_box": {
+          "object": "white_box",
+          "position": [
+            5.1170842726360455,
+            6.968660521789016
+          ],
+          "velocity": [
+            0.011125495790543016,
+            0.0598205981298706
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.004061294158232484,
+            0.022377985702918934
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string": {
+          "object": "string",
+          "position": [
+            7.0720457325396815,
+            8.503452623641591
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string_2": {
+          "object": "string_2",
+          "position": [
+            5.168597810624696,
+            9.48574952964984
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "pulley": {
+          "object": "pulley",
+          "position": [
+            6.26242949390989,
+            11.857968633762288
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.04171521940102097
+    },
+    {
+      "time": 6.0,
+      "bodies": {
+        "black_box": {
+          "object": "black_box",
+          "position": [
+            7.207266123641841,
+            4.955616085361908
+          ],
+          "velocity": [
+            0.003069299508050855,
+            -0.07164366650521586
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0009464913504358044,
+            -0.02264491519958263
+          ],
+          "angular_acceleration": 0.0
+        },
+        "white_box": {
+          "object": "white_box",
+          "position": [
+            5.123043388558056,
+            7.000792145247637
+          ],
+          "velocity": [
+            0.013088078105439271,
+            0.07072599367655542
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.004001369883127958,
+            0.02239032313454502
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string": {
+          "object": "string",
+          "position": [
+            7.0720457325396815,
+            8.503452623641591
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string_2": {
+          "object": "string_2",
+          "position": [
+            5.168597810624696,
+            9.48574952964984
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "pulley": {
+          "object": "pulley",
+          "position": [
+            6.26242949390989,
+            11.857968633762288
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.04171521940102097
+    },
+    {
+      "time": 7.0,
+      "bodies": {
+        "black_box": {
+          "object": "black_box",
+          "position": [
+            7.208887144879802,
+            4.91768972196872
+          ],
+          "velocity": [
+            0.003527223651485279,
+            -0.08267485165200045
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0009346386487632531,
+            -0.022641366791571374
+          ],
+          "angular_acceleration": 0.0
+        },
+        "white_box": {
+          "object": "white_box",
+          "position": [
+            5.129950038456456,
+            7.038238413143191
+          ],
+          "velocity": [
+            0.015018526385436744,
+            0.08163795249776931
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.003930672750815882,
+            0.022404673700909566
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string": {
+          "object": "string",
+          "position": [
+            7.0720457325396815,
+            8.503452623641591
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string_2": {
+          "object": "string_2",
+          "position": [
+            5.168597810624696,
+            9.48574952964984
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "pulley": {
+          "object": "pulley",
+          "position": [
+            6.26242949390989,
+            11.857968633762288
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.04171521940102097
+    },
+    {
+      "time": 8.0,
+      "bodies": {
+        "black_box": {
+          "object": "black_box",
+          "position": [
+            7.210729591169263,
+            4.874389692010196
+          ],
+          "velocity": [
+            0.003978962185605601,
+            -0.093704176121807
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0009212969108508815,
+            -0.022637338107562008
+          ],
+          "angular_acceleration": 0.0
+        },
+        "white_box": {
+          "object": "white_box",
+          "position": [
+            5.137787111409893,
+            7.0810027902890855
+          ],
+          "velocity": [
+            0.016911504247275114,
+            0.09255744826536075
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0038488727510644105,
+            0.02242101180065226
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string": {
+          "object": "string",
+          "position": [
+            7.0720457325396815,
+            8.503452623641591
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string_2": {
+          "object": "string_2",
+          "position": [
+            5.168597810624696,
+            9.48574952964984
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "pulley": {
+          "object": "pulley",
+          "position": [
+            6.26242949390989,
+            11.857968633762288
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.04171521940102097
+    },
+    {
+      "time": 9.0,
+      "bodies": {
+        "black_box": {
+          "object": "black_box",
+          "position": [
+            7.212790254731366,
+            4.825716965627643
+          ],
+          "velocity": [
+            0.004423812085372417,
+            -0.10473140817284299
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0009065489298580804,
+            -0.02263283703167848
+          ],
+          "angular_acceleration": 0.0
+        },
+        "white_box": {
+          "object": "white_box",
+          "position": [
+            5.1465348492728795,
+            7.129089212562934
+          ],
+          "velocity": [
+            0.01876149771238812,
+            0.10348544286021943
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.003755577570783633,
+            0.02243931464991155
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string": {
+          "object": "string",
+          "position": [
+            7.0720457325396815,
+            8.503452623641591
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string_2": {
+          "object": "string_2",
+          "position": [
+            5.168597810624696,
+            9.48574952964984
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "pulley": {
+          "object": "pulley",
+          "position": [
+            6.26242949390989,
+            11.857968633762288
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.04171521940102097
+    },
+    {
+      "time": 10.0,
+      "bodies": {
+        "black_box": {
+          "object": "black_box",
+          "position": [
+            7.215065596721155,
+            4.771672624932312
+          ],
+          "velocity": [
+            0.004861112509837672,
+            -0.1157563192784739
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0008904840803598228,
+            -0.02262786902002618
+          ],
+          "angular_acceleration": 0.0
+        },
+        "white_box": {
+          "object": "white_box",
+          "position": [
+            5.15617075146246,
+            7.182502081660578
+          ],
+          "velocity": [
+            0.02056278297764875,
+            0.11442288834945906
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0036503255175597917,
+            0.022459564461945854
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string": {
+          "object": "string",
+          "position": [
+            7.0720457325396815,
+            8.503452623641591
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string_2": {
+          "object": "string_2",
+          "position": [
+            5.168597810624696,
+            9.48574952964984
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "pulley": {
+          "object": "pulley",
+          "position": [
+            6.26242949390989,
+            11.857968633762288
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.04171521940102097
+    },
+    {
+      "time": 11.0,
+      "bodies": {
+        "black_box": {
+          "object": "black_box",
+          "position": [
+            7.217551768594064,
+            4.712257862828044
+          ],
+          "velocity": [
+            0.005290247695450408,
+            -0.12677868262445535
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.000873197172584749,
+            -0.022622435894362466
+          ],
+          "angular_acceleration": 0.0
+        },
+        "white_box": {
+          "object": "white_box",
+          "position": [
+            5.166669463008414,
+            7.241246261128222
+          ],
+          "velocity": [
+            0.0223093902867673,
+            0.12537073013807537
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0035325767517269324,
+            0.022481751167101813
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string": {
+          "object": "string",
+          "position": [
+            7.0720457325396815,
+            8.503452623641591
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string_2": {
+          "object": "string_2",
+          "position": [
+            5.168597810624696,
+            9.48574952964984
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "pulley": {
+          "object": "pulley",
+          "position": [
+            6.26242949390989,
+            11.857968633762288
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.04171521940102097
+    },
+    {
+      "time": 12.0,
+      "bodies": {
+        "black_box": {
+          "object": "black_box",
+          "position": [
+            7.220244634727392,
+            4.647473982728005
+          ],
+          "velocity": [
+            0.005710649284099559,
+            -0.13779827100602504
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0008547872839684671,
+            -0.022616534599025743
+          ],
+          "angular_acceleration": 0.0
+        },
+        "white_box": {
+          "object": "white_box",
+          "position": [
+            5.178002643718907,
+            7.305327074284852
+          ],
+          "velocity": [
+            0.02399506296683015,
+            0.13632991143062098
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0034017023951956574,
+            0.022505875042296515
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string": {
+          "object": "string",
+          "position": [
+            7.0720457325396815,
+            8.503452623641591
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string_2": {
+          "object": "string_2",
+          "position": [
+            5.168597810624696,
+            9.48574952964984
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "pulley": {
+          "object": "pulley",
+          "position": [
+            6.26242949390989,
+            11.857968633762288
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.04171521940102097
+    },
+    {
+      "time": 13.0,
+      "bodies": {
+        "black_box": {
+          "object": "black_box",
+          "position": [
+            7.223139796020567,
+            4.57732239948173
+          ],
+          "velocity": [
+            0.0061217980850325985,
+            -0.14881485402773825
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0008353566048609772,
+            -0.022610155632877986
+          ],
+          "angular_acceleration": 0.0
+        },
+        "white_box": {
+          "object": "white_box",
+          "position": [
+            5.190138815799149,
+            7.374750304721978
+          ],
+          "velocity": [
+            0.02561321047407267,
+            0.14730137921132222
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0032569710527872832,
+            0.022531950165472797
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string": {
+          "object": "string",
+          "position": [
+            7.0720457325396815,
+            8.503452623641591
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string_2": {
+          "object": "string_2",
+          "position": [
+            5.168597810624696,
+            9.48574952964984
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "pulley": {
+          "object": "pulley",
+          "position": [
+            6.26242949390989,
+            11.857968633762288
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.04171521940102097
+    },
+    {
+      "time": 14.0,
+      "bodies": {
+        "black_box": {
+          "object": "black_box",
+          "position": [
+            7.226232614200948,
+            4.501804641884842
+          ],
+          "velocity": [
+            0.0065232252812518,
+            -0.1598281944919822
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0008150093131681879,
+            -0.022603281282650538
+          ],
+          "angular_acceleration": 0.0
+        },
+        "white_box": {
+          "object": "white_box",
+          "position": [
+            5.203043186621077,
+            7.449522200190558
+          ],
+          "velocity": [
+            0.027156853999334485,
+            0.15828609197515128
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.003097532035480146,
+            0.0225600081905729
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string": {
+          "object": "string",
+          "position": [
+            7.0720457325396815,
+            8.503452623641591
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string_2": {
+          "object": "string_2",
+          "position": [
+            5.168597810624696,
+            9.48574952964984
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "pulley": {
+          "object": "pulley",
+          "position": [
+            6.26242949390989,
+            11.857968633762288
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.04171521940102097
+    },
+    {
+      "time": 15.0,
+      "bodies": {
+        "black_box": {
+          "object": "black_box",
+          "position": [
+            7.229518236570012,
+            4.420922357206078
+          ],
+          "velocity": [
+            0.006914513102466609,
+            -0.17083804381262965
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0007938505060303399,
+            -0.022595883423052323
+          ],
+          "angular_acceleration": 0.0
+        },
+        "white_box": {
+          "object": "white_box",
+          "position": [
+            5.21667744253383,
+            7.529649480808248
+          ],
+          "velocity": [
+            0.028618562799370167,
+            0.16928502956062288
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0029223944163648038,
+            0.022590103116561483
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string": {
+          "object": "string",
+          "position": [
+            7.0720457325396815,
+            8.503452623641591
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string_2": {
+          "object": "string_2",
+          "position": [
+            5.168597810624696,
+            9.48574952964984
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "pulley": {
+          "object": "pulley",
+          "position": [
+            6.26242949390989,
+            11.857968633762288
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.04171521940102097
+    },
+    {
+      "time": 16.0,
+      "bodies": {
+        "black_box": {
+          "object": "black_box",
+          "position": [
+            7.232991620938543,
+            4.3346773182666
+          ],
+          "velocity": [
+            0.007295294996677099,
+            -0.18184413623230103
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0007719852056205469,
+            -0.02258792079497762
+          ],
+          "angular_acceleration": 0.0
+        },
+        "white_box": {
+          "object": "white_box",
+          "position": [
+            5.230999508577156,
+            7.615139352742477
+          ],
+          "velocity": [
+            0.0299903789044906,
+            0.18029920556071943
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0027304007081958488,
+            0.02262231718283594
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string": {
+          "object": "string",
+          "position": [
+            7.0720457325396815,
+            8.503452623641591
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string_2": {
+          "object": "string_2",
+          "position": [
+            5.168597810624696,
+            9.48574952964984
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "pulley": {
+          "object": "pulley",
+          "position": [
+            6.26242949390989,
+            11.857968633762288
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.04171521940102097
+    },
+    {
+      "time": 17.0,
+      "bodies": {
+        "black_box": {
+          "object": "black_box",
+          "position": [
+            7.236647560517914,
+            4.2430714337452935
+          ],
+          "velocity": [
+            0.0076652553432908395,
+            -0.19284618148920685
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0007495174589287714,
+            -0.022579335495248057
+          ],
+          "angular_acceleration": 0.0
+        },
+        "white_box": {
+          "object": "white_box",
+          "position": [
+            5.245963267634001,
+            7.705999528834787
+          ],
+          "velocity": [
+            0.03126372716304894,
+            0.19132968313449333
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0025201935411752635,
+            0.022656768549694943
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string": {
+          "object": "string",
+          "position": [
+            7.0720457325396815,
+            8.503452623641591
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string_2": {
+          "object": "string_2",
+          "position": [
+            5.168597810624696,
+            9.48574952964984
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "pulley": {
+          "object": "pulley",
+          "position": [
+            6.26242949390989,
+            11.857968633762288
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.04171521940102097
+    },
+    {
+      "time": 18.0,
+      "bodies": {
+        "black_box": {
+          "object": "black_box",
+          "position": [
+            7.240480708557387,
+            4.146106762583837
+          ],
+          "velocity": [
+            0.008024128757400781,
+            -0.20384385547847123
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0007265495506773392,
+            -0.02257004827386599
+          ],
+          "angular_acceleration": 0.0
+        },
+        "white_box": {
+          "object": "white_box",
+          "position": [
+            5.261518230827541,
+            7.802238258088299
+          ],
+          "velocity": [
+            0.03242930662455329,
+            0.20237759523891286
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0022901731085969257,
+            0.022693621780397126
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string": {
+          "object": "string",
+          "position": [
+            7.0720457325396815,
+            8.503452623641591
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string_2": {
+          "object": "string_2",
+          "position": [
+            5.168597810624696,
+            9.48574952964984
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "pulley": {
+          "object": "pulley",
+          "position": [
+            6.26242949390989,
+            11.857968633762288
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.04171521940102097
+    },
+    {
+      "time": 19.0,
+      "bodies": {
+        "black_box": {
+          "object": "black_box",
+          "position": [
+            7.2444856025442625,
+            4.043785533653748
+          ],
+          "velocity": [
+            0.008371699045041066,
+            -0.21483678818773339
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0007031813433759076,
+            -0.02255995217649778
+          ],
+          "angular_acceleration": 0.0
+        },
+        "white_box": {
+          "object": "white_box",
+          "position": [
+            5.27760914867744,
+            7.903864366607631
+          ],
+          "velocity": [
+            0.03347695794982267,
+            0.213444170985387
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0020384422435698593,
+            0.022733102182244252
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string": {
+          "object": "string",
+          "position": [
+            7.0720457325396815,
+            8.503452623641591
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string_2": {
+          "object": "string_2",
+          "position": [
+            5.168597810624696,
+            9.48574952964984
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "pulley": {
+          "object": "pulley",
+          "position": [
+            6.26242949390989,
+            11.857968633762288
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.04171521940102097
+    },
+    {
+      "time": 20.0,
+      "bodies": {
+        "black_box": {
+          "object": "black_box",
+          "position": [
+            7.2486566878147745,
+            3.9361101722734526
+          ],
+          "velocity": [
+            0.00870779787584184,
+            -0.22582454790597323
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0006795097635430118,
+            -0.022548903711955542
+          ],
+          "angular_acceleration": 0.0
+        },
+        "white_box": {
+          "object": "white_box",
+          "position": [
+            5.294175549457244,
+            8.010887313584988
+          ],
+          "velocity": [
+            0.03439549966924727,
+            0.22453077046730366
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.001762734695876903,
+            0.022775516033207235
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string": {
+          "object": "string",
+          "position": [
+            7.0720457325396815,
+            8.503452623641591
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string_2": {
+          "object": "string_2",
+          "position": [
+            5.168597810624696,
+            9.48574952964984
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "pulley": {
+          "object": "pulley",
+          "position": [
+            6.26242949390989,
+            11.857968633762288
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.04171521940102097
+    },
+    {
+      "time": 21.0,
+      "bodies": {
+        "black_box": {
+          "object": "black_box",
+          "position": [
+            7.252988340459084,
+            3.8230833357939975
+          ],
+          "velocity": [
+            0.00903230325176014,
+            -0.23680662013942788
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0006556284606080805,
+            -0.02253671018788591
+          ],
+          "angular_acceleration": 0.0
+        },
+        "white_box": {
+          "object": "white_box",
+          "position": [
+            5.311151187007359,
+            8.12331726743355
+          ],
+          "velocity": [
+            0.03517252345075633,
+            0.235638931855685
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.001460320216748184,
+            0.022821280161903844
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string": {
+          "object": "string",
+          "position": [
+            7.0720457325396815,
+            8.503452623641591
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string_2": {
+          "object": "string_2",
+          "position": [
+            5.168597810624696,
+            9.48574952964984
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "pulley": {
+          "object": "pulley",
+          "position": [
+            6.26242949390989,
+            11.857968633762288
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.04171521940102097
+    },
+    {
+      "time": 22.0,
+      "bodies": {
+        "black_box": {
+          "object": "black_box",
+          "position": [
+            7.257474889445339,
+            3.7047079614322844
+          ],
+          "velocity": [
+            0.009345137862935693,
+            -0.24778237889613894
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0006316276639024406,
+            -0.022523111413622107
+          ],
+          "angular_acceleration": 0.0
+        },
+        "white_box": {
+          "object": "white_box",
+          "position": [
+            5.328463374456821,
+            8.24116520950783
+          ],
+          "velocity": [
+            0.03579413463976267,
+            0.2467704364768067
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0011278770047836665,
+            0.022870965266319668
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string": {
+          "object": "string",
+          "position": [
+            7.0720457325396815,
+            8.503452623641591
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string_2": {
+          "object": "string_2",
+          "position": [
+            5.168597810624696,
+            9.48574952964984
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "pulley": {
+          "object": "pulley",
+          "position": [
+            6.26242949390989,
+            11.857968633762288
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.04171521940102097
+    },
+    {
+      "time": 23.0,
+      "bodies": {
+        "black_box": {
+          "object": "black_box",
+          "position": [
+            7.26211063793726,
+            3.5809873309966966
+          ],
+          "velocity": [
+            0.009646267441638299,
+            -0.25875104672702076
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.000607594299729925,
+            -0.02250775220069014
+          ],
+          "angular_acceleration": 0.0
+        },
+        "white_box": {
+          "object": "white_box",
+          "position": [
+            5.346032172117513,
+            8.364443076463315
+          ],
+          "velocity": [
+            0.0362446185233552,
+            0.25792740081668547
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0007613173510907109,
+            0.022925362368641223
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string": {
+          "object": "string",
+          "position": [
+            7.0720457325396815,
+            8.503452623641591
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string_2": {
+          "object": "string_2",
+          "position": [
+            5.168597810624696,
+            9.48574952964984
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "pulley": {
+          "object": "pulley",
+          "position": [
+            6.26242949390989,
+            11.857968633762288
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.04171521940102097
+    },
+    {
+      "time": 24.0,
+      "bodies": {
+        "black_box": {
+          "object": "black_box",
+          "position": [
+            7.266889883842206,
+            3.4519251594494804
+          ],
+          "velocity": [
+            0.009935699258816504,
+            -0.2697116377709014
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0005836124352089801,
+            -0.022490140751254564
+          ],
+          "angular_acceleration": 0.0
+        },
+        "white_box": {
+          "object": "white_box",
+          "position": [
+            5.363769386014033,
+            8.4931639580555
+          ],
+          "velocity": [
+            0.03650600390100402,
+            0.2691124099293561
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.00035554455358183094,
+            0.022985584744263893
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string": {
+          "object": "string",
+          "position": [
+            7.0720457325396815,
+            8.503452623641591
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string_2": {
+          "object": "string_2",
+          "position": [
+            5.168597810624696,
+            9.48574952964984
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "pulley": {
+          "object": "pulley",
+          "position": [
+            6.26242949390989,
+            11.857968633762288
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.04171521940102097
+    },
+    {
+      "time": 25.0,
+      "bodies": {
+        "black_box": {
+          "object": "black_box",
+          "position": [
+            7.271806939711242,
+            3.317525717965593
+          ],
+          "velocity": [
+            0.010213480963709446,
+            -0.28066287444223004
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0005597642084428238,
+            -0.022469583205053843
+          ],
+          "angular_acceleration": 0.0
+        },
+        "white_box": {
+          "object": "white_box",
+          "position": [
+            5.381577316111441,
+            8.627342376611956
+          ],
+          "velocity": [
+            0.03655748162685907,
+            0.28032871615046784
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            -0.00009589360108964308,
+            0.02305323117688665
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string": {
+          "object": "string",
+          "position": [
+            7.0720457325396815,
+            8.503452623641591
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string_2": {
+          "object": "string_2",
+          "position": [
+            5.168597810624696,
+            9.48574952964984
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "pulley": {
+          "object": "pulley",
+          "position": [
+            6.26242949390989,
+            11.857968633762288
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.04171521940102097
+    },
+    {
+      "time": 26.0,
+      "bodies": {
+        "black_box": {
+          "object": "black_box",
+          "position": [
+            7.276856152234957,
+            3.177794008290926
+          ],
+          "velocity": [
+            0.010479700064871532,
+            -0.29160306209425785
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0005361315008890319,
+            -0.022445077837613056
+          ],
+          "angular_acceleration": 0.0
+        },
+        "white_box": {
+          "object": "white_box",
+          "position": [
+            5.399347166955085,
+            8.766994690227056
+          ],
+          "velocity": [
+            0.036374613281069196,
+            0.2915805436733062
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            -0.0006013117347660019,
+            0.02313065437259084
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string": {
+          "object": "string",
+          "position": [
+            7.0720457325396815,
+            8.503452623641591
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string_2": {
+          "object": "string_2",
+          "position": [
+            5.168597810624696,
+            9.48574952964984
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "pulley": {
+          "object": "pulley",
+          "position": [
+            6.26242949390989,
+            11.857968633762288
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.04171521940102097
+    },
+    {
+      "time": 27.0,
+      "bodies": {
+        "black_box": {
+          "object": "black_box",
+          "position": [
+            7.2820319217688425,
+            3.0327360157044496
+          ],
+          "velocity": [
+            0.010734484530705777,
+            -0.3025298944804847
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0005127988142556913,
+            -0.02241513886686562
+          ],
+          "angular_acceleration": 0.0
+        },
+        "white_box": {
+          "object": "white_box",
+          "position": [
+            5.416956992316415,
+            8.912139689147017
+          ],
+          "velocity": [
+            0.03592822742790991,
+            0.3028735703404928
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            -0.0011716509633597529,
+            0.023221414952661962
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string": {
+          "object": "string",
+          "position": [
+            7.0720457325396815,
+            8.503452623641591
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string_2": {
+          "object": "string_2",
+          "position": [
+            5.168597810624696,
+            9.48574952964984
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "pulley": {
+          "object": "pulley",
+          "position": [
+            6.26242949390989,
+            11.857968633762288
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.04171521940102097
+    },
+    {
+      "time": 28.0,
+      "bodies": {
+        "black_box": {
+          "object": "black_box",
+          "position": [
+            7.287328722640667,
+            2.882359086587918
+          ],
+          "velocity": [
+            0.010978005332457675,
+            -0.3134401408244076
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0004898583031693317,
+            -0.022377489689919046
+          ],
+          "angular_acceleration": 0.0
+        },
+        "white_box": {
+          "object": "white_box",
+          "position": [
+            5.434268978961724,
+            9.062799504357004
+          ],
+          "velocity": [
+            0.03518283511462067,
+            0.3142157177082045
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            -0.0018216721533862595,
+            0.023331085436582376
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string": {
+          "object": "string",
+          "position": [
+            7.0720457325396815,
+            8.503452623641591
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string_2": {
+          "object": "string_2",
+          "position": [
+            5.168597810624696,
+            9.48574952964984
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "pulley": {
+          "object": "pulley",
+          "position": [
+            6.26242949390989,
+            11.857968633762288
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.04171521940102097
+    },
+    {
+      "time": 29.0,
+      "bodies": {
+        "black_box": {
+          "object": "black_box",
+          "position": [
+            7.292741125559135,
+            2.7266725112803947
+          ],
+          "velocity": [
+            0.011210482428683626,
+            -0.3243291216731773
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0004674188036798875,
+            -0.022328505921451067
+          ],
+          "angular_acceleration": 0.0
+        },
+        "white_box": {
+          "object": "white_box",
+          "position": [
+            5.451125762628385,
+            9.219001040509797
+          ],
+          "velocity": [
+            0.0340942757145783,
+            0.32561849998147135
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            -0.002571900000901719,
+            0.02346873296465165
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string": {
+          "object": "string",
+          "position": [
+            7.0720457325396815,
+            8.503452623641591
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string_2": {
+          "object": "string_2",
+          "position": [
+            5.168597810624696,
+            9.48574952964984
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "pulley": {
+          "object": "pulley",
+          "position": [
+            6.26242949390989,
+            11.857968633762288
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.04171521940102097
+    },
+    {
+      "time": 30.0,
+      "bodies": {
+        "black_box": {
+          "object": "black_box",
+          "position": [
+            7.2982638245218565,
+            2.5656884606601174
+          ],
+          "velocity": [
+            0.011432197119251848,
+            -0.3351897880894509
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.00044562289230066604,
+            -0.022262146265684103
+          ],
+          "angular_acceleration": 0.0
+        },
+        "white_box": {
+          "object": "white_box",
+          "position": [
+            5.467345270847242,
+            9.38077832983235
+          ],
+          "velocity": [
+            0.03260607017210242,
+            0.33709943925660196
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            -0.0034519580963903495,
+            0.0236498104145216
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string": {
+          "object": "string",
+          "position": [
+            7.0720457325396815,
+            8.503452623641591
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string_2": {
+          "object": "string_2",
+          "position": [
+            5.168597810624696,
+            9.48574952964984
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "pulley": {
+          "object": "pulley",
+          "position": [
+            6.26242949390989,
+            11.857968633762288
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.04171521940102097
+    },
+    {
+      "time": 31.0,
+      "bodies": {
+        "black_box": {
+          "object": "black_box",
+          "position": [
+            7.303891672814816,
+            2.399423565492133
+          ],
+          "velocity": [
+            0.011643516883896761,
+            -0.34601100977572596
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.00042468116864663805,
+            -0.022167765648631935
+          ],
+          "angular_acceleration": 0.0
+        },
+        "white_box": {
+          "object": "white_box",
+          "position": [
+            5.4827132137310475,
+            9.548176591359912
+          ],
+          "velocity": [
+            0.030643471092469877,
+            0.3486866396715232
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            -0.004506669015705262,
+            0.023902157370219317
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string": {
+          "object": "string",
+          "position": [
+            7.0720457325396815,
+            8.503452623641591
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string_2": {
+          "object": "string_2",
+          "position": [
+            5.168597810624696,
+            9.48574952964984
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "pulley": {
+          "object": "pulley",
+          "position": [
+            6.26242949390989,
+            11.857968633762288
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.04171521940102097
+    },
+    {
+      "time": 32.0,
+      "bodies": {
+        "black_box": {
+          "object": "black_box",
+          "position": [
+            7.309619737510379,
+            2.227901741198379
+          ],
+          "velocity": [
+            0.011844946547619025,
+            -0.35677416542604834
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0004049468331006412,
+            -0.022025274653053813
+          ],
+          "angular_acceleration": 0.0
+        },
+        "white_box": {
+          "object": "white_box",
+          "position": [
+            5.496971585614955,
+            9.72125965492053
+          ],
+          "velocity": [
+            0.028103090277693442,
+            0.36042806060488325
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            -0.005808160877297016,
+            0.02427946338290341
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string": {
+          "object": "string",
+          "position": [
+            7.0720457325396815,
+            8.503452623641591
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string_2": {
+          "object": "string_2",
+          "position": [
+            5.168597810624696,
+            9.48574952964984
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "pulley": {
+          "object": "pulley",
+          "position": [
+            6.26242949390989,
+            11.857968633762288
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.04171521940102097
+    },
+    {
+      "time": 33.0,
+      "bodies": {
+        "black_box": {
+          "object": "black_box",
+          "position": [
+            7.315443393435477,
+            2.0511596254328777
+          ],
+          "velocity": [
+            0.012037240264254945,
+            -0.367445742210085
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.00038709466523507123,
+            -0.02179332112614464
+          ],
+          "angular_acceleration": 0.0
+        },
+        "white_box": {
+          "object": "white_box",
+          "position": [
+            5.509799845596991,
+            9.900124564824466
+          ],
+          "velocity": [
+            0.024833167163921366,
+            0.3724119730019656
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            -0.007482601473964701,
+            0.024894516757269537
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string": {
+          "object": "string",
+          "position": [
+            7.0720457325396815,
+            8.503452623641591
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string_2": {
+          "object": "string_2",
+          "position": [
+            5.168597810624696,
+            9.48574952964984
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "pulley": {
+          "object": "pulley",
+          "position": [
+            6.26242949390989,
+            11.857968633762288
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.04171521940102097
+    },
+    {
+      "time": 34.0,
+      "bodies": {
+        "black_box": {
+          "object": "black_box",
+          "position": [
+            7.321358508657962,
+            1.8692580820866609
+          ],
+          "velocity": [
+            0.012221671346179188,
+            -0.37795939566573244
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.00037260849618284163,
+            -0.02137653968244435
+          ],
+          "angular_acceleration": 0.0
+        },
+        "white_box": {
+          "object": "white_box",
+          "position": [
+            5.520781146771101,
+            10.08493310275746
+          ],
+          "velocity": [
+            0.02059127401696279,
+            0.38481723057916223
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            -0.009778383448919572,
+            0.02601208154735211
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string": {
+          "object": "string",
+          "position": [
+            7.0720457325396815,
+            8.503452623641591
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string_2": {
+          "object": "string_2",
+          "position": [
+            5.168597810624696,
+            9.48574952964984
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "pulley": {
+          "object": "pulley",
+          "position": [
+            6.26242949390989,
+            11.857968633762288
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.04171521940102097
+    },
+    {
+      "time": 35.0,
+      "bodies": {
+        "black_box": {
+          "object": "black_box",
+          "position": [
+            7.327361870243277,
+            1.682309820383123
+          ],
+          "velocity": [
+            0.012400780263680073,
+            -0.38816550486358037
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0003653543881307999,
+            -0.02051794754290041
+          ],
+          "angular_acceleration": 0.0
+        },
+        "white_box": {
+          "object": "white_box",
+          "position": [
+            5.529333044130936,
+            10.275988749841522
+          ],
+          "velocity": [
+            0.01493679253758381,
+            0.39805588019960153
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            -0.01327894560746414,
+            0.028354548035171484
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string": {
+          "object": "string",
+          "position": [
+            7.0720457325396815,
+            8.503452623641591
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string_2": {
+          "object": "string_2",
+          "position": [
+            5.168597810624696,
+            9.48574952964984
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "pulley": {
+          "object": "pulley",
+          "position": [
+            6.26242949390989,
+            11.857968633762288
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.04171521940102097
+    },
+    {
+      "time": 36.0,
+      "bodies": {
+        "black_box": {
+          "object": "black_box",
+          "position": [
+            7.3334523676425905,
+            1.490558746091772
+          ],
+          "velocity": [
+            0.012580924278706673,
+            -0.3976559029028292
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0003780519514092559,
+            -0.01834775915572287
+          ],
+          "angular_acceleration": 0.0
+        },
+        "white_box": {
+          "object": "white_box",
+          "position": [
+            5.5345323682922505,
+            10.473959930641541
+          ],
+          "velocity": [
+            0.006877311897415226,
+            0.41326798819829125
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            -0.019797402212849265,
+            0.034368252252045
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string": {
+          "object": "string",
+          "position": [
+            7.0720457325396815,
+            8.503452623641591
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string_2": {
+          "object": "string_2",
+          "position": [
+            5.168597810624696,
+            9.48574952964984
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "pulley": {
+          "object": "pulley",
+          "position": [
+            6.26242949390989,
+            11.857968633762288
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.04171521940102097
+    },
+    {
+      "time": 37.0,
+      "bodies": {
+        "black_box": {
+          "object": "black_box",
+          "position": [
+            7.339635361347967,
+            1.2946817052279331
+          ],
+          "velocity": [
+            0.01278435679629472,
+            -0.40491424066925324
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.00047136820828126176,
+            -0.01059906200817817
+          ],
+          "angular_acceleration": 0.0
+        },
+        "white_box": {
+          "object": "white_box",
+          "position": [
+            5.534484993700232,
+            10.680720815657276
+          ],
+          "velocity": [
+            -0.006902555285310977,
+            0.4346520259488139
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            -0.038438058250912205,
+            0.0556574445835175
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string": {
+          "object": "string",
+          "position": [
+            7.0720457325396815,
+            8.503452623641591
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string_2": {
+          "object": "string_2",
+          "position": [
+            5.168597810624696,
+            9.48574952964984
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "pulley": {
+          "object": "pulley",
+          "position": [
+            6.26242949390989,
+            11.857968633762288
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.04171521940102097
+    },
+    {
+      "time": 38.0,
+      "bodies": {
+        "black_box": {
+          "object": "black_box",
+          "position": [
+            7.345949871436484,
+            1.0977282430280995
+          ],
+          "velocity": [
+            0.01315645526254146,
+            -0.3995578825250553
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0012477135768470527,
+            0.04648526964643072
+          ],
+          "angular_acceleration": 0.0
+        },
+        "white_box": {
+          "object": "white_box",
+          "position": [
+            5.521773595461089,
+            10.904269550443434
+          ],
+          "velocity": [
+            -0.05193904177398008,
+            0.48758805923047044
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            -0.18756643438826476,
+            0.1882151262134398
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string": {
+          "object": "string",
+          "position": [
+            7.0720457325396815,
+            8.503452623641591
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string_2": {
+          "object": "string_2",
+          "position": [
+            5.168597810624696,
+            9.48574952964984
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "pulley": {
+          "object": "pulley",
+          "position": [
+            6.26242949390989,
+            11.857968633762288
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.04171521940102097
+    },
+    {
+      "time": 39.0,
+      "bodies": {
+        "black_box": {
+          "object": "black_box",
+          "position": [
+            7.353111101258154,
+            0.953174472526892
+          ],
+          "velocity": [
+            0.017967159801530103,
+            -0.05969561465886089
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.028139577907283143,
+            2.0950119758384322
+          ],
+          "angular_acceleration": 0.0
+        },
+        "white_box": {
+          "object": "white_box",
+          "position": [
+            5.3459234364479675,
+            11.12566761792766
+          ],
+          "velocity": [
+            -0.8818686096114743,
+            -0.03148326366043752
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            -2.3196767620195557,
+            -6.845597297157376
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string": {
+          "object": "string",
+          "position": [
+            7.0720457325396815,
+            8.503452623641591
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "string_2": {
+          "object": "string_2",
+          "position": [
+            5.168597810624696,
+            9.48574952964984
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 0.9,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "pulley": {
+          "object": "pulley",
+          "position": [
+            6.26242949390989,
+            11.857968633762288
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.04171521940102097
+    }
+  ],
+  "events": [],
+  "stage": "rolled",
+  "meta": {
+    "gravity": 0.04171521940102097
+  }
+}

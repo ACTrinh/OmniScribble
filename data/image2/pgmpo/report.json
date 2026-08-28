@@ -1,0 +1,162 @@
+{
+  "sketch": "image2",
+  "iteration": 0,
+  "violations": [
+    {
+      "constraint_id": "c001_gravity_load",
+      "constraint": "gravity_load",
+      "status": "pass",
+      "scope": [
+        "black_box"
+      ],
+      "reference": null,
+      "frames": [
+        0
+      ],
+      "worst_frame": 0,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "black_box#0",
+        "primitive": "fall",
+        "rule": "R_FALL_0",
+        "layer": "dynamic"
+      }
+    },
+    {
+      "constraint_id": "c004_at_rest",
+      "constraint": "at_rest",
+      "status": "pass",
+      "scope": [
+        "pulley"
+      ],
+      "reference": null,
+      "frames": [
+        0
+      ],
+      "worst_frame": 0,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "hard",
+      "projectable": true,
+      "provenance": {
+        "node": "pulley#0",
+        "primitive": "rest",
+        "rule": "R_REST_STATIC",
+        "layer": "semantic"
+      }
+    },
+    {
+      "constraint_id": "c009_gravity_load",
+      "constraint": "gravity_load",
+      "status": "pass",
+      "scope": [
+        "white_box"
+      ],
+      "reference": null,
+      "frames": [
+        0
+      ],
+      "worst_frame": 0,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "white_box#0",
+        "primitive": "fall",
+        "rule": "R_FALL_0",
+        "layer": "dynamic"
+      }
+    },
+    {
+      "constraint_id": "c012_cable",
+      "constraint": "cable",
+      "status": "pass",
+      "scope": [
+        "black_box",
+        "white_box"
+      ],
+      "reference": null,
+      "frames": [
+        39
+      ],
+      "worst_frame": 39,
+      "severity": 0.020169237457006547,
+      "residual": 0.0010292204648004993,
+      "residual_px_equivalent": 0.01924594895092666,
+      "hardness": "hard",
+      "projectable": true,
+      "provenance": {
+        "node": "mechanism:cable:black_box|white_box",
+        "primitive": "rest",
+        "rule": "R_MECHANISM_CABLE",
+        "layer": "kinematic"
+      }
+    }
+  ],
+  "interaction_discrepancies": [
+    {
+      "type": "edge_spurious",
+      "edge": "black_box|string",
+      "a": "black_box",
+      "b": "string",
+      "planned_frame": null,
+      "realized_frame": 0,
+      "delta": 0
+    },
+    {
+      "type": "edge_spurious",
+      "edge": "pulley|string",
+      "a": "pulley",
+      "b": "string",
+      "planned_frame": null,
+      "realized_frame": 0,
+      "delta": 0
+    },
+    {
+      "type": "edge_spurious",
+      "edge": "pulley|string_2",
+      "a": "pulley",
+      "b": "string_2",
+      "planned_frame": null,
+      "realized_frame": 0,
+      "delta": 0
+    },
+    {
+      "type": "edge_spurious",
+      "edge": "pulley|white_box",
+      "a": "pulley",
+      "b": "white_box",
+      "planned_frame": null,
+      "realized_frame": 34,
+      "delta": 0
+    },
+    {
+      "type": "edge_spurious",
+      "edge": "string_2|white_box",
+      "a": "string_2",
+      "b": "white_box",
+      "planned_frame": null,
+      "realized_frame": 0,
+      "delta": 0
+    }
+  ],
+  "confidence": {
+    "black_box": 0.8,
+    "white_box": 0.8,
+    "string": 0.6,
+    "string_2": 0.9,
+    "pulley": 1.0
+  },
+  "derived_aggregate": {
+    "hard_failures": 0.0,
+    "total_severity": 0.020169237457006547,
+    "score": 1.0
+  }
+}

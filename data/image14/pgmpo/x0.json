@@ -1,0 +1,50 @@
+{
+  "time": 0.0,
+  "bodies": {
+    "track": {
+      "object": "track",
+      "position": [
+        0.8642397139893316,
+        0.5045448142529319
+      ],
+      "velocity": [
+        0.0,
+        0.0
+      ],
+      "orientation": 0.0,
+      "angular_velocity": 0.0,
+      "mode": "supported",
+      "support_ref": null,
+      "contacts": [],
+      "confidence": 1.0,
+      "acceleration": [
+        0.0,
+        0.0
+      ],
+      "angular_acceleration": 0.0
+    },
+    "ball": {
+      "object": "ball",
+      "position": [
+        0.2263403761246114,
+        1.4903148730220173
+      ],
+      "velocity": [
+        0.1473329475573048,
+        -0.06239393050671258
+      ],
+      "orientation": 0.0,
+      "angular_velocity": 1.7259830192403103,
+      "mode": "supported",
+      "support_ref": "surf_6",
+      "contacts": [],
+      "confidence": 0.6513555555555555,
+      "acceleration": [
+        0.0,
+        0.0
+      ],
+      "angular_acceleration": 0.0
+    }
+  },
+  "gravity": 0.00688739263062658
+}

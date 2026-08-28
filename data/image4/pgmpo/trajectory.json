@@ -1,0 +1,2012 @@
+{
+  "sketch": "image4",
+  "num_frames": 40,
+  "substeps": 8,
+  "frames": [
+    {
+      "time": 0.0,
+      "bodies": {
+        "rocket": {
+          "object": "rocket",
+          "position": [
+            0.46153208215867303,
+            0.495340581675911
+          ],
+          "velocity": [
+            -0.00041734914902939805,
+            0.08388673516499472
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "launch_pad": {
+          "object": "launch_pad",
+          "position": [
+            0.4920938570677838,
+            0.28990769301309066
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.004971292538305352
+    },
+    {
+      "time": 1.0,
+      "bodies": {
+        "rocket": {
+          "object": "rocket",
+          "position": [
+            0.4580884676675215,
+            0.5048430806572345
+          ],
+          "velocity": [
+            -0.00853860570015751,
+            0.0009517327144593191
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            -0.004971292538305352
+          ],
+          "angular_acceleration": 0.0
+        },
+        "launch_pad": {
+          "object": "launch_pad",
+          "position": [
+            0.4920938570677838,
+            0.28990769301309066
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.004971292538305352
+    },
+    {
+      "time": 2.0,
+      "bodies": {
+        "rocket": {
+          "object": "rocket",
+          "position": [
+            0.4541812646030608,
+            0.5052785865359536
+          ],
+          "velocity": [
+            -0.007429514487588063,
+            0.0008281108460432348
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            -0.004971292538305352
+          ],
+          "angular_acceleration": 0.0
+        },
+        "launch_pad": {
+          "object": "launch_pad",
+          "position": [
+            0.4920938570677838,
+            0.28990769301309066
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.004971292538305352
+    },
+    {
+      "time": 3.0,
+      "bodies": {
+        "rocket": {
+          "object": "rocket",
+          "position": [
+            0.4508143880267749,
+            0.5056538663762136
+          ],
+          "velocity": [
+            -0.006320423275018629,
+            0.0007044889776271523
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            -0.004971292538305352
+          ],
+          "angular_acceleration": 0.0
+        },
+        "launch_pad": {
+          "object": "launch_pad",
+          "position": [
+            0.4920938570677838,
+            0.28990769301309066
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.004971292538305352
+    },
+    {
+      "time": 4.0,
+      "bodies": {
+        "rocket": {
+          "object": "rocket",
+          "position": [
+            0.44798783793866387,
+            0.5059689201780144
+          ],
+          "velocity": [
+            -0.005211332062449195,
+            0.0005808671092110695
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            -0.004971292538305352
+          ],
+          "angular_acceleration": 0.0
+        },
+        "launch_pad": {
+          "object": "launch_pad",
+          "position": [
+            0.4920938570677838,
+            0.28990769301309066
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.004971292538305352
+    },
+    {
+      "time": 5.0,
+      "bodies": {
+        "rocket": {
+          "object": "rocket",
+          "position": [
+            0.4457016143387277,
+            0.5062237479413562
+          ],
+          "velocity": [
+            -0.004102240849879761,
+            0.00045724524079498687
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            -0.004971292538305352
+          ],
+          "angular_acceleration": 0.0
+        },
+        "launch_pad": {
+          "object": "launch_pad",
+          "position": [
+            0.4920938570677838,
+            0.28990769301309066
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.004971292538305352
+    },
+    {
+      "time": 6.0,
+      "bodies": {
+        "rocket": {
+          "object": "rocket",
+          "position": [
+            0.4439557172269664,
+            0.5064183496662388
+          ],
+          "velocity": [
+            -0.0029931496373103213,
+            0.00033362337237890355
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            -0.004971292538305352
+          ],
+          "angular_acceleration": 0.0
+        },
+        "launch_pad": {
+          "object": "launch_pad",
+          "position": [
+            0.4920938570677838,
+            0.28990769301309066
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.004971292538305352
+    },
+    {
+      "time": 7.0,
+      "bodies": {
+        "rocket": {
+          "object": "rocket",
+          "position": [
+            0.44275014660337997,
+            0.5065527253526623
+          ],
+          "velocity": [
+            -0.0018840584247408808,
+            0.00021000150396282023
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            -0.004971292538305352
+          ],
+          "angular_acceleration": 0.0
+        },
+        "launch_pad": {
+          "object": "launch_pad",
+          "position": [
+            0.4920938570677838,
+            0.28990769301309066
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.004971292538305352
+    },
+    {
+      "time": 8.0,
+      "bodies": {
+        "rocket": {
+          "object": "rocket",
+          "position": [
+            0.4420849024679683,
+            0.5066268750006268
+          ],
+          "velocity": [
+            -0.0007749672121714401,
+            0.0000863796355467368
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            -0.004971292538305352
+          ],
+          "angular_acceleration": 0.0
+        },
+        "launch_pad": {
+          "object": "launch_pad",
+          "position": [
+            0.4920938570677838,
+            0.28990769301309066
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.004971292538305352
+    },
+    {
+      "time": 9.0,
+      "bodies": {
+        "rocket": {
+          "object": "rocket",
+          "position": [
+            0.44194461803507257,
+            0.5066425114275569
+          ],
+          "velocity": [
+            -6.776263578034403e-21,
+            -2.668153783851046e-20
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            -0.004971292538305352
+          ],
+          "angular_acceleration": 0.0
+        },
+        "launch_pad": {
+          "object": "launch_pad",
+          "position": [
+            0.4920938570677838,
+            0.28990769301309066
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.004971292538305352
+    },
+    {
+      "time": 10.0,
+      "bodies": {
+        "rocket": {
+          "object": "rocket",
+          "position": [
+            0.4419608556782658,
+            0.5066407015423396
+          ],
+          "velocity": [
+            -6.776263578034403e-21,
+            -2.668153783851046e-20
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            -0.004971292538305352
+          ],
+          "angular_acceleration": 0.0
+        },
+        "launch_pad": {
+          "object": "launch_pad",
+          "position": [
+            0.4920938570677838,
+            0.28990769301309066
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.004971292538305352
+    },
+    {
+      "time": 11.0,
+      "bodies": {
+        "rocket": {
+          "object": "rocket",
+          "position": [
+            0.441977093321459,
+            0.5066388916571224
+          ],
+          "velocity": [
+            -6.776263578034403e-21,
+            -2.668153783851046e-20
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            -0.004971292538305352
+          ],
+          "angular_acceleration": 0.0
+        },
+        "launch_pad": {
+          "object": "launch_pad",
+          "position": [
+            0.4920938570677838,
+            0.28990769301309066
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.004971292538305352
+    },
+    {
+      "time": 12.0,
+      "bodies": {
+        "rocket": {
+          "object": "rocket",
+          "position": [
+            0.44199333096465215,
+            0.5066370817719051
+          ],
+          "velocity": [
+            -6.776263578034403e-21,
+            -2.668153783851046e-20
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            -0.004971292538305352
+          ],
+          "angular_acceleration": 0.0
+        },
+        "launch_pad": {
+          "object": "launch_pad",
+          "position": [
+            0.4920938570677838,
+            0.28990769301309066
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.004971292538305352
+    },
+    {
+      "time": 13.0,
+      "bodies": {
+        "rocket": {
+          "object": "rocket",
+          "position": [
+            0.4420095686078453,
+            0.5066352718866879
+          ],
+          "velocity": [
+            -6.776263578034403e-21,
+            -2.668153783851046e-20
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            -0.004971292538305352
+          ],
+          "angular_acceleration": 0.0
+        },
+        "launch_pad": {
+          "object": "launch_pad",
+          "position": [
+            0.4920938570677838,
+            0.28990769301309066
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.004971292538305352
+    },
+    {
+      "time": 14.0,
+      "bodies": {
+        "rocket": {
+          "object": "rocket",
+          "position": [
+            0.44202580625103843,
+            0.5066334620014706
+          ],
+          "velocity": [
+            -6.776263578034403e-21,
+            -2.668153783851046e-20
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            -0.004971292538305352
+          ],
+          "angular_acceleration": 0.0
+        },
+        "launch_pad": {
+          "object": "launch_pad",
+          "position": [
+            0.4920938570677838,
+            0.28990769301309066
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.004971292538305352
+    },
+    {
+      "time": 15.0,
+      "bodies": {
+        "rocket": {
+          "object": "rocket",
+          "position": [
+            0.4420420438942317,
+            0.5066316521162534
+          ],
+          "velocity": [
+            -6.776263578034403e-21,
+            -2.668153783851046e-20
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            -0.004971292538305352
+          ],
+          "angular_acceleration": 0.0
+        },
+        "launch_pad": {
+          "object": "launch_pad",
+          "position": [
+            0.4920938570677838,
+            0.28990769301309066
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.004971292538305352
+    },
+    {
+      "time": 16.0,
+      "bodies": {
+        "rocket": {
+          "object": "rocket",
+          "position": [
+            0.4420582815374249,
+            0.5066298422310361
+          ],
+          "velocity": [
+            -6.776263578034403e-21,
+            -2.668153783851046e-20
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            -0.004971292538305352
+          ],
+          "angular_acceleration": 0.0
+        },
+        "launch_pad": {
+          "object": "launch_pad",
+          "position": [
+            0.4920938570677838,
+            0.28990769301309066
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.004971292538305352
+    },
+    {
+      "time": 17.0,
+      "bodies": {
+        "rocket": {
+          "object": "rocket",
+          "position": [
+            0.4420745191806181,
+            0.5066280323458189
+          ],
+          "velocity": [
+            -6.776263578034403e-21,
+            -2.668153783851046e-20
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            -0.004971292538305352
+          ],
+          "angular_acceleration": 0.0
+        },
+        "launch_pad": {
+          "object": "launch_pad",
+          "position": [
+            0.4920938570677838,
+            0.28990769301309066
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.004971292538305352
+    },
+    {
+      "time": 18.0,
+      "bodies": {
+        "rocket": {
+          "object": "rocket",
+          "position": [
+            0.44209075682381127,
+            0.5066262224606016
+          ],
+          "velocity": [
+            -6.776263578034403e-21,
+            -2.668153783851046e-20
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            -0.004971292538305352
+          ],
+          "angular_acceleration": 0.0
+        },
+        "launch_pad": {
+          "object": "launch_pad",
+          "position": [
+            0.4920938570677838,
+            0.28990769301309066
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.004971292538305352
+    },
+    {
+      "time": 19.0,
+      "bodies": {
+        "rocket": {
+          "object": "rocket",
+          "position": [
+            0.4421069944670045,
+            0.5066244125753844
+          ],
+          "velocity": [
+            -6.776263578034403e-21,
+            -2.668153783851046e-20
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            -0.004971292538305352
+          ],
+          "angular_acceleration": 0.0
+        },
+        "launch_pad": {
+          "object": "launch_pad",
+          "position": [
+            0.4920938570677838,
+            0.28990769301309066
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.004971292538305352
+    },
+    {
+      "time": 20.0,
+      "bodies": {
+        "rocket": {
+          "object": "rocket",
+          "position": [
+            0.44212323211019766,
+            0.5066226026901671
+          ],
+          "velocity": [
+            -6.776263578034403e-21,
+            -2.668153783851046e-20
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            -0.004971292538305352
+          ],
+          "angular_acceleration": 0.0
+        },
+        "launch_pad": {
+          "object": "launch_pad",
+          "position": [
+            0.4920938570677838,
+            0.28990769301309066
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.004971292538305352
+    },
+    {
+      "time": 21.0,
+      "bodies": {
+        "rocket": {
+          "object": "rocket",
+          "position": [
+            0.4421394697533908,
+            0.5066207928049499
+          ],
+          "velocity": [
+            -6.776263578034403e-21,
+            -2.668153783851046e-20
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            -0.004971292538305352
+          ],
+          "angular_acceleration": 0.0
+        },
+        "launch_pad": {
+          "object": "launch_pad",
+          "position": [
+            0.4920938570677838,
+            0.28990769301309066
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.004971292538305352
+    },
+    {
+      "time": 22.0,
+      "bodies": {
+        "rocket": {
+          "object": "rocket",
+          "position": [
+            0.44215570739658394,
+            0.5066189829197326
+          ],
+          "velocity": [
+            -6.776263578034403e-21,
+            -2.668153783851046e-20
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            -0.004971292538305352
+          ],
+          "angular_acceleration": 0.0
+        },
+        "launch_pad": {
+          "object": "launch_pad",
+          "position": [
+            0.4920938570677838,
+            0.28990769301309066
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.004971292538305352
+    },
+    {
+      "time": 23.0,
+      "bodies": {
+        "rocket": {
+          "object": "rocket",
+          "position": [
+            0.44217194503977714,
+            0.5066171730345154
+          ],
+          "velocity": [
+            -6.776263578034403e-21,
+            -2.668153783851046e-20
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            -0.004971292538305352
+          ],
+          "angular_acceleration": 0.0
+        },
+        "launch_pad": {
+          "object": "launch_pad",
+          "position": [
+            0.4920938570677838,
+            0.28990769301309066
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.004971292538305352
+    },
+    {
+      "time": 24.0,
+      "bodies": {
+        "rocket": {
+          "object": "rocket",
+          "position": [
+            0.44218818268297033,
+            0.5066153631492981
+          ],
+          "velocity": [
+            -6.776263578034403e-21,
+            -2.668153783851046e-20
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            -0.004971292538305352
+          ],
+          "angular_acceleration": 0.0
+        },
+        "launch_pad": {
+          "object": "launch_pad",
+          "position": [
+            0.4920938570677838,
+            0.28990769301309066
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.004971292538305352
+    },
+    {
+      "time": 25.0,
+      "bodies": {
+        "rocket": {
+          "object": "rocket",
+          "position": [
+            0.44220442032616347,
+            0.5066135532640809
+          ],
+          "velocity": [
+            -6.776263578034403e-21,
+            -2.668153783851046e-20
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            -0.004971292538305352
+          ],
+          "angular_acceleration": 0.0
+        },
+        "launch_pad": {
+          "object": "launch_pad",
+          "position": [
+            0.4920938570677838,
+            0.28990769301309066
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.004971292538305352
+    },
+    {
+      "time": 26.0,
+      "bodies": {
+        "rocket": {
+          "object": "rocket",
+          "position": [
+            0.4422206579693566,
+            0.5066117433788636
+          ],
+          "velocity": [
+            -6.776263578034403e-21,
+            -2.668153783851046e-20
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            -0.004971292538305352
+          ],
+          "angular_acceleration": 0.0
+        },
+        "launch_pad": {
+          "object": "launch_pad",
+          "position": [
+            0.4920938570677838,
+            0.28990769301309066
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.004971292538305352
+    },
+    {
+      "time": 27.0,
+      "bodies": {
+        "rocket": {
+          "object": "rocket",
+          "position": [
+            0.44223689561254975,
+            0.5066099334936464
+          ],
+          "velocity": [
+            -6.776263578034403e-21,
+            -2.668153783851046e-20
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            -0.004971292538305352
+          ],
+          "angular_acceleration": 0.0
+        },
+        "launch_pad": {
+          "object": "launch_pad",
+          "position": [
+            0.4920938570677838,
+            0.28990769301309066
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.004971292538305352
+    },
+    {
+      "time": 28.0,
+      "bodies": {
+        "rocket": {
+          "object": "rocket",
+          "position": [
+            0.44225313325574295,
+            0.5066081236084291
+          ],
+          "velocity": [
+            -6.776263578034403e-21,
+            -2.668153783851046e-20
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            -0.004971292538305352
+          ],
+          "angular_acceleration": 0.0
+        },
+        "launch_pad": {
+          "object": "launch_pad",
+          "position": [
+            0.4920938570677838,
+            0.28990769301309066
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.004971292538305352
+    },
+    {
+      "time": 29.0,
+      "bodies": {
+        "rocket": {
+          "object": "rocket",
+          "position": [
+            0.4422693708989361,
+            0.5066063137232119
+          ],
+          "velocity": [
+            -6.776263578034403e-21,
+            -2.668153783851046e-20
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            -0.004971292538305352
+          ],
+          "angular_acceleration": 0.0
+        },
+        "launch_pad": {
+          "object": "launch_pad",
+          "position": [
+            0.4920938570677838,
+            0.28990769301309066
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.004971292538305352
+    },
+    {
+      "time": 30.0,
+      "bodies": {
+        "rocket": {
+          "object": "rocket",
+          "position": [
+            0.4422856085421293,
+            0.5066045038379946
+          ],
+          "velocity": [
+            -6.776263578034403e-21,
+            -2.668153783851046e-20
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            -0.004971292538305352
+          ],
+          "angular_acceleration": 0.0
+        },
+        "launch_pad": {
+          "object": "launch_pad",
+          "position": [
+            0.4920938570677838,
+            0.28990769301309066
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.004971292538305352
+    },
+    {
+      "time": 31.0,
+      "bodies": {
+        "rocket": {
+          "object": "rocket",
+          "position": [
+            0.44230184618532253,
+            0.5066026939527773
+          ],
+          "velocity": [
+            -6.776263578034403e-21,
+            -2.668153783851046e-20
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            -0.004971292538305352
+          ],
+          "angular_acceleration": 0.0
+        },
+        "launch_pad": {
+          "object": "launch_pad",
+          "position": [
+            0.4920938570677838,
+            0.28990769301309066
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.004971292538305352
+    },
+    {
+      "time": 32.0,
+      "bodies": {
+        "rocket": {
+          "object": "rocket",
+          "position": [
+            0.4423180838285157,
+            0.5066008840675602
+          ],
+          "velocity": [
+            -6.776263578034403e-21,
+            -2.668153783851046e-20
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            -0.004971292538305352
+          ],
+          "angular_acceleration": 0.0
+        },
+        "launch_pad": {
+          "object": "launch_pad",
+          "position": [
+            0.4920938570677838,
+            0.28990769301309066
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.004971292538305352
+    },
+    {
+      "time": 33.0,
+      "bodies": {
+        "rocket": {
+          "object": "rocket",
+          "position": [
+            0.4423343214717089,
+            0.5065990741823428
+          ],
+          "velocity": [
+            -6.776263578034403e-21,
+            -2.668153783851046e-20
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            -0.004971292538305352
+          ],
+          "angular_acceleration": 0.0
+        },
+        "launch_pad": {
+          "object": "launch_pad",
+          "position": [
+            0.4920938570677838,
+            0.28990769301309066
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.004971292538305352
+    },
+    {
+      "time": 34.0,
+      "bodies": {
+        "rocket": {
+          "object": "rocket",
+          "position": [
+            0.4423505591149021,
+            0.5065972642971256
+          ],
+          "velocity": [
+            -6.776263578034403e-21,
+            -2.668153783851046e-20
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            -0.004971292538305352
+          ],
+          "angular_acceleration": 0.0
+        },
+        "launch_pad": {
+          "object": "launch_pad",
+          "position": [
+            0.4920938570677838,
+            0.28990769301309066
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.004971292538305352
+    },
+    {
+      "time": 35.0,
+      "bodies": {
+        "rocket": {
+          "object": "rocket",
+          "position": [
+            0.4423667967580953,
+            0.5065954544119083
+          ],
+          "velocity": [
+            -6.776263578034403e-21,
+            -2.668153783851046e-20
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            -0.004971292538305352
+          ],
+          "angular_acceleration": 0.0
+        },
+        "launch_pad": {
+          "object": "launch_pad",
+          "position": [
+            0.4920938570677838,
+            0.28990769301309066
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.004971292538305352
+    },
+    {
+      "time": 36.0,
+      "bodies": {
+        "rocket": {
+          "object": "rocket",
+          "position": [
+            0.44238303440128846,
+            0.5065936445266911
+          ],
+          "velocity": [
+            -6.776263578034403e-21,
+            -2.668153783851046e-20
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            -0.004971292538305352
+          ],
+          "angular_acceleration": 0.0
+        },
+        "launch_pad": {
+          "object": "launch_pad",
+          "position": [
+            0.4920938570677838,
+            0.28990769301309066
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.004971292538305352
+    },
+    {
+      "time": 37.0,
+      "bodies": {
+        "rocket": {
+          "object": "rocket",
+          "position": [
+            0.4423992720444816,
+            0.5065918346414738
+          ],
+          "velocity": [
+            -6.776263578034403e-21,
+            -2.668153783851046e-20
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            -0.004971292538305352
+          ],
+          "angular_acceleration": 0.0
+        },
+        "launch_pad": {
+          "object": "launch_pad",
+          "position": [
+            0.4920938570677838,
+            0.28990769301309066
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.004971292538305352
+    },
+    {
+      "time": 38.0,
+      "bodies": {
+        "rocket": {
+          "object": "rocket",
+          "position": [
+            0.44241550968767485,
+            0.5065900247562566
+          ],
+          "velocity": [
+            -6.776263578034403e-21,
+            -2.668153783851046e-20
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            -0.004971292538305352
+          ],
+          "angular_acceleration": 0.0
+        },
+        "launch_pad": {
+          "object": "launch_pad",
+          "position": [
+            0.4920938570677838,
+            0.28990769301309066
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.004971292538305352
+    },
+    {
+      "time": 39.0,
+      "bodies": {
+        "rocket": {
+          "object": "rocket",
+          "position": [
+            0.44243174733086804,
+            0.5065882148710393
+          ],
+          "velocity": [
+            -6.776263578034403e-21,
+            -2.668153783851046e-20
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.8,
+          "acceleration": [
+            0.0,
+            -0.004971292538305352
+          ],
+          "angular_acceleration": 0.0
+        },
+        "launch_pad": {
+          "object": "launch_pad",
+          "position": [
+            0.4920938570677838,
+            0.28990769301309066
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.004971292538305352
+    }
+  ],
+  "events": [],
+  "stage": "rolled",
+  "meta": {
+    "gravity": 0.004971292538305352
+  }
+}

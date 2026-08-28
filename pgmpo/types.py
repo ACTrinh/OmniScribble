@@ -53,6 +53,9 @@ class PrimitiveType(str, Enum):
     SWING = "swing"
     """Motion constrained to a circle about a fixed pivot."""
 
+    TIP = "tip"
+    """An elongated body topples about a contact point at its base."""
+
     ORBIT = "orbit"
     """Motion constrained to a circle about another object."""
 
@@ -86,6 +89,9 @@ PRIMITIVE_ALIASES: dict[str, PrimitiveType] = {
     "rotate": PrimitiveType.SWING,
     "rotating": PrimitiveType.SWING,
     "spin": PrimitiveType.SWING,
+    "tipping": PrimitiveType.TIP,
+    "topple": PrimitiveType.TIP,
+    "toppling": PrimitiveType.TIP,
     "orbiting": PrimitiveType.ORBIT,
     "revolve": PrimitiveType.ORBIT,
     "bouncing": PrimitiveType.BOUNCE,
@@ -260,6 +266,8 @@ class ConstraintKind(str, Enum):
     STAY_ON_SEGMENT = "stay_on_segment"
     INSIDE_CANVAS = "inside_canvas"
     ATTACH = "attach"
+    CABLE = "cable"
+    SPRING = "spring"
     PIVOT = "pivot"
     ORBIT = "orbit"
     NO_PENETRATE = "no_penetrate"

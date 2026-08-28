@@ -1,0 +1,63 @@
+{
+  "sketch": "image12",
+  "caption": "A cannon fires a projectile.",
+  "nodes": [
+    {
+      "id": "cannon#0",
+      "object": "cannon",
+      "index": 0,
+      "primitive": "rest",
+      "target": null,
+      "interaction": "none",
+      "velocity_profile": "constant",
+      "precondition": [],
+      "postcondition": [
+        "at_rest"
+      ],
+      "relative_duration": 1.0,
+      "priority": 2,
+      "rationale": "deterministic caption-and-geometry fallback"
+    },
+    {
+      "id": "ground#0",
+      "object": "ground",
+      "index": 0,
+      "primitive": "rest",
+      "target": null,
+      "interaction": "none",
+      "velocity_profile": "constant",
+      "precondition": [],
+      "postcondition": [
+        "at_rest"
+      ],
+      "relative_duration": 1.0,
+      "priority": 2,
+      "rationale": "deterministic caption-and-geometry fallback"
+    },
+    {
+      "id": "projectile#0",
+      "object": "projectile",
+      "index": 0,
+      "primitive": "launch",
+      "target": null,
+      "interaction": "none",
+      "velocity_profile": "ballistic",
+      "precondition": [
+        "airborne"
+      ],
+      "postcondition": [
+        "airborne",
+        "moving"
+      ],
+      "relative_duration": 1.0,
+      "priority": 2,
+      "rationale": "deterministic caption-and-geometry fallback"
+    }
+  ],
+  "edges": [],
+  "sample_id": 0,
+  "temperature": 0.0,
+  "seed": null,
+  "model": "geometry",
+  "notes": "caption-aware deterministic fallback; no language model was used"
+}

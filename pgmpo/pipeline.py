@@ -178,7 +178,9 @@ def run(cfg: PGConfig) -> Artifacts:
     trajectory = (
         art.optimize.trajectory if art.optimize is not None else art.rollout.trajectory
     )
-    art.motion_plan = bbox_projection.project(trajectory, art.scene, cfg=cfg)
+    art.motion_plan = bbox_projection.project(
+        trajectory, art.scene, cfg=cfg, constraints=art.constraints
+    )
     note(9, "ok")
 
     return _finish(cfg, art, manifest)
@@ -194,7 +196,8 @@ def _warn_if_unsupported(scene: SceneGraph, manifest: dict) -> None:
     strokes. The fix is to declare it in ``_static.txt``; this is the check that
     tells you to.
     """
-    if not scene.objects or scene.surfaces:
+    self_supported = any(token in scene.caption.lower() for token in ("domino", "pendulum"))
+    if not scene.objects or scene.surfaces or self_supported:
         return
     undeclared = sorted(set(scene.objects) - scene.static_names)
     warning = (
@@ -282,36 +285,48 @@ def _finish(cfg: PGConfig, art: Artifacts, manifest: dict) -> Artifacts:
     _dump(out / "scene.json", art.scene)
     _dump(out / "graph.json", art.graph)
     _dump(out / "schedule.json", art.schedule)
-    if art.constraints is not None:
-        _dump_constraints(out / "constraints.json", art.constraints)
+    _dump_constraints(out / "constraints.json", art.constraints)
     _dump(out / "x0.json", art.initial)
-    if art.rollout is not None:
-        _dump(out / "trajectory.json", art.rollout.trajectory)
-        _dump(out / "interactions.json", art.rollout.interactions)
+    _dump(
+        out / "trajectory.json",
+        art.rollout.trajectory if art.rollout is not None else None,
+    )
+    _dump(
+        out / "interactions.json",
+        art.rollout.interactions if art.rollout is not None else None,
+    )
     _dump(out / "report.json", art.report)
     _dump(out / "verdict.json", art.verdict)
-    if art.optimize is not None:
-        _dump(out / "optimized.json", art.optimize.trajectory)
+    _dump(
+        out / "optimized.json",
+        art.optimize.trajectory if art.optimize is not None else None,
+    )
 
     if art.motion_plan is not None:
         required = set(art.scene.objects) if art.scene else None
         traj_path = cfg.out_path("_traj.txt")
         mio.write_traj(traj_path, art.motion_plan, cfg.num_frames, required)
         print(f"[PG-MPO] wrote {traj_path}", flush=True)
+    else:
+        cfg.out_path("_traj.txt").unlink(missing_ok=True)
 
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     return art
 
 
 def _dump(path: Path, model) -> None:
-    """Write a pydantic contract to JSON, skipping ``None``."""
+    """Write one contract, removing a stale artifact when the stage did not run."""
     if model is None:
+        path.unlink(missing_ok=True)
         return
     path.write_text(model.model_dump_json(indent=2), encoding="utf-8")
 
 
-def _dump_constraints(path: Path, cg: ConstraintGraph) -> None:
-    """Serialise a constraint graph — the constraints and the parameter schema."""
+def _dump_constraints(path: Path, cg: ConstraintGraph | None) -> None:
+    """Serialise a constraint graph, or remove a stale one from an older run."""
+    if cg is None:
+        path.unlink(missing_ok=True)
+        return
     payload = {
         "gravity": cg.gravity,
         "constraints": [c.model_dump() for c in cg.constraints],
@@ -332,7 +347,7 @@ def main(argv: list[str] | None = None) -> int:
                         "(default: alongside the inputs)")
     p.add_argument("--ignore_static", action="store_true",
                    help="ignore <sketch>_static.txt, to show what it prevents")
-    p.add_argument("--num_frames", type=int, default=20)
+    p.add_argument("--num_frames", type=int, default=40)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--k", type=int, default=3, dest="k_candidates")
     p.add_argument("--use_mock", action="store_true")

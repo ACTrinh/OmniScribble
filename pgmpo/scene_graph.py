@@ -115,6 +115,7 @@ def build(
         sorted(objects, key=lambda n: (-objects[n].bbox_px[1] - objects[n].bbox_px[3],))
     ):
         objects[name].depth_rank = rank
+    _orient_surfaces_toward_bodies(surfaces, objects)
 
     supports = _support_relations(cfg, objects, surfaces)
     interactions = _interaction_candidates(objects, supports, camera)
@@ -336,7 +337,13 @@ def _elongation(pts_px: np.ndarray) -> float:
 def _lift_surfaces(
     cfg: PGConfig, strokes: Strokes, residual: list[int], cam: Camera
 ) -> list[Surface]:
-    """Fit support surfaces to unclaimed strokes and lift them into world space."""
+    """Fit straight and curved support surfaces and lift them into world space.
+
+    The legacy extractor accepts only nearly straight strokes. A curved ramp
+    therefore used to lose most of its contact geometry. Rejected strokes are
+    simplified into a short polyline whose pieces use the same downstream
+    contact law as fitted straight surfaces.
+    """
     fitted = extract_surfaces(
         strokes,
         residual,
@@ -371,7 +378,96 @@ def _lift_surfaces(
                 stroke_ids=list(s.stroke_ids),
             )
         )
+    represented = {i for s in fitted for i in s.stroke_ids}
+    tolerance_px = max(1.0, 0.01 * float(cfg.canvas_px[0]))
+    min_piece_px = max(2.0, 0.025 * float(cfg.canvas_px[0]))
+    for stroke_id in sorted(set(residual) - represented):
+        points_px = np.asarray(strokes.points[stroke_id], dtype=np.float64)
+        points_px = geom._douglas_peucker(points_px, tolerance_px)
+        for a_px, b_px in zip(points_px, points_px[1:]):
+            delta_px = b_px - a_px
+            length_px = float(np.linalg.norm(delta_px))
+            if length_px < min_piece_px:
+                continue
+            direction_px = delta_px / length_px
+            normal_px = np.array([-direction_px[1], direction_px[0]])
+            if normal_px[1] > 0.0:
+                normal_px = -normal_px
+            downhill_px = direction_px if direction_px[1] >= 0.0 else -direction_px
+            incline_deg = abs(math.degrees(math.atan2(delta_px[1], delta_px[0])))
+            incline_deg = min(incline_deg, 180.0 - incline_deg)
+            kind = (
+                SurfaceKind.GROUND
+                if incline_deg <= cfg.ground_incline_max_deg
+                else SurfaceKind.WALL
+                if incline_deg >= cfg.wall_incline_min_deg
+                else SurfaceKind.RAMP
+            )
+            p0 = cam.to_world(a_px)
+            p1 = cam.to_world(b_px)
+            normal = _unit(cam.vec_to_world(normal_px))
+            downhill = _unit(cam.vec_to_world(downhill_px))
+            length = float(np.linalg.norm(p1 - p0))
+            if length < 1e-9:
+                continue
+            out.append(
+                Surface(
+                    id=f"surf_{len(out)}",
+                    p0=[float(p0[0]), float(p0[1])],
+                    p1=[float(p1[0]), float(p1[1])],
+                    normal=[float(normal[0]), float(normal[1])],
+                    downhill=[float(downhill[0]), float(downhill[1])],
+                    length=length,
+                    incline=math.radians(incline_deg),
+                    kind=kind,
+                    stroke_ids=[stroke_id],
+                )
+            )
     return out
+
+
+def _orient_surfaces_toward_bodies(
+    surfaces: list[Surface], objects: dict[str, SceneObject]
+) -> None:
+    """Orient each one-sided surface toward the nearest movable body.
+
+    A horizontal ceiling and floor have the same line fit. Always forcing the
+    normal upward made a ceiling act as a floor and projected hanging bodies
+    through the top of the image. The supported side is observable from the
+    drawing: it is the side containing the nearest non-scenery body.
+    """
+    movable = [
+        np.asarray(obj.position, dtype=np.float64)
+        for obj in objects.values()
+        if not obj.static
+    ]
+    if not movable:
+        return
+
+    for surface in surfaces:
+        p0, p1 = surface.endpoints()
+        axis = p1 - p0
+        span = float(np.linalg.norm(axis))
+        if span < 1e-9:
+            continue
+        unit = axis / span
+        mid = 0.5 * (p0 + p1)
+        normal = np.asarray(surface.normal, dtype=np.float64)
+        eligible = []
+        for centre in movable:
+            along = float((centre - p0) @ unit)
+            if -0.5 <= along <= span + 0.5:
+                eligible.append(centre)
+        candidates = eligible or movable
+        nearest = min(candidates, key=lambda c: abs(float((c - mid) @ normal)))
+        if float((nearest - mid) @ normal) < 0.0:
+            normal = -normal
+        surface.normal = [float(normal[0]), float(normal[1])]
+
+        downhill = np.asarray(surface.downhill, dtype=np.float64)
+        if downhill[1] > 0.0:
+            downhill = -downhill
+        surface.downhill = [float(downhill[0]), float(downhill[1])]
 
 
 def _unit(v: np.ndarray) -> np.ndarray:

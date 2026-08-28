@@ -26,7 +26,14 @@ class PGConfig:
     caption: str = ""
     data_dir: Path = DATA_DIR
     output_dir: Path | None = None
-    num_frames: int = 20
+    num_frames: int = 40
+    reference_frames: int = 20
+    """Canonical physics sampling used to define the clip duration.
+
+    Changing ``num_frames`` changes only output sampling. Velocities and
+    accelerations remain expressed per canonical frame, so 20- and 40-frame
+    renders cover the same physical interval.
+    """
     canvas_px: tuple[float, float] = (256.0, 256.0)
     seed: int = 0
     debug: bool = False
@@ -71,7 +78,7 @@ class PGConfig:
     resting_gap: float = 0.09
     """World-unit clearance below which an object counts as resting on a surface."""
 
-    model: str = "gemini-flash-latest"
+    model: str = "gemini-3.7-flash"
     use_mock: bool = False
     k_candidates: int = 3
     program_temperatures: tuple[float, ...] = (0.2, 0.7, 1.0)
@@ -111,6 +118,22 @@ class PGConfig:
 
     motion_threshold: float = 0.01
     """World units per frame below which an object counts as at rest."""
+
+    collision_speed_scale: float = 1.5
+    cannon_launch_speed_scale: float = 1.6
+    curved_track_speed_scale: float = 2.0
+    fast_ramp_exit_speed_scale: float = 16.0
+    halfway_climb_speed_scale: float = 0.65
+    halfway_release_speed_scale: float = 0.1
+    halfway_fall_gravity_scale: float = 4.0
+    """Semantic initial-speed boosts for energetic motions.
+
+    These multipliers preserve the geometry-derived direction/runway while making
+    explicit collisions, cannon fire and curved-track motion visually decisive.
+    """
+
+    tip_kick_speed: float = 0.14
+    """Tangential kick when a scheduled tipping phase becomes active."""
 
     carry_release_frac: float = 0.45
     """When a carried body is later released (a bomb dropped from a plane), the
@@ -164,6 +187,17 @@ class PGConfig:
     contract's constant per-object box size. True opts into rotation-aware boxes."""
 
     accept_threshold: float = 0.70
+
+    @property
+    def frame_dt(self) -> float:
+        """Physical time between output frames, in canonical-frame units."""
+        return float(max(self.reference_frames - 1, 1)) / float(
+            max(self.num_frames - 1, 1)
+        )
+
+    def frame_duration(self, intervals: int | float) -> float:
+        """Convert output-frame intervals to physical clip time."""
+        return max(float(intervals), 1.0) * self.frame_dt
 
     @property
     def sketch_dir(self) -> Path:

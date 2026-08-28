@@ -88,7 +88,7 @@ def _run_gemini(image_path: str, prompt: str, system_prompt: str, max_tokens: in
     )
 
     response = gemini_client.models.generate_content(
-        model='gemini-2.5-flash',
+        model='gemini-3.7-flash',
         contents=[image_part, prompt],
         config=config
     )

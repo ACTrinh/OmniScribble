@@ -1,0 +1,2 @@
+A rocket launches upward from the launch pad.	rocket,launch_pad
+A rocket rises rapidly into the sky.	rocket

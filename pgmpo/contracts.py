@@ -354,7 +354,7 @@ class Schedule(_Model):
     """Stage 2b output: the solved Simple Temporal Network."""
 
     sketch: str = ""
-    num_frames: int = 20
+    num_frames: int = 40
     windows: list[NodeWindow] = Field(default_factory=list)
     events: list[ScheduledEvent] = Field(default_factory=list)
     gravity: GravityEstimate | None = None
@@ -589,7 +589,7 @@ class StateTrajectory(_Model):
     """Stage 5 output. World coordinates throughout; not a pixel in sight."""
 
     sketch: str = ""
-    num_frames: int = 20
+    num_frames: int = 40
     substeps: int = 8
     frames: list[WorldState] = Field(default_factory=list)
     events: list[PhysicsEvent] = Field(default_factory=list)

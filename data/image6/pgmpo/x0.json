@@ -1,0 +1,182 @@
+{
+  "time": 0.0,
+  "bodies": {
+    "domino_1": {
+      "object": "domino_1",
+      "position": [
+        2.790265540826694,
+        1.1115381933835071
+      ],
+      "velocity": [
+        0.0,
+        0.0
+      ],
+      "orientation": 0.0,
+      "angular_velocity": 0.0,
+      "mode": "supported",
+      "support_ref": "surf_0",
+      "contacts": [],
+      "confidence": 0.5,
+      "acceleration": [
+        0.0,
+        0.0
+      ],
+      "angular_acceleration": 0.0
+    },
+    "domino_2": {
+      "object": "domino_2",
+      "position": [
+        2.381209821520026,
+        1.1828920000145045
+      ],
+      "velocity": [
+        0.0,
+        0.0
+      ],
+      "orientation": 0.0,
+      "angular_velocity": 0.0,
+      "mode": "supported",
+      "support_ref": "surf_0",
+      "contacts": [],
+      "confidence": 0.5,
+      "acceleration": [
+        0.0,
+        0.0
+      ],
+      "angular_acceleration": 0.0
+    },
+    "domino_3": {
+      "object": "domino_3",
+      "position": [
+        1.9284197261957787,
+        1.1182361173407476
+      ],
+      "velocity": [
+        0.0,
+        0.0
+      ],
+      "orientation": 0.0,
+      "angular_velocity": 0.0,
+      "mode": "supported",
+      "support_ref": "surf_0",
+      "contacts": [],
+      "confidence": 0.5,
+      "acceleration": [
+        0.0,
+        0.0
+      ],
+      "angular_acceleration": 0.0
+    },
+    "domino_4": {
+      "object": "domino_4",
+      "position": [
+        1.4509866143549142,
+        1.220149854498097
+      ],
+      "velocity": [
+        0.0,
+        0.0
+      ],
+      "orientation": 0.0,
+      "angular_velocity": 0.0,
+      "mode": "supported",
+      "support_ref": "surf_0",
+      "contacts": [],
+      "confidence": 0.5,
+      "acceleration": [
+        0.0,
+        0.0
+      ],
+      "angular_acceleration": 0.0
+    },
+    "domino_5": {
+      "object": "domino_5",
+      "position": [
+        0.889162569685204,
+        1.171780615286861
+      ],
+      "velocity": [
+        0.0,
+        0.0
+      ],
+      "orientation": 0.0,
+      "angular_velocity": 0.0,
+      "mode": "supported",
+      "support_ref": "surf_0",
+      "contacts": [],
+      "confidence": 0.5,
+      "acceleration": [
+        0.0,
+        0.0
+      ],
+      "angular_acceleration": 0.0
+    },
+    "domino_6": {
+      "object": "domino_6",
+      "position": [
+        0.4090487493054153,
+        1.1506463791761512
+      ],
+      "velocity": [
+        0.0,
+        0.0
+      ],
+      "orientation": 0.0,
+      "angular_velocity": 0.0,
+      "mode": "supported",
+      "support_ref": "surf_0",
+      "contacts": [],
+      "confidence": 0.5,
+      "acceleration": [
+        0.0,
+        0.0
+      ],
+      "angular_acceleration": 0.0
+    },
+    "ground": {
+      "object": "ground",
+      "position": [
+        1.9096266477707715,
+        0.20566585666748977
+      ],
+      "velocity": [
+        0.0,
+        0.0
+      ],
+      "orientation": 0.0,
+      "angular_velocity": 0.0,
+      "mode": "supported",
+      "support_ref": null,
+      "contacts": [],
+      "confidence": 1.0,
+      "acceleration": [
+        0.0,
+        0.0
+      ],
+      "angular_acceleration": 0.0
+    },
+    "hand": {
+      "object": "hand",
+      "position": [
+        3.39257687034085,
+        2.3238702227396115
+      ],
+      "velocity": [
+        -0.007925149072554687,
+        -0.015951737228369796
+      ],
+      "orientation": 0.0,
+      "angular_velocity": 0.0,
+      "mode": "free",
+      "support_ref": null,
+      "contacts": [],
+      "confidence": 0.8,
+      "acceleration": [
+        0.0,
+        0.0
+      ],
+      "angular_acceleration": 0.0
+    }
+  },
+  "gravity": 0.0111820897040519
+}

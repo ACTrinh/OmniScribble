@@ -56,6 +56,7 @@ _HOLONOMIC = frozenset(
         ConstraintKind.PIVOT,
         ConstraintKind.ORBIT,
         ConstraintKind.ATTACH,
+        ConstraintKind.CABLE,
         ConstraintKind.STAY_ON_SEGMENT,
     }
 )
@@ -157,11 +158,23 @@ def _rollout(
     ctx = _Context(scene, gravity)
 
     declared_static = {nm for nm in order if scene.objects[nm].static}
-    gravity_bodies = {
-        c.scope[0]
-        for c in cg.constraints
-        if c.kind is ConstraintKind.GRAVITY_LOAD and c.scope
-    } - declared_static
+    visual, cable_loads = _mechanism_members(cg)
+    singleton_rest = {
+        name
+        for name in order
+        if len(graph.nodes_of(name)) == 1
+        and Predicate.AT_REST in graph.nodes_of(name)[0].postcondition
+    }
+    gravity_windows: dict[str, list[tuple[int, int]]] = {}
+    for constraint in cg.constraints:
+        if constraint.kind is not ConstraintKind.GRAVITY_LOAD or not constraint.scope:
+            continue
+        name = constraint.scope[0]
+        if name in declared_static or name in visual or name in singleton_rest:
+            continue
+        gravity_windows.setdefault(name, []).append(
+            (int(constraint.support.t0), int(constraint.support.t1))
+        )
     fly_windows: dict[str, tuple[int, int]] = {}
     for c in cg.constraints:
         if c.kind is ConstraintKind.INSIDE_CANVAS and c.scope:
@@ -171,7 +184,7 @@ def _rollout(
                 lo = min(lo, fly_windows[nm][0])
                 hi = max(hi, fly_windows[nm][1])
             fly_windows[nm] = (lo, hi)
-    fly_bodies = set(fly_windows)
+    fly_bodies = set(fly_windows) - cable_loads
     fly_altitude = {nm: float(x0.bodies[nm].position[1]) for nm in fly_bodies
                     if nm in x0.bodies}
     pivoted = {
@@ -179,55 +192,72 @@ def _rollout(
         for c in cg.constraints
         if c.kind is ConstraintKind.PIVOT and c.scope
     }
-    last = cfg.num_frames - 1
-    static_bodies = {
-        c.scope[0]
-        for c in cg.constraints
-        if c.kind is ConstraintKind.AT_REST and c.scope
-        and c.support.t0 <= 0 and c.support.t1 >= last
-        and c.scope[0] in scene.objects
-        and scene.objects[c.scope[0]].elongation > cfg.round_elongation_max
-    }
-    anchored = pivoted | static_bodies | declared_static
+    anchored = declared_static | singleton_rest | visual
     no_tumble = {
         nm for nm in order
         if scene.objects[nm].elongation > cfg.round_elongation_max
-    }
+    } - pivoted - visual
     orient0 = {nm: float(x0.bodies[nm].orientation) for nm in no_tumble if nm in x0.bodies}
-    frozen = {
+    frozen = ({
         c.scope[0]
         for c in cg.constraints
         if c.kind is ConstraintKind.PIVOT and c.params.get("anchor_only") and c.scope
-    } | declared_static
+    } | declared_static | singleton_rest | visual)
     frozen_pose = {
         nm: (list(x0.bodies[nm].position), float(x0.bodies[nm].orientation))
         for nm in frozen if nm in x0.bodies
     }
-    driven = {
-        n.object for n in graph.nodes
+    drive_nodes = {
+        n.id: n.object for n in graph.nodes
         if n.velocity_profile is VelocityProfile.CONSTANT
         and Predicate.MOVING in n.postcondition
         and n.object not in fly_bodies
     }
+    driven = set(drive_nodes.values())
     drive_velocity = {nm: list(x0.bodies[nm].velocity) for nm in driven if nm in x0.bodies}
+    drive_windows = _object_windows(cg, drive_nodes)
+    for edge in graph.edges:
+        if edge.kind.value != "sequence" or edge.src not in drive_nodes:
+            continue
+        name = drive_nodes[edge.src]
+        if name in drive_windows:
+            lo, hi = drive_windows[name]
+            # _substep observes the previous output frame via state.time.
+            drive_windows[name] = (lo, max(lo, hi - 2))
+    impulse_frames = {
+        node_id: window[0]
+        for node_id, window in _node_windows(cg, set(params["impulses"])).items()
+    }
+    release_damping: dict[int, list[tuple[str, float]]] = {}
+    for constraint in cg.constraints:
+        if not constraint.scope or "release_speed_scale" not in constraint.params:
+            continue
+        release_damping.setdefault(int(constraint.support.t0), []).append(
+            (constraint.scope[0], float(constraint.params["release_speed_scale"]))
+        )
 
     state = x0.model_copy(deep=True)
     state.gravity = gravity
-    _apply_impulses(state, params, at_frame=0)
+    _apply_impulses(state, params, impulse_frames, at_frame=0)
+    _apply_release_damping(state, release_damping, at_frame=0)
 
     frames: list[WorldState] = [_snapshot(state, cg, ctx, 0)]
     events: list[PhysicsEvent] = []
     traces: list[StepTrace] = []
     contacting: set[frozenset[str]] = set()
+    impacted: set[str] = set()
+    tip_started: set[str] = set()
 
-    dt = 1.0 / cfg.substeps
+    dt = cfg.frame_dt / cfg.substeps
     for frame in range(1, cfg.num_frames):
-        _apply_impulses(state, params, at_frame=frame)
+        _apply_impulses(state, params, impulse_frames, at_frame=frame)
+        _apply_release_damping(state, release_damping, at_frame=frame)
         for _ in range(cfg.substeps):
             trace = _substep(state, cg, ctx, masses, inertias, radii, M, order, idx,
-                             gravity, dt, cfg, events, params, contacting, gravity_bodies,
+                             gravity, dt, cfg, events, params, contacting, impacted, tip_started, gravity_windows,
                              fly_bodies, fly_altitude, fly_windows, pivoted, anchored,
-                             no_tumble, orient0, frozen_pose, driven, drive_velocity)
+                             no_tumble, orient0, frozen_pose, visual, driven,
+                             drive_velocity, drive_windows)
             traces.append(trace)
         state.time = float(frame)
         frames.append(_snapshot(state, cg, ctx, frame))
@@ -260,7 +290,9 @@ def _substep(
     events: list[PhysicsEvent],
     params: dict,
     contacting: set[frozenset[str]],
-    gravity_bodies: set[str],
+    impacted: set[str],
+    tip_started: set[str],
+    gravity_windows: dict[str, list[tuple[int, int]]],
     fly_bodies: set[str],
     fly_altitude: dict[str, float],
     fly_windows: dict[str, tuple[int, int]],
@@ -269,12 +301,15 @@ def _substep(
     no_tumble: set[str],
     orient0: dict[str, float],
     frozen_pose: dict[str, tuple[list[float], float]],
+    visual: set[str],
     driven: set[str],
     drive_velocity: dict[str, list[float]],
+    drive_windows: dict[str, tuple[int, int]],
 ) -> StepTrace:
     """Advance one substep: assemble, solve, integrate, project, resolve events."""
     frame = int(round(state.time))
     active = cg.active_set(state, frame)
+    _activate_tips(state, active, frame, tip_started, cfg)
 
     holonomic = [c for c in active if c.kind in _HOLONOMIC and c.hardness is Hardness.HARD
                  and _binding(c, cg, state)]
@@ -283,9 +318,10 @@ def _substep(
     J, g = _assemble_jacobian(kkt, cg, state, ctx, order)
     jdot_qdot = _jdot_qdot(kkt, cg, state, ctx, order, J)
 
-    loaded = _gravity_mask(gravity_bodies, order, idx)
+    loaded = _gravity_mask(gravity_windows, order, idx, frame)
     f = pd.gravity_forces(masses, gravity, loaded)
     f += _control_forces(active, params, order, idx, frame, cfg)
+    f += _spring_forces(active, state, order, idx)
 
     qdot = _stack_velocity(state, order)
     b = pd.baumgarte_rhs(jdot_qdot, J, qdot, g, cfg.baumgarte)
@@ -293,7 +329,7 @@ def _substep(
 
     q = _stack_position(state, order)
     q_next, qdot_next = pd.integrate_semi_implicit(q, qdot, qddot, dt)
-    _unstack(state, order, q_next, qdot_next)
+    _unstack(state, order, q_next, qdot_next, qddot)
 
     for nm in fly_bodies:
         body = state.bodies.get(nm)
@@ -311,19 +347,28 @@ def _substep(
 
     for nm in driven:
         body = state.bodies.get(nm)
-        if body is not None and nm in drive_velocity:
+        window = drive_windows.get(nm)
+        if body is not None and nm in drive_velocity and window is not None \
+                and window[0] <= frame <= window[1] and nm not in impacted:
             body.velocity = list(drive_velocity[nm])
 
     _project_velocity(state, active, cg.scene, radii, cfg)
     dv = _resolve_collisions(state, active, cg, ctx, masses, inertias, dt, events,
-                             params, cfg, contacting, anchored)
+                             params, cfg, contacting, impacted, anchored, visual)
     rolling = {c.scope[0] for c in active
                if c.kind is ConstraintKind.NON_SLIDING and c.scope}
     leaving = {c.scope[0] for c in active
                if c.kind in _LEAVES_SURFACE and c.scope} | pivoted
-    _resolve_surface_contacts(state, cg.scene, ctx, gravity, dt, cfg, rolling, leaving)
+    surface_bounces = _surface_bounce_params(active)
+    surface_frictions = _surface_friction_params(active)
+    _resolve_surface_contacts(
+        state, cg.scene, ctx, gravity, dt, cfg, rolling, leaving, visual,
+        surface_bounces, surface_frictions,
+    )
     _catch_below_scene(state, cg.scene, fly_bodies)
     dv_restore = _restore_positions(state, holonomic, cg, ctx)
+    _align_pivoted(state, holonomic)
+    dv_tip = _separate_causal_tip_overlaps(state, active, ctx, cfg)
 
     for nm, (pos, orient) in frozen_pose.items():
         body = state.bodies.get(nm)
@@ -333,13 +378,14 @@ def _substep(
             body.velocity = [0.0, 0.0]
             body.angular_velocity = 0.0
 
-    _debit_confidence(state, {**dv, **dv_restore}, cfg)
+    projection_dv = {**dv, **dv_restore, **dv_tip}
+    _debit_confidence(state, projection_dv, cfg)
 
     return StepTrace(
         time=state.time,
         active=[c.id for c in kkt],
         multipliers={c.id: float(lam[i]) for i, c in enumerate(kkt)},
-        projection_dv={k: float(v) for k, v in {**dv, **dv_restore}.items()},
+        projection_dv={k: float(v) for k, v in projection_dv.items()},
     )
 
 
@@ -390,6 +436,7 @@ def _jdot_qdot(
     nudged = X.model_copy(deep=True)
     for k, name in enumerate(order):
         base = 3 * k
+
         body = nudged.bodies[name]
         body.position = list(np.asarray(body.position) + h * qdot[base : base + 2])
         body.orientation = body.orientation + h * qdot[base + 2]
@@ -398,15 +445,149 @@ def _jdot_qdot(
     return Jdot @ qdot
 
 
-def _gravity_mask(gravity_bodies: set[str], order: list[str], idx: dict[str, int]) -> np.ndarray:
-    """Boolean mask of the passive bodies gravity acts on, every substep.
+def _activate_tips(
+    state: WorldState, active: list[Constraint], frame: int,
+    started: set[str], cfg: PGConfig,
+) -> None:
+    """Apply one small causal kick when a scheduled toppling phase begins."""
+    for constraint in active:
+        if constraint.kind is not ConstraintKind.PIVOT or not constraint.params.get("tip"):
+            continue
+        start = int(constraint.params.get("tip_start", 0))
+        if frame < start or constraint.id in started:
+            continue
+        body = state.bodies.get(constraint.scope[0]) if constraint.scope else None
+        if body is None:
+            started.add(constraint.id)
+            continue
+        speed = max(float(cfg.tip_kick_speed), 6.0 * cfg.motion_threshold)
+        body.velocity = list(
+            np.asarray(body.velocity, dtype=np.float64)
+            + np.array([float(constraint.params.get("tip_sign", 0.0)) * speed, 0.0])
+        )
+        started.add(constraint.id)
 
-    Uses the whole-timeline set of gravity-loaded bodies rather than the active
-    window, so gravity never switches off between a plan's phases — a body
-    displaced by an out-of-window impact still falls back to its surface.
-    """
+
+def _mechanism_members(cg: ConstraintGraph) -> tuple[set[str], set[str]]:
+    """Return massless visual connectors and the loads tied by ideal cables."""
+    visual: set[str] = set()
+    cable_loads: set[str] = set()
+    for constraint in cg.constraints:
+        if constraint.kind is ConstraintKind.CABLE:
+            cable_loads.update(constraint.scope)
+            for key in ("connector_a", "connector_b"):
+                name = constraint.params.get(key)
+                if isinstance(name, str):
+                    visual.add(name)
+        elif constraint.kind is ConstraintKind.SPRING:
+            name = constraint.params.get("connector")
+            if isinstance(name, str):
+                visual.add(name)
+    return visual, cable_loads
+
+
+def _node_windows(
+    cg: ConstraintGraph, node_ids: set[str]
+) -> dict[str, tuple[int, int]]:
+    """Merge the compiled support windows belonging to selected motion nodes."""
+    windows: dict[str, tuple[int, int]] = {}
+    for constraint in cg.constraints:
+        node_id = constraint.provenance.node
+        if node_id not in node_ids:
+            continue
+        lo, hi = int(constraint.support.t0), int(constraint.support.t1)
+        old = windows.get(node_id)
+        windows[node_id] = (lo, hi) if old is None else (
+            min(old[0], lo), max(old[1], hi)
+        )
+    return windows
+
+
+def _object_windows(
+    cg: ConstraintGraph, nodes: dict[str, str]
+) -> dict[str, tuple[int, int]]:
+    """Merge node windows by object for prescribed constant-speed phases."""
+    out: dict[str, tuple[int, int]] = {}
+    for node_id, window in _node_windows(cg, set(nodes)).items():
+        name = nodes[node_id]
+        old = out.get(name)
+        out[name] = window if old is None else (
+            min(old[0], window[0]), max(old[1], window[1])
+        )
+    return out
+
+
+def _spring_forces(
+    active: list[Constraint], state: WorldState, order: list[str], idx: dict[str, int]
+) -> np.ndarray:
+    """Hooke-damper force for semantic spring declarations."""
+    force = np.zeros(3 * len(order))
+    for constraint in active:
+        if constraint.kind is not ConstraintKind.SPRING or not constraint.scope:
+            continue
+        name = constraint.scope[0]
+        body = state.bodies.get(name)
+        k_body = idx.get(name)
+        if body is None or k_body is None:
+            continue
+        anchor = np.asarray(constraint.params.get("anchor", [0.0, 0.0]), dtype=np.float64)
+        attach = np.asarray(constraint.params.get("attach", [0.0, 0.0]), dtype=np.float64)
+        point = np.asarray(body.position, dtype=np.float64) + attach
+        delta = point - anchor
+        length = float(np.linalg.norm(delta))
+        if length < 1e-9:
+            continue
+        direction = delta / length
+        rest = float(constraint.params.get("rest_length", length))
+        stiffness = float(constraint.params.get("stiffness", 0.0))
+        damping = float(constraint.params.get("damping", 0.0))
+        radial_speed = float(np.asarray(body.velocity, dtype=np.float64) @ direction)
+        magnitude = -stiffness * (length - rest) - damping * radial_speed
+        force[3 * k_body : 3 * k_body + 2] += magnitude * direction
+    return force
+
+
+def _align_pivoted(state: WorldState, constraints: list[Constraint]) -> None:
+    """Make a pendulum/domino drawing rotate with its constrained radial arm."""
+    for constraint in constraints:
+        if constraint.kind is not ConstraintKind.PIVOT or not constraint.scope \
+                or not constraint.params.get("align_body"):
+            continue
+        child = state.bodies.get(constraint.scope[0])
+        if child is None:
+            continue
+        pivot = np.asarray(constraint.params.get("pivot", [0.0, 0.0]), dtype=np.float64)
+        host_velocity = np.zeros(2)
+        if constraint.reference and constraint.reference in state.bodies:
+            host = state.bodies[constraint.reference]
+            offset = np.asarray(constraint.params.get("pivot_offset", [0.0, 0.0]))
+            pivot = np.asarray(host.position, dtype=np.float64) + offset
+            host_velocity = np.asarray(host.velocity, dtype=np.float64)
+        radial = np.asarray(child.position, dtype=np.float64) - pivot
+        radius_sq = float(radial @ radial)
+        if radius_sq < 1e-12:
+            continue
+        angle = float(np.arctan2(radial[1], radial[0]))
+        child.orientation = float(
+            constraint.params.get("initial_orientation", 0.0)
+            + angle - constraint.params.get("initial_angle", angle)
+        )
+        relative_velocity = np.asarray(child.velocity, dtype=np.float64) - host_velocity
+        child.angular_velocity = float(
+            (radial[0] * relative_velocity[1] - radial[1] * relative_velocity[0])
+            / radius_sq
+        )
+
+
+def _gravity_mask(
+    gravity_windows: dict[str, list[tuple[int, int]]],
+    order: list[str], idx: dict[str, int], frame: int,
+) -> np.ndarray:
+    """Boolean mask of bodies whose compiled gravity phase is active."""
     mask = np.zeros(len(order), dtype=bool)
-    for name in gravity_bodies:
+    for name, windows in gravity_windows.items():
+        if not any(lo <= frame <= hi for lo, hi in windows):
+            continue
         k = idx.get(name)
         if k is not None:
             mask[k] = True
@@ -506,7 +687,8 @@ def _resolve_collisions(
     state: WorldState, active: list[Constraint], cg: ConstraintGraph, ctx: _Context,
     masses: np.ndarray, inertias: np.ndarray, dt: float,
     events: list[PhysicsEvent], params: dict, cfg: PGConfig,
-    contacting: set[frozenset[str]], anchored: set[str],
+    contacting: set[frozenset[str]], impacted: set[str], anchored: set[str],
+    visual: set[str],
 ) -> dict[str, float]:
     """Resolve impulsive contacts whose non-penetration guard is being crossed.
 
@@ -527,6 +709,8 @@ def _resolve_collisions(
             continue
         a_name, b_name = c.scope
         a, b = state.bodies.get(a_name), state.bodies.get(b_name)
+        if a_name in visual or b_name in visual:
+            continue
         if a is None or b is None:
             continue
         pa, pb = ctx.parts_world(a), ctx.parts_world(b)
@@ -535,7 +719,13 @@ def _resolve_collisions(
         query = geom.body_distance(pa, pb, cutoff=4.0 * cfg.contact_eps)
         pair = frozenset({a_name, b_name})
         approaching = _closing(a, b, query.normal) < 0.0
-        touching = query.distance <= cfg.contact_eps
+        if query.distance < 0.0 and not approaching:
+            centre_axis = np.asarray(b.position) - np.asarray(a.position)
+            centre_norm = float(np.linalg.norm(centre_axis))
+            if centre_norm > 1e-9:
+                approaching = _closing(a, b, centre_axis / centre_norm) < 0.0
+        contact_epsilon = float(c.params.get("contact_epsilon", cfg.contact_eps))
+        touching = query.distance <= contact_epsilon
         if not touching:
             contacting.discard(pair)
             continue
@@ -559,6 +749,7 @@ def _resolve_collisions(
         if not b_anchored:
             b.velocity = list(np.asarray(b.velocity) + dvb)
             b.angular_velocity += dwb
+        impacted.update((a_name, b_name))
         if query.distance < 0.0:
             shift = (-query.distance) * query.normal
             if a_anchored and not b_anchored:
@@ -573,7 +764,7 @@ def _resolve_collisions(
                 PhysicsEvent(
                     id=f"collision:{a_name}|{b_name}@{state.time:.3f}",
                     kind=InteractionEdgeType.COLLISION, objects=[a_name, b_name],
-                    time=float(state.time - 0.5 * dt),
+                    time=float(state.time - 0.5 / cfg.substeps),
                     normal=[float(query.normal[0]), float(query.normal[1])],
                     restitution=e, friction=mu,
                 )
@@ -582,62 +773,144 @@ def _resolve_collisions(
     return dv
 
 
+def _surface_bounce_params(
+    active: list[Constraint],
+) -> dict[str, tuple[float, float]]:
+    """Restitution and settling speed for bodies in a repeated-bounce phase."""
+    out: dict[str, tuple[float, float]] = {}
+    for constraint in active:
+        if not constraint.scope or "surface_restitution" not in constraint.params:
+            continue
+        out[constraint.scope[0]] = (
+            float(constraint.params["surface_restitution"]),
+            float(constraint.params.get("settle_speed", 0.0)),
+        )
+    return out
+
+
+def _surface_friction_params(active: list[Constraint]) -> dict[str, float]:
+    """Compiled kinetic friction for each active sliding body."""
+    return {
+        constraint.scope[0]: float(constraint.params["friction"])
+        for constraint in active
+        if constraint.kind is ConstraintKind.FRICTION_CONE
+        and constraint.scope
+        and "friction" in constraint.params
+    }
+
+
+def _separate_causal_tip_overlaps(
+    state: WorldState, active: list[Constraint], ctx: _Context, cfg: PGConfig
+) -> dict[str, float]:
+    """Remove residual overlap between directly chained tipping bodies.
+
+    Collision impulses require an approaching velocity. Dominoes, however, can
+    remain interpenetrating after their pivot projection even once their relative
+    velocity points apart. A short positional projection pass makes the rendered
+    chain non-penetrating without creating new impulses or affecting unrelated
+    scenes.
+    """
+    constraints = [
+        constraint
+        for constraint in active
+        if constraint.kind is ConstraintKind.NO_PENETRATE
+        and float(constraint.params.get("causal_tip_contact", 0.0)) > 0.5
+        and len(constraint.scope) == 2
+    ]
+    moved: dict[str, float] = {}
+    for _ in range(min(max(cfg.projection_iters, 1), 8)):
+        changed = False
+        for constraint in constraints:
+            a_name, b_name = constraint.scope
+            a, b = state.bodies.get(a_name), state.bodies.get(b_name)
+            if a is None or b is None:
+                continue
+            pa, pb = ctx.parts_world(a), ctx.parts_world(b)
+            if not pa or not pb:
+                continue
+            query = geom.body_distance(pa, pb)
+            if query.distance >= -1e-6:
+                continue
+            shift = 0.5 * (-query.distance + 1e-6) * query.normal
+            a.position = list(np.asarray(a.position, dtype=np.float64) - shift)
+            b.position = list(np.asarray(b.position, dtype=np.float64) + shift)
+            magnitude = float(np.linalg.norm(shift))
+            moved[a_name] = moved.get(a_name, 0.0) + magnitude
+            moved[b_name] = moved.get(b_name, 0.0) + magnitude
+            changed = True
+        if not changed:
+            break
+    return moved
+
+
 def _resolve_surface_contacts(
     state: WorldState, scene, ctx: _Context, gravity: float, dt: float, cfg: PGConfig,
-    rolling: set[str], leaving: set[str],
+    rolling: set[str], leaving: set[str], massless: set[str],
+    surface_bounces: dict[str, tuple[float, float]],
+    surface_frictions: dict[str, float],
 ) -> None:
-    """Keep bodies on the surfaces they rest on; slide with friction, roll without.
+    """Resolve nearby upward-facing surfaces as unilateral physical contacts.
 
-    A safety net that applies to *every* ground-like surface, not only the one a
-    primitive named: an object rolling off the end of its planned ramp is caught
-    by the ground beneath it rather than falling through — the support handoff the
-    compiled per-primitive constraints do not express. It acts whenever a body is
-    within contact of a surface it is over, so it works even when the plan's
-    support window does not cover the frame an impact happens on.
-
-    Contact is treated as **bilateral** for a body in sustained contact: its full
-    normal velocity is removed, so a box struck from the side slides along the
-    ground instead of hopping off it, and a ball stays on its ramp. A body whose
-    active primitive legitimately leaves the surface (``AIRBORNE`` — a fall, a
-    launch, a bounce) is exempt and keeps unilateral contact, so it can lift off.
-    A penetrating body is lifted back to the surface.
-
-    Kinetic Coulomb friction then decelerates the tangential velocity of a
-    *sliding* body by ``mu * g * dt``, clamped so it can stop the body but never
-    reverse it. A *rolling* body is exempt, because rolling without slip
-    dissipates no energy; braking it with kinetic friction is what left the ball
-    crawling down its ramp. The distinction is drawn by which constraint is
-    active (``NON_SLIDING`` vs ``FRICTION_CONE``), never by what the object is.
+    A bounded capture band prevents a remote ceiling/floor line from teleporting
+    a body. Airborne bodies may lift off, but are still caught when descending.
     """
+    capture = max(4.0 * cfg.contact_eps, 1.25 * cfg.max_speed * dt)
     for name, body in state.bodies.items():
-        if name in leaving:
+        if name in massless:
             continue
         parts = ctx.parts_world(body)
         if not parts:
             continue
         poly = np.vstack(parts)
+        candidates: list[tuple[float, float, object, np.ndarray]] = []
         for surf in scene.surfaces:
             normal = np.asarray(surf.normal, dtype=np.float64)
             if normal[1] < _MIN_SUPPORT_NORMAL_Y:
                 continue
-            if not _over_segment(body, surf):
+            if not _over_segment(body, surf, margin=ctx.radius(name)):
                 continue
             gap = geom.plane_gap(poly, np.asarray(surf.p0, dtype=np.float64), normal)
-            if gap > cfg.contact_eps:
+            if gap > cfg.contact_eps or gap < -capture:
                 continue
+            candidates.append((abs(float(gap)), float(gap), surf, normal))
+        if not candidates:
+            continue
 
-            v = np.asarray(body.velocity, dtype=np.float64)
+        _, gap, _, normal = min(
+            candidates,
+            key=lambda item: (item[1] >= 0.0, item[0]),
+        )
+        v = np.asarray(body.velocity, dtype=np.float64)
+        v_normal = float(v @ normal)
+        sustained = name not in leaving
+        bounce = surface_bounces.get(name)
+        if bounce is not None and v_normal >= 0.0 and gap >= 0.0:
+            continue
+        if bounce is not None and v_normal < 0.0:
+            restitution, settle_speed = bounce
+            if abs(v_normal) > settle_speed:
+                v = v - (1.0 + restitution) * v_normal * normal
+            else:
+                v = v - v_normal * normal
+        elif not sustained and v_normal >= 0.0 and gap >= 0.0:
+            continue
+        elif sustained:
             v = v - float(v @ normal) * normal
-            if gap < 0.0:
-                body.position = list(np.asarray(body.position) - gap * normal)
+        elif v_normal < 0.0:
+            v = v - v_normal * normal
+        if gap < 0.0:
+            body.position = list(
+                np.asarray(body.position, dtype=np.float64) - gap * normal
+            )
 
-            if name not in rolling:
-                tangent = np.array([normal[1], -normal[0]])
-                v_t = float(v @ tangent)
-                decel = cfg.friction * max(gravity, 0.0) * dt
-                v_t_new = float(np.sign(v_t) * max(0.0, abs(v_t) - decel))
-                v = v + (v_t_new - v_t) * tangent
-            body.velocity = [float(v[0]), float(v[1])]
+        if name not in rolling:
+            tangent = np.array([normal[1], -normal[0]])
+            v_t = float(v @ tangent)
+            friction = surface_frictions.get(name, cfg.friction)
+            decel = friction * max(gravity, 0.0) * dt
+            v_t_new = float(np.sign(v_t) * max(0.0, abs(v_t) - decel))
+            v = v + (v_t_new - v_t) * tangent
+        body.velocity = [float(v[0]), float(v[1])]
 
 
 def _catch_below_scene(state: WorldState, scene, fly_bodies: set[str]) -> None:
@@ -650,9 +923,20 @@ def _catch_below_scene(state: WorldState, scene, fly_bodies: set[str]) -> None:
     resting or bouncing on an actual surface. Flyers, held aloft by their own lift,
     are exempt.
     """
-    if not scene.surfaces:
+    x0, y0, x1, y1 = scene.camera.canvas_world
+    min_span = 0.45 * (x1 - x0)
+    max_height = y0 + 0.40 * (y1 - y0)
+    support_surfaces = [
+        surface for surface in scene.surfaces
+        if float(surface.normal[1]) >= _MIN_SUPPORT_NORMAL_Y
+        and float(surface.length) >= min_span
+        and 0.5 * (
+            float(surface.p0[1]) + float(surface.p1[1])
+        ) <= max_height
+    ]
+    if not support_surfaces:
         return
-    floor = min(min(float(s.p0[1]), float(s.p1[1])) for s in scene.surfaces)
+    floor = min(min(float(s.p0[1]), float(s.p1[1])) for s in support_surfaces)
     for name, body in state.bodies.items():
         if name in fly_bodies:
             continue
@@ -662,7 +946,7 @@ def _catch_below_scene(state: WorldState, scene, fly_bodies: set[str]) -> None:
                 body.velocity = [float(body.velocity[0]), 0.0]
 
 
-def _over_segment(body: BodyState, surf) -> bool:
+def _over_segment(body: BodyState, surf, margin: float = 0.5) -> bool:
     """Whether a body's centroid projects onto a surface's span (with overhang)."""
     p0 = np.asarray(surf.p0, dtype=np.float64)
     p1 = np.asarray(surf.p1, dtype=np.float64)
@@ -671,7 +955,7 @@ def _over_segment(body: BodyState, surf) -> bool:
     if span < 1e-9:
         return False
     t = float((np.asarray(body.position, dtype=np.float64) - p0) @ (axis / span))
-    return -0.5 <= t <= span + 0.5
+    return -margin <= t <= span + margin
 
 
 def _restore_positions(
@@ -744,13 +1028,19 @@ def _stack_velocity(X: WorldState, order: list[str]) -> np.ndarray:
     return qdot
 
 
-def _unstack(X: WorldState, order: list[str], q: np.ndarray, qdot: np.ndarray) -> None:
+def _unstack(
+    X: WorldState, order: list[str], q: np.ndarray, qdot: np.ndarray,
+    qddot: np.ndarray | None = None,
+) -> None:
     for k, name in enumerate(order):
         body = X.bodies[name]
         body.position = [float(q[3 * k]), float(q[3 * k + 1])]
         body.orientation = float(q[3 * k + 2])
         body.velocity = [float(qdot[3 * k]), float(qdot[3 * k + 1])]
         body.angular_velocity = float(qdot[3 * k + 2])
+        if qddot is not None:
+            body.acceleration = [float(qddot[3 * k]), float(qddot[3 * k + 1])]
+            body.angular_acceleration = float(qddot[3 * k + 2])
 
 
 def _debit_confidence(state: WorldState, dv: dict[str, float], cfg: PGConfig) -> None:
@@ -816,14 +1106,30 @@ def _unpack(theta: np.ndarray | None, cg: ConstraintGraph) -> dict:
     return out
 
 
-def _apply_impulses(state: WorldState, params: dict, at_frame: int) -> None:
+def _apply_release_damping(
+    state: WorldState,
+    schedule: dict[int, list[tuple[str, float]]],
+    at_frame: int,
+) -> None:
+    """Reduce carried momentum once when a semantic release phase begins."""
+    for name, scale in schedule.get(at_frame, []):
+        body = state.bodies.get(name)
+        if body is None:
+            continue
+        body.velocity = list(np.asarray(body.velocity, dtype=np.float64) * scale)
+        body.angular_velocity *= scale
+
+
+def _apply_impulses(
+    state: WorldState, params: dict, frames: dict[str, int], at_frame: int
+) -> None:
     """Apply any launch impulses scheduled at ``at_frame`` to their bodies.
 
     An impulse is applied once, at the start of the primitive that owns it; the
     node id encodes the object, so no name lookup is needed.
     """
     for node_id, impulse in params["impulses"].items():
-        if at_frame != 0:
+        if at_frame != frames.get(node_id, 0):
             continue
         name = _obj_of(node_id)
         body = state.bodies.get(name)

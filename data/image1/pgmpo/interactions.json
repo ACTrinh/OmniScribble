@@ -1,0 +1,6442 @@
+{
+  "origin": "realized",
+  "graphs": [
+    {
+      "time": 0.0,
+      "vertices": [
+        "inclined_plane",
+        "block",
+        "pulley",
+        "ball",
+        "string",
+        "string_2",
+        "surf_0",
+        "surf_1",
+        "surf_2",
+        "surf_3",
+        "surf_4",
+        "surf_5",
+        "surf_6",
+        "surf_7",
+        "surf_8",
+        "surf_9",
+        "surf_10",
+        "surf_11",
+        "surf_12",
+        "surf_13",
+        "surf_14",
+        "surf_15",
+        "surf_16",
+        "surf_17",
+        "surf_18",
+        "surf_19",
+        "surf_20",
+        "surf_21",
+        "surf_22",
+        "surf_23",
+        "surf_24",
+        "surf_25",
+        "surf_26",
+        "surf_27"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|string_2",
+          "type": "collision",
+          "a": "ball",
+          "b": "string_2",
+          "normal": [
+            0.21091970471464747,
+            0.9775033903588703
+          ],
+          "distance": 0.043963315044993616,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:block|inclined_plane",
+          "type": "collision",
+          "a": "block",
+          "b": "inclined_plane",
+          "normal": [
+            -0.5013446537609864,
+            -0.8652476744523944
+          ],
+          "distance": 0.07251703320639605,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:block|string",
+          "type": "contact",
+          "a": "block",
+          "b": "string",
+          "normal": [
+            -0.929179297590299,
+            0.36962931827656564
+          ],
+          "distance": 0.012646854589636417,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_1",
+          "type": "support",
+          "a": "block",
+          "b": "surf_1",
+          "normal": [
+            0.5035377437392177,
+            0.8639732291165149
+          ],
+          "distance": 0.06318543649251124,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:inclined_plane|pulley",
+          "type": "contact",
+          "a": "inclined_plane",
+          "b": "pulley",
+          "normal": [
+            -0.6757006823150294,
+            0.7371760901704582
+          ],
+          "distance": -0.05377857759109195,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string",
+          "normal": [
+            0.9907084148082498,
+            -0.13600307653919047
+          ],
+          "distance": 0.044756965620796424,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string_2",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string_2",
+          "normal": [
+            -0.6096702029843217,
+            -0.7926551858109907
+          ],
+          "distance": 0.06731216761381287,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:string|surf_17",
+          "type": "support",
+          "a": "string",
+          "b": "surf_17",
+          "normal": [
+            -0.8099868888998456,
+            0.5864479855966335
+          ],
+          "distance": -0.051115552362325234,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 1.0,
+      "vertices": [
+        "inclined_plane",
+        "block",
+        "pulley",
+        "ball",
+        "string",
+        "string_2",
+        "surf_0",
+        "surf_1",
+        "surf_2",
+        "surf_3",
+        "surf_4",
+        "surf_5",
+        "surf_6",
+        "surf_7",
+        "surf_8",
+        "surf_9",
+        "surf_10",
+        "surf_11",
+        "surf_12",
+        "surf_13",
+        "surf_14",
+        "surf_15",
+        "surf_16",
+        "surf_17",
+        "surf_18",
+        "surf_19",
+        "surf_20",
+        "surf_21",
+        "surf_22",
+        "surf_23",
+        "surf_24",
+        "surf_25",
+        "surf_26",
+        "surf_27"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|string_2",
+          "type": "collision",
+          "a": "ball",
+          "b": "string_2",
+          "normal": [
+            0.21091970471464752,
+            0.9775033903588703
+          ],
+          "distance": 0.038135024970258155,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:block|inclined_plane",
+          "type": "collision",
+          "a": "block",
+          "b": "inclined_plane",
+          "normal": [
+            -0.501344653760955,
+            -0.8652476744524125
+          ],
+          "distance": 0.009317082210372456,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:block|string",
+          "type": "contact",
+          "a": "block",
+          "b": "string",
+          "normal": [
+            -0.9291792975903044,
+            0.369629318276552
+          ],
+          "distance": 0.009000138786930765,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_1",
+          "type": "support",
+          "a": "block",
+          "b": "surf_1",
+          "normal": [
+            0.5035377437392177,
+            0.8639732291165149
+          ],
+          "distance": 5.551115123125783e-17,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:inclined_plane|pulley",
+          "type": "contact",
+          "a": "inclined_plane",
+          "b": "pulley",
+          "normal": [
+            -0.6757006823150294,
+            0.7371760901704582
+          ],
+          "distance": -0.05377857759109195,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string",
+          "normal": [
+            0.9907084148082498,
+            -0.13600307653919047
+          ],
+          "distance": 0.044756965620796424,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string_2",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string_2",
+          "normal": [
+            -0.6096702029843217,
+            -0.7926551858109907
+          ],
+          "distance": 0.06731216761381287,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:string|surf_17",
+          "type": "support",
+          "a": "string",
+          "b": "surf_17",
+          "normal": [
+            -0.8099868888998456,
+            0.5864479855966335
+          ],
+          "distance": -0.051115552362325234,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 2.0,
+      "vertices": [
+        "inclined_plane",
+        "block",
+        "pulley",
+        "ball",
+        "string",
+        "string_2",
+        "surf_0",
+        "surf_1",
+        "surf_2",
+        "surf_3",
+        "surf_4",
+        "surf_5",
+        "surf_6",
+        "surf_7",
+        "surf_8",
+        "surf_9",
+        "surf_10",
+        "surf_11",
+        "surf_12",
+        "surf_13",
+        "surf_14",
+        "surf_15",
+        "surf_16",
+        "surf_17",
+        "surf_18",
+        "surf_19",
+        "surf_20",
+        "surf_21",
+        "surf_22",
+        "surf_23",
+        "surf_24",
+        "surf_25",
+        "surf_26",
+        "surf_27"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|string_2",
+          "type": "collision",
+          "a": "ball",
+          "b": "string_2",
+          "normal": [
+            0.21091970471464971,
+            0.9775033903588699
+          ],
+          "distance": 0.03205931633776559,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:block|inclined_plane",
+          "type": "collision",
+          "a": "block",
+          "b": "inclined_plane",
+          "normal": [
+            -0.5013446537609628,
+            -0.8652476744524082
+          ],
+          "distance": 0.00930225075579153,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:block|string",
+          "type": "contact",
+          "a": "block",
+          "b": "string",
+          "normal": [
+            -0.9291792975903052,
+            0.36962931827655
+          ],
+          "distance": 0.014782490709968225,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_1",
+          "type": "support",
+          "a": "block",
+          "b": "surf_1",
+          "normal": [
+            0.5035377437392177,
+            0.8639732291165149
+          ],
+          "distance": 1.1102230246251565e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:inclined_plane|pulley",
+          "type": "contact",
+          "a": "inclined_plane",
+          "b": "pulley",
+          "normal": [
+            -0.6757006823150294,
+            0.7371760901704582
+          ],
+          "distance": -0.05377857759109195,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string",
+          "normal": [
+            0.9907084148082498,
+            -0.13600307653919047
+          ],
+          "distance": 0.044756965620796424,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string_2",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string_2",
+          "normal": [
+            -0.6096702029843217,
+            -0.7926551858109907
+          ],
+          "distance": 0.06731216761381287,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:string|surf_17",
+          "type": "support",
+          "a": "string",
+          "b": "surf_17",
+          "normal": [
+            -0.8099868888998456,
+            0.5864479855966335
+          ],
+          "distance": -0.051115552362325234,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 3.0,
+      "vertices": [
+        "inclined_plane",
+        "block",
+        "pulley",
+        "ball",
+        "string",
+        "string_2",
+        "surf_0",
+        "surf_1",
+        "surf_2",
+        "surf_3",
+        "surf_4",
+        "surf_5",
+        "surf_6",
+        "surf_7",
+        "surf_8",
+        "surf_9",
+        "surf_10",
+        "surf_11",
+        "surf_12",
+        "surf_13",
+        "surf_14",
+        "surf_15",
+        "surf_16",
+        "surf_17",
+        "surf_18",
+        "surf_19",
+        "surf_20",
+        "surf_21",
+        "surf_22",
+        "surf_23",
+        "surf_24",
+        "surf_25",
+        "surf_26",
+        "surf_27"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|string_2",
+          "type": "collision",
+          "a": "ball",
+          "b": "string_2",
+          "normal": [
+            0.21091970471464827,
+            0.97750339035887
+          ],
+          "distance": 0.025765237838464714,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:block|inclined_plane",
+          "type": "collision",
+          "a": "block",
+          "b": "inclined_plane",
+          "normal": [
+            -0.5013446537609433,
+            -0.8652476744524192
+          ],
+          "distance": 0.009287283986087958,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:block|string",
+          "type": "contact",
+          "a": "block",
+          "b": "string",
+          "normal": [
+            -0.9291792975903007,
+            0.3696293182765612
+          ],
+          "distance": 0.020617598055814316,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_1",
+          "type": "support",
+          "a": "block",
+          "b": "surf_1",
+          "normal": [
+            0.5035377437392177,
+            0.8639732291165149
+          ],
+          "distance": 2.220446049250313e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:inclined_plane|pulley",
+          "type": "contact",
+          "a": "inclined_plane",
+          "b": "pulley",
+          "normal": [
+            -0.6757006823150294,
+            0.7371760901704582
+          ],
+          "distance": -0.05377857759109195,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string",
+          "normal": [
+            0.9907084148082498,
+            -0.13600307653919047
+          ],
+          "distance": 0.044756965620796424,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string_2",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string_2",
+          "normal": [
+            -0.6096702029843217,
+            -0.7926551858109907
+          ],
+          "distance": 0.06731216761381287,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:string|surf_17",
+          "type": "support",
+          "a": "string",
+          "b": "surf_17",
+          "normal": [
+            -0.8099868888998456,
+            0.5864479855966335
+          ],
+          "distance": -0.051115552362325234,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 4.0,
+      "vertices": [
+        "inclined_plane",
+        "block",
+        "pulley",
+        "ball",
+        "string",
+        "string_2",
+        "surf_0",
+        "surf_1",
+        "surf_2",
+        "surf_3",
+        "surf_4",
+        "surf_5",
+        "surf_6",
+        "surf_7",
+        "surf_8",
+        "surf_9",
+        "surf_10",
+        "surf_11",
+        "surf_12",
+        "surf_13",
+        "surf_14",
+        "surf_15",
+        "surf_16",
+        "surf_17",
+        "surf_18",
+        "surf_19",
+        "surf_20",
+        "surf_21",
+        "surf_22",
+        "surf_23",
+        "surf_24",
+        "surf_25",
+        "surf_26",
+        "surf_27"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|string_2",
+          "type": "collision",
+          "a": "ball",
+          "b": "string_2",
+          "normal": [
+            0.21091970471464933,
+            0.9775033903588698
+          ],
+          "distance": 0.01927771631326807,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:block|inclined_plane",
+          "type": "collision",
+          "a": "block",
+          "b": "inclined_plane",
+          "normal": [
+            -0.5013446537609675,
+            -0.8652476744524054
+          ],
+          "distance": 0.009272163358388126,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:block|string",
+          "type": "contact",
+          "a": "block",
+          "b": "string",
+          "normal": [
+            -0.9291792975903026,
+            0.3696293182765564
+          ],
+          "distance": 0.02651269015080828,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_1",
+          "type": "support",
+          "a": "block",
+          "b": "surf_1",
+          "normal": [
+            0.5035377437392177,
+            0.8639732291165149
+          ],
+          "distance": 5.551115123125783e-17,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:inclined_plane|pulley",
+          "type": "contact",
+          "a": "inclined_plane",
+          "b": "pulley",
+          "normal": [
+            -0.6757006823150294,
+            0.7371760901704582
+          ],
+          "distance": -0.05377857759109195,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string",
+          "normal": [
+            0.9907084148082498,
+            -0.13600307653919047
+          ],
+          "distance": 0.044756965620796424,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string_2",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string_2",
+          "normal": [
+            -0.6096702029843217,
+            -0.7926551858109907
+          ],
+          "distance": 0.06731216761381287,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:string|surf_17",
+          "type": "support",
+          "a": "string",
+          "b": "surf_17",
+          "normal": [
+            -0.8099868888998456,
+            0.5864479855966335
+          ],
+          "distance": -0.051115552362325234,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 5.0,
+      "vertices": [
+        "inclined_plane",
+        "block",
+        "pulley",
+        "ball",
+        "string",
+        "string_2",
+        "surf_0",
+        "surf_1",
+        "surf_2",
+        "surf_3",
+        "surf_4",
+        "surf_5",
+        "surf_6",
+        "surf_7",
+        "surf_8",
+        "surf_9",
+        "surf_10",
+        "surf_11",
+        "surf_12",
+        "surf_13",
+        "surf_14",
+        "surf_15",
+        "surf_16",
+        "surf_17",
+        "surf_18",
+        "surf_19",
+        "surf_20",
+        "surf_21",
+        "surf_22",
+        "surf_23",
+        "surf_24",
+        "surf_25",
+        "surf_26",
+        "surf_27"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|string_2",
+          "type": "collision",
+          "a": "ball",
+          "b": "string_2",
+          "normal": [
+            0.21091970471464377,
+            0.977503390358871
+          ],
+          "distance": 0.012618079351441158,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:block|inclined_plane",
+          "type": "collision",
+          "a": "block",
+          "b": "inclined_plane",
+          "normal": [
+            -0.501344653760938,
+            -0.8652476744524225
+          ],
+          "distance": 0.009256873024108981,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:block|string",
+          "type": "contact",
+          "a": "block",
+          "b": "string",
+          "normal": [
+            -0.9291792975903027,
+            0.3696293182765563
+          ],
+          "distance": 0.03247394589543239,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_1",
+          "type": "support",
+          "a": "block",
+          "b": "surf_1",
+          "normal": [
+            0.5035377437392177,
+            0.8639732291165149
+          ],
+          "distance": 3.885780586188048e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:inclined_plane|pulley",
+          "type": "contact",
+          "a": "inclined_plane",
+          "b": "pulley",
+          "normal": [
+            -0.6757006823150294,
+            0.7371760901704582
+          ],
+          "distance": -0.05377857759109195,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string",
+          "normal": [
+            0.9907084148082498,
+            -0.13600307653919047
+          ],
+          "distance": 0.044756965620796424,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string_2",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string_2",
+          "normal": [
+            -0.6096702029843217,
+            -0.7926551858109907
+          ],
+          "distance": 0.06731216761381287,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:string|surf_17",
+          "type": "support",
+          "a": "string",
+          "b": "surf_17",
+          "normal": [
+            -0.8099868888998456,
+            0.5864479855966335
+          ],
+          "distance": -0.051115552362325234,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 6.0,
+      "vertices": [
+        "inclined_plane",
+        "block",
+        "pulley",
+        "ball",
+        "string",
+        "string_2",
+        "surf_0",
+        "surf_1",
+        "surf_2",
+        "surf_3",
+        "surf_4",
+        "surf_5",
+        "surf_6",
+        "surf_7",
+        "surf_8",
+        "surf_9",
+        "surf_10",
+        "surf_11",
+        "surf_12",
+        "surf_13",
+        "surf_14",
+        "surf_15",
+        "surf_16",
+        "surf_17",
+        "surf_18",
+        "surf_19",
+        "surf_20",
+        "surf_21",
+        "surf_22",
+        "surf_23",
+        "surf_24",
+        "surf_25",
+        "surf_26",
+        "surf_27"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|string_2",
+          "type": "collision",
+          "a": "ball",
+          "b": "string_2",
+          "normal": [
+            0.21091970471465185,
+            0.9775033903588695
+          ],
+          "distance": 0.005804515864145532,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:block|inclined_plane",
+          "type": "collision",
+          "a": "block",
+          "b": "inclined_plane",
+          "normal": [
+            -0.5013446537609799,
+            -0.8652476744523981
+          ],
+          "distance": 0.009241399485449655,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:block|string",
+          "type": "contact",
+          "a": "block",
+          "b": "string",
+          "normal": [
+            -0.9291792975903034,
+            0.36962931827655443
+          ],
+          "distance": 0.03850662768943672,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_1",
+          "type": "support",
+          "a": "block",
+          "b": "surf_1",
+          "normal": [
+            0.5035377437392177,
+            0.8639732291165149
+          ],
+          "distance": 1.3877787807814457e-15,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:inclined_plane|pulley",
+          "type": "contact",
+          "a": "inclined_plane",
+          "b": "pulley",
+          "normal": [
+            -0.6757006823150294,
+            0.7371760901704582
+          ],
+          "distance": -0.05377857759109195,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string",
+          "normal": [
+            0.9907084148082498,
+            -0.13600307653919047
+          ],
+          "distance": 0.044756965620796424,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string_2",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string_2",
+          "normal": [
+            -0.6096702029843217,
+            -0.7926551858109907
+          ],
+          "distance": 0.06731216761381287,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:string|surf_17",
+          "type": "support",
+          "a": "string",
+          "b": "surf_17",
+          "normal": [
+            -0.8099868888998456,
+            0.5864479855966335
+          ],
+          "distance": -0.051115552362325234,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 7.0,
+      "vertices": [
+        "inclined_plane",
+        "block",
+        "pulley",
+        "ball",
+        "string",
+        "string_2",
+        "surf_0",
+        "surf_1",
+        "surf_2",
+        "surf_3",
+        "surf_4",
+        "surf_5",
+        "surf_6",
+        "surf_7",
+        "surf_8",
+        "surf_9",
+        "surf_10",
+        "surf_11",
+        "surf_12",
+        "surf_13",
+        "surf_14",
+        "surf_15",
+        "surf_16",
+        "surf_17",
+        "surf_18",
+        "surf_19",
+        "surf_20",
+        "surf_21",
+        "surf_22",
+        "surf_23",
+        "surf_24",
+        "surf_25",
+        "surf_26",
+        "surf_27"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|string_2",
+          "type": "collision",
+          "a": "ball",
+          "b": "string_2",
+          "normal": [
+            0.21091970471464722,
+            0.9775033903588703
+          ],
+          "distance": -0.0011475182767592962,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:block|inclined_plane",
+          "type": "collision",
+          "a": "block",
+          "b": "inclined_plane",
+          "normal": [
+            -0.5013446537609447,
+            -0.8652476744524186
+          ],
+          "distance": 0.009225731292899445,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:block|string",
+          "type": "contact",
+          "a": "block",
+          "b": "string",
+          "normal": [
+            -0.9291792975903044,
+            0.3696293182765524
+          ],
+          "distance": 0.04461519936219215,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_1",
+          "type": "support",
+          "a": "block",
+          "b": "surf_1",
+          "normal": [
+            0.5035377437392177,
+            0.8639732291165149
+          ],
+          "distance": 1.0547118733938987e-15,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_20",
+          "type": "support",
+          "a": "block",
+          "b": "surf_20",
+          "normal": [
+            -0.17566950709910512,
+            0.9844491984229341
+          ],
+          "distance": 0.08613533427615638,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:inclined_plane|pulley",
+          "type": "contact",
+          "a": "inclined_plane",
+          "b": "pulley",
+          "normal": [
+            -0.6757006823150294,
+            0.7371760901704582
+          ],
+          "distance": -0.05377857759109195,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string",
+          "normal": [
+            0.9907084148082498,
+            -0.13600307653919047
+          ],
+          "distance": 0.044756965620796424,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string_2",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string_2",
+          "normal": [
+            -0.6096702029843217,
+            -0.7926551858109907
+          ],
+          "distance": 0.06731216761381287,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:string|surf_17",
+          "type": "support",
+          "a": "string",
+          "b": "surf_17",
+          "normal": [
+            -0.8099868888998456,
+            0.5864479855966335
+          ],
+          "distance": -0.051115552362325234,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 8.0,
+      "vertices": [
+        "inclined_plane",
+        "block",
+        "pulley",
+        "ball",
+        "string",
+        "string_2",
+        "surf_0",
+        "surf_1",
+        "surf_2",
+        "surf_3",
+        "surf_4",
+        "surf_5",
+        "surf_6",
+        "surf_7",
+        "surf_8",
+        "surf_9",
+        "surf_10",
+        "surf_11",
+        "surf_12",
+        "surf_13",
+        "surf_14",
+        "surf_15",
+        "surf_16",
+        "surf_17",
+        "surf_18",
+        "surf_19",
+        "surf_20",
+        "surf_21",
+        "surf_22",
+        "surf_23",
+        "surf_24",
+        "surf_25",
+        "surf_26",
+        "surf_27"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|string_2",
+          "type": "collision",
+          "a": "ball",
+          "b": "string_2",
+          "normal": [
+            0.21091970471464888,
+            0.97750339035887
+          ],
+          "distance": -0.008224943232326698,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:block|inclined_plane",
+          "type": "collision",
+          "a": "block",
+          "b": "inclined_plane",
+          "normal": [
+            -0.5013446537609955,
+            -0.8652476744523891
+          ],
+          "distance": 0.009209858779073588,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:block|string",
+          "type": "contact",
+          "a": "block",
+          "b": "string",
+          "normal": [
+            -0.9291792975903034,
+            0.36962931827655465
+          ],
+          "distance": 0.050803429946147345,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_1",
+          "type": "support",
+          "a": "block",
+          "b": "surf_1",
+          "normal": [
+            0.5035377437392177,
+            0.8639732291165149
+          ],
+          "distance": 3.3306690738754696e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_20",
+          "type": "support",
+          "a": "block",
+          "b": "surf_20",
+          "normal": [
+            -0.17566950709910512,
+            0.9844491984229341
+          ],
+          "distance": 0.08208363199836433,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:inclined_plane|pulley",
+          "type": "contact",
+          "a": "inclined_plane",
+          "b": "pulley",
+          "normal": [
+            -0.6757006823150294,
+            0.7371760901704582
+          ],
+          "distance": -0.05377857759109195,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string",
+          "normal": [
+            0.9907084148082498,
+            -0.13600307653919047
+          ],
+          "distance": 0.044756965620796424,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string_2",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string_2",
+          "normal": [
+            -0.6096702029843217,
+            -0.7926551858109907
+          ],
+          "distance": 0.06731216761381287,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:string|surf_17",
+          "type": "support",
+          "a": "string",
+          "b": "surf_17",
+          "normal": [
+            -0.8099868888998456,
+            0.5864479855966335
+          ],
+          "distance": -0.051115552362325234,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 9.0,
+      "vertices": [
+        "inclined_plane",
+        "block",
+        "pulley",
+        "ball",
+        "string",
+        "string_2",
+        "surf_0",
+        "surf_1",
+        "surf_2",
+        "surf_3",
+        "surf_4",
+        "surf_5",
+        "surf_6",
+        "surf_7",
+        "surf_8",
+        "surf_9",
+        "surf_10",
+        "surf_11",
+        "surf_12",
+        "surf_13",
+        "surf_14",
+        "surf_15",
+        "surf_16",
+        "surf_17",
+        "surf_18",
+        "surf_19",
+        "surf_20",
+        "surf_21",
+        "surf_22",
+        "surf_23",
+        "surf_24",
+        "surf_25",
+        "surf_26",
+        "surf_27"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|string_2",
+          "type": "collision",
+          "a": "ball",
+          "b": "string_2",
+          "normal": [
+            0.2109197047146489,
+            0.9775033903588699
+          ],
+          "distance": -0.01541674122680936,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:block|inclined_plane",
+          "type": "collision",
+          "a": "block",
+          "b": "inclined_plane",
+          "normal": [
+            -0.501344653760959,
+            -0.8652476744524101
+          ],
+          "distance": 0.009193773824658857,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:block|string",
+          "type": "contact",
+          "a": "block",
+          "b": "string",
+          "normal": [
+            -0.9291792975903029,
+            0.36962931827655565
+          ],
+          "distance": 0.05707448492481412,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_1",
+          "type": "support",
+          "a": "block",
+          "b": "surf_1",
+          "normal": [
+            0.5035377437392177,
+            0.8639732291165149
+          ],
+          "distance": 7.771561172376096e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_20",
+          "type": "support",
+          "a": "block",
+          "b": "surf_20",
+          "normal": [
+            -0.17566950709910512,
+            0.9844491984229341
+          ],
+          "distance": 0.07797770100621648,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:inclined_plane|pulley",
+          "type": "contact",
+          "a": "inclined_plane",
+          "b": "pulley",
+          "normal": [
+            -0.6757006823150294,
+            0.7371760901704582
+          ],
+          "distance": -0.05377857759109195,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string",
+          "normal": [
+            0.9907084148082498,
+            -0.13600307653919047
+          ],
+          "distance": 0.044756965620796424,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string_2",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string_2",
+          "normal": [
+            -0.6096702029843217,
+            -0.7926551858109907
+          ],
+          "distance": 0.06731216761381287,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:string|surf_17",
+          "type": "support",
+          "a": "string",
+          "b": "surf_17",
+          "normal": [
+            -0.8099868888998456,
+            0.5864479855966335
+          ],
+          "distance": -0.051115552362325234,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 10.0,
+      "vertices": [
+        "inclined_plane",
+        "block",
+        "pulley",
+        "ball",
+        "string",
+        "string_2",
+        "surf_0",
+        "surf_1",
+        "surf_2",
+        "surf_3",
+        "surf_4",
+        "surf_5",
+        "surf_6",
+        "surf_7",
+        "surf_8",
+        "surf_9",
+        "surf_10",
+        "surf_11",
+        "surf_12",
+        "surf_13",
+        "surf_14",
+        "surf_15",
+        "surf_16",
+        "surf_17",
+        "surf_18",
+        "surf_19",
+        "surf_20",
+        "surf_21",
+        "surf_22",
+        "surf_23",
+        "surf_24",
+        "surf_25",
+        "surf_26",
+        "surf_27"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|string_2",
+          "type": "collision",
+          "a": "ball",
+          "b": "string_2",
+          "normal": [
+            0.9996072238004221,
+            -0.02802495541499742
+          ],
+          "distance": -0.022103184054237668,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:block|inclined_plane",
+          "type": "collision",
+          "a": "block",
+          "b": "inclined_plane",
+          "normal": [
+            -0.5013446537609486,
+            -0.8652476744524163
+          ],
+          "distance": 0.009177469652780445,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:block|string",
+          "type": "contact",
+          "a": "block",
+          "b": "string",
+          "normal": [
+            -0.9291792975903033,
+            0.3696293182765551
+          ],
+          "distance": 0.06343100640439525,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_1",
+          "type": "support",
+          "a": "block",
+          "b": "surf_1",
+          "normal": [
+            0.5035377437392177,
+            0.8639732291165149
+          ],
+          "distance": 1.3877787807814457e-15,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_20",
+          "type": "support",
+          "a": "block",
+          "b": "surf_20",
+          "normal": [
+            -0.17566950709910512,
+            0.9844491984229341
+          ],
+          "distance": 0.0738158113984787,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:inclined_plane|pulley",
+          "type": "contact",
+          "a": "inclined_plane",
+          "b": "pulley",
+          "normal": [
+            -0.6757006823150294,
+            0.7371760901704582
+          ],
+          "distance": -0.05377857759109195,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string",
+          "normal": [
+            0.9907084148082498,
+            -0.13600307653919047
+          ],
+          "distance": 0.044756965620796424,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string_2",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string_2",
+          "normal": [
+            -0.6096702029843217,
+            -0.7926551858109907
+          ],
+          "distance": 0.06731216761381287,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:string|surf_17",
+          "type": "support",
+          "a": "string",
+          "b": "surf_17",
+          "normal": [
+            -0.8099868888998456,
+            0.5864479855966335
+          ],
+          "distance": -0.051115552362325234,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 11.0,
+      "vertices": [
+        "inclined_plane",
+        "block",
+        "pulley",
+        "ball",
+        "string",
+        "string_2",
+        "surf_0",
+        "surf_1",
+        "surf_2",
+        "surf_3",
+        "surf_4",
+        "surf_5",
+        "surf_6",
+        "surf_7",
+        "surf_8",
+        "surf_9",
+        "surf_10",
+        "surf_11",
+        "surf_12",
+        "surf_13",
+        "surf_14",
+        "surf_15",
+        "surf_16",
+        "surf_17",
+        "surf_18",
+        "surf_19",
+        "surf_20",
+        "surf_21",
+        "surf_22",
+        "surf_23",
+        "surf_24",
+        "surf_25",
+        "surf_26",
+        "surf_27"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|string_2",
+          "type": "collision",
+          "a": "ball",
+          "b": "string_2",
+          "normal": [
+            0.9996072238004221,
+            -0.02802495541499742
+          ],
+          "distance": -0.022103184054237668,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:block|inclined_plane",
+          "type": "collision",
+          "a": "block",
+          "b": "inclined_plane",
+          "normal": [
+            -0.5013446537609918,
+            -0.8652476744523914
+          ],
+          "distance": 0.009160940648474688,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:block|string",
+          "type": "contact",
+          "a": "block",
+          "b": "string",
+          "normal": [
+            -0.9291792975903036,
+            0.36962931827655365
+          ],
+          "distance": 0.06987518349510934,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_1",
+          "type": "support",
+          "a": "block",
+          "b": "surf_1",
+          "normal": [
+            0.5035377437392177,
+            0.8639732291165149
+          ],
+          "distance": 1.2212453270876722e-15,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_20",
+          "type": "support",
+          "a": "block",
+          "b": "surf_20",
+          "normal": [
+            -0.17566950709910512,
+            0.9844491984229341
+          ],
+          "distance": 0.06959652986998577,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:inclined_plane|pulley",
+          "type": "contact",
+          "a": "inclined_plane",
+          "b": "pulley",
+          "normal": [
+            -0.6757006823150294,
+            0.7371760901704582
+          ],
+          "distance": -0.05377857759109195,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string",
+          "normal": [
+            0.9907084148082498,
+            -0.13600307653919047
+          ],
+          "distance": 0.044756965620796424,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string_2",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string_2",
+          "normal": [
+            -0.6096702029843217,
+            -0.7926551858109907
+          ],
+          "distance": 0.06731216761381287,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:string|surf_17",
+          "type": "support",
+          "a": "string",
+          "b": "surf_17",
+          "normal": [
+            -0.8099868888998456,
+            0.5864479855966335
+          ],
+          "distance": -0.051115552362325234,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 12.0,
+      "vertices": [
+        "inclined_plane",
+        "block",
+        "pulley",
+        "ball",
+        "string",
+        "string_2",
+        "surf_0",
+        "surf_1",
+        "surf_2",
+        "surf_3",
+        "surf_4",
+        "surf_5",
+        "surf_6",
+        "surf_7",
+        "surf_8",
+        "surf_9",
+        "surf_10",
+        "surf_11",
+        "surf_12",
+        "surf_13",
+        "surf_14",
+        "surf_15",
+        "surf_16",
+        "surf_17",
+        "surf_18",
+        "surf_19",
+        "surf_20",
+        "surf_21",
+        "surf_22",
+        "surf_23",
+        "surf_24",
+        "surf_25",
+        "surf_26",
+        "surf_27"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|string_2",
+          "type": "collision",
+          "a": "ball",
+          "b": "string_2",
+          "normal": [
+            0.9996072238004221,
+            -0.02802495541499742
+          ],
+          "distance": -0.022103184054237668,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:block|inclined_plane",
+          "type": "collision",
+          "a": "block",
+          "b": "inclined_plane",
+          "normal": [
+            -0.5013446537610162,
+            -0.8652476744523772
+          ],
+          "distance": 0.009144182200353226,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:block|string",
+          "type": "contact",
+          "a": "block",
+          "b": "string",
+          "normal": [
+            -0.929179297590303,
+            0.36962931827655515
+          ],
+          "distance": 0.07640881404332983,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_1",
+          "type": "support",
+          "a": "block",
+          "b": "surf_1",
+          "normal": [
+            0.5035377437392177,
+            0.8639732291165149
+          ],
+          "distance": 1.609823385706477e-15,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_20",
+          "type": "support",
+          "a": "block",
+          "b": "surf_20",
+          "normal": [
+            -0.17566950709910512,
+            0.9844491984229341
+          ],
+          "distance": 0.065318679292939,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:inclined_plane|pulley",
+          "type": "contact",
+          "a": "inclined_plane",
+          "b": "pulley",
+          "normal": [
+            -0.6757006823150294,
+            0.7371760901704582
+          ],
+          "distance": -0.05377857759109195,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string",
+          "normal": [
+            0.9907084148082498,
+            -0.13600307653919047
+          ],
+          "distance": 0.044756965620796424,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string_2",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string_2",
+          "normal": [
+            -0.6096702029843217,
+            -0.7926551858109907
+          ],
+          "distance": 0.06731216761381287,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:string|surf_17",
+          "type": "support",
+          "a": "string",
+          "b": "surf_17",
+          "normal": [
+            -0.8099868888998456,
+            0.5864479855966335
+          ],
+          "distance": -0.051115552362325234,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 13.0,
+      "vertices": [
+        "inclined_plane",
+        "block",
+        "pulley",
+        "ball",
+        "string",
+        "string_2",
+        "surf_0",
+        "surf_1",
+        "surf_2",
+        "surf_3",
+        "surf_4",
+        "surf_5",
+        "surf_6",
+        "surf_7",
+        "surf_8",
+        "surf_9",
+        "surf_10",
+        "surf_11",
+        "surf_12",
+        "surf_13",
+        "surf_14",
+        "surf_15",
+        "surf_16",
+        "surf_17",
+        "surf_18",
+        "surf_19",
+        "surf_20",
+        "surf_21",
+        "surf_22",
+        "surf_23",
+        "surf_24",
+        "surf_25",
+        "surf_26",
+        "surf_27"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|string_2",
+          "type": "collision",
+          "a": "ball",
+          "b": "string_2",
+          "normal": [
+            0.9996072238004221,
+            -0.02802495541499742
+          ],
+          "distance": -0.022103184054237668,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:block|inclined_plane",
+          "type": "collision",
+          "a": "block",
+          "b": "inclined_plane",
+          "normal": [
+            -0.5013446537609983,
+            -0.8652476744523874
+          ],
+          "distance": 0.009127190561845622,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:block|string",
+          "type": "contact",
+          "a": "block",
+          "b": "string",
+          "normal": [
+            -0.9291792975903025,
+            0.3696293182765569
+          ],
+          "distance": 0.08303335872704047,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_1",
+          "type": "support",
+          "a": "block",
+          "b": "surf_1",
+          "normal": [
+            0.5035377437392177,
+            0.8639732291165149
+          ],
+          "distance": 1.1102230246251565e-15,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_20",
+          "type": "support",
+          "a": "block",
+          "b": "surf_20",
+          "normal": [
+            -0.17566950709910512,
+            0.9844491984229341
+          ],
+          "distance": 0.060981303298269895,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:inclined_plane|pulley",
+          "type": "contact",
+          "a": "inclined_plane",
+          "b": "pulley",
+          "normal": [
+            -0.6757006823150294,
+            0.7371760901704582
+          ],
+          "distance": -0.05377857759109195,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string",
+          "normal": [
+            0.9907084148082498,
+            -0.13600307653919047
+          ],
+          "distance": 0.044756965620796424,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string_2",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string_2",
+          "normal": [
+            -0.6096702029843217,
+            -0.7926551858109907
+          ],
+          "distance": 0.06731216761381287,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:string|surf_17",
+          "type": "support",
+          "a": "string",
+          "b": "surf_17",
+          "normal": [
+            -0.8099868888998456,
+            0.5864479855966335
+          ],
+          "distance": -0.051115552362325234,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 14.0,
+      "vertices": [
+        "inclined_plane",
+        "block",
+        "pulley",
+        "ball",
+        "string",
+        "string_2",
+        "surf_0",
+        "surf_1",
+        "surf_2",
+        "surf_3",
+        "surf_4",
+        "surf_5",
+        "surf_6",
+        "surf_7",
+        "surf_8",
+        "surf_9",
+        "surf_10",
+        "surf_11",
+        "surf_12",
+        "surf_13",
+        "surf_14",
+        "surf_15",
+        "surf_16",
+        "surf_17",
+        "surf_18",
+        "surf_19",
+        "surf_20",
+        "surf_21",
+        "surf_22",
+        "surf_23",
+        "surf_24",
+        "surf_25",
+        "surf_26",
+        "surf_27"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|string_2",
+          "type": "collision",
+          "a": "ball",
+          "b": "string_2",
+          "normal": [
+            0.9996072238004221,
+            -0.02802495541499742
+          ],
+          "distance": -0.022103184054237668,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:block|inclined_plane",
+          "type": "collision",
+          "a": "block",
+          "b": "inclined_plane",
+          "normal": [
+            -0.5013446537609664,
+            -0.8652476744524059
+          ],
+          "distance": 0.009109962729738921,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:block|string",
+          "type": "contact",
+          "a": "block",
+          "b": "string",
+          "normal": [
+            -0.9291792975903038,
+            0.36962931827655326
+          ],
+          "distance": 0.08974998841193563,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_1",
+          "type": "support",
+          "a": "block",
+          "b": "surf_1",
+          "normal": [
+            0.5035377437392177,
+            0.8639732291165149
+          ],
+          "distance": 1.0547118733938987e-15,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_20",
+          "type": "support",
+          "a": "block",
+          "b": "surf_20",
+          "normal": [
+            -0.17566950709910512,
+            0.9844491984229341
+          ],
+          "distance": 0.056583635269555455,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:inclined_plane|pulley",
+          "type": "contact",
+          "a": "inclined_plane",
+          "b": "pulley",
+          "normal": [
+            -0.6757006823150294,
+            0.7371760901704582
+          ],
+          "distance": -0.05377857759109195,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string",
+          "normal": [
+            0.9907084148082498,
+            -0.13600307653919047
+          ],
+          "distance": 0.044756965620796424,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string_2",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string_2",
+          "normal": [
+            -0.6096702029843217,
+            -0.7926551858109907
+          ],
+          "distance": 0.06731216761381287,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:string|surf_17",
+          "type": "support",
+          "a": "string",
+          "b": "surf_17",
+          "normal": [
+            -0.8099868888998456,
+            0.5864479855966335
+          ],
+          "distance": -0.051115552362325234,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 15.0,
+      "vertices": [
+        "inclined_plane",
+        "block",
+        "pulley",
+        "ball",
+        "string",
+        "string_2",
+        "surf_0",
+        "surf_1",
+        "surf_2",
+        "surf_3",
+        "surf_4",
+        "surf_5",
+        "surf_6",
+        "surf_7",
+        "surf_8",
+        "surf_9",
+        "surf_10",
+        "surf_11",
+        "surf_12",
+        "surf_13",
+        "surf_14",
+        "surf_15",
+        "surf_16",
+        "surf_17",
+        "surf_18",
+        "surf_19",
+        "surf_20",
+        "surf_21",
+        "surf_22",
+        "surf_23",
+        "surf_24",
+        "surf_25",
+        "surf_26",
+        "surf_27"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|string_2",
+          "type": "collision",
+          "a": "ball",
+          "b": "string_2",
+          "normal": [
+            0.9996072238004221,
+            -0.02802495541499742
+          ],
+          "distance": -0.022103184054237668,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:block|inclined_plane",
+          "type": "collision",
+          "a": "block",
+          "b": "inclined_plane",
+          "normal": [
+            -0.5013446537610085,
+            -0.8652476744523815
+          ],
+          "distance": 0.00909249633795284,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_1",
+          "type": "support",
+          "a": "block",
+          "b": "surf_1",
+          "normal": [
+            0.5035377437392177,
+            0.8639732291165149
+          ],
+          "distance": 1.3877787807814457e-15,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_20",
+          "type": "support",
+          "a": "block",
+          "b": "surf_20",
+          "normal": [
+            -0.17566950709910512,
+            0.9844491984229341
+          ],
+          "distance": 0.05212507122825205,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_23",
+          "type": "support",
+          "a": "block",
+          "b": "surf_23",
+          "normal": [
+            -0.8543576731909506,
+            0.5196854493438746
+          ],
+          "distance": 0.08737345458104007,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:inclined_plane|pulley",
+          "type": "contact",
+          "a": "inclined_plane",
+          "b": "pulley",
+          "normal": [
+            -0.6757006823150294,
+            0.7371760901704582
+          ],
+          "distance": -0.05377857759109195,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string",
+          "normal": [
+            0.9907084148082498,
+            -0.13600307653919047
+          ],
+          "distance": 0.044756965620796424,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string_2",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string_2",
+          "normal": [
+            -0.6096702029843217,
+            -0.7926551858109907
+          ],
+          "distance": 0.06731216761381287,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:string|surf_17",
+          "type": "support",
+          "a": "string",
+          "b": "surf_17",
+          "normal": [
+            -0.8099868888998456,
+            0.5864479855966335
+          ],
+          "distance": -0.051115552362325234,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 16.0,
+      "vertices": [
+        "inclined_plane",
+        "block",
+        "pulley",
+        "ball",
+        "string",
+        "string_2",
+        "surf_0",
+        "surf_1",
+        "surf_2",
+        "surf_3",
+        "surf_4",
+        "surf_5",
+        "surf_6",
+        "surf_7",
+        "surf_8",
+        "surf_9",
+        "surf_10",
+        "surf_11",
+        "surf_12",
+        "surf_13",
+        "surf_14",
+        "surf_15",
+        "surf_16",
+        "surf_17",
+        "surf_18",
+        "surf_19",
+        "surf_20",
+        "surf_21",
+        "surf_22",
+        "surf_23",
+        "surf_24",
+        "surf_25",
+        "surf_26",
+        "surf_27"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|string_2",
+          "type": "collision",
+          "a": "ball",
+          "b": "string_2",
+          "normal": [
+            0.9996072238004221,
+            -0.02802495541499742
+          ],
+          "distance": -0.022103184054237668,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:block|inclined_plane",
+          "type": "collision",
+          "a": "block",
+          "b": "inclined_plane",
+          "normal": [
+            -0.5013446537609808,
+            -0.8652476744523977
+          ],
+          "distance": 0.009074789564750808,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_1",
+          "type": "support",
+          "a": "block",
+          "b": "surf_1",
+          "normal": [
+            0.5035377437392177,
+            0.8639732291165149
+          ],
+          "distance": 1.3877787807814457e-15,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_20",
+          "type": "support",
+          "a": "block",
+          "b": "surf_20",
+          "normal": [
+            -0.17566950709910512,
+            0.9844491984229341
+          ],
+          "distance": 0.04760514614891487,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_23",
+          "type": "support",
+          "a": "block",
+          "b": "surf_23",
+          "normal": [
+            -0.8543576731909506,
+            0.5196854493438746
+          ],
+          "distance": 0.08039390415542069,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:inclined_plane|pulley",
+          "type": "contact",
+          "a": "inclined_plane",
+          "b": "pulley",
+          "normal": [
+            -0.6757006823150294,
+            0.7371760901704582
+          ],
+          "distance": -0.05377857759109195,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string",
+          "normal": [
+            0.9907084148082498,
+            -0.13600307653919047
+          ],
+          "distance": 0.044756965620796424,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string_2",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string_2",
+          "normal": [
+            -0.6096702029843217,
+            -0.7926551858109907
+          ],
+          "distance": 0.06731216761381287,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:string|surf_17",
+          "type": "support",
+          "a": "string",
+          "b": "surf_17",
+          "normal": [
+            -0.8099868888998456,
+            0.5864479855966335
+          ],
+          "distance": -0.051115552362325234,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 17.0,
+      "vertices": [
+        "inclined_plane",
+        "block",
+        "pulley",
+        "ball",
+        "string",
+        "string_2",
+        "surf_0",
+        "surf_1",
+        "surf_2",
+        "surf_3",
+        "surf_4",
+        "surf_5",
+        "surf_6",
+        "surf_7",
+        "surf_8",
+        "surf_9",
+        "surf_10",
+        "surf_11",
+        "surf_12",
+        "surf_13",
+        "surf_14",
+        "surf_15",
+        "surf_16",
+        "surf_17",
+        "surf_18",
+        "surf_19",
+        "surf_20",
+        "surf_21",
+        "surf_22",
+        "surf_23",
+        "surf_24",
+        "surf_25",
+        "surf_26",
+        "surf_27"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|string_2",
+          "type": "collision",
+          "a": "ball",
+          "b": "string_2",
+          "normal": [
+            0.9996072238004221,
+            -0.02802495541499742
+          ],
+          "distance": -0.022103184054237668,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:block|inclined_plane",
+          "type": "collision",
+          "a": "block",
+          "b": "inclined_plane",
+          "normal": [
+            -0.501344653760956,
+            -0.865247674452412
+          ],
+          "distance": 0.009056841051798405,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_1",
+          "type": "support",
+          "a": "block",
+          "b": "surf_1",
+          "normal": [
+            0.5035377437392177,
+            0.8639732291165149
+          ],
+          "distance": 1.6653345369377348e-15,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_20",
+          "type": "support",
+          "a": "block",
+          "b": "surf_20",
+          "normal": [
+            -0.17566950709910512,
+            0.9844491984229341
+          ],
+          "distance": 0.04302351329527632,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_23",
+          "type": "support",
+          "a": "block",
+          "b": "surf_23",
+          "normal": [
+            -0.8543576731909506,
+            0.5196854493438746
+          ],
+          "distance": 0.07331906619409367,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:inclined_plane|pulley",
+          "type": "contact",
+          "a": "inclined_plane",
+          "b": "pulley",
+          "normal": [
+            -0.6757006823150294,
+            0.7371760901704582
+          ],
+          "distance": -0.05377857759109195,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string",
+          "normal": [
+            0.9907084148082498,
+            -0.13600307653919047
+          ],
+          "distance": 0.044756965620796424,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string_2",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string_2",
+          "normal": [
+            -0.6096702029843217,
+            -0.7926551858109907
+          ],
+          "distance": 0.06731216761381287,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:string|surf_17",
+          "type": "support",
+          "a": "string",
+          "b": "surf_17",
+          "normal": [
+            -0.8099868888998456,
+            0.5864479855966335
+          ],
+          "distance": -0.051115552362325234,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 18.0,
+      "vertices": [
+        "inclined_plane",
+        "block",
+        "pulley",
+        "ball",
+        "string",
+        "string_2",
+        "surf_0",
+        "surf_1",
+        "surf_2",
+        "surf_3",
+        "surf_4",
+        "surf_5",
+        "surf_6",
+        "surf_7",
+        "surf_8",
+        "surf_9",
+        "surf_10",
+        "surf_11",
+        "surf_12",
+        "surf_13",
+        "surf_14",
+        "surf_15",
+        "surf_16",
+        "surf_17",
+        "surf_18",
+        "surf_19",
+        "surf_20",
+        "surf_21",
+        "surf_22",
+        "surf_23",
+        "surf_24",
+        "surf_25",
+        "surf_26",
+        "surf_27"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|string_2",
+          "type": "collision",
+          "a": "ball",
+          "b": "string_2",
+          "normal": [
+            0.9996072238004221,
+            -0.02802495541499742
+          ],
+          "distance": -0.022103184054237668,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:block|inclined_plane",
+          "type": "collision",
+          "a": "block",
+          "b": "inclined_plane",
+          "normal": [
+            -0.5013446537609699,
+            -0.8652476744524038
+          ],
+          "distance": 0.00903864983362137,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_1",
+          "type": "support",
+          "a": "block",
+          "b": "surf_1",
+          "normal": [
+            0.5035377437392177,
+            0.8639732291165149
+          ],
+          "distance": 2.6645352591003757e-15,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_20",
+          "type": "support",
+          "a": "block",
+          "b": "surf_20",
+          "normal": [
+            -0.17566950709910512,
+            0.9844491984229341
+          ],
+          "distance": 0.03837992621529063,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_23",
+          "type": "support",
+          "a": "block",
+          "b": "surf_23",
+          "normal": [
+            -0.8543576731909506,
+            0.5196854493438746
+          ],
+          "distance": 0.0661485601322378,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:inclined_plane|pulley",
+          "type": "contact",
+          "a": "inclined_plane",
+          "b": "pulley",
+          "normal": [
+            -0.6757006823150294,
+            0.7371760901704582
+          ],
+          "distance": -0.05377857759109195,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string",
+          "normal": [
+            0.9907084148082498,
+            -0.13600307653919047
+          ],
+          "distance": 0.044756965620796424,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string_2",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string_2",
+          "normal": [
+            -0.6096702029843217,
+            -0.7926551858109907
+          ],
+          "distance": 0.06731216761381287,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:string|surf_17",
+          "type": "support",
+          "a": "string",
+          "b": "surf_17",
+          "normal": [
+            -0.8099868888998456,
+            0.5864479855966335
+          ],
+          "distance": -0.051115552362325234,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 19.0,
+      "vertices": [
+        "inclined_plane",
+        "block",
+        "pulley",
+        "ball",
+        "string",
+        "string_2",
+        "surf_0",
+        "surf_1",
+        "surf_2",
+        "surf_3",
+        "surf_4",
+        "surf_5",
+        "surf_6",
+        "surf_7",
+        "surf_8",
+        "surf_9",
+        "surf_10",
+        "surf_11",
+        "surf_12",
+        "surf_13",
+        "surf_14",
+        "surf_15",
+        "surf_16",
+        "surf_17",
+        "surf_18",
+        "surf_19",
+        "surf_20",
+        "surf_21",
+        "surf_22",
+        "surf_23",
+        "surf_24",
+        "surf_25",
+        "surf_26",
+        "surf_27"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|string_2",
+          "type": "collision",
+          "a": "ball",
+          "b": "string_2",
+          "normal": [
+            0.9996072238004221,
+            -0.02802495541499742
+          ],
+          "distance": -0.022103184054237668,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:block|inclined_plane",
+          "type": "collision",
+          "a": "block",
+          "b": "inclined_plane",
+          "normal": [
+            -0.5013446537609937,
+            -0.8652476744523901
+          ],
+          "distance": 0.009020215276234598,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_1",
+          "type": "support",
+          "a": "block",
+          "b": "surf_1",
+          "normal": [
+            0.5035377437392177,
+            0.8639732291165149
+          ],
+          "distance": 2.9976021664879227e-15,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_20",
+          "type": "support",
+          "a": "block",
+          "b": "surf_20",
+          "normal": [
+            -0.17566950709910512,
+            0.9844491984229341
+          ],
+          "distance": 0.033674223074860676,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_23",
+          "type": "support",
+          "a": "block",
+          "b": "surf_23",
+          "normal": [
+            -0.8543576731909506,
+            0.5196854493438746
+          ],
+          "distance": 0.05888213606986248,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:inclined_plane|pulley",
+          "type": "contact",
+          "a": "inclined_plane",
+          "b": "pulley",
+          "normal": [
+            -0.6757006823150294,
+            0.7371760901704582
+          ],
+          "distance": -0.05377857759109195,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string",
+          "normal": [
+            0.9907084148082498,
+            -0.13600307653919047
+          ],
+          "distance": 0.044756965620796424,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string_2",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string_2",
+          "normal": [
+            -0.6096702029843217,
+            -0.7926551858109907
+          ],
+          "distance": 0.06731216761381287,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:string|surf_17",
+          "type": "support",
+          "a": "string",
+          "b": "surf_17",
+          "normal": [
+            -0.8099868888998456,
+            0.5864479855966335
+          ],
+          "distance": -0.051115552362325234,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 20.0,
+      "vertices": [
+        "inclined_plane",
+        "block",
+        "pulley",
+        "ball",
+        "string",
+        "string_2",
+        "surf_0",
+        "surf_1",
+        "surf_2",
+        "surf_3",
+        "surf_4",
+        "surf_5",
+        "surf_6",
+        "surf_7",
+        "surf_8",
+        "surf_9",
+        "surf_10",
+        "surf_11",
+        "surf_12",
+        "surf_13",
+        "surf_14",
+        "surf_15",
+        "surf_16",
+        "surf_17",
+        "surf_18",
+        "surf_19",
+        "surf_20",
+        "surf_21",
+        "surf_22",
+        "surf_23",
+        "surf_24",
+        "surf_25",
+        "surf_26",
+        "surf_27"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|string_2",
+          "type": "collision",
+          "a": "ball",
+          "b": "string_2",
+          "normal": [
+            0.9996072238004221,
+            -0.02802495541499742
+          ],
+          "distance": -0.022103184054237668,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:block|inclined_plane",
+          "type": "collision",
+          "a": "block",
+          "b": "inclined_plane",
+          "normal": [
+            -0.5013446537609835,
+            -0.8652476744523961
+          ],
+          "distance": 0.009001537023823385,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_1",
+          "type": "support",
+          "a": "block",
+          "b": "surf_1",
+          "normal": [
+            0.5035377437392177,
+            0.8639732291165149
+          ],
+          "distance": 3.4416913763379853e-15,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_20",
+          "type": "support",
+          "a": "block",
+          "b": "surf_20",
+          "normal": [
+            -0.17566950709910512,
+            0.9844491984229341
+          ],
+          "distance": 0.02890631304667568,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_23",
+          "type": "support",
+          "a": "block",
+          "b": "surf_23",
+          "normal": [
+            -0.8543576731909506,
+            0.5196854493438746
+          ],
+          "distance": 0.0515196537538023,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:inclined_plane|pulley",
+          "type": "contact",
+          "a": "inclined_plane",
+          "b": "pulley",
+          "normal": [
+            -0.6757006823150294,
+            0.7371760901704582
+          ],
+          "distance": -0.05377857759109195,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string",
+          "normal": [
+            0.9907084148082498,
+            -0.13600307653919047
+          ],
+          "distance": 0.044756965620796424,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string_2",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string_2",
+          "normal": [
+            -0.6096702029843217,
+            -0.7926551858109907
+          ],
+          "distance": 0.06731216761381287,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:string|surf_17",
+          "type": "support",
+          "a": "string",
+          "b": "surf_17",
+          "normal": [
+            -0.8099868888998456,
+            0.5864479855966335
+          ],
+          "distance": -0.051115552362325234,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 21.0,
+      "vertices": [
+        "inclined_plane",
+        "block",
+        "pulley",
+        "ball",
+        "string",
+        "string_2",
+        "surf_0",
+        "surf_1",
+        "surf_2",
+        "surf_3",
+        "surf_4",
+        "surf_5",
+        "surf_6",
+        "surf_7",
+        "surf_8",
+        "surf_9",
+        "surf_10",
+        "surf_11",
+        "surf_12",
+        "surf_13",
+        "surf_14",
+        "surf_15",
+        "surf_16",
+        "surf_17",
+        "surf_18",
+        "surf_19",
+        "surf_20",
+        "surf_21",
+        "surf_22",
+        "surf_23",
+        "surf_24",
+        "surf_25",
+        "surf_26",
+        "surf_27"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|string_2",
+          "type": "collision",
+          "a": "ball",
+          "b": "string_2",
+          "normal": [
+            0.9996072238004221,
+            -0.02802495541499742
+          ],
+          "distance": -0.022103184054237668,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:block|inclined_plane",
+          "type": "collision",
+          "a": "block",
+          "b": "inclined_plane",
+          "normal": [
+            -0.5013446537609892,
+            -0.8652476744523927
+          ],
+          "distance": 0.008982614952488737,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_1",
+          "type": "support",
+          "a": "block",
+          "b": "surf_1",
+          "normal": [
+            0.5035377437392177,
+            0.8639732291165149
+          ],
+          "distance": 3.608224830031759e-15,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_20",
+          "type": "support",
+          "a": "block",
+          "b": "surf_20",
+          "normal": [
+            -0.17566950709910512,
+            0.9844491984229341
+          ],
+          "distance": 0.024076164503762154,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_23",
+          "type": "support",
+          "a": "block",
+          "b": "surf_23",
+          "normal": [
+            -0.8543576731909506,
+            0.5196854493438746
+          ],
+          "distance": 0.044061064346509915,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:inclined_plane|pulley",
+          "type": "contact",
+          "a": "inclined_plane",
+          "b": "pulley",
+          "normal": [
+            -0.6757006823150294,
+            0.7371760901704582
+          ],
+          "distance": -0.05377857759109195,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string",
+          "normal": [
+            0.9907084148082498,
+            -0.13600307653919047
+          ],
+          "distance": 0.044756965620796424,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string_2",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string_2",
+          "normal": [
+            -0.6096702029843217,
+            -0.7926551858109907
+          ],
+          "distance": 0.06731216761381287,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:string|surf_17",
+          "type": "support",
+          "a": "string",
+          "b": "surf_17",
+          "normal": [
+            -0.8099868888998456,
+            0.5864479855966335
+          ],
+          "distance": -0.051115552362325234,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 22.0,
+      "vertices": [
+        "inclined_plane",
+        "block",
+        "pulley",
+        "ball",
+        "string",
+        "string_2",
+        "surf_0",
+        "surf_1",
+        "surf_2",
+        "surf_3",
+        "surf_4",
+        "surf_5",
+        "surf_6",
+        "surf_7",
+        "surf_8",
+        "surf_9",
+        "surf_10",
+        "surf_11",
+        "surf_12",
+        "surf_13",
+        "surf_14",
+        "surf_15",
+        "surf_16",
+        "surf_17",
+        "surf_18",
+        "surf_19",
+        "surf_20",
+        "surf_21",
+        "surf_22",
+        "surf_23",
+        "surf_24",
+        "surf_25",
+        "surf_26",
+        "surf_27"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|string_2",
+          "type": "collision",
+          "a": "ball",
+          "b": "string_2",
+          "normal": [
+            0.9996072238004221,
+            -0.02802495541499742
+          ],
+          "distance": -0.022103184054237668,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:block|inclined_plane",
+          "type": "collision",
+          "a": "block",
+          "b": "inclined_plane",
+          "normal": [
+            -0.5013446537609896,
+            -0.8652476744523926
+          ],
+          "distance": 0.008963449130199962,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_1",
+          "type": "support",
+          "a": "block",
+          "b": "surf_1",
+          "normal": [
+            0.5035377437392177,
+            0.8639732291165149
+          ],
+          "distance": 3.0531133177191805e-15,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_20",
+          "type": "support",
+          "a": "block",
+          "b": "surf_20",
+          "normal": [
+            -0.17566950709910512,
+            0.9844491984229341
+          ],
+          "distance": 0.019183794796410747,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_23",
+          "type": "support",
+          "a": "block",
+          "b": "surf_23",
+          "normal": [
+            -0.8543576731909506,
+            0.5196854493438746
+          ],
+          "distance": 0.03650639463985239,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_27",
+          "type": "support",
+          "a": "block",
+          "b": "surf_27",
+          "normal": [
+            0.4691339405548532,
+            -0.8831270270009153
+          ],
+          "distance": -0.0858343412404331,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:inclined_plane|pulley",
+          "type": "contact",
+          "a": "inclined_plane",
+          "b": "pulley",
+          "normal": [
+            -0.6757006823150294,
+            0.7371760901704582
+          ],
+          "distance": -0.05377857759109195,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string",
+          "normal": [
+            0.9907084148082498,
+            -0.13600307653919047
+          ],
+          "distance": 0.044756965620796424,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string_2",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string_2",
+          "normal": [
+            -0.6096702029843217,
+            -0.7926551858109907
+          ],
+          "distance": 0.06731216761381287,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:string|surf_17",
+          "type": "support",
+          "a": "string",
+          "b": "surf_17",
+          "normal": [
+            -0.8099868888998456,
+            0.5864479855966335
+          ],
+          "distance": -0.051115552362325234,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 23.0,
+      "vertices": [
+        "inclined_plane",
+        "block",
+        "pulley",
+        "ball",
+        "string",
+        "string_2",
+        "surf_0",
+        "surf_1",
+        "surf_2",
+        "surf_3",
+        "surf_4",
+        "surf_5",
+        "surf_6",
+        "surf_7",
+        "surf_8",
+        "surf_9",
+        "surf_10",
+        "surf_11",
+        "surf_12",
+        "surf_13",
+        "surf_14",
+        "surf_15",
+        "surf_16",
+        "surf_17",
+        "surf_18",
+        "surf_19",
+        "surf_20",
+        "surf_21",
+        "surf_22",
+        "surf_23",
+        "surf_24",
+        "surf_25",
+        "surf_26",
+        "surf_27"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|string_2",
+          "type": "collision",
+          "a": "ball",
+          "b": "string_2",
+          "normal": [
+            0.9996072238004221,
+            -0.02802495541499742
+          ],
+          "distance": -0.022103184054237668,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:block|inclined_plane",
+          "type": "collision",
+          "a": "block",
+          "b": "inclined_plane",
+          "normal": [
+            -0.5013446537609688,
+            -0.8652476744524045
+          ],
+          "distance": 0.00894403978218343,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_1",
+          "type": "support",
+          "a": "block",
+          "b": "surf_1",
+          "normal": [
+            0.5035377437392177,
+            0.8639732291165149
+          ],
+          "distance": 2.886579864025407e-15,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_20",
+          "type": "support",
+          "a": "block",
+          "b": "surf_20",
+          "normal": [
+            -0.17566950709910512,
+            0.9844491984229341
+          ],
+          "distance": 0.014229261416730754,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_23",
+          "type": "support",
+          "a": "block",
+          "b": "surf_23",
+          "normal": [
+            -0.8543576731909506,
+            0.5196854493438746
+          ],
+          "distance": 0.028855733411643825,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_27",
+          "type": "support",
+          "a": "block",
+          "b": "surf_27",
+          "normal": [
+            0.4691339405548532,
+            -0.8831270270009153
+          ],
+          "distance": -0.07933007730074282,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:inclined_plane|pulley",
+          "type": "contact",
+          "a": "inclined_plane",
+          "b": "pulley",
+          "normal": [
+            -0.6757006823150294,
+            0.7371760901704582
+          ],
+          "distance": -0.05377857759109195,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string",
+          "normal": [
+            0.9907084148082498,
+            -0.13600307653919047
+          ],
+          "distance": 0.044756965620796424,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string_2",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string_2",
+          "normal": [
+            -0.6096702029843217,
+            -0.7926551858109907
+          ],
+          "distance": 0.06731216761381287,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:string|surf_17",
+          "type": "support",
+          "a": "string",
+          "b": "surf_17",
+          "normal": [
+            -0.8099868888998456,
+            0.5864479855966335
+          ],
+          "distance": -0.051115552362325234,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 24.0,
+      "vertices": [
+        "inclined_plane",
+        "block",
+        "pulley",
+        "ball",
+        "string",
+        "string_2",
+        "surf_0",
+        "surf_1",
+        "surf_2",
+        "surf_3",
+        "surf_4",
+        "surf_5",
+        "surf_6",
+        "surf_7",
+        "surf_8",
+        "surf_9",
+        "surf_10",
+        "surf_11",
+        "surf_12",
+        "surf_13",
+        "surf_14",
+        "surf_15",
+        "surf_16",
+        "surf_17",
+        "surf_18",
+        "surf_19",
+        "surf_20",
+        "surf_21",
+        "surf_22",
+        "surf_23",
+        "surf_24",
+        "surf_25",
+        "surf_26",
+        "surf_27"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|string_2",
+          "type": "collision",
+          "a": "ball",
+          "b": "string_2",
+          "normal": [
+            0.9996072238004221,
+            -0.02802495541499742
+          ],
+          "distance": -0.022103184054237668,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:block|inclined_plane",
+          "type": "collision",
+          "a": "block",
+          "b": "inclined_plane",
+          "normal": [
+            -0.5013446537609685,
+            -0.8652476744524047
+          ],
+          "distance": 0.008924387261066797,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_1",
+          "type": "support",
+          "a": "block",
+          "b": "surf_1",
+          "normal": [
+            0.5035377437392177,
+            0.8639732291165149
+          ],
+          "distance": 2.9976021664879227e-15,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_20",
+          "type": "support",
+          "a": "block",
+          "b": "surf_20",
+          "normal": [
+            -0.17566950709910512,
+            0.9844491984229341
+          ],
+          "distance": 0.009212654378529694,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_23",
+          "type": "support",
+          "a": "block",
+          "b": "surf_23",
+          "normal": [
+            -0.8543576731909506,
+            0.5196854493438746
+          ],
+          "distance": 0.021109219658859146,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_27",
+          "type": "support",
+          "a": "block",
+          "b": "surf_27",
+          "normal": [
+            0.4691339405548532,
+            -0.8831270270009153
+          ],
+          "distance": -0.07274432365702155,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:inclined_plane|pulley",
+          "type": "contact",
+          "a": "inclined_plane",
+          "b": "pulley",
+          "normal": [
+            -0.6757006823150294,
+            0.7371760901704582
+          ],
+          "distance": -0.05377857759109195,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string",
+          "normal": [
+            0.9907084148082498,
+            -0.13600307653919047
+          ],
+          "distance": 0.044756965620796424,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string_2",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string_2",
+          "normal": [
+            -0.6096702029843217,
+            -0.7926551858109907
+          ],
+          "distance": 0.06731216761381287,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:string|surf_17",
+          "type": "support",
+          "a": "string",
+          "b": "surf_17",
+          "normal": [
+            -0.8099868888998456,
+            0.5864479855966335
+          ],
+          "distance": -0.051115552362325234,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 25.0,
+      "vertices": [
+        "inclined_plane",
+        "block",
+        "pulley",
+        "ball",
+        "string",
+        "string_2",
+        "surf_0",
+        "surf_1",
+        "surf_2",
+        "surf_3",
+        "surf_4",
+        "surf_5",
+        "surf_6",
+        "surf_7",
+        "surf_8",
+        "surf_9",
+        "surf_10",
+        "surf_11",
+        "surf_12",
+        "surf_13",
+        "surf_14",
+        "surf_15",
+        "surf_16",
+        "surf_17",
+        "surf_18",
+        "surf_19",
+        "surf_20",
+        "surf_21",
+        "surf_22",
+        "surf_23",
+        "surf_24",
+        "surf_25",
+        "surf_26",
+        "surf_27"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|string_2",
+          "type": "collision",
+          "a": "ball",
+          "b": "string_2",
+          "normal": [
+            0.9996072238004221,
+            -0.02802495541499742
+          ],
+          "distance": -0.022103184054237668,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:block|inclined_plane",
+          "type": "collision",
+          "a": "block",
+          "b": "inclined_plane",
+          "normal": [
+            -0.5013446537609612,
+            -0.865247674452409
+          ],
+          "distance": 0.008904492021194933,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_1",
+          "type": "support",
+          "a": "block",
+          "b": "surf_1",
+          "normal": [
+            0.5035377437392177,
+            0.8639732291165149
+          ],
+          "distance": 3.552713678800501e-15,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_20",
+          "type": "support",
+          "a": "block",
+          "b": "surf_20",
+          "normal": [
+            -0.17566950709910512,
+            0.9844491984229341
+          ],
+          "distance": 0.004134089660068896,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_23",
+          "type": "support",
+          "a": "block",
+          "b": "surf_23",
+          "normal": [
+            -0.8543576731909506,
+            0.5196854493438746
+          ],
+          "distance": 0.013267032472103701,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_27",
+          "type": "support",
+          "a": "block",
+          "b": "surf_27",
+          "normal": [
+            0.4691339405548532,
+            -0.8831270270009153
+          ],
+          "distance": -0.06607723256441878,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:inclined_plane|pulley",
+          "type": "contact",
+          "a": "inclined_plane",
+          "b": "pulley",
+          "normal": [
+            -0.6757006823150294,
+            0.7371760901704582
+          ],
+          "distance": -0.05377857759109195,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string",
+          "normal": [
+            0.9907084148082498,
+            -0.13600307653919047
+          ],
+          "distance": 0.044756965620796424,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string_2",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string_2",
+          "normal": [
+            -0.6096702029843217,
+            -0.7926551858109907
+          ],
+          "distance": 0.06731216761381287,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:string|surf_17",
+          "type": "support",
+          "a": "string",
+          "b": "surf_17",
+          "normal": [
+            -0.8099868888998456,
+            0.5864479855966335
+          ],
+          "distance": -0.051115552362325234,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 26.0,
+      "vertices": [
+        "inclined_plane",
+        "block",
+        "pulley",
+        "ball",
+        "string",
+        "string_2",
+        "surf_0",
+        "surf_1",
+        "surf_2",
+        "surf_3",
+        "surf_4",
+        "surf_5",
+        "surf_6",
+        "surf_7",
+        "surf_8",
+        "surf_9",
+        "surf_10",
+        "surf_11",
+        "surf_12",
+        "surf_13",
+        "surf_14",
+        "surf_15",
+        "surf_16",
+        "surf_17",
+        "surf_18",
+        "surf_19",
+        "surf_20",
+        "surf_21",
+        "surf_22",
+        "surf_23",
+        "surf_24",
+        "surf_25",
+        "surf_26",
+        "surf_27"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|string_2",
+          "type": "collision",
+          "a": "ball",
+          "b": "string_2",
+          "normal": [
+            0.9996072238004221,
+            -0.02802495541499742
+          ],
+          "distance": -0.022103184054237668,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:block|inclined_plane",
+          "type": "collision",
+          "a": "block",
+          "b": "inclined_plane",
+          "normal": [
+            -0.5013446537610041,
+            -0.865247674452384
+          ],
+          "distance": 0.008884354596576173,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_1",
+          "type": "support",
+          "a": "block",
+          "b": "surf_1",
+          "normal": [
+            0.5035377437392177,
+            0.8639732291165149
+          ],
+          "distance": 3.1086244689504383e-15,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_20",
+          "type": "support",
+          "a": "block",
+          "b": "surf_20",
+          "normal": [
+            -0.17566950709910512,
+            0.9844491984229341
+          ],
+          "distance": -0.001006296424478914,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_23",
+          "type": "support",
+          "a": "block",
+          "b": "surf_23",
+          "normal": [
+            -0.8543576731909506,
+            0.5196854493438746
+          ],
+          "distance": 0.005329382344169131,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_27",
+          "type": "support",
+          "a": "block",
+          "b": "surf_27",
+          "normal": [
+            0.4691339405548532,
+            -0.8831270270009153
+          ],
+          "distance": -0.05932898297487388,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:inclined_plane|pulley",
+          "type": "contact",
+          "a": "inclined_plane",
+          "b": "pulley",
+          "normal": [
+            -0.6757006823150294,
+            0.7371760901704582
+          ],
+          "distance": -0.05377857759109195,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string",
+          "normal": [
+            0.9907084148082498,
+            -0.13600307653919047
+          ],
+          "distance": 0.044756965620796424,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string_2",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string_2",
+          "normal": [
+            -0.6096702029843217,
+            -0.7926551858109907
+          ],
+          "distance": 0.06731216761381287,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:string|surf_17",
+          "type": "support",
+          "a": "string",
+          "b": "surf_17",
+          "normal": [
+            -0.8099868888998456,
+            0.5864479855966335
+          ],
+          "distance": -0.051115552362325234,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 27.0,
+      "vertices": [
+        "inclined_plane",
+        "block",
+        "pulley",
+        "ball",
+        "string",
+        "string_2",
+        "surf_0",
+        "surf_1",
+        "surf_2",
+        "surf_3",
+        "surf_4",
+        "surf_5",
+        "surf_6",
+        "surf_7",
+        "surf_8",
+        "surf_9",
+        "surf_10",
+        "surf_11",
+        "surf_12",
+        "surf_13",
+        "surf_14",
+        "surf_15",
+        "surf_16",
+        "surf_17",
+        "surf_18",
+        "surf_19",
+        "surf_20",
+        "surf_21",
+        "surf_22",
+        "surf_23",
+        "surf_24",
+        "surf_25",
+        "surf_26",
+        "surf_27"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|string_2",
+          "type": "collision",
+          "a": "ball",
+          "b": "string_2",
+          "normal": [
+            0.9996072238004221,
+            -0.02802495541499742
+          ],
+          "distance": -0.022103184054237668,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:block|inclined_plane",
+          "type": "collision",
+          "a": "block",
+          "b": "inclined_plane",
+          "normal": [
+            -0.5013446537609574,
+            -0.8652476744524111
+          ],
+          "distance": 0.008863975582012771,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_1",
+          "type": "support",
+          "a": "block",
+          "b": "surf_1",
+          "normal": [
+            0.5035377437392177,
+            0.8639732291165149
+          ],
+          "distance": 2.886579864025407e-15,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_20",
+          "type": "support",
+          "a": "block",
+          "b": "surf_20",
+          "normal": [
+            -0.17566950709910512,
+            0.9844491984229341
+          ],
+          "distance": -0.006208352042770704,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_23",
+          "type": "support",
+          "a": "block",
+          "b": "surf_23",
+          "normal": [
+            -0.8543576731909506,
+            0.5196854493438746
+          ],
+          "distance": -0.002703496269400252,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_27",
+          "type": "support",
+          "a": "block",
+          "b": "surf_27",
+          "normal": [
+            0.4691339405548532,
+            -0.8831270270009153
+          ],
+          "distance": -0.052499774212433015,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:inclined_plane|pulley",
+          "type": "contact",
+          "a": "inclined_plane",
+          "b": "pulley",
+          "normal": [
+            -0.6757006823150294,
+            0.7371760901704582
+          ],
+          "distance": -0.05377857759109195,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string",
+          "normal": [
+            0.9907084148082498,
+            -0.13600307653919047
+          ],
+          "distance": 0.044756965620796424,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string_2",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string_2",
+          "normal": [
+            -0.6096702029843217,
+            -0.7926551858109907
+          ],
+          "distance": 0.06731216761381287,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:string|surf_17",
+          "type": "support",
+          "a": "string",
+          "b": "surf_17",
+          "normal": [
+            -0.8099868888998456,
+            0.5864479855966335
+          ],
+          "distance": -0.051115552362325234,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 28.0,
+      "vertices": [
+        "inclined_plane",
+        "block",
+        "pulley",
+        "ball",
+        "string",
+        "string_2",
+        "surf_0",
+        "surf_1",
+        "surf_2",
+        "surf_3",
+        "surf_4",
+        "surf_5",
+        "surf_6",
+        "surf_7",
+        "surf_8",
+        "surf_9",
+        "surf_10",
+        "surf_11",
+        "surf_12",
+        "surf_13",
+        "surf_14",
+        "surf_15",
+        "surf_16",
+        "surf_17",
+        "surf_18",
+        "surf_19",
+        "surf_20",
+        "surf_21",
+        "surf_22",
+        "surf_23",
+        "surf_24",
+        "surf_25",
+        "surf_26",
+        "surf_27"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|string_2",
+          "type": "collision",
+          "a": "ball",
+          "b": "string_2",
+          "normal": [
+            0.9996072238004221,
+            -0.02802495541499742
+          ],
+          "distance": -0.022103184054237668,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:block|inclined_plane",
+          "type": "collision",
+          "a": "block",
+          "b": "inclined_plane",
+          "normal": [
+            -0.5013446537609737,
+            -0.8652476744524018
+          ],
+          "distance": 0.008843355616993762,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_1",
+          "type": "support",
+          "a": "block",
+          "b": "surf_1",
+          "normal": [
+            0.5035377437392177,
+            0.8639732291165149
+          ],
+          "distance": 2.609024107869118e-15,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_20",
+          "type": "support",
+          "a": "block",
+          "b": "surf_20",
+          "normal": [
+            -0.17566950709910512,
+            0.9844491984229341
+          ],
+          "distance": -0.011471913955687585,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_23",
+          "type": "support",
+          "a": "block",
+          "b": "surf_23",
+          "normal": [
+            -0.8543576731909506,
+            0.5196854493438746
+          ],
+          "distance": -0.010831351299015135,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_27",
+          "type": "support",
+          "a": "block",
+          "b": "surf_27",
+          "normal": [
+            0.4691339405548532,
+            -0.8831270270009153
+          ],
+          "distance": -0.04558982057584615,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:inclined_plane|pulley",
+          "type": "contact",
+          "a": "inclined_plane",
+          "b": "pulley",
+          "normal": [
+            -0.6757006823150294,
+            0.7371760901704582
+          ],
+          "distance": -0.05377857759109195,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string",
+          "normal": [
+            0.9907084148082498,
+            -0.13600307653919047
+          ],
+          "distance": 0.044756965620796424,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string_2",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string_2",
+          "normal": [
+            -0.6096702029843217,
+            -0.7926551858109907
+          ],
+          "distance": 0.06731216761381287,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:string|surf_17",
+          "type": "support",
+          "a": "string",
+          "b": "surf_17",
+          "normal": [
+            -0.8099868888998456,
+            0.5864479855966335
+          ],
+          "distance": -0.051115552362325234,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 29.0,
+      "vertices": [
+        "inclined_plane",
+        "block",
+        "pulley",
+        "ball",
+        "string",
+        "string_2",
+        "surf_0",
+        "surf_1",
+        "surf_2",
+        "surf_3",
+        "surf_4",
+        "surf_5",
+        "surf_6",
+        "surf_7",
+        "surf_8",
+        "surf_9",
+        "surf_10",
+        "surf_11",
+        "surf_12",
+        "surf_13",
+        "surf_14",
+        "surf_15",
+        "surf_16",
+        "surf_17",
+        "surf_18",
+        "surf_19",
+        "surf_20",
+        "surf_21",
+        "surf_22",
+        "surf_23",
+        "surf_24",
+        "surf_25",
+        "surf_26",
+        "surf_27"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|string_2",
+          "type": "collision",
+          "a": "ball",
+          "b": "string_2",
+          "normal": [
+            0.9996072238004221,
+            -0.02802495541499742
+          ],
+          "distance": -0.022103184054237668,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:block|inclined_plane",
+          "type": "collision",
+          "a": "block",
+          "b": "inclined_plane",
+          "normal": [
+            -0.501344653760954,
+            -0.8652476744524131
+          ],
+          "distance": 0.008822495371996013,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_1",
+          "type": "support",
+          "a": "block",
+          "b": "surf_1",
+          "normal": [
+            0.5035377437392177,
+            0.8639732291165149
+          ],
+          "distance": 2.609024107869118e-15,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_20",
+          "type": "support",
+          "a": "block",
+          "b": "surf_20",
+          "normal": [
+            -0.17566950709910512,
+            0.9844491984229341
+          ],
+          "distance": -0.016796811013638613,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_23",
+          "type": "support",
+          "a": "block",
+          "b": "surf_23",
+          "normal": [
+            -0.8543576731909506,
+            0.5196854493438746
+          ],
+          "distance": -0.0190539184599412,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_27",
+          "type": "support",
+          "a": "block",
+          "b": "surf_27",
+          "normal": [
+            0.4691339405548532,
+            -0.8831270270009153
+          ],
+          "distance": -0.03859934674865606,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:inclined_plane|pulley",
+          "type": "contact",
+          "a": "inclined_plane",
+          "b": "pulley",
+          "normal": [
+            -0.6757006823150294,
+            0.7371760901704582
+          ],
+          "distance": -0.05377857759109195,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string",
+          "normal": [
+            0.9907084148082498,
+            -0.13600307653919047
+          ],
+          "distance": 0.044756965620796424,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string_2",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string_2",
+          "normal": [
+            -0.6096702029843217,
+            -0.7926551858109907
+          ],
+          "distance": 0.06731216761381287,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:string|surf_17",
+          "type": "support",
+          "a": "string",
+          "b": "surf_17",
+          "normal": [
+            -0.8099868888998456,
+            0.5864479855966335
+          ],
+          "distance": -0.051115552362325234,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 30.0,
+      "vertices": [
+        "inclined_plane",
+        "block",
+        "pulley",
+        "ball",
+        "string",
+        "string_2",
+        "surf_0",
+        "surf_1",
+        "surf_2",
+        "surf_3",
+        "surf_4",
+        "surf_5",
+        "surf_6",
+        "surf_7",
+        "surf_8",
+        "surf_9",
+        "surf_10",
+        "surf_11",
+        "surf_12",
+        "surf_13",
+        "surf_14",
+        "surf_15",
+        "surf_16",
+        "surf_17",
+        "surf_18",
+        "surf_19",
+        "surf_20",
+        "surf_21",
+        "surf_22",
+        "surf_23",
+        "surf_24",
+        "surf_25",
+        "surf_26",
+        "surf_27"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|string_2",
+          "type": "collision",
+          "a": "ball",
+          "b": "string_2",
+          "normal": [
+            0.9996072238004221,
+            -0.02802495541499742
+          ],
+          "distance": -0.022103184054237668,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:block|inclined_plane",
+          "type": "collision",
+          "a": "block",
+          "b": "inclined_plane",
+          "normal": [
+            -0.50134465376094,
+            -0.8652476744524212
+          ],
+          "distance": 0.008801395536883994,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_1",
+          "type": "support",
+          "a": "block",
+          "b": "surf_1",
+          "normal": [
+            0.5035377437392177,
+            0.8639732291165149
+          ],
+          "distance": 3.219646771412954e-15,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_20",
+          "type": "support",
+          "a": "block",
+          "b": "surf_20",
+          "normal": [
+            -0.17566950709910512,
+            0.9844491984229341
+          ],
+          "distance": -0.022182867118245464,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_23",
+          "type": "support",
+          "a": "block",
+          "b": "surf_23",
+          "normal": [
+            -0.8543576731909506,
+            0.5196854493438746
+          ],
+          "distance": -0.027370925825655035,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_27",
+          "type": "support",
+          "a": "block",
+          "b": "surf_27",
+          "normal": [
+            0.4691339405548532,
+            -0.8831270270009153
+          ],
+          "distance": -0.03152858391112601,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:inclined_plane|pulley",
+          "type": "contact",
+          "a": "inclined_plane",
+          "b": "pulley",
+          "normal": [
+            -0.6757006823150294,
+            0.7371760901704582
+          ],
+          "distance": -0.05377857759109195,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string",
+          "normal": [
+            0.9907084148082498,
+            -0.13600307653919047
+          ],
+          "distance": 0.044756965620796424,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string_2",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string_2",
+          "normal": [
+            -0.6096702029843217,
+            -0.7926551858109907
+          ],
+          "distance": 0.06731216761381287,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:string|surf_17",
+          "type": "support",
+          "a": "string",
+          "b": "surf_17",
+          "normal": [
+            -0.8099868888998456,
+            0.5864479855966335
+          ],
+          "distance": -0.051115552362325234,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 31.0,
+      "vertices": [
+        "inclined_plane",
+        "block",
+        "pulley",
+        "ball",
+        "string",
+        "string_2",
+        "surf_0",
+        "surf_1",
+        "surf_2",
+        "surf_3",
+        "surf_4",
+        "surf_5",
+        "surf_6",
+        "surf_7",
+        "surf_8",
+        "surf_9",
+        "surf_10",
+        "surf_11",
+        "surf_12",
+        "surf_13",
+        "surf_14",
+        "surf_15",
+        "surf_16",
+        "surf_17",
+        "surf_18",
+        "surf_19",
+        "surf_20",
+        "surf_21",
+        "surf_22",
+        "surf_23",
+        "surf_24",
+        "surf_25",
+        "surf_26",
+        "surf_27"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|string_2",
+          "type": "collision",
+          "a": "ball",
+          "b": "string_2",
+          "normal": [
+            0.9996072238004221,
+            -0.02802495541499742
+          ],
+          "distance": -0.022103184054237668,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:block|inclined_plane",
+          "type": "collision",
+          "a": "block",
+          "b": "inclined_plane",
+          "normal": [
+            -0.5013446537609513,
+            -0.8652476744524147
+          ],
+          "distance": 0.008780056811124584,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_1",
+          "type": "support",
+          "a": "block",
+          "b": "surf_1",
+          "normal": [
+            0.5035377437392177,
+            0.8639732291165149
+          ],
+          "distance": 4.163336342344337e-15,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_20",
+          "type": "support",
+          "a": "block",
+          "b": "surf_20",
+          "normal": [
+            -0.17566950709910512,
+            0.9844491984229341
+          ],
+          "distance": -0.02762990371987406,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_23",
+          "type": "support",
+          "a": "block",
+          "b": "surf_23",
+          "normal": [
+            -0.8543576731909506,
+            0.5196854493438746
+          ],
+          "distance": -0.03578209768446883,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_27",
+          "type": "support",
+          "a": "block",
+          "b": "surf_27",
+          "normal": [
+            0.4691339405548532,
+            -0.8831270270009153
+          ],
+          "distance": -0.02437776646150469,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:inclined_plane|pulley",
+          "type": "contact",
+          "a": "inclined_plane",
+          "b": "pulley",
+          "normal": [
+            -0.6757006823150294,
+            0.7371760901704582
+          ],
+          "distance": -0.05377857759109195,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string",
+          "normal": [
+            0.9907084148082498,
+            -0.13600307653919047
+          ],
+          "distance": 0.044756965620796424,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string_2",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string_2",
+          "normal": [
+            -0.6096702029843217,
+            -0.7926551858109907
+          ],
+          "distance": 0.06731216761381287,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:string|surf_17",
+          "type": "support",
+          "a": "string",
+          "b": "surf_17",
+          "normal": [
+            -0.8099868888998456,
+            0.5864479855966335
+          ],
+          "distance": -0.051115552362325234,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 32.0,
+      "vertices": [
+        "inclined_plane",
+        "block",
+        "pulley",
+        "ball",
+        "string",
+        "string_2",
+        "surf_0",
+        "surf_1",
+        "surf_2",
+        "surf_3",
+        "surf_4",
+        "surf_5",
+        "surf_6",
+        "surf_7",
+        "surf_8",
+        "surf_9",
+        "surf_10",
+        "surf_11",
+        "surf_12",
+        "surf_13",
+        "surf_14",
+        "surf_15",
+        "surf_16",
+        "surf_17",
+        "surf_18",
+        "surf_19",
+        "surf_20",
+        "surf_21",
+        "surf_22",
+        "surf_23",
+        "surf_24",
+        "surf_25",
+        "surf_26",
+        "surf_27"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|string_2",
+          "type": "collision",
+          "a": "ball",
+          "b": "string_2",
+          "normal": [
+            0.9996072238004221,
+            -0.02802495541499742
+          ],
+          "distance": -0.022103184054237668,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:block|inclined_plane",
+          "type": "collision",
+          "a": "block",
+          "b": "inclined_plane",
+          "normal": [
+            -0.5013446537609816,
+            -0.8652476744523971
+          ],
+          "distance": 0.008758479895577601,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_1",
+          "type": "support",
+          "a": "block",
+          "b": "surf_1",
+          "normal": [
+            0.5035377437392177,
+            0.8639732291165149
+          ],
+          "distance": 3.9968028886505635e-15,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_20",
+          "type": "support",
+          "a": "block",
+          "b": "surf_20",
+          "normal": [
+            -0.17566950709910512,
+            0.9844491984229341
+          ],
+          "distance": -0.033137741912982244,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_23",
+          "type": "support",
+          "a": "block",
+          "b": "surf_23",
+          "normal": [
+            -0.8543576731909506,
+            0.5196854493438746
+          ],
+          "distance": -0.04428715777510872,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_27",
+          "type": "support",
+          "a": "block",
+          "b": "surf_27",
+          "normal": [
+            0.4691339405548532,
+            -0.8831270270009153
+          ],
+          "distance": -0.017147129265273953,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:inclined_plane|pulley",
+          "type": "contact",
+          "a": "inclined_plane",
+          "b": "pulley",
+          "normal": [
+            -0.6757006823150294,
+            0.7371760901704582
+          ],
+          "distance": -0.05377857759109195,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string",
+          "normal": [
+            0.9907084148082498,
+            -0.13600307653919047
+          ],
+          "distance": 0.044756965620796424,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string_2",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string_2",
+          "normal": [
+            -0.6096702029843217,
+            -0.7926551858109907
+          ],
+          "distance": 0.06731216761381287,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:string|surf_17",
+          "type": "support",
+          "a": "string",
+          "b": "surf_17",
+          "normal": [
+            -0.8099868888998456,
+            0.5864479855966335
+          ],
+          "distance": -0.051115552362325234,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 33.0,
+      "vertices": [
+        "inclined_plane",
+        "block",
+        "pulley",
+        "ball",
+        "string",
+        "string_2",
+        "surf_0",
+        "surf_1",
+        "surf_2",
+        "surf_3",
+        "surf_4",
+        "surf_5",
+        "surf_6",
+        "surf_7",
+        "surf_8",
+        "surf_9",
+        "surf_10",
+        "surf_11",
+        "surf_12",
+        "surf_13",
+        "surf_14",
+        "surf_15",
+        "surf_16",
+        "surf_17",
+        "surf_18",
+        "surf_19",
+        "surf_20",
+        "surf_21",
+        "surf_22",
+        "surf_23",
+        "surf_24",
+        "surf_25",
+        "surf_26",
+        "surf_27"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|string_2",
+          "type": "collision",
+          "a": "ball",
+          "b": "string_2",
+          "normal": [
+            0.9996072238004221,
+            -0.02802495541499742
+          ],
+          "distance": -0.022103184054237668,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:block|inclined_plane",
+          "type": "collision",
+          "a": "block",
+          "b": "inclined_plane",
+          "normal": [
+            -0.5013446537609648,
+            -0.8652476744524069
+          ],
+          "distance": 0.008736665485654485,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_1",
+          "type": "support",
+          "a": "block",
+          "b": "surf_1",
+          "normal": [
+            0.5035377437392177,
+            0.8639732291165149
+          ],
+          "distance": 4.496403249731884e-15,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_20",
+          "type": "support",
+          "a": "block",
+          "b": "surf_20",
+          "normal": [
+            -0.17566950709910512,
+            0.9844491984229341
+          ],
+          "distance": -0.038706204183451054,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_23",
+          "type": "support",
+          "a": "block",
+          "b": "surf_23",
+          "normal": [
+            -0.8543576731909506,
+            0.5196854493438746
+          ],
+          "distance": -0.05288583198490315,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_27",
+          "type": "support",
+          "a": "block",
+          "b": "surf_27",
+          "normal": [
+            0.4691339405548532,
+            -0.8831270270009153
+          ],
+          "distance": -0.009836905361267356,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:inclined_plane|pulley",
+          "type": "contact",
+          "a": "inclined_plane",
+          "b": "pulley",
+          "normal": [
+            -0.6757006823150294,
+            0.7371760901704582
+          ],
+          "distance": -0.05377857759109195,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string",
+          "normal": [
+            0.9907084148082498,
+            -0.13600307653919047
+          ],
+          "distance": 0.044756965620796424,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string_2",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string_2",
+          "normal": [
+            -0.6096702029843217,
+            -0.7926551858109907
+          ],
+          "distance": 0.06731216761381287,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:string|surf_17",
+          "type": "support",
+          "a": "string",
+          "b": "surf_17",
+          "normal": [
+            -0.8099868888998456,
+            0.5864479855966335
+          ],
+          "distance": -0.051115552362325234,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 34.0,
+      "vertices": [
+        "inclined_plane",
+        "block",
+        "pulley",
+        "ball",
+        "string",
+        "string_2",
+        "surf_0",
+        "surf_1",
+        "surf_2",
+        "surf_3",
+        "surf_4",
+        "surf_5",
+        "surf_6",
+        "surf_7",
+        "surf_8",
+        "surf_9",
+        "surf_10",
+        "surf_11",
+        "surf_12",
+        "surf_13",
+        "surf_14",
+        "surf_15",
+        "surf_16",
+        "surf_17",
+        "surf_18",
+        "surf_19",
+        "surf_20",
+        "surf_21",
+        "surf_22",
+        "surf_23",
+        "surf_24",
+        "surf_25",
+        "surf_26",
+        "surf_27"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|string_2",
+          "type": "collision",
+          "a": "ball",
+          "b": "string_2",
+          "normal": [
+            0.9996072238004221,
+            -0.02802495541499742
+          ],
+          "distance": -0.022103184054237668,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:block|inclined_plane",
+          "type": "collision",
+          "a": "block",
+          "b": "inclined_plane",
+          "normal": [
+            -0.5013446537610061,
+            -0.8652476744523828
+          ],
+          "distance": 0.008714614265646937,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_1",
+          "type": "support",
+          "a": "block",
+          "b": "surf_1",
+          "normal": [
+            0.5035377437392177,
+            0.8639732291165149
+          ],
+          "distance": 4.773959005888173e-15,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_20",
+          "type": "support",
+          "a": "block",
+          "b": "surf_20",
+          "normal": [
+            -0.17566950709910512,
+            0.9844491984229341
+          ],
+          "distance": -0.0443351158552705,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_23",
+          "type": "support",
+          "a": "block",
+          "b": "surf_23",
+          "normal": [
+            -0.8543576731909506,
+            0.5196854493438746
+          ],
+          "distance": -0.061577850583712346,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_27",
+          "type": "support",
+          "a": "block",
+          "b": "surf_27",
+          "normal": [
+            0.4691339405548532,
+            -0.8831270270009153
+          ],
+          "distance": -0.002447324062476719,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:inclined_plane|pulley",
+          "type": "contact",
+          "a": "inclined_plane",
+          "b": "pulley",
+          "normal": [
+            -0.6757006823150294,
+            0.7371760901704582
+          ],
+          "distance": -0.05377857759109195,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string",
+          "normal": [
+            0.9907084148082498,
+            -0.13600307653919047
+          ],
+          "distance": 0.044756965620796424,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string_2",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string_2",
+          "normal": [
+            -0.6096702029843217,
+            -0.7926551858109907
+          ],
+          "distance": 0.06731216761381287,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:string|surf_17",
+          "type": "support",
+          "a": "string",
+          "b": "surf_17",
+          "normal": [
+            -0.8099868888998456,
+            0.5864479855966335
+          ],
+          "distance": -0.051115552362325234,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 35.0,
+      "vertices": [
+        "inclined_plane",
+        "block",
+        "pulley",
+        "ball",
+        "string",
+        "string_2",
+        "surf_0",
+        "surf_1",
+        "surf_2",
+        "surf_3",
+        "surf_4",
+        "surf_5",
+        "surf_6",
+        "surf_7",
+        "surf_8",
+        "surf_9",
+        "surf_10",
+        "surf_11",
+        "surf_12",
+        "surf_13",
+        "surf_14",
+        "surf_15",
+        "surf_16",
+        "surf_17",
+        "surf_18",
+        "surf_19",
+        "surf_20",
+        "surf_21",
+        "surf_22",
+        "surf_23",
+        "surf_24",
+        "surf_25",
+        "surf_26",
+        "surf_27"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|string_2",
+          "type": "collision",
+          "a": "ball",
+          "b": "string_2",
+          "normal": [
+            0.9996072238004221,
+            -0.02802495541499742
+          ],
+          "distance": -0.022103184054237668,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:block|inclined_plane",
+          "type": "collision",
+          "a": "block",
+          "b": "inclined_plane",
+          "normal": [
+            -0.5013446537609902,
+            -0.8652476744523923
+          ],
+          "distance": 0.008692326904076253,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_1",
+          "type": "support",
+          "a": "block",
+          "b": "surf_1",
+          "normal": [
+            0.5035377437392177,
+            0.8639732291165149
+          ],
+          "distance": 4.9960036108132044e-15,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_20",
+          "type": "support",
+          "a": "block",
+          "b": "surf_20",
+          "normal": [
+            -0.17566950709910512,
+            0.9844491984229341
+          ],
+          "distance": -0.05002430627802923,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_23",
+          "type": "support",
+          "a": "block",
+          "b": "surf_23",
+          "normal": [
+            -0.8543576731909506,
+            0.5196854493438746
+          ],
+          "distance": -0.0703629500576225,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_27",
+          "type": "support",
+          "a": "block",
+          "b": "surf_27",
+          "normal": [
+            0.4691339405548532,
+            -0.8831270270009153
+          ],
+          "distance": 0.00502139060287321,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:inclined_plane|pulley",
+          "type": "contact",
+          "a": "inclined_plane",
+          "b": "pulley",
+          "normal": [
+            -0.6757006823150294,
+            0.7371760901704582
+          ],
+          "distance": -0.05377857759109195,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string",
+          "normal": [
+            0.9907084148082498,
+            -0.13600307653919047
+          ],
+          "distance": 0.044756965620796424,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string_2",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string_2",
+          "normal": [
+            -0.6096702029843217,
+            -0.7926551858109907
+          ],
+          "distance": 0.06731216761381287,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:string|surf_17",
+          "type": "support",
+          "a": "string",
+          "b": "surf_17",
+          "normal": [
+            -0.8099868888998456,
+            0.5864479855966335
+          ],
+          "distance": -0.051115552362325234,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 36.0,
+      "vertices": [
+        "inclined_plane",
+        "block",
+        "pulley",
+        "ball",
+        "string",
+        "string_2",
+        "surf_0",
+        "surf_1",
+        "surf_2",
+        "surf_3",
+        "surf_4",
+        "surf_5",
+        "surf_6",
+        "surf_7",
+        "surf_8",
+        "surf_9",
+        "surf_10",
+        "surf_11",
+        "surf_12",
+        "surf_13",
+        "surf_14",
+        "surf_15",
+        "surf_16",
+        "surf_17",
+        "surf_18",
+        "surf_19",
+        "surf_20",
+        "surf_21",
+        "surf_22",
+        "surf_23",
+        "surf_24",
+        "surf_25",
+        "surf_26",
+        "surf_27"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|string_2",
+          "type": "collision",
+          "a": "ball",
+          "b": "string_2",
+          "normal": [
+            0.9996072238004221,
+            -0.02802495541499742
+          ],
+          "distance": -0.022103184054237668,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:block|inclined_plane",
+          "type": "collision",
+          "a": "block",
+          "b": "inclined_plane",
+          "normal": [
+            -0.501344653760945,
+            -0.8652476744524185
+          ],
+          "distance": 0.008669804049917013,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_1",
+          "type": "support",
+          "a": "block",
+          "b": "surf_1",
+          "normal": [
+            0.5035377437392177,
+            0.8639732291165149
+          ],
+          "distance": 5.717648576819556e-15,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_20",
+          "type": "support",
+          "a": "block",
+          "b": "surf_20",
+          "normal": [
+            -0.17566950709910512,
+            0.9844491984229341
+          ],
+          "distance": -0.05577360979123236,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_23",
+          "type": "support",
+          "a": "block",
+          "b": "surf_23",
+          "normal": [
+            -0.8543576731909506,
+            0.5196854493438746
+          ],
+          "distance": -0.0792408745980181,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_27",
+          "type": "support",
+          "a": "block",
+          "b": "surf_27",
+          "normal": [
+            0.4691339405548532,
+            -0.8831270270009153
+          ],
+          "distance": 0.012569021157271876,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:inclined_plane|pulley",
+          "type": "contact",
+          "a": "inclined_plane",
+          "b": "pulley",
+          "normal": [
+            -0.6757006823150294,
+            0.7371760901704582
+          ],
+          "distance": -0.05377857759109195,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string",
+          "normal": [
+            0.9907084148082498,
+            -0.13600307653919047
+          ],
+          "distance": 0.044756965620796424,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string_2",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string_2",
+          "normal": [
+            -0.6096702029843217,
+            -0.7926551858109907
+          ],
+          "distance": 0.06731216761381287,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:string|surf_17",
+          "type": "support",
+          "a": "string",
+          "b": "surf_17",
+          "normal": [
+            -0.8099868888998456,
+            0.5864479855966335
+          ],
+          "distance": -0.051115552362325234,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 37.0,
+      "vertices": [
+        "inclined_plane",
+        "block",
+        "pulley",
+        "ball",
+        "string",
+        "string_2",
+        "surf_0",
+        "surf_1",
+        "surf_2",
+        "surf_3",
+        "surf_4",
+        "surf_5",
+        "surf_6",
+        "surf_7",
+        "surf_8",
+        "surf_9",
+        "surf_10",
+        "surf_11",
+        "surf_12",
+        "surf_13",
+        "surf_14",
+        "surf_15",
+        "surf_16",
+        "surf_17",
+        "surf_18",
+        "surf_19",
+        "surf_20",
+        "surf_21",
+        "surf_22",
+        "surf_23",
+        "surf_24",
+        "surf_25",
+        "surf_26",
+        "surf_27"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|string_2",
+          "type": "collision",
+          "a": "ball",
+          "b": "string_2",
+          "normal": [
+            0.9996072238004221,
+            -0.02802495541499742
+          ],
+          "distance": -0.022103184054237668,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:block|inclined_plane",
+          "type": "collision",
+          "a": "block",
+          "b": "inclined_plane",
+          "normal": [
+            -0.5013446537609572,
+            -0.8652476744524112
+          ],
+          "distance": 0.008647046329567382,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_1",
+          "type": "support",
+          "a": "block",
+          "b": "surf_1",
+          "normal": [
+            0.5035377437392177,
+            0.8639732291165149
+          ],
+          "distance": 5.773159728050814e-15,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_20",
+          "type": "support",
+          "a": "block",
+          "b": "surf_20",
+          "normal": [
+            -0.17566950709910512,
+            0.9844491984229341
+          ],
+          "distance": -0.0615828664969863,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_23",
+          "type": "support",
+          "a": "block",
+          "b": "surf_23",
+          "normal": [
+            -0.8543576731909506,
+            0.5196854493438746
+          ],
+          "distance": -0.08821137729474116,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_27",
+          "type": "support",
+          "a": "block",
+          "b": "surf_27",
+          "normal": [
+            0.4691339405548532,
+            -0.8831270270009153
+          ],
+          "distance": 0.02019535768829761,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:inclined_plane|pulley",
+          "type": "contact",
+          "a": "inclined_plane",
+          "b": "pulley",
+          "normal": [
+            -0.6757006823150294,
+            0.7371760901704582
+          ],
+          "distance": -0.05377857759109195,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string",
+          "normal": [
+            0.9907084148082498,
+            -0.13600307653919047
+          ],
+          "distance": 0.044756965620796424,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string_2",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string_2",
+          "normal": [
+            -0.6096702029843217,
+            -0.7926551858109907
+          ],
+          "distance": 0.06731216761381287,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:string|surf_17",
+          "type": "support",
+          "a": "string",
+          "b": "surf_17",
+          "normal": [
+            -0.8099868888998456,
+            0.5864479855966335
+          ],
+          "distance": -0.051115552362325234,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 38.0,
+      "vertices": [
+        "inclined_plane",
+        "block",
+        "pulley",
+        "ball",
+        "string",
+        "string_2",
+        "surf_0",
+        "surf_1",
+        "surf_2",
+        "surf_3",
+        "surf_4",
+        "surf_5",
+        "surf_6",
+        "surf_7",
+        "surf_8",
+        "surf_9",
+        "surf_10",
+        "surf_11",
+        "surf_12",
+        "surf_13",
+        "surf_14",
+        "surf_15",
+        "surf_16",
+        "surf_17",
+        "surf_18",
+        "surf_19",
+        "surf_20",
+        "surf_21",
+        "surf_22",
+        "surf_23",
+        "surf_24",
+        "surf_25",
+        "surf_26",
+        "surf_27"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|string_2",
+          "type": "collision",
+          "a": "ball",
+          "b": "string_2",
+          "normal": [
+            0.9996072238004221,
+            -0.02802495541499742
+          ],
+          "distance": -0.022103184054237668,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:block|inclined_plane",
+          "type": "collision",
+          "a": "block",
+          "b": "inclined_plane",
+          "normal": [
+            -0.5013446537610218,
+            -0.8652476744523739
+          ],
+          "distance": 0.008624054344468932,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_1",
+          "type": "support",
+          "a": "block",
+          "b": "surf_1",
+          "normal": [
+            0.5035377437392177,
+            0.8639732291165149
+          ],
+          "distance": 5.717648576819556e-15,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_20",
+          "type": "support",
+          "a": "block",
+          "b": "surf_20",
+          "normal": [
+            -0.17566950709910512,
+            0.9844491984229341
+          ],
+          "distance": -0.06745192286821144,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_27",
+          "type": "support",
+          "a": "block",
+          "b": "surf_27",
+          "normal": [
+            0.4691339405548532,
+            -0.8831270270009153
+          ],
+          "distance": 0.02790019864707105,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:inclined_plane|pulley",
+          "type": "contact",
+          "a": "inclined_plane",
+          "b": "pulley",
+          "normal": [
+            -0.6757006823150294,
+            0.7371760901704582
+          ],
+          "distance": -0.05377857759109195,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string",
+          "normal": [
+            0.9907084148082498,
+            -0.13600307653919047
+          ],
+          "distance": 0.044756965620796424,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string_2",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string_2",
+          "normal": [
+            -0.6096702029843217,
+            -0.7926551858109907
+          ],
+          "distance": 0.06731216761381287,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:string|surf_17",
+          "type": "support",
+          "a": "string",
+          "b": "surf_17",
+          "normal": [
+            -0.8099868888998456,
+            0.5864479855966335
+          ],
+          "distance": -0.051115552362325234,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 39.0,
+      "vertices": [
+        "inclined_plane",
+        "block",
+        "pulley",
+        "ball",
+        "string",
+        "string_2",
+        "surf_0",
+        "surf_1",
+        "surf_2",
+        "surf_3",
+        "surf_4",
+        "surf_5",
+        "surf_6",
+        "surf_7",
+        "surf_8",
+        "surf_9",
+        "surf_10",
+        "surf_11",
+        "surf_12",
+        "surf_13",
+        "surf_14",
+        "surf_15",
+        "surf_16",
+        "surf_17",
+        "surf_18",
+        "surf_19",
+        "surf_20",
+        "surf_21",
+        "surf_22",
+        "surf_23",
+        "surf_24",
+        "surf_25",
+        "surf_26",
+        "surf_27"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|string_2",
+          "type": "collision",
+          "a": "ball",
+          "b": "string_2",
+          "normal": [
+            0.9996072238004221,
+            -0.02802495541499742
+          ],
+          "distance": -0.022103184054237668,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:block|inclined_plane",
+          "type": "collision",
+          "a": "block",
+          "b": "inclined_plane",
+          "normal": [
+            -0.5013446537610121,
+            -0.8652476744523796
+          ],
+          "distance": 0.008600828669273527,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_1",
+          "type": "support",
+          "a": "block",
+          "b": "surf_1",
+          "normal": [
+            0.5035377437392177,
+            0.8639732291165149
+          ],
+          "distance": 6.439293542825908e-15,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_20",
+          "type": "support",
+          "a": "block",
+          "b": "surf_20",
+          "normal": [
+            -0.17566950709910512,
+            0.9844491984229341
+          ],
+          "distance": -0.07338063221625102,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:block|surf_27",
+          "type": "support",
+          "a": "block",
+          "b": "surf_27",
+          "normal": [
+            0.4691339405548532,
+            -0.8831270270009153
+          ],
+          "distance": 0.03568335146212975,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:inclined_plane|pulley",
+          "type": "contact",
+          "a": "inclined_plane",
+          "b": "pulley",
+          "normal": [
+            -0.6757006823150294,
+            0.7371760901704582
+          ],
+          "distance": -0.05377857759109195,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string",
+          "normal": [
+            0.9907084148082498,
+            -0.13600307653919047
+          ],
+          "distance": 0.044756965620796424,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:pulley|string_2",
+          "type": "contact",
+          "a": "pulley",
+          "b": "string_2",
+          "normal": [
+            -0.6096702029843217,
+            -0.7926551858109907
+          ],
+          "distance": 0.06731216761381287,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:string|surf_17",
+          "type": "support",
+          "a": "string",
+          "b": "surf_17",
+          "normal": [
+            -0.8099868888998456,
+            0.5864479855966335
+          ],
+          "distance": -0.051115552362325234,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    }
+  ]
+}

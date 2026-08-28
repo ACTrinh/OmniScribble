@@ -1,0 +1,2 @@
+A cannon fires a projectile.	cannon,projectile,ground
+A projectile flies away from the cannon.	projectile,cannon,ground

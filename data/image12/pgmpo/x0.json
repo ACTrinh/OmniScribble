@@ -1,0 +1,72 @@
+{
+  "time": 0.0,
+  "bodies": {
+    "ground": {
+      "object": "ground",
+      "position": [
+        3.7363360484576913,
+        1.5247082225921451
+      ],
+      "velocity": [
+        0.0,
+        0.0
+      ],
+      "orientation": 0.0,
+      "angular_velocity": 0.0,
+      "mode": "supported",
+      "support_ref": null,
+      "contacts": [],
+      "confidence": 1.0,
+      "acceleration": [
+        0.0,
+        0.0
+      ],
+      "angular_acceleration": 0.0
+    },
+    "cannon": {
+      "object": "cannon",
+      "position": [
+        0.9603846785195271,
+        2.3730499820951017
+      ],
+      "velocity": [
+        0.0,
+        0.0
+      ],
+      "orientation": 0.0,
+      "angular_velocity": 0.0,
+      "mode": "free",
+      "support_ref": null,
+      "contacts": [],
+      "confidence": 0.6,
+      "acceleration": [
+        0.0,
+        0.0
+      ],
+      "angular_acceleration": 0.0
+    },
+    "projectile": {
+      "object": "projectile",
+      "position": [
+        1.8275262881857102,
+        3.689703379967672
+      ],
+      "velocity": [
+        0.15292140357146006,
+        0.3726895539947723
+      ],
+      "orientation": 0.0,
+      "angular_velocity": 0.0,
+      "mode": "free",
+      "support_ref": null,
+      "contacts": [],
+      "confidence": 0.8,
+      "acceleration": [
+        0.0,
+        0.0
+      ],
+      "angular_acceleration": 0.0
+    }
+  },
+  "gravity": 0.021127253863309305
+}

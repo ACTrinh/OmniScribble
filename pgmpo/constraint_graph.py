@@ -418,9 +418,18 @@ def _no_penetrate(c: Constraint, X: WorldState, ctx: _Context) -> float:
     return geom.body_distance(pa, pb, cutoff=8.0 * c.tolerance).distance
 
 
+def _pivot_centre(c: Constraint, X: WorldState) -> np.ndarray:
+    """Resolve a fixed pivot or an offset carried by another body."""
+    if c.reference in X.bodies:
+        host = _body(X, c.reference)
+        offset = _n(c.params.get("pivot_offset", [0.0, 0.0]))
+        return _n(host.position) + offset
+    return _n(c.params.get("pivot", _body(X, c.scope[0]).position))
+
+
 def _pivot_project(c: Constraint, X: WorldState, ctx: _Context) -> WorldState | None:
     body = _body(X, c.scope[0])
-    centre = _n(c.params.get("pivot", body.position))
+    centre = _pivot_centre(c, X)
     length = float(c.params.get("length", ctx.radius(c.scope[0])))
     d = _n(body.position) - centre
     dist = float(np.linalg.norm(d))
@@ -432,22 +441,25 @@ def _pivot_project(c: Constraint, X: WorldState, ctx: _Context) -> WorldState | 
 
 
 def _pivot_jacobian(c: Constraint, X: WorldState, ctx: _Context) -> np.ndarray:
-    """dg/dq of ``|p - c| - L``: the radial unit vector from the pivot."""
+    """Radial derivative, including the opposite row on a moving host."""
     body = _body(X, c.scope[0])
-    centre = _n(c.params.get("pivot", body.position))
+    centre = _pivot_centre(c, X)
     d = _n(body.position) - centre
     dist = float(np.linalg.norm(d))
     if dist < 1e-9:
-        return np.zeros(3)
+        return np.zeros(3 * len(c.scope))
     u = d / dist
-    return np.array([u[0], u[1], 0.0])
+    local = [u[0], u[1], 0.0]
+    if len(c.scope) > 1:
+        local += [-u[0], -u[1], 0.0]
+    return np.asarray(local, dtype=np.float64)
 
 
 @register_residual(ConstraintKind.PIVOT, jacobian=_pivot_jacobian, projection=_pivot_project)
 def _pivot(c: Constraint, X: WorldState, ctx: _Context) -> float:
-    """Deviation of the body from a circle of radius ``length`` about a fixed pivot."""
+    """Deviation from the circle about a fixed or body-carried pivot."""
     body = _body(X, c.scope[0])
-    centre = _n(c.params.get("pivot", body.position))
+    centre = _pivot_centre(c, X)
     length = float(c.params.get("length", ctx.radius(c.scope[0])))
     return float(np.linalg.norm(_n(body.position) - centre) - length)
 
@@ -496,27 +508,42 @@ def _orbit(c: Constraint, X: WorldState, ctx: _Context) -> float:
 
 
 def _attach_project(c: Constraint, X: WorldState, ctx: _Context) -> WorldState | None:
-    """Snap the rigid link, moving the lighter body onto the heavier one.
-
-    ``offset`` is the drawn separation ``p_a - p_b``. The heavier body is the
-    authoritative carrier — an aeroplane is not dragged onto the bomb it carries —
-    so the lighter body is the one relocated to restore the offset.
-    """
+    """Snap one Cartesian row of a rigid link onto its drawn offset."""
     a_name, b_name = c.scope
     a, b = _body(X, a_name), _body(X, b_name)
     offset = _n(c.params.get("offset", [0.0, 0.0]))
+    axis = c.params.get("axis")
     m_a = ctx.scene.objects[a_name].body.mass if a_name in ctx.scene.objects else 1.0
     m_b = ctx.scene.objects[b_name].body.mass if b_name in ctx.scene.objects else 1.0
     out = X.model_copy(deep=True)
+    if axis is None:
+        if m_b >= m_a:
+            out.bodies[a_name].position = list(_n(b.position) + offset)
+        else:
+            out.bodies[b_name].position = list(_n(a.position) - offset)
+        return out
+
+    k = int(axis)
     if m_b >= m_a:
-        out.bodies[a_name].position = list(_n(b.position) + offset)
+        position = _n(a.position)
+        position[k] = _n(b.position)[k] + offset[k]
+        out.bodies[a_name].position = list(position)
     else:
-        out.bodies[b_name].position = list(_n(a.position) - offset)
+        position = _n(b.position)
+        position[k] = _n(a.position)[k] - offset[k]
+        out.bodies[b_name].position = list(position)
     return out
 
 
 def _attach_jacobian(c: Constraint, X: WorldState, ctx: _Context) -> np.ndarray:
-    """dg/dq of ``|(p_a - p_b) - offset|``: opposite radial units on the two bodies."""
+    """A stable x/y equality row; unlike a norm it is nonzero at feasibility."""
+    axis = c.params.get("axis")
+    if axis is not None:
+        k = int(axis)
+        local = np.zeros(6)
+        local[k] = 1.0
+        local[3 + k] = -1.0
+        return local
     a, b = _body(X, c.scope[0]), _body(X, c.scope[1])
     offset = _n(c.params.get("offset", [0.0, 0.0]))
     d = (_n(a.position) - _n(b.position)) - offset
@@ -529,10 +556,61 @@ def _attach_jacobian(c: Constraint, X: WorldState, ctx: _Context) -> np.ndarray:
 
 @register_residual(ConstraintKind.ATTACH, jacobian=_attach_jacobian, projection=_attach_project)
 def _attach(c: Constraint, X: WorldState, ctx: _Context) -> float:
-    """Distance error of a rigid link holding two bodies a fixed offset apart."""
+    """One rigid-offset component, with legacy norm support for old artifacts."""
     a, b = _body(X, c.scope[0]), _body(X, c.scope[1])
     offset = _n(c.params.get("offset", [0.0, 0.0]))
-    return float(np.linalg.norm((_n(a.position) - _n(b.position)) - offset))
+    error = (_n(a.position) - _n(b.position)) - offset
+    axis = c.params.get("axis")
+    return float(error[int(axis)]) if axis is not None else float(np.linalg.norm(error))
+
+
+def _cable_terms(
+    c: Constraint, X: WorldState
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, float]:
+    a, b = _body(X, c.scope[0]), _body(X, c.scope[1])
+    pa = _n(a.position) + _n(c.params.get("attach_a", [0.0, 0.0]))
+    pb = _n(b.position) + _n(c.params.get("attach_b", [0.0, 0.0]))
+    da = pa - _n(c.params.get("guide_a", pa))
+    db = pb - _n(c.params.get("guide_b", pb))
+    la, lb = float(np.linalg.norm(da)), float(np.linalg.norm(db))
+    ua = da / la if la > 1e-9 else np.zeros(2)
+    ub = db / lb if lb > 1e-9 else np.zeros(2)
+    rest = float(c.params.get("rest_length", la + lb))
+    return ua, ub, pa, pb, la + lb - rest
+
+
+def _cable_project(c: Constraint, X: WorldState, ctx: _Context) -> WorldState | None:
+    ua, ub, _, _, error = _cable_terms(c, X)
+    denom = float(ua @ ua + ub @ ub)
+    if denom < 1e-12:
+        return None
+    out = X.model_copy(deep=True)
+    correction = error / denom
+    a, b = c.scope
+    out.bodies[a].position = list(_n(out.bodies[a].position) - correction * ua)
+    out.bodies[b].position = list(_n(out.bodies[b].position) - correction * ub)
+    return out
+
+
+def _cable_jacobian(c: Constraint, X: WorldState, ctx: _Context) -> np.ndarray:
+    ua, ub, _, _, _ = _cable_terms(c, X)
+    return np.array([ua[0], ua[1], 0.0, ub[0], ub[1], 0.0])
+
+
+@register_residual(
+    ConstraintKind.CABLE,
+    jacobian=_cable_jacobian,
+    projection=_cable_project,
+)
+def _cable(c: Constraint, X: WorldState, ctx: _Context) -> float:
+    """Inextensible routed cable: the two variable leg lengths have constant sum."""
+    return float(_cable_terms(c, X)[-1])
+
+
+@register_residual(ConstraintKind.SPRING)
+def _spring(c: Constraint, X: WorldState, ctx: _Context) -> float:
+    """Hooke force declaration; force balance is integrated by the rollout."""
+    return 0.0
 
 
 @register_residual(ConstraintKind.NON_SLIDING)
@@ -642,11 +720,20 @@ def _airborne(c: Constraint, X: WorldState, ctx: _Context) -> float:
     if not parts:
         return 0.0
     poly = np.vstack(parts)
-    gaps = [
-        geom.plane_gap(poly, _n(s.p0), _n(s.normal))
-        for s in ctx.scene.surfaces
-        if _n(s.normal)[1] > 0.0
-    ]
+    centre = _n(body.position)
+    radius = ctx.radius(c.scope[0])
+    gaps = []
+    for surface in ctx.scene.surfaces:
+        if _n(surface.normal)[1] <= 0.0:
+            continue
+        p0, p1 = surface.endpoints()
+        axis = p1 - p0
+        span = float(np.linalg.norm(axis))
+        if span < 1e-9:
+            continue
+        along = float((centre - p0) @ (axis / span))
+        if -radius <= along <= span + radius:
+            gaps.append(geom.plane_gap(poly, p0, _n(surface.normal)))
     return float(min(gaps)) if gaps else 1.0
 
 
@@ -761,8 +848,20 @@ class ConstraintGraph:
 
     def at_frame(self, t: int) -> list[Constraint]:
         """Constraints whose temporal support contains frame ``t``."""
-        num = self.scene and getattr(self.scene, "num_frames", 20)
-        return [c for c in self.constraints if t in c.support.frames(num or 20)]
+        # A SceneGraph deliberately has no clip length.  The old fallback to
+        # 20 therefore clipped every constraint after frame 19, even when the
+        # schedule and rollout were configured for a longer animation.
+        support_end = max(
+            (
+                int(round(c.support.instant)) + 1
+                if c.support.instant is not None
+                else int(c.support.t1) + 1
+                for c in self.constraints
+            ),
+            default=t + 1,
+        )
+        num_frames = max(t + 1, support_end)
+        return [c for c in self.constraints if t in c.support.frames(num_frames)]
 
     def hard(self) -> list[Constraint]:
         """The constraints the rollout must enforce, not merely penalise."""

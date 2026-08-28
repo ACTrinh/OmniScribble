@@ -1,0 +1,2 @@
+A pendulum attached to the ceiling swings back and forth.	pendulum,ceiling
+A pendulum encounters a nail blocking its swinging path.	pendulum,nail

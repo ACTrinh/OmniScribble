@@ -1,0 +1,886 @@
+{
+  "sketch": "image6",
+  "iteration": 0,
+  "violations": [
+    {
+      "constraint_id": "c001_pivot",
+      "constraint": "pivot",
+      "status": "pass",
+      "scope": [
+        "domino_1"
+      ],
+      "reference": null,
+      "frames": [
+        27
+      ],
+      "worst_frame": 27,
+      "severity": 0.3614516947008958,
+      "residual": 0.0283026116976058,
+      "residual_px_equivalent": 1.9743720288579847,
+      "hardness": "hard",
+      "projectable": true,
+      "provenance": {
+        "node": "domino_1#0",
+        "primitive": "tip",
+        "rule": "R_TIP_0",
+        "layer": "kinematic"
+      }
+    },
+    {
+      "constraint_id": "c002_gravity_load",
+      "constraint": "gravity_load",
+      "status": "pass",
+      "scope": [
+        "domino_1"
+      ],
+      "reference": null,
+      "frames": [
+        0
+      ],
+      "worst_frame": 0,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "domino_1#0",
+        "primitive": "tip",
+        "rule": "R_TIP_1",
+        "layer": "dynamic"
+      }
+    },
+    {
+      "constraint_id": "c003_energy_non_increase",
+      "constraint": "energy_non_increase",
+      "status": "pass",
+      "scope": [
+        "domino_1"
+      ],
+      "reference": null,
+      "frames": [
+        14
+      ],
+      "worst_frame": 14,
+      "severity": 0.0004976473384988893,
+      "residual": 0.00002489475573387801,
+      "residual_px_equivalent": 0.0017366421838157975,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "domino_1#0",
+        "primitive": "tip",
+        "rule": "R_TIP_2",
+        "layer": "dynamic"
+      }
+    },
+    {
+      "constraint_id": "c004_pivot",
+      "constraint": "pivot",
+      "status": "pass",
+      "scope": [
+        "domino_2"
+      ],
+      "reference": null,
+      "frames": [
+        26
+      ],
+      "worst_frame": 26,
+      "severity": 0.4216504882532636,
+      "residual": 0.036452912960866085,
+      "residual_px_equivalent": 2.5429318145369946,
+      "hardness": "hard",
+      "projectable": true,
+      "provenance": {
+        "node": "domino_2#0",
+        "primitive": "tip",
+        "rule": "R_TIP_0",
+        "layer": "kinematic"
+      }
+    },
+    {
+      "constraint_id": "c005_gravity_load",
+      "constraint": "gravity_load",
+      "status": "pass",
+      "scope": [
+        "domino_2"
+      ],
+      "reference": null,
+      "frames": [
+        6
+      ],
+      "worst_frame": 6,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "domino_2#0",
+        "primitive": "tip",
+        "rule": "R_TIP_1",
+        "layer": "dynamic"
+      }
+    },
+    {
+      "constraint_id": "c006_energy_non_increase",
+      "constraint": "energy_non_increase",
+      "status": "pass",
+      "scope": [
+        "domino_2"
+      ],
+      "reference": null,
+      "frames": [
+        35
+      ],
+      "worst_frame": 35,
+      "severity": 0.0005873603966160835,
+      "residual": 0.00002938527958027312,
+      "residual_px_equivalent": 0.0020498982455520462,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "domino_2#0",
+        "primitive": "tip",
+        "rule": "R_TIP_2",
+        "layer": "dynamic"
+      }
+    },
+    {
+      "constraint_id": "c007_pivot",
+      "constraint": "pivot",
+      "status": "pass",
+      "scope": [
+        "domino_3"
+      ],
+      "reference": null,
+      "frames": [
+        23
+      ],
+      "worst_frame": 23,
+      "severity": 0.33697965894400306,
+      "residual": 0.025412467618059296,
+      "residual_px_equivalent": 1.7727574326153053,
+      "hardness": "hard",
+      "projectable": true,
+      "provenance": {
+        "node": "domino_3#0",
+        "primitive": "tip",
+        "rule": "R_TIP_0",
+        "layer": "kinematic"
+      }
+    },
+    {
+      "constraint_id": "c008_gravity_load",
+      "constraint": "gravity_load",
+      "status": "pass",
+      "scope": [
+        "domino_3"
+      ],
+      "reference": null,
+      "frames": [
+        13
+      ],
+      "worst_frame": 13,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "domino_3#0",
+        "primitive": "tip",
+        "rule": "R_TIP_1",
+        "layer": "dynamic"
+      }
+    },
+    {
+      "constraint_id": "c009_energy_non_increase",
+      "constraint": "energy_non_increase",
+      "status": "pass",
+      "scope": [
+        "domino_3"
+      ],
+      "reference": null,
+      "frames": [
+        31
+      ],
+      "worst_frame": 31,
+      "severity": 0.0006346204436397741,
+      "residual": 0.00003175117212492871,
+      "residual_px_equivalent": 0.002214941391158527,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "domino_3#0",
+        "primitive": "tip",
+        "rule": "R_TIP_2",
+        "layer": "dynamic"
+      }
+    },
+    {
+      "constraint_id": "c010_pivot",
+      "constraint": "pivot",
+      "status": "pass",
+      "scope": [
+        "domino_4"
+      ],
+      "reference": null,
+      "frames": [
+        20
+      ],
+      "worst_frame": 20,
+      "severity": 0.40242012628775753,
+      "residual": 0.033670823264835906,
+      "residual_px_equivalent": 2.348855022744644,
+      "hardness": "hard",
+      "projectable": true,
+      "provenance": {
+        "node": "domino_4#0",
+        "primitive": "tip",
+        "rule": "R_TIP_0",
+        "layer": "kinematic"
+      }
+    },
+    {
+      "constraint_id": "c011_gravity_load",
+      "constraint": "gravity_load",
+      "status": "pass",
+      "scope": [
+        "domino_4"
+      ],
+      "reference": null,
+      "frames": [
+        20
+      ],
+      "worst_frame": 20,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "domino_4#0",
+        "primitive": "tip",
+        "rule": "R_TIP_1",
+        "layer": "dynamic"
+      }
+    },
+    {
+      "constraint_id": "c012_energy_non_increase",
+      "constraint": "energy_non_increase",
+      "status": "pass",
+      "scope": [
+        "domino_4"
+      ],
+      "reference": null,
+      "frames": [
+        37
+      ],
+      "worst_frame": 37,
+      "severity": 0.00024136450082242218,
+      "residual": 0.000012071138585460146,
+      "residual_px_equivalent": 0.0008420748810830396,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "domino_4#0",
+        "primitive": "tip",
+        "rule": "R_TIP_2",
+        "layer": "dynamic"
+      }
+    },
+    {
+      "constraint_id": "c013_pivot",
+      "constraint": "pivot",
+      "status": "pass",
+      "scope": [
+        "domino_5"
+      ],
+      "reference": null,
+      "frames": [
+        31
+      ],
+      "worst_frame": 31,
+      "severity": 0.36299526673244265,
+      "residual": 0.028492352393555596,
+      "residual_px_equivalent": 1.987608218041579,
+      "hardness": "hard",
+      "projectable": true,
+      "provenance": {
+        "node": "domino_5#0",
+        "primitive": "tip",
+        "rule": "R_TIP_0",
+        "layer": "kinematic"
+      }
+    },
+    {
+      "constraint_id": "c014_gravity_load",
+      "constraint": "gravity_load",
+      "status": "pass",
+      "scope": [
+        "domino_5"
+      ],
+      "reference": null,
+      "frames": [
+        26
+      ],
+      "worst_frame": 26,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "domino_5#0",
+        "primitive": "tip",
+        "rule": "R_TIP_1",
+        "layer": "dynamic"
+      }
+    },
+    {
+      "constraint_id": "c015_energy_non_increase",
+      "constraint": "energy_non_increase",
+      "status": "pass",
+      "scope": [
+        "domino_5"
+      ],
+      "reference": null,
+      "frames": [
+        26
+      ],
+      "worst_frame": 26,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "domino_5#0",
+        "primitive": "tip",
+        "rule": "R_TIP_2",
+        "layer": "dynamic"
+      }
+    },
+    {
+      "constraint_id": "c016_pivot",
+      "constraint": "pivot",
+      "status": "pass",
+      "scope": [
+        "domino_6"
+      ],
+      "reference": null,
+      "frames": [
+        37
+      ],
+      "worst_frame": 37,
+      "severity": 0.2607924560593516,
+      "residual": 0.017640002337441705,
+      "residual_px_equivalent": 1.2305552426096622,
+      "hardness": "hard",
+      "projectable": true,
+      "provenance": {
+        "node": "domino_6#0",
+        "primitive": "tip",
+        "rule": "R_TIP_0",
+        "layer": "kinematic"
+      }
+    },
+    {
+      "constraint_id": "c017_gravity_load",
+      "constraint": "gravity_load",
+      "status": "pass",
+      "scope": [
+        "domino_6"
+      ],
+      "reference": null,
+      "frames": [
+        32
+      ],
+      "worst_frame": 32,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "domino_6#0",
+        "primitive": "tip",
+        "rule": "R_TIP_1",
+        "layer": "dynamic"
+      }
+    },
+    {
+      "constraint_id": "c018_energy_non_increase",
+      "constraint": "energy_non_increase",
+      "status": "pass",
+      "scope": [
+        "domino_6"
+      ],
+      "reference": null,
+      "frames": [
+        32
+      ],
+      "worst_frame": 32,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "domino_6#0",
+        "primitive": "tip",
+        "rule": "R_TIP_2",
+        "layer": "dynamic"
+      }
+    },
+    {
+      "constraint_id": "c019_at_rest",
+      "constraint": "at_rest",
+      "status": "pass",
+      "scope": [
+        "ground"
+      ],
+      "reference": null,
+      "frames": [
+        0
+      ],
+      "worst_frame": 0,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "hard",
+      "projectable": true,
+      "provenance": {
+        "node": "ground#0",
+        "primitive": "rest",
+        "rule": "R_REST_STATIC",
+        "layer": "semantic"
+      }
+    },
+    {
+      "constraint_id": "c020_inside_canvas",
+      "constraint": "inside_canvas",
+      "status": "pass",
+      "scope": [
+        "hand"
+      ],
+      "reference": null,
+      "frames": [
+        0
+      ],
+      "worst_frame": 0,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "hand#0",
+        "primitive": "fly",
+        "rule": "R_FLY_0",
+        "layer": "render"
+      }
+    },
+    {
+      "constraint_id": "c021_no_penetrate",
+      "constraint": "no_penetrate",
+      "status": "pass",
+      "scope": [
+        "domino_2",
+        "domino_3"
+      ],
+      "reference": null,
+      "frames": [
+        0
+      ],
+      "worst_frame": 0,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "hard",
+      "projectable": true,
+      "provenance": {
+        "node": "scene:domino_2|domino_3",
+        "primitive": "rest",
+        "rule": "R_SCENE_NOPEN",
+        "layer": "kinematic"
+      }
+    },
+    {
+      "constraint_id": "c022_no_penetrate",
+      "constraint": "no_penetrate",
+      "status": "pass",
+      "scope": [
+        "domino_1",
+        "hand"
+      ],
+      "reference": null,
+      "frames": [
+        0
+      ],
+      "worst_frame": 0,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "hard",
+      "projectable": true,
+      "provenance": {
+        "node": "scene:domino_1|hand",
+        "primitive": "rest",
+        "rule": "R_SCENE_NOPEN",
+        "layer": "kinematic"
+      }
+    },
+    {
+      "constraint_id": "c023_no_penetrate",
+      "constraint": "no_penetrate",
+      "status": "pass",
+      "scope": [
+        "domino_3",
+        "domino_4"
+      ],
+      "reference": null,
+      "frames": [
+        6
+      ],
+      "worst_frame": 6,
+      "severity": 1.2422115372257669e-7,
+      "residual": 1.1179905223812625e-8,
+      "residual_px_equivalent": 7.799030137224458e-7,
+      "hardness": "hard",
+      "projectable": true,
+      "provenance": {
+        "node": "scene:domino_3|domino_4",
+        "primitive": "rest",
+        "rule": "R_SCENE_NOPEN",
+        "layer": "kinematic"
+      }
+    },
+    {
+      "constraint_id": "c024_no_penetrate",
+      "constraint": "no_penetrate",
+      "status": "pass",
+      "scope": [
+        "domino_1",
+        "domino_2"
+      ],
+      "reference": null,
+      "frames": [
+        0
+      ],
+      "worst_frame": 0,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "hard",
+      "projectable": true,
+      "provenance": {
+        "node": "scene:domino_1|domino_2",
+        "primitive": "rest",
+        "rule": "R_SCENE_NOPEN",
+        "layer": "kinematic"
+      }
+    },
+    {
+      "constraint_id": "c025_no_penetrate",
+      "constraint": "no_penetrate",
+      "status": "pass",
+      "scope": [
+        "domino_5",
+        "domino_6"
+      ],
+      "reference": null,
+      "frames": [
+        0
+      ],
+      "worst_frame": 0,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "hard",
+      "projectable": true,
+      "provenance": {
+        "node": "scene:domino_5|domino_6",
+        "primitive": "rest",
+        "rule": "R_SCENE_NOPEN",
+        "layer": "kinematic"
+      }
+    },
+    {
+      "constraint_id": "c026_no_penetrate",
+      "constraint": "no_penetrate",
+      "status": "pass",
+      "scope": [
+        "domino_2",
+        "hand"
+      ],
+      "reference": null,
+      "frames": [
+        0
+      ],
+      "worst_frame": 0,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "hard",
+      "projectable": true,
+      "provenance": {
+        "node": "scene:domino_2|hand",
+        "primitive": "rest",
+        "rule": "R_SCENE_NOPEN",
+        "layer": "kinematic"
+      }
+    },
+    {
+      "constraint_id": "c027_no_penetrate",
+      "constraint": "no_penetrate",
+      "status": "pass",
+      "scope": [
+        "domino_4",
+        "domino_5"
+      ],
+      "reference": null,
+      "frames": [
+        0
+      ],
+      "worst_frame": 0,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "hard",
+      "projectable": true,
+      "provenance": {
+        "node": "scene:domino_4|domino_5",
+        "primitive": "rest",
+        "rule": "R_SCENE_NOPEN",
+        "layer": "kinematic"
+      }
+    },
+    {
+      "constraint_id": "c028_no_penetrate",
+      "constraint": "no_penetrate",
+      "status": "pass",
+      "scope": [
+        "domino_3",
+        "hand"
+      ],
+      "reference": null,
+      "frames": [
+        0
+      ],
+      "worst_frame": 0,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "hard",
+      "projectable": true,
+      "provenance": {
+        "node": "scene:domino_3|hand",
+        "primitive": "rest",
+        "rule": "R_SCENE_NOPEN",
+        "layer": "kinematic"
+      }
+    },
+    {
+      "constraint_id": "c029_no_penetrate",
+      "constraint": "no_penetrate",
+      "status": "pass",
+      "scope": [
+        "domino_4",
+        "hand"
+      ],
+      "reference": null,
+      "frames": [
+        0
+      ],
+      "worst_frame": 0,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "hard",
+      "projectable": true,
+      "provenance": {
+        "node": "scene:domino_4|hand",
+        "primitive": "rest",
+        "rule": "R_SCENE_NOPEN",
+        "layer": "kinematic"
+      }
+    },
+    {
+      "constraint_id": "c030_no_penetrate",
+      "constraint": "no_penetrate",
+      "status": "pass",
+      "scope": [
+        "domino_5",
+        "hand"
+      ],
+      "reference": null,
+      "frames": [
+        0
+      ],
+      "worst_frame": 0,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "hard",
+      "projectable": true,
+      "provenance": {
+        "node": "scene:domino_5|hand",
+        "primitive": "rest",
+        "rule": "R_SCENE_NOPEN",
+        "layer": "kinematic"
+      }
+    },
+    {
+      "constraint_id": "c031_no_penetrate",
+      "constraint": "no_penetrate",
+      "status": "pass",
+      "scope": [
+        "domino_6",
+        "hand"
+      ],
+      "reference": null,
+      "frames": [
+        0
+      ],
+      "worst_frame": 0,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "hard",
+      "projectable": true,
+      "provenance": {
+        "node": "scene:domino_6|hand",
+        "primitive": "rest",
+        "rule": "R_SCENE_NOPEN",
+        "layer": "kinematic"
+      }
+    }
+  ],
+  "interaction_discrepancies": [
+    {
+      "type": "edge_spurious",
+      "edge": "domino_1|domino_2",
+      "a": "domino_1",
+      "b": "domino_2",
+      "planned_frame": null,
+      "realized_frame": 0,
+      "delta": 0
+    },
+    {
+      "type": "edge_spurious",
+      "edge": "domino_1|ground",
+      "a": "domino_1",
+      "b": "ground",
+      "planned_frame": null,
+      "realized_frame": 0,
+      "delta": 0
+    },
+    {
+      "type": "edge_spurious",
+      "edge": "domino_1|hand",
+      "a": "domino_1",
+      "b": "hand",
+      "planned_frame": null,
+      "realized_frame": 0,
+      "delta": 0
+    },
+    {
+      "type": "edge_spurious",
+      "edge": "domino_2|domino_3",
+      "a": "domino_2",
+      "b": "domino_3",
+      "planned_frame": null,
+      "realized_frame": 0,
+      "delta": 0
+    },
+    {
+      "type": "edge_spurious",
+      "edge": "domino_2|ground",
+      "a": "domino_2",
+      "b": "ground",
+      "planned_frame": null,
+      "realized_frame": 0,
+      "delta": 0
+    },
+    {
+      "type": "edge_spurious",
+      "edge": "domino_3|domino_4",
+      "a": "domino_3",
+      "b": "domino_4",
+      "planned_frame": null,
+      "realized_frame": 0,
+      "delta": 0
+    },
+    {
+      "type": "edge_spurious",
+      "edge": "domino_3|ground",
+      "a": "domino_3",
+      "b": "ground",
+      "planned_frame": null,
+      "realized_frame": 0,
+      "delta": 0
+    },
+    {
+      "type": "edge_spurious",
+      "edge": "domino_4|domino_5",
+      "a": "domino_4",
+      "b": "domino_5",
+      "planned_frame": null,
+      "realized_frame": 8,
+      "delta": 0
+    },
+    {
+      "type": "edge_spurious",
+      "edge": "domino_4|ground",
+      "a": "domino_4",
+      "b": "ground",
+      "planned_frame": null,
+      "realized_frame": 0,
+      "delta": 0
+    },
+    {
+      "type": "edge_spurious",
+      "edge": "domino_5|domino_6",
+      "a": "domino_5",
+      "b": "domino_6",
+      "planned_frame": null,
+      "realized_frame": 11,
+      "delta": 0
+    },
+    {
+      "type": "edge_spurious",
+      "edge": "domino_5|ground",
+      "a": "domino_5",
+      "b": "ground",
+      "planned_frame": null,
+      "realized_frame": 0,
+      "delta": 0
+    },
+    {
+      "type": "edge_spurious",
+      "edge": "domino_6|ground",
+      "a": "domino_6",
+      "b": "ground",
+      "planned_frame": null,
+      "realized_frame": 0,
+      "delta": 0
+    }
+  ],
+  "confidence": {
+    "domino_1": 0.4755239517049707,
+    "domino_2": 0.43661943109938217,
+    "domino_3": 0.4305692769901639,
+    "domino_4": 0.286313808784828,
+    "domino_5": 0.39678768004325893,
+    "domino_6": 0.13815991422289103,
+    "ground": 1.0,
+    "hand": 0.8
+  },
+  "derived_aggregate": {
+    "hard_failures": 0.0,
+    "total_severity": 2.1482508078784455,
+    "score": 1.0
+  }
+}

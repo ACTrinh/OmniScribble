@@ -51,6 +51,24 @@ def test_traj_format_parse_roundtrip():
     }
     assert mio.parse_traj(mio.format_traj(plan)) == plan
 
+
+def test_write_traj_preserves_subpixel_motion(tmp_path):
+    plan = {
+        "ball": [
+            [10.0 + 0.0025 * frame, 20.0, 30.0, 40.0]
+            for frame in range(40)
+        ]
+    }
+    path = tmp_path / "subpixel_traj.txt"
+
+    mio.write_traj(path, plan, num_frames=40)
+    written = mio.read_traj_file(path)["ball"]
+
+    assert len(written) == 40
+    assert len({tuple(box) for box in written}) == 40
+    assert written[-1][0] - written[0][0] == pytest.approx(0.0975)
+
+
 LEGACY_TRAJ = BASE / "tests" / "fixtures" / "physic_traj_legacy.txt"
 
 def test_real_traj_file_roundtrips_losslessly():

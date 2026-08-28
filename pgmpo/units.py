@@ -116,8 +116,8 @@ class GravityWitness(BaseModel):
     distance: float = Field(gt=0.0)
     """Travelled distance in world units."""
 
-    frames: int = Field(gt=0)
-    """Frames available for the travel."""
+    frames: float = Field(gt=0.0)
+    """Physical duration available, in canonical-frame units."""
 
     sin_incline: float = Field(default=1.0, gt=0.0, le=1.0)
     """``sin(alpha)`` of the driving component; 1 for free fall."""

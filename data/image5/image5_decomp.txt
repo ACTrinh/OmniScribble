@@ -1,0 +1,2 @@
+A car moves forward.	car,ground
+A pendulum hanging inside the car swings back and forth as the car moves.	car,pendulum

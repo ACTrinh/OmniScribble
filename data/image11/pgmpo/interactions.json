@@ -1,0 +1,3359 @@
+{
+  "origin": "realized",
+  "graphs": [
+    {
+      "time": 0.0,
+      "vertices": [
+        "ball",
+        "ball_2",
+        "ball_3",
+        "ball_4",
+        "ground",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "support:ground|surf_0",
+          "type": "support",
+          "a": "ground",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -0.06299547525301734,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 1.0,
+      "vertices": [
+        "ball",
+        "ball_2",
+        "ball_3",
+        "ball_4",
+        "ground",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "support:ground|surf_0",
+          "type": "support",
+          "a": "ground",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -0.06299547525301734,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 2.0,
+      "vertices": [
+        "ball",
+        "ball_2",
+        "ball_3",
+        "ball_4",
+        "ground",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "support:ground|surf_0",
+          "type": "support",
+          "a": "ground",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -0.06299547525301734,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 3.0,
+      "vertices": [
+        "ball",
+        "ball_2",
+        "ball_3",
+        "ball_4",
+        "ground",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ball_2|ground",
+          "type": "contact",
+          "a": "ball_2",
+          "b": "ground",
+          "normal": [
+            -0.0123490461159014,
+            -0.999923747622801
+          ],
+          "distance": 0.016505666324877273,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_2|surf_0",
+          "type": "support",
+          "a": "ball_2",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.08037112878085706,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ground|surf_0",
+          "type": "support",
+          "a": "ground",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -0.06299547525301734,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 4.0,
+      "vertices": [
+        "ball",
+        "ball_2",
+        "ball_3",
+        "ball_4",
+        "ground",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ball_2|ground",
+          "type": "contact",
+          "a": "ball_2",
+          "b": "ground",
+          "normal": [
+            -0.012349046115895608,
+            -0.9999237476228012
+          ],
+          "distance": 0.059223565990372866,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ground|surf_0",
+          "type": "support",
+          "a": "ground",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -0.06299547525301734,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 5.0,
+      "vertices": [
+        "ball",
+        "ball_2",
+        "ball_3",
+        "ball_4",
+        "ground",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball_2|ground",
+          "type": "collision",
+          "a": "ball_2",
+          "b": "ground",
+          "normal": [
+            -0.012349046115895842,
+            -0.9999237476228012
+          ],
+          "distance": 0.048229299545757956,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ground|surf_0",
+          "type": "support",
+          "a": "ground",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -0.06299547525301734,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 6.0,
+      "vertices": [
+        "ball",
+        "ball_2",
+        "ball_3",
+        "ball_4",
+        "ground",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ball_2|ground",
+          "type": "contact",
+          "a": "ball_2",
+          "b": "ground",
+          "normal": [
+            -0.012349046115892784,
+            -0.9999237476228013
+          ],
+          "distance": 0.029534076553209627,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ground|surf_0",
+          "type": "support",
+          "a": "ground",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -0.06299547525301734,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 7.0,
+      "vertices": [
+        "ball",
+        "ball_2",
+        "ball_3",
+        "ball_4",
+        "ground",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ball_2|ground",
+          "type": "contact",
+          "a": "ball_2",
+          "b": "ground",
+          "normal": [
+            -0.012349046115912612,
+            -0.9999237476228011
+          ],
+          "distance": 0.021733640714204194,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_2|surf_0",
+          "type": "support",
+          "a": "ball_2",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.08560498858385712,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ground|surf_0",
+          "type": "support",
+          "a": "ground",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -0.06299547525301734,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 8.0,
+      "vertices": [
+        "ball",
+        "ball_2",
+        "ball_3",
+        "ball_4",
+        "ground",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ball_2|ground",
+          "type": "contact",
+          "a": "ball_2",
+          "b": "ground",
+          "normal": [
+            -0.012349046115869912,
+            -0.9999237476228016
+          ],
+          "distance": 0.015019619950439704,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_2|surf_0",
+          "type": "support",
+          "a": "ball_2",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.07889046583709725,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ground|surf_0",
+          "type": "support",
+          "a": "ground",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -0.06299547525301734,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 9.0,
+      "vertices": [
+        "ball",
+        "ball_2",
+        "ball_3",
+        "ball_4",
+        "ground",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ball_2|ground",
+          "type": "contact",
+          "a": "ball_2",
+          "b": "ground",
+          "normal": [
+            -0.012349046115865101,
+            -0.9999237476228015
+          ],
+          "distance": 0.008305599186675228,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_2|surf_0",
+          "type": "support",
+          "a": "ball_2",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.07217594309033737,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ground|surf_0",
+          "type": "support",
+          "a": "ground",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -0.06299547525301734,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 10.0,
+      "vertices": [
+        "ball",
+        "ball_2",
+        "ball_3",
+        "ball_4",
+        "ground",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ball_2|ground",
+          "type": "contact",
+          "a": "ball_2",
+          "b": "ground",
+          "normal": [
+            -0.012349046115821447,
+            -0.9999237476228021
+          ],
+          "distance": 0.001591578422910527,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_2|surf_0",
+          "type": "support",
+          "a": "ball_2",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.0654614203435776,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ground|surf_0",
+          "type": "support",
+          "a": "ground",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -0.06299547525301734,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 11.0,
+      "vertices": [
+        "ball",
+        "ball_2",
+        "ball_3",
+        "ball_4",
+        "ground",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ball_2|ground",
+          "type": "contact",
+          "a": "ball_2",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.0051224423408537945,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_2|surf_0",
+          "type": "support",
+          "a": "ball_2",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.058746897596817726,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_3|ground",
+          "type": "contact",
+          "a": "ball_3",
+          "b": "ground",
+          "normal": [
+            -0.012349046115884665,
+            -0.9999237476228013
+          ],
+          "distance": 0.0758504417962348,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ground|surf_0",
+          "type": "support",
+          "a": "ground",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -0.06299547525301734,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 12.0,
+      "vertices": [
+        "ball",
+        "ball_2",
+        "ball_3",
+        "ball_4",
+        "ground",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ball_2|ground",
+          "type": "contact",
+          "a": "ball_2",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.011836463104618389,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_2|surf_0",
+          "type": "support",
+          "a": "ball_2",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.05203237485005785,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:ball_3|ground",
+          "type": "collision",
+          "a": "ball_3",
+          "b": "ground",
+          "normal": [
+            -0.012349046115887606,
+            -0.9999237476228012
+          ],
+          "distance": 0.08302354981985183,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ground|surf_0",
+          "type": "support",
+          "a": "ground",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -0.06299547525301734,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 13.0,
+      "vertices": [
+        "ball",
+        "ball_2",
+        "ball_3",
+        "ball_4",
+        "ground",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ball_2|ground",
+          "type": "contact",
+          "a": "ball_2",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.018550483868382983,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_2|surf_0",
+          "type": "support",
+          "a": "ball_2",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.045317852103298084,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_3|ground",
+          "type": "contact",
+          "a": "ball_3",
+          "b": "ground",
+          "normal": [
+            -0.01234904611588536,
+            -0.9999237476228013
+          ],
+          "distance": 0.05771290788078688,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ground|surf_0",
+          "type": "support",
+          "a": "ground",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -0.06299547525301734,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 14.0,
+      "vertices": [
+        "ball",
+        "ball_2",
+        "ball_3",
+        "ball_4",
+        "ground",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ball|ground",
+          "type": "contact",
+          "a": "ball",
+          "b": "ground",
+          "normal": [
+            0.012273863299934337,
+            -0.9999246733027916
+          ],
+          "distance": 0.07624393559799986,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_2|ground",
+          "type": "contact",
+          "a": "ball_2",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.025264504632147577,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_2|surf_0",
+          "type": "support",
+          "a": "ball_2",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.03860332935653821,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_3|ground",
+          "type": "contact",
+          "a": "ball_3",
+          "b": "ground",
+          "normal": [
+            -0.012349046115882362,
+            -0.9999237476228015
+          ],
+          "distance": 0.05190356980609677,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_3|surf_0",
+          "type": "support",
+          "a": "ball_3",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.08737728452238291,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ground|surf_0",
+          "type": "support",
+          "a": "ground",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -0.06299547525301734,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 15.0,
+      "vertices": [
+        "ball",
+        "ball_2",
+        "ball_3",
+        "ball_4",
+        "ground",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ball_2|ground",
+          "type": "contact",
+          "a": "ball_2",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.03197852539591217,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_2|surf_0",
+          "type": "support",
+          "a": "ball_2",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.03188880660977833,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_3|ground",
+          "type": "contact",
+          "a": "ball_3",
+          "b": "ground",
+          "normal": [
+            -0.012349046115883324,
+            -0.9999237476228013
+          ],
+          "distance": 0.0451895490423323,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_3|surf_0",
+          "type": "support",
+          "a": "ball_3",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.08066276177562315,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_4|ground",
+          "type": "contact",
+          "a": "ball_4",
+          "b": "ground",
+          "normal": [
+            0.008262676795225094,
+            -0.9999658635034386
+          ],
+          "distance": 0.0696127269156911,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ground|surf_0",
+          "type": "support",
+          "a": "ground",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -0.06299547525301734,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 16.0,
+      "vertices": [
+        "ball",
+        "ball_2",
+        "ball_3",
+        "ball_4",
+        "ground",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ball_2|ground",
+          "type": "contact",
+          "a": "ball_2",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.038692546159676544,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_2|surf_0",
+          "type": "support",
+          "a": "ball_2",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.025174283863018454,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_3|ground",
+          "type": "contact",
+          "a": "ball_3",
+          "b": "ground",
+          "normal": [
+            -0.012349046115884629,
+            -0.9999237476228015
+          ],
+          "distance": 0.03847552827856782,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_3|surf_0",
+          "type": "support",
+          "a": "ball_3",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.07394823902886327,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ground|surf_0",
+          "type": "support",
+          "a": "ground",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -0.06299547525301734,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 17.0,
+      "vertices": [
+        "ball",
+        "ball_2",
+        "ball_3",
+        "ball_4",
+        "ground",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ball_2|ground",
+          "type": "contact",
+          "a": "ball_2",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.04540656692344114,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_2|surf_0",
+          "type": "support",
+          "a": "ball_2",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.018459761116258577,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_3|ground",
+          "type": "contact",
+          "a": "ball_3",
+          "b": "ground",
+          "normal": [
+            -0.012349046115886568,
+            -0.9999237476228013
+          ],
+          "distance": 0.03176150751480312,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_3|surf_0",
+          "type": "support",
+          "a": "ball_3",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.0672337162821034,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ground|surf_0",
+          "type": "support",
+          "a": "ground",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -0.06299547525301734,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 18.0,
+      "vertices": [
+        "ball",
+        "ball_2",
+        "ball_3",
+        "ball_4",
+        "ground",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ball_2|ground",
+          "type": "contact",
+          "a": "ball_2",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.05212058768720573,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_2|surf_0",
+          "type": "support",
+          "a": "ball_2",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.0117452383694987,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_3|ground",
+          "type": "contact",
+          "a": "ball_3",
+          "b": "ground",
+          "normal": [
+            -0.01234904611588944,
+            -0.9999237476228012
+          ],
+          "distance": 0.025047486751038642,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_3|surf_0",
+          "type": "support",
+          "a": "ball_3",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.06051919353534352,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_4|ground",
+          "type": "contact",
+          "a": "ball_4",
+          "b": "ground",
+          "normal": [
+            0.008262676795243451,
+            -0.9999658635034385
+          ],
+          "distance": 0.055804297052179624,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ground|surf_0",
+          "type": "support",
+          "a": "ground",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -0.06299547525301734,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 19.0,
+      "vertices": [
+        "ball",
+        "ball_2",
+        "ball_3",
+        "ball_4",
+        "ground",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ball_2|ground",
+          "type": "contact",
+          "a": "ball_2",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.05883460845097033,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_2|surf_0",
+          "type": "support",
+          "a": "ball_2",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.005030715622738935,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_3|ground",
+          "type": "contact",
+          "a": "ball_3",
+          "b": "ground",
+          "normal": [
+            -0.012349046115894413,
+            -0.9999237476228013
+          ],
+          "distance": 0.018333465987274162,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_3|surf_0",
+          "type": "support",
+          "a": "ball_3",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.05380467078858364,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "collision:ball_4|ground",
+          "type": "collision",
+          "a": "ball_4",
+          "b": "ground",
+          "normal": [
+            0.008262676795211097,
+            -0.9999658635034387
+          ],
+          "distance": 0.058931566633282174,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ground|surf_0",
+          "type": "support",
+          "a": "ground",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -0.06299547525301734,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 20.0,
+      "vertices": [
+        "ball",
+        "ball_2",
+        "ball_3",
+        "ball_4",
+        "ground",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ball_2|ground",
+          "type": "contact",
+          "a": "ball_2",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.06386498891204884,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_2|surf_0",
+          "type": "support",
+          "a": "ball_2",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -1.1102230246251565e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_3|ground",
+          "type": "contact",
+          "a": "ball_3",
+          "b": "ground",
+          "normal": [
+            -0.012349046115905368,
+            -0.9999237476228011
+          ],
+          "distance": 0.011619445223509463,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_3|surf_0",
+          "type": "support",
+          "a": "ball_3",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.047090148041823876,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_4|ground",
+          "type": "contact",
+          "a": "ball_4",
+          "b": "ground",
+          "normal": [
+            0.008262676795237848,
+            -0.9999658635034386
+          ],
+          "distance": 0.05010483191390669,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_4|surf_0",
+          "type": "support",
+          "a": "ball_4",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.08600858185307092,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ground|surf_0",
+          "type": "support",
+          "a": "ground",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -0.06299547525301734,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 21.0,
+      "vertices": [
+        "ball",
+        "ball_2",
+        "ball_3",
+        "ball_4",
+        "ground",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ball_2|ground",
+          "type": "contact",
+          "a": "ball_2",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.06386515216299271,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_2|surf_0",
+          "type": "support",
+          "a": "ball_2",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -1.1102230246251565e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_3|ground",
+          "type": "contact",
+          "a": "ball_3",
+          "b": "ground",
+          "normal": [
+            -0.012349046115945752,
+            -0.9999237476228006
+          ],
+          "distance": 0.004905424459744986,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_3|surf_0",
+          "type": "support",
+          "a": "ball_3",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.040375625295064,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_4|ground",
+          "type": "contact",
+          "a": "ball_4",
+          "b": "ground",
+          "normal": [
+            0.008262676795212068,
+            -0.9999658635034387
+          ],
+          "distance": 0.043390528361681835,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_4|surf_0",
+          "type": "support",
+          "a": "ball_4",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.07929405910631104,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ground|surf_0",
+          "type": "support",
+          "a": "ground",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -0.06299547525301734,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 22.0,
+      "vertices": [
+        "ball",
+        "ball_2",
+        "ball_3",
+        "ball_4",
+        "ground",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ball_2|ground",
+          "type": "contact",
+          "a": "ball_2",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.06386531541393636,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_2|surf_0",
+          "type": "support",
+          "a": "ball_2",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 1.1102230246251565e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_3|ground",
+          "type": "contact",
+          "a": "ball_3",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.0018085963040195274,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_3|surf_0",
+          "type": "support",
+          "a": "ball_3",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.03366110254830412,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_4|ground",
+          "type": "contact",
+          "a": "ball_4",
+          "b": "ground",
+          "normal": [
+            0.008262676795225334,
+            -0.9999658635034387
+          ],
+          "distance": 0.036676224809456766,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_4|surf_0",
+          "type": "support",
+          "a": "ball_4",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.07257953635955117,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ground|surf_0",
+          "type": "support",
+          "a": "ground",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -0.06299547525301734,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 23.0,
+      "vertices": [
+        "ball",
+        "ball_2",
+        "ball_3",
+        "ball_4",
+        "ground",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ball_2|ground",
+          "type": "contact",
+          "a": "ball_2",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.06386547866488046,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_2|surf_0",
+          "type": "support",
+          "a": "ball_2",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 1.1102230246251565e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_3|ground",
+          "type": "contact",
+          "a": "ball_3",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.008522617067784122,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_3|surf_0",
+          "type": "support",
+          "a": "ball_3",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.026946579801544246,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_4|ground",
+          "type": "contact",
+          "a": "ball_4",
+          "b": "ground",
+          "normal": [
+            0.00826267679524448,
+            -0.9999658635034384
+          ],
+          "distance": 0.029961921257231926,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_4|surf_0",
+          "type": "support",
+          "a": "ball_4",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.0658650136127914,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ground|surf_0",
+          "type": "support",
+          "a": "ground",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -0.06299547525301734,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 24.0,
+      "vertices": [
+        "ball",
+        "ball_2",
+        "ball_3",
+        "ball_4",
+        "ground",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ball_2|ground",
+          "type": "contact",
+          "a": "ball_2",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.06386564191582456,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_2|surf_0",
+          "type": "support",
+          "a": "ball_2",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 1.1102230246251565e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_3|ground",
+          "type": "contact",
+          "a": "ball_3",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.015236637831548716,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_3|surf_0",
+          "type": "support",
+          "a": "ball_3",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.02023205705478448,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_4|ground",
+          "type": "contact",
+          "a": "ball_4",
+          "b": "ground",
+          "normal": [
+            0.00826267679519828,
+            -0.999965863503439
+          ],
+          "distance": 0.02324761770500707,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_4|surf_0",
+          "type": "support",
+          "a": "ball_4",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.059150490866031524,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ground|surf_0",
+          "type": "support",
+          "a": "ground",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -0.06299547525301734,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 25.0,
+      "vertices": [
+        "ball",
+        "ball_2",
+        "ball_3",
+        "ball_4",
+        "ground",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ball_2|ground",
+          "type": "contact",
+          "a": "ball_2",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.06386580516676821,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_2|surf_0",
+          "type": "support",
+          "a": "ball_2",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.0,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_3|ground",
+          "type": "contact",
+          "a": "ball_3",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.02195065859531309,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_3|surf_0",
+          "type": "support",
+          "a": "ball_3",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.013517534308024604,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_4|ground",
+          "type": "contact",
+          "a": "ball_4",
+          "b": "ground",
+          "normal": [
+            0.008262676795222105,
+            -0.9999658635034387
+          ],
+          "distance": 0.016533314152782003,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_4|surf_0",
+          "type": "support",
+          "a": "ball_4",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.05243596811927154,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ground|surf_0",
+          "type": "support",
+          "a": "ground",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -0.06299547525301734,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 26.0,
+      "vertices": [
+        "ball",
+        "ball_2",
+        "ball_3",
+        "ball_4",
+        "ground",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ball_2|ground",
+          "type": "contact",
+          "a": "ball_2",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.0638659684177123,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_2|surf_0",
+          "type": "support",
+          "a": "ball_2",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.0,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_3|ground",
+          "type": "contact",
+          "a": "ball_3",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.028664679359077683,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_3|surf_0",
+          "type": "support",
+          "a": "ball_3",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.006803011561264727,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_4|ground",
+          "type": "contact",
+          "a": "ball_4",
+          "b": "ground",
+          "normal": [
+            0.00826267679527832,
+            -0.9999658635034382
+          ],
+          "distance": 0.009819010600557157,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_4|surf_0",
+          "type": "support",
+          "a": "ball_4",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.04572144537251177,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ground|surf_0",
+          "type": "support",
+          "a": "ground",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -0.06299547525301734,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 27.0,
+      "vertices": [
+        "ball",
+        "ball_2",
+        "ball_3",
+        "ball_4",
+        "ground",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ball_2|ground",
+          "type": "contact",
+          "a": "ball_2",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.0638661316686564,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_2|surf_0",
+          "type": "support",
+          "a": "ball_2",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.0,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_3|ground",
+          "type": "contact",
+          "a": "ball_3",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.03537870012284228,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_3|surf_0",
+          "type": "support",
+          "a": "ball_3",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.00008848881450485013,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_4|ground",
+          "type": "contact",
+          "a": "ball_4",
+          "b": "ground",
+          "normal": [
+            0.008262676795006172,
+            -0.9999658635034404
+          ],
+          "distance": 0.0031047070483320774,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_4|surf_0",
+          "type": "support",
+          "a": "ball_4",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.039006922625752005,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ground|surf_0",
+          "type": "support",
+          "a": "ground",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -0.06299547525301734,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 28.0,
+      "vertices": [
+        "ball",
+        "ball_2",
+        "ball_3",
+        "ball_4",
+        "ground",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ball|ground",
+          "type": "contact",
+          "a": "ball",
+          "b": "ground",
+          "normal": [
+            0.012273863299937106,
+            -0.9999246733027916
+          ],
+          "distance": 0.05657652704233302,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_2|ground",
+          "type": "contact",
+          "a": "ball_2",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.06386629491960027,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_2|surf_0",
+          "type": "support",
+          "a": "ball_2",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -1.1102230246251565e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_3|ground",
+          "type": "contact",
+          "a": "ball_3",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.03546734342135949,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_3|surf_0",
+          "type": "support",
+          "a": "ball_3",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -1.1102230246251565e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_4|ground",
+          "type": "contact",
+          "a": "ball_4",
+          "b": "ground",
+          "normal": [
+            0.008262676795231605,
+            -0.9999658635034387
+          ],
+          "distance": -0.00360959650389292,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_4|surf_0",
+          "type": "support",
+          "a": "ball_4",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.03229239987899202,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ground|surf_0",
+          "type": "support",
+          "a": "ground",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -0.06299547525301734,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 29.0,
+      "vertices": [
+        "ball",
+        "ball_2",
+        "ball_3",
+        "ball_4",
+        "ground",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ball_2|ground",
+          "type": "contact",
+          "a": "ball_2",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.06386645817054415,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_2|surf_0",
+          "type": "support",
+          "a": "ball_2",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.0,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_3|ground",
+          "type": "contact",
+          "a": "ball_3",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.03546750667230336,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_3|surf_0",
+          "type": "support",
+          "a": "ball_3",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -1.1102230246251565e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_4|ground",
+          "type": "contact",
+          "a": "ball_4",
+          "b": "ground",
+          "normal": [
+            0.008262676795231605,
+            -0.9999658635034387
+          ],
+          "distance": -0.010323900056117719,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_4|surf_0",
+          "type": "support",
+          "a": "ball_4",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.025577877132232252,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ground|surf_0",
+          "type": "support",
+          "a": "ground",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -0.06299547525301734,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 30.0,
+      "vertices": [
+        "ball",
+        "ball_2",
+        "ball_3",
+        "ball_4",
+        "ground",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ball_2|ground",
+          "type": "contact",
+          "a": "ball_2",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.06386662142148825,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_2|surf_0",
+          "type": "support",
+          "a": "ball_2",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.0,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_3|ground",
+          "type": "contact",
+          "a": "ball_3",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.03546766992324746,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_3|surf_0",
+          "type": "support",
+          "a": "ball_3",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.0,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_4|ground",
+          "type": "contact",
+          "a": "ball_4",
+          "b": "ground",
+          "normal": [
+            0.008262676795231605,
+            -0.9999658635034387
+          ],
+          "distance": -0.01703820360834274,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_4|surf_0",
+          "type": "support",
+          "a": "ball_4",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.018863354385472375,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ground|surf_0",
+          "type": "support",
+          "a": "ground",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -0.06299547525301734,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 31.0,
+      "vertices": [
+        "ball",
+        "ball_2",
+        "ball_3",
+        "ball_4",
+        "ground",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ball_2|ground",
+          "type": "contact",
+          "a": "ball_2",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.06386678467243212,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_2|surf_0",
+          "type": "support",
+          "a": "ball_2",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 1.1102230246251565e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_3|ground",
+          "type": "contact",
+          "a": "ball_3",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.03546783317419133,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_3|surf_0",
+          "type": "support",
+          "a": "ball_3",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -1.1102230246251565e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_4|ground",
+          "type": "contact",
+          "a": "ball_4",
+          "b": "ground",
+          "normal": [
+            0.008262676795231605,
+            -0.9999658635034387
+          ],
+          "distance": -0.023752507160567538,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_4|surf_0",
+          "type": "support",
+          "a": "ball_4",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.012148831638712498,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ground|surf_0",
+          "type": "support",
+          "a": "ground",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -0.06299547525301734,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 32.0,
+      "vertices": [
+        "ball",
+        "ball_2",
+        "ball_3",
+        "ball_4",
+        "ground",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ball_2|ground",
+          "type": "contact",
+          "a": "ball_2",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.06386694792337622,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_2|surf_0",
+          "type": "support",
+          "a": "ball_2",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -1.1102230246251565e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_3|ground",
+          "type": "contact",
+          "a": "ball_3",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.035467996425135206,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_3|surf_0",
+          "type": "support",
+          "a": "ball_3",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 1.1102230246251565e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_4|ground",
+          "type": "contact",
+          "a": "ball_4",
+          "b": "ground",
+          "normal": [
+            0.008262676795231605,
+            -0.9999658635034387
+          ],
+          "distance": -0.030466810712792558,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_4|surf_0",
+          "type": "support",
+          "a": "ball_4",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.005434308891952733,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ground|surf_0",
+          "type": "support",
+          "a": "ground",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -0.06299547525301734,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 33.0,
+      "vertices": [
+        "ball",
+        "ball_2",
+        "ball_3",
+        "ball_4",
+        "ground",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ball_2|ground",
+          "type": "contact",
+          "a": "ball_2",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.06386711117432009,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_2|surf_0",
+          "type": "support",
+          "a": "ball_2",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -1.1102230246251565e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_3|ground",
+          "type": "contact",
+          "a": "ball_3",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.0354681596760793,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_3|surf_0",
+          "type": "support",
+          "a": "ball_3",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -1.1102230246251565e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_4|ground",
+          "type": "contact",
+          "a": "ball_4",
+          "b": "ground",
+          "normal": [
+            0.008262676795231605,
+            -0.9999658635034387
+          ],
+          "distance": -0.035900927750985856,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_4|surf_0",
+          "type": "support",
+          "a": "ball_4",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -1.1102230246251565e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ground|surf_0",
+          "type": "support",
+          "a": "ground",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -0.06299547525301734,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 34.0,
+      "vertices": [
+        "ball",
+        "ball_2",
+        "ball_3",
+        "ball_4",
+        "ground",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|ground",
+          "type": "collision",
+          "a": "ball",
+          "b": "ground",
+          "normal": [
+            0.012273863299955662,
+            -0.9999246733027912
+          ],
+          "distance": 0.00900527262150002,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_2|ground",
+          "type": "contact",
+          "a": "ball_2",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.06386727442526419,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_2|surf_0",
+          "type": "support",
+          "a": "ball_2",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -1.1102230246251565e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_3|ground",
+          "type": "contact",
+          "a": "ball_3",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.035468322927022955,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_3|surf_0",
+          "type": "support",
+          "a": "ball_3",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 1.1102230246251565e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_4|ground",
+          "type": "contact",
+          "a": "ball_4",
+          "b": "ground",
+          "normal": [
+            0.008262676795231605,
+            -0.9999658635034387
+          ],
+          "distance": -0.03590085195457027,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_4|surf_0",
+          "type": "support",
+          "a": "ball_4",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 1.1102230246251565e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ground|surf_0",
+          "type": "support",
+          "a": "ground",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -0.06299547525301734,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 35.0,
+      "vertices": [
+        "ball",
+        "ball_2",
+        "ball_3",
+        "ball_4",
+        "ground",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ball|ground",
+          "type": "contact",
+          "a": "ball",
+          "b": "ground",
+          "normal": [
+            0.01227386329993686,
+            -0.9999246733027916
+          ],
+          "distance": 0.039390952996978465,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_2|ground",
+          "type": "contact",
+          "a": "ball_2",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.06386743767620784,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_2|surf_0",
+          "type": "support",
+          "a": "ball_2",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 1.1102230246251565e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_3|ground",
+          "type": "contact",
+          "a": "ball_3",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.03546848617796705,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_3|surf_0",
+          "type": "support",
+          "a": "ball_3",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 1.1102230246251565e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_4|ground",
+          "type": "contact",
+          "a": "ball_4",
+          "b": "ground",
+          "normal": [
+            0.008262676795231605,
+            -0.9999658635034387
+          ],
+          "distance": -0.03590077615815468,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_4|surf_0",
+          "type": "support",
+          "a": "ball_4",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 1.1102230246251565e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ground|surf_0",
+          "type": "support",
+          "a": "ground",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -0.06299547525301734,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 36.0,
+      "vertices": [
+        "ball",
+        "ball_2",
+        "ball_3",
+        "ball_4",
+        "ground",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|ground",
+          "type": "collision",
+          "a": "ball",
+          "b": "ground",
+          "normal": [
+            0.012273863299931603,
+            -0.9999246733027916
+          ],
+          "distance": 0.04839398585235988,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_2|ground",
+          "type": "contact",
+          "a": "ball_2",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.06386760092715194,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_2|surf_0",
+          "type": "support",
+          "a": "ball_2",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.0,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_3|ground",
+          "type": "contact",
+          "a": "ball_3",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.03546864942891115,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_3|surf_0",
+          "type": "support",
+          "a": "ball_3",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.0,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_4|ground",
+          "type": "contact",
+          "a": "ball_4",
+          "b": "ground",
+          "normal": [
+            0.008262676795231605,
+            -0.9999658635034387
+          ],
+          "distance": -0.03590070036173909,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_4|surf_0",
+          "type": "support",
+          "a": "ball_4",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -1.1102230246251565e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ground|surf_0",
+          "type": "support",
+          "a": "ground",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -0.06299547525301734,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 37.0,
+      "vertices": [
+        "ball",
+        "ball_2",
+        "ball_3",
+        "ball_4",
+        "ground",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|ground",
+          "type": "collision",
+          "a": "ball",
+          "b": "ground",
+          "normal": [
+            0.012273863299972163,
+            -0.9999246733027912
+          ],
+          "distance": 0.003684802873562003,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_2|ground",
+          "type": "contact",
+          "a": "ball_2",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.06386776417809581,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_2|surf_0",
+          "type": "support",
+          "a": "ball_2",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.0,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_3|ground",
+          "type": "contact",
+          "a": "ball_3",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.0354688126798548,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_3|surf_0",
+          "type": "support",
+          "a": "ball_3",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 1.1102230246251565e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_4|ground",
+          "type": "contact",
+          "a": "ball_4",
+          "b": "ground",
+          "normal": [
+            0.008262676795231605,
+            -0.9999658635034387
+          ],
+          "distance": -0.0359006245653235,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_4|surf_0",
+          "type": "support",
+          "a": "ball_4",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.0,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ground|surf_0",
+          "type": "support",
+          "a": "ground",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -0.06299547525301734,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 38.0,
+      "vertices": [
+        "ball",
+        "ball_2",
+        "ball_3",
+        "ball_4",
+        "ground",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ball|ground",
+          "type": "collision",
+          "a": "ball",
+          "b": "ground",
+          "normal": [
+            0.012273863299876255,
+            -0.9999246733027922
+          ],
+          "distance": 0.00360021290249058,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_2|ground",
+          "type": "contact",
+          "a": "ball_2",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.06386792742903968,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_2|surf_0",
+          "type": "support",
+          "a": "ball_2",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 1.1102230246251565e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_3|ground",
+          "type": "contact",
+          "a": "ball_3",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.035468975930798896,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_3|surf_0",
+          "type": "support",
+          "a": "ball_3",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.0,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_4|ground",
+          "type": "contact",
+          "a": "ball_4",
+          "b": "ground",
+          "normal": [
+            0.008262676795231605,
+            -0.9999658635034387
+          ],
+          "distance": -0.035900548768907914,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_4|surf_0",
+          "type": "support",
+          "a": "ball_4",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 1.1102230246251565e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ground|surf_0",
+          "type": "support",
+          "a": "ground",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -0.06299547525301734,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 39.0,
+      "vertices": [
+        "ball",
+        "ball_2",
+        "ball_3",
+        "ball_4",
+        "ground",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ball|ground",
+          "type": "contact",
+          "a": "ball",
+          "b": "ground",
+          "normal": [
+            0.012273863299933819,
+            -0.9999246733027916
+          ],
+          "distance": -0.004305760182992557,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball|surf_0",
+          "type": "support",
+          "a": "ball",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.08292754603963737,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_2|ground",
+          "type": "contact",
+          "a": "ball_2",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.06386809067998378,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_2|surf_0",
+          "type": "support",
+          "a": "ball_2",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 1.1102230246251565e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_3|ground",
+          "type": "contact",
+          "a": "ball_3",
+          "b": "ground",
+          "normal": [
+            -0.012349046115890832,
+            -0.9999237476228013
+          ],
+          "distance": -0.03546913918174299,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_3|surf_0",
+          "type": "support",
+          "a": "ball_3",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 0.0,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "contact:ball_4|ground",
+          "type": "contact",
+          "a": "ball_4",
+          "b": "ground",
+          "normal": [
+            0.008262676795231605,
+            -0.9999658635034387
+          ],
+          "distance": -0.035900472972492325,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ball_4|surf_0",
+          "type": "support",
+          "a": "ball_4",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": 1.1102230246251565e-16,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:ground|surf_0",
+          "type": "support",
+          "a": "ground",
+          "b": "surf_0",
+          "normal": [
+            -0.0017272533304911867,
+            0.9999985082968535
+          ],
+          "distance": -0.06299547525301734,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    }
+  ]
+}

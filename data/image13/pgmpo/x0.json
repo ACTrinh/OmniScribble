@@ -1,0 +1,72 @@
+{
+  "time": 0.0,
+  "bodies": {
+    "pendulum": {
+      "object": "pendulum",
+      "position": [
+        9.082617388959248,
+        19.90787503428847
+      ],
+      "velocity": [
+        1.2278543059927358,
+        0.0
+      ],
+      "orientation": 0.0,
+      "angular_velocity": 0.0,
+      "mode": "supported",
+      "support_ref": "surf_0",
+      "contacts": [],
+      "confidence": 0.8,
+      "acceleration": [
+        0.0,
+        0.0
+      ],
+      "angular_acceleration": 0.0
+    },
+    "ceiling": {
+      "object": "ceiling",
+      "position": [
+        20.26199497916322,
+        38.997572325097686
+      ],
+      "velocity": [
+        0.0,
+        0.0
+      ],
+      "orientation": 0.0,
+      "angular_velocity": 0.0,
+      "mode": "supported",
+      "support_ref": null,
+      "contacts": [],
+      "confidence": 1.0,
+      "acceleration": [
+        0.0,
+        0.0
+      ],
+      "angular_acceleration": 0.0
+    },
+    "nail": {
+      "object": "nail",
+      "position": [
+        22.272910382562515,
+        25.044721236598445
+      ],
+      "velocity": [
+        0.0,
+        0.0
+      ],
+      "orientation": 0.0,
+      "angular_velocity": 0.0,
+      "mode": "supported",
+      "support_ref": null,
+      "contacts": [],
+      "confidence": 1.0,
+      "acceleration": [
+        0.0,
+        0.0
+      ],
+      "angular_acceleration": 0.0
+    }
+  },
+  "gravity": 0.1221697467626466
+}

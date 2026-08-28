@@ -1,0 +1,978 @@
+{
+  "origin": "realized",
+  "graphs": [
+    {
+      "time": 0.0,
+      "vertices": [
+        "pendulum",
+        "ceiling",
+        "nail",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ceiling|pendulum",
+          "type": "contact",
+          "a": "ceiling",
+          "b": "pendulum",
+          "normal": [
+            0.8491417831013142,
+            -0.5281649668347198
+          ],
+          "distance": -0.319345736081861,
+          "impulse": 0.0,
+          "momentum": 0.0
+        },
+        {
+          "id": "support:pendulum|surf_0",
+          "type": "support",
+          "a": "pendulum",
+          "b": "surf_0",
+          "normal": [
+            -4.798722862348258e-19,
+            -1.0
+          ],
+          "distance": 0.0024118980474128193,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 1.0,
+      "vertices": [
+        "pendulum",
+        "ceiling",
+        "nail",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ceiling|pendulum",
+          "type": "contact",
+          "a": "ceiling",
+          "b": "pendulum",
+          "normal": [
+            0.8652696252581463,
+            -0.5013067679631175
+          ],
+          "distance": -0.319345736081859,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 2.0,
+      "vertices": [
+        "pendulum",
+        "ceiling",
+        "nail",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ceiling|pendulum",
+          "type": "collision",
+          "a": "ceiling",
+          "b": "pendulum",
+          "normal": [
+            -0.8805274968101449,
+            0.47399507103055455
+          ],
+          "distance": -0.31934573608185945,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 3.0,
+      "vertices": [
+        "pendulum",
+        "ceiling",
+        "nail",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ceiling|pendulum",
+          "type": "collision",
+          "a": "ceiling",
+          "b": "pendulum",
+          "normal": [
+            -0.8948828451271503,
+            0.4463011242391585
+          ],
+          "distance": -0.3193457360818581,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 4.0,
+      "vertices": [
+        "pendulum",
+        "ceiling",
+        "nail",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ceiling|pendulum",
+          "type": "collision",
+          "a": "ceiling",
+          "b": "pendulum",
+          "normal": [
+            -0.9083094924660321,
+            0.4182987758721024
+          ],
+          "distance": -0.31934573608185657,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 5.0,
+      "vertices": [
+        "pendulum",
+        "ceiling",
+        "nail",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ceiling|pendulum",
+          "type": "collision",
+          "a": "ceiling",
+          "b": "pendulum",
+          "normal": [
+            -0.9207877977480975,
+            0.39006388132998
+          ],
+          "distance": -0.3193457360818561,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 6.0,
+      "vertices": [
+        "pendulum",
+        "ceiling",
+        "nail",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ceiling|pendulum",
+          "type": "collision",
+          "a": "ceiling",
+          "b": "pendulum",
+          "normal": [
+            -0.9323047445903975,
+            0.36167369715564585
+          ],
+          "distance": -0.31934573608185657,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 7.0,
+      "vertices": [
+        "pendulum",
+        "ceiling",
+        "nail",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ceiling|pendulum",
+          "type": "collision",
+          "a": "ceiling",
+          "b": "pendulum",
+          "normal": [
+            -0.9428539549731396,
+            0.3332062718369939
+          ],
+          "distance": -0.3193457360818588,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 8.0,
+      "vertices": [
+        "pendulum",
+        "ceiling",
+        "nail",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ceiling|pendulum",
+          "type": "collision",
+          "a": "ceiling",
+          "b": "pendulum",
+          "normal": [
+            -0.9524356293507862,
+            0.30473984305169544
+          ],
+          "distance": -0.31934573608186145,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 9.0,
+      "vertices": [
+        "pendulum",
+        "ceiling",
+        "nail",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ceiling|pendulum",
+          "type": "collision",
+          "a": "ceiling",
+          "b": "pendulum",
+          "normal": [
+            -0.9610564153856334,
+            0.27635225066229696
+          ],
+          "distance": -0.3193457360818597,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 10.0,
+      "vertices": [
+        "pendulum",
+        "ceiling",
+        "nail",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ceiling|pendulum",
+          "type": "collision",
+          "a": "ceiling",
+          "b": "pendulum",
+          "normal": [
+            -0.9687292087609455,
+            0.2481203742004924
+          ],
+          "distance": -0.319345736081857,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 11.0,
+      "vertices": [
+        "pendulum",
+        "ceiling",
+        "nail",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ceiling|pendulum",
+          "type": "collision",
+          "a": "ceiling",
+          "b": "pendulum",
+          "normal": [
+            -0.9754728906815212,
+            0.22011960281955092
+          ],
+          "distance": -0.31934573608186234,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 12.0,
+      "vertices": [
+        "pendulum",
+        "ceiling",
+        "nail",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ceiling|pendulum",
+          "type": "collision",
+          "a": "ceiling",
+          "b": "pendulum",
+          "normal": [
+            -0.9813120076645674,
+            0.19242334477223955
+          ],
+          "distance": -0.319345736081857,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 13.0,
+      "vertices": [
+        "pendulum",
+        "ceiling",
+        "nail",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ceiling|pendulum",
+          "type": "collision",
+          "a": "ceiling",
+          "b": "pendulum",
+          "normal": [
+            -0.9862764000409812,
+            0.16510258242136125
+          ],
+          "distance": -0.31934573608186057,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 14.0,
+      "vertices": [
+        "pendulum",
+        "ceiling",
+        "nail",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ceiling|pendulum",
+          "type": "collision",
+          "a": "ceiling",
+          "b": "pendulum",
+          "normal": [
+            -0.9904007862118884,
+            0.13822547764747747
+          ],
+          "distance": -0.3193457360818588,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 15.0,
+      "vertices": [
+        "pendulum",
+        "ceiling",
+        "nail",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ceiling|pendulum",
+          "type": "collision",
+          "a": "ceiling",
+          "b": "pendulum",
+          "normal": [
+            -0.9937243101304957,
+            0.11185703131976195
+          ],
+          "distance": -0.31934573608186057,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 16.0,
+      "vertices": [
+        "pendulum",
+        "ceiling",
+        "nail",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ceiling|pendulum",
+          "type": "collision",
+          "a": "ceiling",
+          "b": "pendulum",
+          "normal": [
+            -0.9962900597049226,
+            0.08605879927794582
+          ],
+          "distance": -0.319345736081857,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 17.0,
+      "vertices": [
+        "pendulum",
+        "ceiling",
+        "nail",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ceiling|pendulum",
+          "type": "collision",
+          "a": "ceiling",
+          "b": "pendulum",
+          "normal": [
+            -0.998144563850425,
+            0.06088866607049945
+          ],
+          "distance": -0.31934573608186057,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 18.0,
+      "vertices": [
+        "pendulum",
+        "ceiling",
+        "nail",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ceiling|pendulum",
+          "type": "collision",
+          "a": "ceiling",
+          "b": "pendulum",
+          "normal": [
+            -0.9993372757720895,
+            0.03640067653792671
+          ],
+          "distance": -0.319345736081857,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 19.0,
+      "vertices": [
+        "pendulum",
+        "ceiling",
+        "nail",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ceiling|pendulum",
+          "type": "collision",
+          "a": "ceiling",
+          "b": "pendulum",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.5415929555575687,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 20.0,
+      "vertices": [
+        "pendulum",
+        "ceiling",
+        "nail",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ceiling|pendulum",
+          "type": "collision",
+          "a": "ceiling",
+          "b": "pendulum",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.7691008626632083,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 21.0,
+      "vertices": [
+        "pendulum",
+        "ceiling",
+        "nail",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ceiling|pendulum",
+          "type": "collision",
+          "a": "ceiling",
+          "b": "pendulum",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.8018777923875575,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 22.0,
+      "vertices": [
+        "pendulum",
+        "ceiling",
+        "nail",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "collision:ceiling|pendulum",
+          "type": "collision",
+          "a": "ceiling",
+          "b": "pendulum",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.8018777923875575,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 23.0,
+      "vertices": [
+        "pendulum",
+        "ceiling",
+        "nail",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ceiling|pendulum",
+          "type": "contact",
+          "a": "ceiling",
+          "b": "pendulum",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.8018777923875575,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 24.0,
+      "vertices": [
+        "pendulum",
+        "ceiling",
+        "nail",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ceiling|pendulum",
+          "type": "contact",
+          "a": "ceiling",
+          "b": "pendulum",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.8018777923875575,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 25.0,
+      "vertices": [
+        "pendulum",
+        "ceiling",
+        "nail",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ceiling|pendulum",
+          "type": "contact",
+          "a": "ceiling",
+          "b": "pendulum",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.8018777923875575,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 26.0,
+      "vertices": [
+        "pendulum",
+        "ceiling",
+        "nail",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ceiling|pendulum",
+          "type": "contact",
+          "a": "ceiling",
+          "b": "pendulum",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.8018777923875575,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 27.0,
+      "vertices": [
+        "pendulum",
+        "ceiling",
+        "nail",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ceiling|pendulum",
+          "type": "contact",
+          "a": "ceiling",
+          "b": "pendulum",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.8018777923875575,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 28.0,
+      "vertices": [
+        "pendulum",
+        "ceiling",
+        "nail",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ceiling|pendulum",
+          "type": "contact",
+          "a": "ceiling",
+          "b": "pendulum",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.7986712531260522,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 29.0,
+      "vertices": [
+        "pendulum",
+        "ceiling",
+        "nail",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ceiling|pendulum",
+          "type": "contact",
+          "a": "ceiling",
+          "b": "pendulum",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.6960795800925084,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 30.0,
+      "vertices": [
+        "pendulum",
+        "ceiling",
+        "nail",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ceiling|pendulum",
+          "type": "contact",
+          "a": "ceiling",
+          "b": "pendulum",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.5394832981865179,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 31.0,
+      "vertices": [
+        "pendulum",
+        "ceiling",
+        "nail",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ceiling|pendulum",
+          "type": "contact",
+          "a": "ceiling",
+          "b": "pendulum",
+          "normal": [
+            0.0,
+            -1.0
+          ],
+          "distance": -0.41684427769535404,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 32.0,
+      "vertices": [
+        "pendulum",
+        "ceiling",
+        "nail",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ceiling|pendulum",
+          "type": "contact",
+          "a": "ceiling",
+          "b": "pendulum",
+          "normal": [
+            -0.9992362999580183,
+            0.03907450378711629
+          ],
+          "distance": -0.319345736081857,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 33.0,
+      "vertices": [
+        "pendulum",
+        "ceiling",
+        "nail",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ceiling|pendulum",
+          "type": "contact",
+          "a": "ceiling",
+          "b": "pendulum",
+          "normal": [
+            -0.9985514374439898,
+            0.05380545305581758
+          ],
+          "distance": -0.319345736081857,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 34.0,
+      "vertices": [
+        "pendulum",
+        "ceiling",
+        "nail",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ceiling|pendulum",
+          "type": "contact",
+          "a": "ceiling",
+          "b": "pendulum",
+          "normal": [
+            -0.9975983595550085,
+            0.06926408169575189
+          ],
+          "distance": -0.3193457360818588,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 35.0,
+      "vertices": [
+        "pendulum",
+        "ceiling",
+        "nail",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ceiling|pendulum",
+          "type": "contact",
+          "a": "ceiling",
+          "b": "pendulum",
+          "normal": [
+            -0.9963448183799645,
+            0.08542249637768617
+          ],
+          "distance": -0.3193457360818588,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 36.0,
+      "vertices": [
+        "pendulum",
+        "ceiling",
+        "nail",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ceiling|pendulum",
+          "type": "contact",
+          "a": "ceiling",
+          "b": "pendulum",
+          "normal": [
+            -0.994758666136219,
+            0.10225065352793883
+          ],
+          "distance": -0.3193457360818588,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 37.0,
+      "vertices": [
+        "pendulum",
+        "ceiling",
+        "nail",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ceiling|pendulum",
+          "type": "contact",
+          "a": "ceiling",
+          "b": "pendulum",
+          "normal": [
+            -0.9928081364240967,
+            0.11971634913457856
+          ],
+          "distance": -0.319345736081857,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 38.0,
+      "vertices": [
+        "pendulum",
+        "ceiling",
+        "nail",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ceiling|pendulum",
+          "type": "contact",
+          "a": "ceiling",
+          "b": "pendulum",
+          "normal": [
+            -0.9904621305906348,
+            0.13778522368476365
+          ],
+          "distance": -0.31934573608186057,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    },
+    {
+      "time": 39.0,
+      "vertices": [
+        "pendulum",
+        "ceiling",
+        "nail",
+        "surf_0"
+      ],
+      "edges": [
+        {
+          "id": "contact:ceiling|pendulum",
+          "type": "contact",
+          "a": "ceiling",
+          "b": "pendulum",
+          "normal": [
+            -0.9876905072187393,
+            0.1564207849040192
+          ],
+          "distance": -0.31934573608186057,
+          "impulse": 0.0,
+          "momentum": 0.0
+        }
+      ]
+    }
+  ]
+}

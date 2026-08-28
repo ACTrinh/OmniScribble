@@ -1,0 +1,66 @@
+{
+  "sketch": "image3",
+  "caption": "Two balls roll down opposite slopes, collide, and bounce away from each other in opposite directions.",
+  "nodes": [
+    {
+      "id": "ball#0",
+      "object": "ball",
+      "index": 0,
+      "primitive": "roll",
+      "target": null,
+      "interaction": "none",
+      "velocity_profile": "constant",
+      "precondition": [
+        "supported"
+      ],
+      "postcondition": [
+        "supported",
+        "moving"
+      ],
+      "relative_duration": 1.0,
+      "priority": 2,
+      "rationale": "deterministic caption-and-geometry fallback"
+    },
+    {
+      "id": "ball_2#0",
+      "object": "ball_2",
+      "index": 0,
+      "primitive": "roll",
+      "target": null,
+      "interaction": "none",
+      "velocity_profile": "constant",
+      "precondition": [
+        "supported"
+      ],
+      "postcondition": [
+        "supported",
+        "moving"
+      ],
+      "relative_duration": 1.0,
+      "priority": 2,
+      "rationale": "deterministic caption-and-geometry fallback"
+    },
+    {
+      "id": "slope#0",
+      "object": "slope",
+      "index": 0,
+      "primitive": "rest",
+      "target": null,
+      "interaction": "none",
+      "velocity_profile": "constant",
+      "precondition": [],
+      "postcondition": [
+        "at_rest"
+      ],
+      "relative_duration": 1.0,
+      "priority": 2,
+      "rationale": "deterministic caption-and-geometry fallback"
+    }
+  ],
+  "edges": [],
+  "sample_id": 0,
+  "temperature": 0.0,
+  "seed": null,
+  "model": "geometry",
+  "notes": "caption-aware deterministic fallback; no language model was used"
+}

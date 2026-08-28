@@ -1,0 +1,2012 @@
+{
+  "sketch": "image7",
+  "num_frames": 40,
+  "substeps": 8,
+  "frames": [
+    {
+      "time": 0.0,
+      "bodies": {
+        "pendulum": {
+          "object": "pendulum",
+          "position": [
+            1.1522616965399886,
+            2.511004192915313
+          ],
+          "velocity": [
+            0.04341718889485086,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "pivoted",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ceiling": {
+          "object": "ceiling",
+          "position": [
+            2.145535148803762,
+            4.12943849939545
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.012936509266203502
+    },
+    {
+      "time": 1.0,
+      "bodies": {
+        "pendulum": {
+          "object": "pendulum",
+          "position": [
+            1.1734064853146964,
+            2.5111595899179258
+          ],
+          "velocity": [
+            0.043377918234870944,
+            0.0005667558775730833
+          ],
+          "orientation": 0.013065476817124111,
+          "angular_velocity": 0.026804970141218593,
+          "mode": "pivoted",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            -0.00016118513150739687,
+            0.0011609590932561238
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ceiling": {
+          "object": "ceiling",
+          "position": [
+            2.145535148803762,
+            4.12943849939545
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.012936509266203502
+    },
+    {
+      "time": 2.0,
+      "bodies": {
+        "pendulum": {
+          "object": "pendulum",
+          "position": [
+            1.1945075711735924,
+            2.51159009714283
+          ],
+          "velocity": [
+            0.0432490277400046,
+            0.0011292190933235625
+          ],
+          "orientation": 0.02610644892740588,
+          "angular_velocity": 0.02673243342971355,
+          "mode": "pivoted",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            -0.00034484224698039505,
+            0.001148225294600693
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ceiling": {
+          "object": "ceiling",
+          "position": [
+            2.145535148803762,
+            4.12943849939545
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.012936509266203502
+    },
+    {
+      "time": 3.0,
+      "bodies": {
+        "pendulum": {
+          "object": "pendulum",
+          "position": [
+            1.2155214039142532,
+            2.512292429451228
+          ],
+          "velocity": [
+            0.04303096648963085,
+            0.0016830407558939956
+          ],
+          "orientation": 0.03909818099029416,
+          "angular_velocity": 0.026609196003553808,
+          "mode": "pivoted",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            -0.0005273011930567615,
+            0.0011266157208819497
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ceiling": {
+          "object": "ceiling",
+          "position": [
+            2.145535148803762,
+            4.12943849939545
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.012936509266203502
+    },
+    {
+      "time": 4.0,
+      "bodies": {
+        "pendulum": {
+          "object": "pendulum",
+          "position": [
+            1.236404736089821,
+            2.5132612008705206
+          ],
+          "velocity": [
+            0.042724489123744644,
+            0.002223942527757154
+          ],
+          "orientation": 0.05201603699160717,
+          "angular_velocity": 0.02643550755343279,
+          "mode": "pivoted",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            -0.0007079404564725298,
+            0.0010963082990496126
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ceiling": {
+          "object": "ceiling",
+          "position": [
+            2.145535148803762,
+            4.12943849939545
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.012936509266203502
+    },
+    {
+      "time": 5.0,
+      "bodies": {
+        "pendulum": {
+          "object": "pendulum",
+          "position": [
+            1.2571147699465128,
+            2.5144889690046557
+          ],
+          "velocity": [
+            0.04233064837937639,
+            0.0027477531042529356
+          ],
+          "orientation": 0.06483553108530038,
+          "angular_velocity": 0.026211721733518878,
+          "mode": "pivoted",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            -0.0008861565237552995,
+            0.0010575548595935765
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ceiling": {
+          "object": "ceiling",
+          "position": [
+            2.145535148803762,
+            4.12943849939545
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.012936509266203502
+    },
+    {
+      "time": 6.0,
+      "bodies": {
+        "pendulum": {
+          "object": "pendulum",
+          "position": [
+            1.2776092999172013,
+            2.5159662968955296
+          ],
+          "velocity": [
+            0.041850784702705306,
+            0.0032504434642257004
+          ],
+          "orientation": 0.07753237793017842,
+          "angular_velocity": 0.02593829497252458,
+          "mode": "pivoted",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            -0.0010613697332175346,
+            0.001010678266706823
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ceiling": {
+          "object": "ceiling",
+          "position": [
+            2.145535148803762,
+            4.12943849939545
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.012936509266203502
+    },
+    {
+      "time": 7.0,
+      "bodies": {
+        "pendulum": {
+          "object": "pendulum",
+          "position": [
+            1.2978468492954085,
+            2.517681831631461
+          ],
+          "velocity": [
+            0.04128651312262398,
+            0.003728160514550213
+          ],
+          "orientation": 0.09008254235398327,
+          "angular_velocity": 0.025615784946005467,
+          "mode": "pivoted",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            -0.0012330297036923733,
+            0.000956068814960049
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ceiling": {
+          "object": "ceiling",
+          "position": [
+            2.145535148803762,
+            4.12943849939545
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.012936509266203502
+    },
+    {
+      "time": 8.0,
+      "bodies": {
+        "pendulum": {
+          "object": "pendulum",
+          "position": [
+            1.3177867998170485,
+            2.519622398828544
+          ],
+          "velocity": [
+            0.040639707616535396,
+            0.004177258796635651
+          ],
+          "orientation": 0.10246228818369696,
+          "angular_velocity": 0.025244848724453192,
+          "mode": "pivoted",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            -0.001400620249418561,
+            0.0008941799478187733
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ceiling": {
+          "object": "ceiling",
+          "position": [
+            2.145535148803762,
+            4.12943849939545
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.012936509266203502
+    },
+    {
+      "time": 9.0,
+      "bodies": {
+        "pendulum": {
+          "object": "pendulum",
+          "position": [
+            1.3373895130015443,
+            2.521773111951086
+          ],
+          "velocity": [
+            0.03991248324178223,
+            0.004594329931861162
+          ],
+          "orientation": 0.1146482260888062,
+          "angular_velocity": 0.024826240614632206,
+          "mode": "pivoted",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            -0.0015636637013323803,
+            0.000825523365783601
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ceiling": {
+          "object": "ceiling",
+          "position": [
+            2.145535148803762,
+            4.12943849939545
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.012936509266203502
+    },
+    {
+      "time": 10.0,
+      "bodies": {
+        "pendulum": {
+          "object": "pendulum",
+          "position": [
+            1.356616442246703,
+            2.5241174952949748
+          ],
+          "velocity": [
+            0.03910717633987761,
+            0.0049762295405328515
+          ],
+          "orientation": 0.12661736029349036,
+          "angular_velocity": 0.024360809714207114,
+          "mode": "pivoted",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            -0.0017217245707273998,
+            0.0007506636268093509
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ceiling": {
+          "object": "ceiling",
+          "position": [
+            2.145535148803762,
+            4.12943849939545
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.012936509266203502
+    },
+    {
+      "time": 11.0,
+      "bodies": {
+        "pendulum": {
+          "object": "pendulum",
+          "position": [
+            1.3754302348297023,
+            2.526637619336686
+          ],
+          "velocity": [
+            0.03822632315016633,
+            0.005320101398166689
+          ],
+          "orientation": 0.13834713402411647,
+          "angular_velocity": 0.02384949720203457,
+          "mode": "pivoted",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            -0.0018744124960926839,
+            0.0006702122662467872
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ceiling": {
+          "object": "ceiling",
+          "position": [
+            2.145535148803762,
+            4.12943849939545
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.012936509266203502
+    },
+    {
+      "time": 12.0,
+      "bodies": {
+        "pendulum": {
+          "object": "pendulum",
+          "position": [
+            1.3937948231365083,
+            2.529314247049703
+          ],
+          "velocity": [
+            0.03727263719031544,
+            0.005623398644080795
+          ],
+          "orientation": 0.14981547356987357,
+          "angular_velocity": 0.023293333388428157,
+          "mode": "pivoted",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            -0.002021384445647392,
+            0.0005848216192166508
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ceiling": {
+          "object": "ceiling",
+          "position": [
+            2.145535148803762,
+            4.12943849939545
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.012936509266203502
+    },
+    {
+      "time": 13.0,
+      "bodies": {
+        "pendulum": {
+          "object": "pendulum",
+          "position": [
+            1.4116755046204132,
+            2.5321269897112035
+          ],
+          "velocity": [
+            0.03624898577515755,
+            0.005883901900729142
+          ],
+          "orientation": 0.16100083084665306,
+          "angular_velocity": 0.022693434551246162,
+          "mode": "pivoted",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            -0.0021623461488141267,
+            0.0004951783863299395
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ceiling": {
+          "object": "ceiling",
+          "position": [
+            2.145535148803762,
+            4.12943849939545
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.012936509266203502
+    },
+    {
+      "time": 14.0,
+      "bodies": {
+        "pendulum": {
+          "object": "pendulum",
+          "position": [
+            1.4290390101736457,
+            2.5350544706645914
+          ],
+          "velocity": [
+            0.035158366053224914,
+            0.006099734200630567
+          ],
+          "orientation": 0.17188222436719403,
+          "angular_velocity": 0.022050999584756526,
+          "mode": "pivoted",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            -0.002297052742853784,
+            0.0004019969996255678
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ceiling": {
+          "object": "ceiling",
+          "position": [
+            2.145535148803762,
+            4.12943849939545
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.012936509266203502
+    },
+    {
+      "time": 15.0,
+      "bodies": {
+        "pendulum": {
+          "object": "pendulum",
+          "position": [
+            1.4458535607804586,
+            2.5380744954686882
+          ],
+          "velocity": [
+            0.03400388093715362,
+            0.006269372679075474
+          ],
+          "orientation": 0.18243927853385644,
+          "angular_velocity": 0.02136730648891838,
+          "mode": "pivoted",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            -0.0024253086570459816,
+            0.0003060129766685108
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ceiling": {
+          "object": "ceiling",
+          "position": [
+            2.145535148803762,
+            4.12943849939545
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.012936509266203502
+    },
+    {
+      "time": 16.0,
+      "bodies": {
+        "pendulum": {
+          "object": "pendulum",
+          "position": [
+            1.4620889125017325,
+            2.5411642268538
+          ],
+          "velocity": [
+            0.03278871529783965,
+            0.006391657022169216
+          ],
+          "orientation": 0.19265226118393564,
+          "angular_velocity": 0.020643708727044047,
+          "mode": "pivoted",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            -0.0025469667465562095,
+            0.0002079762759373661
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ceiling": {
+          "object": "ceiling",
+          "position": [
+            2.145535148803762,
+            4.12943849939545
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.012936509266203502
+    },
+    {
+      "time": 17.0,
+      "bodies": {
+        "pendulum": {
+          "object": "pendulum",
+          "position": [
+            1.477716390017886,
+            2.544300362909875
+          ],
+          "velocity": [
+            0.03151611277821149,
+            0.006465794699012467
+          ],
+          "orientation": 0.20250211933102258,
+          "angular_velocity": 0.019881631479561037,
+          "mode": "pivoted",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            -0.0026619267128107243,
+            0.00010864474875273824
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ceiling": {
+          "object": "ceiling",
+          "position": [
+            2.145535148803762,
+            4.12943849939545
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.012936509266203502
+    },
+    {
+      "time": 18.0,
+      "bodies": {
+        "pendulum": {
+          "object": "pendulum",
+          "position": [
+            1.492708909123826,
+            2.54745931696178
+          ],
+          "velocity": [
+            0.03018935355867152,
+            0.006491363060937337
+          ],
+          "orientation": 0.21197051305928616,
+          "angular_velocity": 0.019082567821097445,
+          "mode": "pivoted",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            -0.0027701328610887236,
+            8.777778240895029e-6
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ceiling": {
+          "object": "ceiling",
+          "position": [
+            2.145535148803762,
+            4.12943849939545
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.012936509266203502
+    },
+    {
+      "time": 19.0,
+      "bodies": {
+        "pendulum": {
+          "object": "pendulum",
+          "position": [
+            1.5070409887257952,
+            2.5506173976291806
+          ],
+          "velocity": [
+            0.02881173338450739,
+            0.006468308400333341
+          ],
+          "orientation": 0.2210398475405495,
+          "angular_velocity": 0.018248074847096875,
+          "mode": "pivoted",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            -0.0028715712559522415,
+            -0.00009086982179881303
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ceiling": {
+          "object": "ceiling",
+          "position": [
+            2.145535148803762,
+            4.12943849939545
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.012936509266203502
+    },
+    {
+      "time": 20.0,
+      "bodies": {
+        "pendulum": {
+          "object": "pendulum",
+          "position": [
+            1.5206887530314879,
+            2.553750987628987
+          ],
+          "velocity": [
+            0.02738654412995354,
+            0.006396942115273906
+          ],
+          "orientation": 0.2296933031564563,
+          "angular_velocity": 0.017379769774864866,
+          "mode": "pivoted",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            -0.00296626633153846,
+            -0.0001895536407788849
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ceiling": {
+          "object": "ceiling",
+          "position": [
+            2.145535148803762,
+            4.12943849939545
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.012936509266203502
+    },
+    {
+      "time": 21.0,
+      "bodies": {
+        "pendulum": {
+          "object": "pendulum",
+          "position": [
+            1.5336299247505158,
+            2.5568367199499273
+          ],
+          "velocity": [
+            0.025917056143056495,
+            0.006277934129138271
+          ],
+          "orientation": 0.2379148637197086,
+          "angular_velocity": 0.016479326042269083,
+          "mode": "pivoted",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            -0.003054277044435548,
+            -0.0002865451288562102
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ceiling": {
+          "object": "ceiling",
+          "position": [
+            2.145535148803762,
+            4.12943849939545
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.012936509266203502
+    },
+    {
+      "time": 22.0,
+      "bodies": {
+        "pendulum": {
+          "object": "pendulum",
+          "position": [
+            1.5458438102298329,
+            2.559851650112573
+          ],
+          "velocity": [
+            0.02440650257433884,
+            0.006112303749771902
+          ],
+          "orientation": 0.24568934279914,
+          "angular_velocity": 0.015548469425383946,
+          "mode": "pivoted",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            -0.003135692636505431,
+            -0.00038113670134924297
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ceiling": {
+          "object": "ceiling",
+          "position": [
+            2.145535148803762,
+            4.12943849939545
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.012936509266203502
+    },
+    {
+      "time": 23.0,
+      "bodies": {
+        "pendulum": {
+          "object": "pendulum",
+          "position": [
+            1.5573112775374325,
+            2.5627734233186703
+          ],
+          "velocity": [
+            0.022858065854069215,
+            0.005901408157996613
+          ],
+          "orientation": 0.253002408163171,
+          "angular_velocity": 0.014588974194155713,
+          "mode": "pivoted",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            -0.0032106281007627984,
+            -0.0004726464225397756
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ceiling": {
+          "object": "ceiling",
+          "position": [
+            2.145535148803762,
+            4.12943849939545
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.012936509266203502
+    },
+    {
+      "time": 24.0,
+      "bodies": {
+        "pendulum": {
+          "object": "pendulum",
+          "position": [
+            1.5680147285767678,
+            2.565580435388478
+          ],
+          "velocity": [
+            0.02127486644169448,
+            0.005646928724548194
+          ],
+          "orientation": 0.25984060436481693,
+          "angular_velocity": 0.013602659322723554,
+          "mode": "pivoted",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            -0.0032792194345807124,
+            -0.0005604222633123978
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ceiling": {
+          "object": "ceiling",
+          "position": [
+            2.145535148803762,
+            4.12943849939545
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.012936509266203502
+    },
+    {
+      "time": 25.0,
+      "bodies": {
+        "pendulum": {
+          "object": "pendulum",
+          "position": [
+            1.577938066362271,
+            2.568251986486435
+          ],
+          "velocity": [
+            0.019659953928010256,
+            0.005350855363429694
+          ],
+          "orientation": 0.2661913734988386,
+          "angular_velocity": 0.012591384768504346,
+          "mode": "pivoted",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            -0.003341618753156481,
+            -0.0006438459772644038
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ceiling": {
+          "object": "ceiling",
+          "position": [
+            2.145535148803762,
+            4.12943849939545
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.012936509266203502
+    },
+    {
+      "time": 26.0,
+      "bodies": {
+        "pendulum": {
+          "object": "pendulum",
+          "position": [
+            1.5870666586150575,
+            2.570768426733209
+          ],
+          "velocity": [
+            0.01801630052975211,
+            0.005015469126081145
+          ],
+          "orientation": 0.27204307416774665,
+          "angular_velocity": 0.01155704783141239,
+          "mode": "pivoted",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            -0.0033979893739364913,
+            -0.0007223364995799967
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ceiling": {
+          "object": "ceiling",
+          "position": [
+            2.145535148803762,
+            4.12943849939545
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.012936509266203502
+    },
+    {
+      "time": 27.0,
+      "bodies": {
+        "pendulum": {
+          "object": "pendulum",
+          "position": [
+            1.5953872988453868,
+            2.573111292903374
+          ],
+          "velocity": [
+            0.016346796975572158,
+            0.004643323236777269
+          ],
+          "orientation": 0.2773849986981709,
+          "angular_velocity": 0.010501579601871426,
+          "mode": "pivoted",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            -0.0034485009274937486,
+            -0.0007953529850633331
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ceiling": {
+          "object": "ceiling",
+          "position": [
+            2.145535148803762,
+            4.12943849939545
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.012936509266203502
+    },
+    {
+      "time": 28.0,
+      "bodies": {
+        "pendulum": {
+          "object": "pendulum",
+          "position": [
+            1.6028881660774323,
+            2.575263435502358
+          ],
+          "velocity": [
+            0.01465425074255543,
+            0.004237222763996366
+          ],
+          "orientation": 0.282207388652552,
+          "angular_velocity": 0.009426941503473063,
+          "mode": "pivoted",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            -0.003493324590278743,
+            -0.0008623974396305878
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ceiling": {
+          "object": "ceiling",
+          "position": [
+            2.145535148803762,
+            4.12943849939545
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.012936509266203502
+    },
+    {
+      "time": 29.0,
+      "bodies": {
+        "pendulum": {
+          "object": "pendulum",
+          "position": [
+            1.6095587843415613,
+            2.5772091356090256
+          ],
+          "velocity": [
+            0.012941386565184716,
+            0.0038002031119616234
+          ],
+          "orientation": 0.28650144868321936,
+          "angular_velocity": 0.008335121933409854,
+          "mode": "pivoted",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            -0.003532628513485727,
+            -0.000923016971941906
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ceiling": {
+          "object": "ceiling",
+          "position": [
+            2.145535148803762,
+            4.12943849939545
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.012936509266203502
+    },
+    {
+      "time": 30.0,
+      "bodies": {
+        "pendulum": {
+          "object": "pendulum",
+          "position": [
+            1.6153899830113436,
+            2.5789342109575935
+          ],
+          "velocity": [
+            0.011210849103589129,
+            0.0033355075048276473
+          ],
+          "orientation": 0.29025935877670284,
+          "angular_velocity": 0.007228133001149517,
+          "mode": "pivoted",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            -0.0035665735073590918,
+            -0.000976805726501966
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ceiling": {
+          "object": "ceiling",
+          "position": [
+            2.145535148803762,
+            4.12943849939545
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.012936509266203502
+    },
+    {
+      "time": 31.0,
+      "bodies": {
+        "pendulum": {
+          "object": "pendulum",
+          "position": [
+            1.6203738589991066,
+            2.5804261108106124
+          ],
+          "velocity": [
+            0.009465207626444176,
+            0.002846563619942436
+          ],
+          "orientation": 0.2934742849356442,
+          "angular_velocity": 0.006108007363234581,
+          "mode": "pivoted",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            -0.0035953090556989347,
+            -0.0010234064869927878
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ceiling": {
+          "object": "ceiling",
+          "position": [
+            2.145535148803762,
+            4.12943849939545
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.012936509266203502
+    },
+    {
+      "time": 32.0,
+      "bodies": {
+        "pendulum": {
+          "object": "pendulum",
+          "position": [
+            1.6245037417441772,
+            2.5816739992508615
+          ],
+          "velocity": [
+            0.007706962532471818,
+            0.00233695952006541
+          ],
+          "orientation": 0.2961403883439917,
+          "angular_velocity": 0.004976795149721412,
+          "mode": "pivoted",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            -0.0036189697115445885,
+            -0.0010625120006927254
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ceiling": {
+          "object": "ceiling",
+          "position": [
+            2.145535148803762,
+            4.12943849939545
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.012936509266203502
+    },
+    {
+      "time": 33.0,
+      "bodies": {
+        "pendulum": {
+          "object": "pendulum",
+          "position": [
+            1.6277741618362114,
+            2.582668826584761
+          ],
+          "velocity": [
+            0.00593855351172385,
+            0.0018104190094042072
+          ],
+          "orientation": 0.2982528330583447,
+          "angular_velocity": 0.0038365609755374452,
+          "mode": "pivoted",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            -0.0036376719278381035,
+            -0.001093866040773186
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ceiling": {
+          "object": "ceiling",
+          "position": [
+            2.145535148803762,
+            4.12943849939545
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.012936509266203502
+    },
+    {
+      "time": 34.0,
+      "bodies": {
+        "pendulum": {
+          "object": "pendulum",
+          "position": [
+            1.6301808240116573,
+            2.5834033886109564
+          ],
+          "velocity": [
+            0.004162369122213094,
+            0.0012707765350906627
+          ],
+          "orientation": 0.29980779226450105,
+          "angular_velocity": 0.002689381028055632,
+          "mode": "pivoted",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            -0.003651511360860533,
+            -0.0011172642513174822
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ceiling": {
+          "object": "ceiling",
+          "position": [
+            2.145535148803762,
+            4.12943849939545
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.012936509266203502
+    },
+    {
+      "time": 35.0,
+      "bodies": {
+        "pendulum": {
+          "object": "pendulum",
+          "position": [
+            1.631720585147371,
+            2.5838723735612255
+          ],
+          "velocity": [
+            0.002380757540074331,
+            0.0007219517375628851
+          ],
+          "orientation": 0.3008024531335258,
+          "angular_velocity": 0.0015373402204388565,
+          "mode": "pivoted",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            -0.003660560690248358,
+            -0.0011325547734346438
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ceiling": {
+          "object": "ceiling",
+          "position": [
+            2.145535148803762,
+            4.12943849939545
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.012936509266203502
+    },
+    {
+      "time": 36.0,
+      "bodies": {
+        "pendulum": {
+          "object": "pendulum",
+          "position": [
+            1.632391437753066,
+            2.584072396568699
+          ],
+          "velocity": [
+            0.000596038225575362,
+            0.0001679237437753936
+          ],
+          "orientation": 0.30123502030616,
+          "angular_velocity": 0.0003825293988363917,
+          "mode": "pivoted",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            -0.003664867976363155,
+            -0.0011396386985479516
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ceiling": {
+          "object": "ceiling",
+          "position": [
+            2.145535148803762,
+            4.12943849939545
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.012936509266203502
+    },
+    {
+      "time": 37.0,
+      "bodies": {
+        "pendulum": {
+          "object": "pendulum",
+          "position": [
+            1.632192499335156,
+            2.58400202156225
+          ],
+          "velocity": [
+            -0.0011894857649907048,
+            -0.000387294710318116
+          ],
+          "orientation": 0.3011047180282487,
+          "angular_velocity": -0.0007729574096596909,
+          "mode": "pivoted",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            -0.003664455583363424,
+            -0.0011384703413914656
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ceiling": {
+          "object": "ceiling",
+          "position": [
+            2.145535148803762,
+            4.12943849939545
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.012936509266203502
+    },
+    {
+      "time": 38.0,
+      "bodies": {
+        "pendulum": {
+          "object": "pendulum",
+          "position": [
+            1.6311240078707767,
+            2.583661770525642
+          ],
+          "velocity": [
+            -0.002973515099366219,
+            -0.0009396832492469048
+          ],
+          "orientation": 0.3004117909532391,
+          "angular_velocity": -0.0019270257222596002,
+          "mode": "pivoted",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            -0.0036593196756075524,
+            -0.001129057363194738
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ceiling": {
+          "object": "ceiling",
+          "position": [
+            2.145535148803762,
+            4.12943849939545
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.012936509266203502
+    },
+    {
+      "time": 39.0,
+      "bodies": {
+        "pendulum": {
+          "object": "pendulum",
+          "position": [
+            1.6291873234939538,
+            2.5830541200974335
+          ],
+          "velocity": [
+            -0.004753741404083812,
+            -0.0014852398435782543
+          ],
+          "orientation": 0.2991575036208425,
+          "angular_velocity": -0.0030775833134313825,
+          "mode": "pivoted",
+          "support_ref": "surf_0",
+          "contacts": [],
+          "confidence": 0.6,
+          "acceleration": [
+            -0.003649430297984645,
+            -0.0011114607362733818
+          ],
+          "angular_acceleration": 0.0
+        },
+        "ceiling": {
+          "object": "ceiling",
+          "position": [
+            2.145535148803762,
+            4.12943849939545
+          ],
+          "velocity": [
+            0.0,
+            0.0
+          ],
+          "orientation": 0.0,
+          "angular_velocity": 0.0,
+          "mode": "free",
+          "support_ref": null,
+          "contacts": [],
+          "confidence": 1.0,
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "angular_acceleration": 0.0
+        }
+      },
+      "gravity": 0.012936509266203502
+    }
+  ],
+  "events": [],
+  "stage": "rolled",
+  "meta": {
+    "gravity": 0.012936509266203502
+  }
+}

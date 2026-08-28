@@ -1,0 +1,54 @@
+{
+  "sketch": "image3",
+  "num_frames": 40,
+  "windows": [
+    {
+      "node": "ball#0",
+      "t0": 0,
+      "t1": 39,
+      "t_lo": -0.0,
+      "t_hi": 38.0,
+      "min_frames": 2
+    },
+    {
+      "node": "ball_2#0",
+      "t0": 0,
+      "t1": 39,
+      "t_lo": -0.0,
+      "t_hi": 38.0,
+      "min_frames": 2
+    },
+    {
+      "node": "slope#0",
+      "t0": 0,
+      "t1": 39,
+      "t_lo": -0.0,
+      "t_hi": 38.0,
+      "min_frames": 2
+    }
+  ],
+  "events": [],
+  "gravity": {
+    "g_hat": 0.032043894524533684,
+    "log_spread": 0.14250490013439054,
+    "confidence": 0.8671833049671083,
+    "n_witnesses": 2,
+    "consistent": true,
+    "witnesses": [
+      {
+        "source": "ball#0",
+        "distance": 4.173845827476486,
+        "frames": 19.0,
+        "sin_incline": 0.832152639669862,
+        "weight": 0.7
+      },
+      {
+        "source": "ball_2#0",
+        "distance": 3.254232606705325,
+        "frames": 19.0,
+        "sin_incline": 0.4879069458068272,
+        "weight": 0.7
+      }
+    ]
+  }
+}

@@ -28,7 +28,7 @@ class MPGConfig:
     debug: bool = False
     write: bool = True
 
-    model: str = "gemini-2.5-flash"
+    model: str = "gemini-3.7-flash"
     use_mock: bool = False
     k_candidates: int = 3
     program_temperatures: tuple[float, ...] = (0.2, 0.7, 1.0)

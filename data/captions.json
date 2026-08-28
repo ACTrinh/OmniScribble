@@ -1,0 +1,22 @@
+{
+  "physic": "A ball rolls down the ramp, strikes the box and pushes it along the ground before both stop.",
+  "physic2": "A ball rolls on a skateboard as they move downhill, then falls off the skateboard as it accelerates down the slope.",
+  "physic3": "A ball rests on a cart as the cart moves forward, causing the ball to fall off due to inertia.",
+  "physic4": "A person throws a ball against a wall. The ball bounces off the wall and falls back to the ground.",
+  "physic5": "A ball falls from above, lands on the ground and bounces beside the two resting balls.",
+  "image1": "A block slides down the inclined plane, pulling the ball upward through the pulley.",
+  "image2": "A black block moves downward, pulling the smaller block upward through a pulley system.",
+  "image3": "Two balls roll down opposite slopes, collide, and bounce away from each other in opposite directions.",
+  "image4": "A rocket launches upward from the launch pad, rising rapidly into the sky.",
+  "image5": "A car moves forward while a pendulum hanging from the roof swings along with the motion of the vehicle.",
+  "image6": "A hand pushes the first of six dominoes, causing them to begin falling one after another.",
+  "image7": "A pendulum attached to the ceiling swings back and forth.",
+  "image8": "A block is pulled downward, stretching the spring attached to the ceiling.",
+  "image9": "Two carts move toward each other and collide, bouncing apart after the impact.",
+  "image10": "A ball rolls along the edge of a table, about to fall to the ground.",
+  "image11": "Four balls fall to the ground, bounce upward, and continue bouncing with smaller rebounds until they gradually come to rest.",
+  "image12": "A cannon fires a projectile.",
+  "image13": "A pendulum attached to the ceiling swings back and forth, with a nail blocking its path.",
+  "image14": "A ball rolls down the curved track at high speed, follows the ramp through the curve, then leaves the ramp and follows a ballistic arc through the air.",
+  "image15": "A ball rolls along the ground and climbs halfway up the steep curved ramp, loses momentum, then falls back down."
+}

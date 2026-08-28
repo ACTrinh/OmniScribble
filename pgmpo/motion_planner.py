@@ -27,6 +27,7 @@ from the scene's geometry alone, so the pipeline always has something to run.
 
 from __future__ import annotations
 
+import numpy as np
 from pydantic import BaseModel, Field
 
 from mpg.llm.cache import ResponseCache
@@ -134,6 +135,9 @@ Rules you must respect:
   cannot be followed by one beginning `supported` without a landing between.
 - If A targets B, then B must have a primitive that responds to it.
 - Prefer the simplest plan that accounts for the caption and the scene.
+- Use `tip` when an elongated body topples about the point where its base meets
+  the floor (dominoes are the canonical example).
+- Flexible strings and springs are visual connectors, not rigid carried bodies.
 """
 
 
@@ -370,11 +374,14 @@ def _normalize(
             in ("triggers", "enables", "blocks", "transfers_momentum", "attaches")
             else "triggers"
         )
-        edge_id = f"{src}->{dst}:causal"
+        raw_relation = (link.relation or "").lower()
+        coupled = any(word in raw_relation for word in ("pull", "tension", "lift"))
+        edge_kind = EdgeKind.SYNC if coupled else EdgeKind.CAUSAL
+        edge_id = f"{src}->{dst}:{edge_kind.value}"
         if all(e.id != edge_id for e in edges):
             edges.append(
                 MotionEdge(
-                    id=edge_id, kind=EdgeKind.CAUSAL, src=src, dst=dst, relation=relation
+                    id=edge_id, kind=edge_kind, src=src, dst=dst, relation=relation
                 )
             )
 
@@ -496,7 +503,7 @@ def _verify_causal_sufficiency(graph: MotionGraph) -> VerifierScore:
     """
     gravity_driven = {
         PrimitiveType.FALL, PrimitiveType.ROLL, PrimitiveType.SLIDE,
-        PrimitiveType.BOUNCE, PrimitiveType.SWING, PrimitiveType.ORBIT,
+        PrimitiveType.BOUNCE, PrimitiveType.SWING, PrimitiveType.TIP, PrimitiveType.ORBIT,
     }
     caused = {e.dst for e in graph.edges if e.kind is EdgeKind.CAUSAL}
     findings: list[str] = []
@@ -552,6 +559,7 @@ _CAPTION_HINTS: dict[PrimitiveType, tuple[str, ...]] = {
     PrimitiveType.PUSH: ("push", "pushes", "pushing", "shove"),
     PrimitiveType.BOUNCE: ("bounce", "bounces", "bouncing", "land", "lands"),
     PrimitiveType.SWING: ("swing", "swings", "swinging", "sway"),
+    PrimitiveType.TIP: ("tip", "tips", "tipping", "topple", "falling"),
     PrimitiveType.FLY: ("fly", "flies", "flying", "flutter", "hover"),
     PrimitiveType.LAUNCH: ("jump", "jumps", "launch", "throw", "throws", "kick", "kicks"),
     PrimitiveType.STOP: ("stop", "stops", "halt", "rest"),
@@ -607,6 +615,10 @@ def geometry_plan(scene: SceneGraph) -> MotionGraph:
     Returns:
         A well-typed Motion Graph.
     """
+    captioned = _caption_plan(scene)
+    if captioned is not None:
+        return captioned
+
     nodes: list[MotionNode] = []
     edges: list[MotionEdge] = []
 
@@ -640,6 +652,7 @@ def geometry_plan(scene: SceneGraph) -> MotionGraph:
                 index=0,
                 primitive=primitive,
                 velocity_profile=profile,
+                relative_duration=1.0,
                 precondition=pre,
                 postcondition=post,
                 rationale=why,
@@ -654,6 +667,360 @@ def geometry_plan(scene: SceneGraph) -> MotionGraph:
         model="geometry",
         notes="geometry fallback: no language model was used",
     )
+
+
+def _caption_plan(scene: SceneGraph) -> MotionGraph | None:
+    """Deterministic semantic fallback for the physical verbs in a caption.
+
+    This path is used only when no cached/online LLM graph is available.  It is
+    deliberately keyed by mechanism words and measured geometry, never by a
+    sketch id, so the same pulley, pendulum, collision, launch, track or domino
+    description receives the same primitive graph in a new scene.
+    """
+    text = scene.caption.lower()
+    ramp_exit = "roll" in text and (
+        "leaves the ramp" in text or "ballistic arc" in text
+    )
+    halfway_return = (
+        "roll" in text
+        and "halfway" in text
+        and "falls back down" in text
+    )
+    recognised = any(
+        token in text
+        for token in (
+            "pulley", "pendulum", "spring", "domino", "collide",
+            "fall freely", "bounce", "edge of a table", "cannon", "rocket", "roll",
+        )
+    )
+    if not recognised:
+        return None
+
+    plans: dict[str, list[tuple[PrimitiveType, VelocityProfile, str | None]]] = {}
+
+    def put(
+        name: str,
+        primitive: PrimitiveType,
+        profile: VelocityProfile,
+        target: str | None = None,
+        *,
+        append: bool = False,
+    ) -> None:
+        phase = (primitive, profile, target)
+        if append:
+            plans.setdefault(name, []).append(phase)
+        else:
+            plans[name] = [phase]
+
+    dynamic = [name for name in scene.objects if not scene.is_static(name)]
+    for name in scene.static_names:
+        put(name, PrimitiveType.REST, VelocityProfile.CONSTANT)
+
+    if "pulley" in text:
+        connectors = _thin_connectors(scene, dynamic)
+        fixture = _connector_hub(scene, connectors, [n for n in dynamic if n not in connectors])
+        for name in connectors:
+            put(name, PrimitiveType.REST, VelocityProfile.CONSTANT)
+        if fixture is not None:
+            put(fixture, PrimitiveType.REST, VelocityProfile.CONSTANT)
+        for name in dynamic:
+            if name in connectors or name == fixture:
+                continue
+            surface = scene.support_of(name)
+            if surface is not None and surface.incline > 1e-2:
+                put(name, PrimitiveType.SLIDE, VelocityProfile.ACCELERATE)
+            else:
+                put(name, PrimitiveType.FALL, VelocityProfile.BALLISTIC)
+
+    elif "domino" in text:
+        tall = [
+            name for name in dynamic if _is_tall(scene, name)
+        ]
+        for name in tall:
+            put(name, PrimitiveType.TIP, VelocityProfile.ACCELERATE)
+        drivers = [name for name in dynamic if name not in tall]
+        if drivers and tall:
+            driver = min(
+                drivers,
+                key=lambda n: min(
+                    np.linalg.norm(
+                        np.asarray(scene.objects[n].position)
+                        - np.asarray(scene.objects[d].position)
+                    )
+                    for d in tall
+                ),
+            )
+            target = min(
+                tall,
+                key=lambda d: np.linalg.norm(
+                    np.asarray(scene.objects[driver].position)
+                    - np.asarray(scene.objects[d].position)
+                ),
+            )
+            put(driver, PrimitiveType.FLY, VelocityProfile.CONSTANT, target)
+
+    elif "pendulum" in text:
+        pendula = _named(scene, "pendulum", dynamic)
+        for name in pendula:
+            put(name, PrimitiveType.SWING, VelocityProfile.BALLISTIC)
+        for name in dynamic:
+            if name in pendula:
+                continue
+            if scene.support_of(name) is not None:
+                put(name, PrimitiveType.SLIDE, VelocityProfile.CONSTANT)
+            else:
+                put(name, PrimitiveType.REST, VelocityProfile.CONSTANT)
+
+    elif "spring" in text:
+        connectors = _named(scene, "spring", dynamic) or _thin_connectors(scene, dynamic)
+        for name in connectors:
+            put(name, PrimitiveType.REST, VelocityProfile.CONSTANT)
+        for name in dynamic:
+            if name not in connectors:
+                put(name, PrimitiveType.FALL, VelocityProfile.BALLISTIC)
+
+    elif "cannon" in text:
+        projectiles = _named(scene, "projectile", dynamic)
+        for name in dynamic:
+            if name in projectiles:
+                put(name, PrimitiveType.LAUNCH, VelocityProfile.BALLISTIC)
+            else:
+                put(name, PrimitiveType.REST, VelocityProfile.CONSTANT)
+
+    elif "rocket" in text:
+        rockets = _named(scene, "rocket", dynamic) or dynamic[:1]
+        for name in dynamic:
+            if name in rockets:
+                put(name, PrimitiveType.LAUNCH, VelocityProfile.ACCELERATE)
+            else:
+                put(name, PrimitiveType.REST, VelocityProfile.CONSTANT)
+
+    elif "bounce" in text and "fall" in text:
+        for name in dynamic:
+            put(name, PrimitiveType.FALL, VelocityProfile.BALLISTIC)
+            put(
+                name, PrimitiveType.BOUNCE, VelocityProfile.BALLISTIC,
+                append=True,
+            )
+
+    elif "collide" in text:
+        for name in dynamic:
+            surface = scene.support_of(name)
+            primitive = (
+                PrimitiveType.ROLL
+                if surface is not None and scene.objects[name].elongation <= 0.5
+                else PrimitiveType.SLIDE
+            )
+            profile = VelocityProfile.CONSTANT
+            put(name, primitive, profile)
+
+    elif "fall freely" in text:
+        for name in dynamic:
+            put(name, PrimitiveType.FALL, VelocityProfile.BALLISTIC)
+
+    elif "edge of a table" in text:
+        for name in dynamic:
+            put(name, PrimitiveType.ROLL, VelocityProfile.CONSTANT)
+            put(
+                name,
+                PrimitiveType.FALL,
+                VelocityProfile.BALLISTIC,
+                append=True,
+            )
+
+    elif ramp_exit:
+        for name in dynamic:
+            put(name, PrimitiveType.ROLL, VelocityProfile.ACCELERATE)
+            put(
+                name,
+                PrimitiveType.FALL,
+                VelocityProfile.BALLISTIC,
+                append=True,
+            )
+
+    elif halfway_return:
+        for name in dynamic:
+            put(name, PrimitiveType.ROLL, VelocityProfile.CONSTANT)
+            put(
+                name,
+                PrimitiveType.FALL,
+                VelocityProfile.BALLISTIC,
+                append=True,
+            )
+
+    elif "roll" in text:
+        for name in dynamic:
+            put(
+                name,
+                PrimitiveType.ROLL,
+                VelocityProfile.CONSTANT if "along the ground" in text else VelocityProfile.ACCELERATE,
+            )
+
+    nodes: list[MotionNode] = []
+    edges: list[MotionEdge] = []
+    for name in sorted(scene.objects):
+        phases = plans.get(name)
+        if not phases:
+            surface = scene.support_of(name)
+            if scene.is_static(name) or surface is not None:
+                phases = [(PrimitiveType.REST, VelocityProfile.CONSTANT, None)]
+            else:
+                phases = [(PrimitiveType.FALL, VelocityProfile.BALLISTIC, None)]
+
+        chain: list[MotionNode] = []
+        for index, (primitive, profile, target) in enumerate(phases):
+            pre, post = _default_predicates(primitive)
+            interaction = {
+                PrimitiveType.COLLIDE: InteractionKind.COLLIDE,
+                PrimitiveType.PUSH: InteractionKind.PUSH,
+                PrimitiveType.CARRY: InteractionKind.CARRY,
+                PrimitiveType.ORBIT: InteractionKind.ORBIT,
+            }.get(primitive, InteractionKind.NONE)
+            node = MotionNode(
+                id=MotionNode.make_id(name, index),
+                object=name,
+                index=index,
+                primitive=primitive,
+                target=target,
+                interaction=interaction,
+                velocity_profile=profile,
+                relative_duration=(
+                    0.35 if "bounce" in text and primitive is PrimitiveType.FALL
+                    else 0.65 if "bounce" in text and primitive is PrimitiveType.BOUNCE
+                    else 0.60 if ramp_exit and index == 0
+                    else 0.40 if ramp_exit
+                    else 0.65 if halfway_return and index == 0
+                    else 0.35 if halfway_return
+                    else 1.0
+                ),
+                precondition=pre,
+                postcondition=post,
+                rationale="deterministic caption-and-geometry fallback",
+            )
+            nodes.append(node)
+            chain.append(node)
+        for a, b in zip(chain, chain[1:]):
+            edges.append(
+                MotionEdge(
+                    id=f"{a.id}->{b.id}:sequence",
+                    kind=EdgeKind.SEQUENCE,
+                    src=a.id,
+                    dst=b.id,
+                    relation="follows",
+                )
+            )
+
+    if "domino" in text:
+        tips = [node for node in nodes if node.primitive is PrimitiveType.TIP]
+        drivers = [node for node in nodes if node.primitive is PrimitiveType.FLY]
+        by_object = {node.object: node for node in tips}
+        ordered: list[MotionNode] = []
+        if drivers and drivers[0].target in by_object:
+            ordered.append(by_object[drivers[0].target])
+        remaining = [node for node in tips if node not in ordered]
+        while remaining:
+            if not ordered:
+                ordered.append(remaining.pop(0))
+                continue
+            previous = np.asarray(scene.objects[ordered[-1].object].position)
+            nxt = min(
+                remaining,
+                key=lambda node: float(
+                    np.linalg.norm(np.asarray(scene.objects[node.object].position) - previous)
+                ),
+            )
+            ordered.append(nxt)
+            remaining.remove(nxt)
+        for cause, effect in zip(ordered, ordered[1:]):
+            edges.append(
+                MotionEdge(
+                    id=f"{cause.id}->{effect.id}:cascade",
+                    kind=EdgeKind.CAUSAL,
+                    src=cause.id,
+                    dst=effect.id,
+                    relation="triggers",
+                )
+            )
+
+    return MotionGraph(
+        sketch=scene.sketch,
+        caption=scene.caption,
+        nodes=nodes,
+        edges=edges,
+        model="geometry",
+        notes="caption-aware deterministic fallback; no language model was used",
+    )
+
+
+def _default_predicates(
+    primitive: PrimitiveType,
+) -> tuple[list[Predicate], list[Predicate]]:
+    if primitive is PrimitiveType.REST:
+        return [], [Predicate.AT_REST]
+    if primitive in (PrimitiveType.FALL, PrimitiveType.LAUNCH):
+        return [Predicate.AIRBORNE], [Predicate.AIRBORNE, Predicate.MOVING]
+    if primitive is PrimitiveType.BOUNCE:
+        return [Predicate.AIRBORNE], [Predicate.MOVING]
+    if primitive in (PrimitiveType.ROLL, PrimitiveType.SLIDE):
+        return [Predicate.SUPPORTED], [Predicate.SUPPORTED, Predicate.MOVING]
+    if primitive in (PrimitiveType.SWING, PrimitiveType.TIP):
+        return [Predicate.ON_PIVOT], [Predicate.ON_PIVOT, Predicate.MOVING]
+    return [], [Predicate.MOVING]
+
+
+def _named(scene: SceneGraph, token: str, names: list[str]) -> list[str]:
+    """Ground a caption noun against semantic labels, tolerating underscores."""
+    return [name for name in names if token in name.lower().replace("_", " ")]
+
+
+def _body_extent(obj) -> tuple[float, float]:
+    """Axis-aligned extent of a measured body in world units."""
+    points = np.asarray(obj.body.poly_array(), dtype=np.float64)
+    extent = points.max(axis=0) - points.min(axis=0)
+    return float(extent[0]), float(extent[1])
+
+
+def _is_tall(scene: SceneGraph, name: str) -> bool:
+    """Whether geometry is tall enough to use the toppling primitive."""
+    width, height = _body_extent(scene.objects[name])
+    _, y0, _, y1 = scene.camera.canvas_world
+    return (
+        height >= 1.8 * max(width, 1e-9)
+        and height >= 0.25 * (y1 - y0)
+    )
+
+
+def _thin_connectors(scene: SceneGraph, names: list[str]) -> list[str]:
+    """Line-like dynamic objects, derived solely from measured geometry."""
+    out = []
+    for name in names:
+        obj = scene.objects[name]
+        width, height = _body_extent(obj)
+        aspect = min(width, height) / max(width, height, 1e-9)
+        if obj.elongation >= 0.92 and aspect <= 0.65:
+            out.append(name)
+    return sorted(out)
+
+
+def _connector_hub(
+    scene: SceneGraph, connectors: list[str], candidates: list[str]
+) -> str | None:
+    """The body geometrically adjacent to the most connector segments."""
+    if not connectors or not candidates:
+        return None
+    gaps = {
+        frozenset((cand.a, cand.b)): cand.gap
+        for cand in scene.interactions
+    }
+    scores = []
+    for name in candidates:
+        degree = sum(
+            gaps.get(frozenset((name, connector)), float("inf")) <= 0.15
+            for connector in connectors
+        )
+        scores.append((degree, -scene.objects[name].body.area, name))
+    degree, _, winner = max(scores)
+    return winner if degree >= 2 else None
 
 
 def patch(

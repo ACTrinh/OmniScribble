@@ -6,7 +6,7 @@ upstream of here knows what a pixel is.
 
 The output is the external contract that OmniScribble consumes::
 
-    {object_name: [[x, y, w, h], ...]}      # top-left origin, y down, 20 frames
+    {object_name: [[x, y, w, h], ...]}      # top-left origin, y down, 40 frames
 
 See ``docs/PG-MPO-DESIGN.md`` section 9 (Stage 9) and section 5.1 (camera).
 """
@@ -19,7 +19,6 @@ from . import geom
 from .config import PGConfig
 from .contracts import MotionPlan, SceneGraph, StateTrajectory
 from .units import Camera
-
 __all__ = ["Camera", "project", "project_state", "drawn_box_offset_px"]
 
 _MIN_SIDE_PX = 2.0
@@ -108,6 +107,7 @@ def project(
     scene: SceneGraph,
     cam: Camera | None = None,
     cfg: PGConfig | None = None,
+    constraints: object | None = None,
 ) -> MotionPlan:
     """Project a world-space state trajectory to the external bbox contract.
 
@@ -138,14 +138,31 @@ def project(
 
     num_frames = cfg.num_frames or len(trajectory.frames)
     plan: MotionPlan = {}
+    connectors = _connector_specs(constraints)
+    tipped = _tipped_bodies(constraints)
 
     for name, obj in scene.objects.items():
+        if name in connectors:
+            load, anchor, attach = connectors[name]
+            boxes: list[list[float]] = []
+            for t in range(num_frames):
+                frame = trajectory.frames[min(t, len(trajectory.frames) - 1)]
+                body = frame.bodies.get(load)
+                centre = (
+                    np.asarray(scene.objects[load].position, dtype=np.float64)
+                    if body is None
+                    else np.asarray(body.position, dtype=np.float64)
+                )
+                boxes.append(_segment_box(cam, anchor, centre + attach))
+            plan[name] = boxes
+            continue
+
         if obj.static:
             box = project_state(
                 scene, cam, name,
                 np.asarray(obj.position, dtype=np.float64),
                 obj.orientation,
-                oriented=cfg.oriented_bbox,
+                oriented=cfg.oriented_bbox or name in tipped,
             )
             plan[name] = [list(box) for _ in range(num_frames)]
             continue
@@ -167,9 +184,63 @@ def project(
                     name,
                     position,
                     orientation,
-                    oriented=cfg.oriented_bbox,
+                    oriented=cfg.oriented_bbox or name in tipped,
                 )
             )
         plan[name] = boxes
 
     return plan
+
+
+def _connector_specs(
+    constraints: object | None,
+) -> dict[str, tuple[str, np.ndarray, np.ndarray]]:
+    """Map each flexible visual to its load, fixed guide, and load attachment."""
+    out: dict[str, tuple[str, np.ndarray, np.ndarray]] = {}
+    if constraints is None:
+        return out
+    for constraint in constraints.constraints:
+        if constraint.kind.value == "cable" and len(constraint.scope) >= 2:
+            for suffix, load in (("a", constraint.scope[0]), ("b", constraint.scope[1])):
+                name = constraint.params.get(f"connector_{suffix}")
+                if not isinstance(name, str):
+                    continue
+                guide = np.asarray(
+                    constraint.params.get(f"guide_{suffix}", [0.0, 0.0]),
+                    dtype=np.float64,
+                )
+                attach = np.asarray(
+                    constraint.params.get(f"attach_{suffix}", [0.0, 0.0]),
+                    dtype=np.float64,
+                )
+                out[name] = (load, guide, attach)
+        elif constraint.kind.value == "spring" and constraint.scope:
+            name = constraint.params.get("connector")
+            if isinstance(name, str):
+                out[name] = (
+                    constraint.scope[0],
+                    np.asarray(constraint.params.get("anchor", [0.0, 0.0])),
+                    np.asarray(constraint.params.get("attach", [0.0, 0.0])),
+                )
+    return out
+
+
+def _tipped_bodies(constraints: object | None) -> set[str]:
+    """Bodies whose axis-aligned box must follow their physical rotation."""
+    if constraints is None:
+        return set()
+    return {
+        constraint.scope[0]
+        for constraint in constraints.constraints
+        if constraint.scope
+        and constraint.kind.value == "pivot"
+        and constraint.params.get("tip")
+    }
+
+
+def _segment_box(cam: Camera, p0: np.ndarray, p1: np.ndarray) -> list[float]:
+    """Axis-aligned pixel box spanning the two endpoints of a flexible member."""
+    pixels = cam.to_pixels(np.vstack((p0, p1)))
+    x0, y0, x1, y1 = geom.aabb(pixels)
+    width, height = max(float(x1 - x0), _MIN_SIDE_PX), max(float(y1 - y0), _MIN_SIDE_PX)
+    return [float(x0), float(y0), width, height]

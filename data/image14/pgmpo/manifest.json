@@ -1,0 +1,38 @@
+{
+  "sketch": "image14",
+  "stages": {
+    "scene": {
+      "status": "ok",
+      "objects": 2,
+      "surfaces": 10,
+      "static": [
+        "track"
+      ]
+    },
+    "plan": {
+      "status": "geometry",
+      "nodes": 3,
+      "chosen": 0
+    },
+    "schedule": {
+      "status": "ok",
+      "gravity": 0.0069
+    },
+    "compile": {
+      "status": "ok",
+      "constraints": 6,
+      "params": 1
+    },
+    "initialize": {
+      "status": "ok"
+    },
+    "rollout": {
+      "status": "ok",
+      "events": 0
+    },
+    "project": {
+      "status": "ok"
+    }
+  },
+  "stop_after": 6
+}

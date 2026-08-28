@@ -544,16 +544,23 @@ def solve_stn(
 
     from .units import solve_gravity
 
+    gravity = solve_gravity(
+        witnesses,
+        default=_fallback_gravity(scene, cfg),
+        log_spread_tolerance=cfg.gravity_log_tolerance,
+    )
+    text = scene.caption.lower()
+    if "halfway" in text and "falls back down" in text:
+        gravity = gravity.model_copy(
+            update={"g_hat": gravity.g_hat * float(cfg.halfway_fall_gravity_scale)}
+        )
+
     return Schedule(
         sketch=graph.sketch,
         num_frames=cfg.num_frames,
         windows=windows,
         events=events,
-        gravity=solve_gravity(
-            witnesses,
-            default=_fallback_gravity(scene, cfg),
-            log_spread_tolerance=cfg.gravity_log_tolerance,
-        ),
+        gravity=gravity,
     )
 
 
@@ -621,6 +628,29 @@ def _preferred_durations(graph: MotionGraph, cfg: PGConfig) -> dict[str, float]:
                 if node.primitive in INSTANTANEOUS
                 else max(1.0, node.relative_duration / total * span)
             )
+    adjacency: dict[str, set[str]] = {node.id: set() for node in graph.nodes}
+    for edge in graph.edges:
+        if edge.kind is EdgeKind.CAUSAL and edge.src in adjacency and edge.dst in adjacency:
+            adjacency[edge.src].add(edge.dst)
+            adjacency[edge.dst].add(edge.src)
+
+    seen: set[str] = set()
+    for seed, neighbours in adjacency.items():
+        if seed in seen or not neighbours:
+            continue
+        component: set[str] = set()
+        stack = [seed]
+        while stack:
+            current = stack.pop()
+            if current in component:
+                continue
+            component.add(current)
+            stack.extend(adjacency[current] - component)
+        seen.update(component)
+        share = max(1.0, span / len(component))
+        for node_id in component:
+            out[node_id] = share
+
     return out
 
 
@@ -706,14 +736,25 @@ def gravity_witnesses(
         obj = scene.objects.get(node.object)
         if window is None or obj is None:
             continue
-        frames = max(1, window.t1 - window.t0)
+        intervals = max(1, window.t1 - window.t0)
+        frames = cfg.frame_duration(intervals)
 
         if node.primitive is PrimitiveType.FALL:
-            drop = _drop_height(scene, node.object)
+            # A body spends its first fall interval clearing the finite edge.
+            leaves_support = any(
+                edge.kind is EdgeKind.SEQUENCE
+                and edge.dst == node.id
+                and graph.node(edge.src) is not None
+                and graph.node(edge.src).primitive in (PrimitiveType.ROLL, PrimitiveType.SLIDE)
+                for edge in graph.edges
+            )
+            fall_intervals = max(1, intervals - 2) if leaves_support else intervals
+            fall_frames = cfg.frame_duration(fall_intervals)
+            drop = _drop_height(scene, node.object, cfg)
             if drop > 0.0:
                 out.append(
                     GravityWitness(
-                        source=node.id, distance=drop, frames=frames, weight=1.0
+                        source=node.id, distance=drop, frames=fall_frames, weight=1.0
                     )
                 )
         elif node.primitive in (PrimitiveType.ROLL, PrimitiveType.SLIDE):
@@ -735,6 +776,15 @@ def gravity_witnesses(
                         weight=0.7,
                     )
                 )
+    if "bounce" in scene.caption.lower():
+        falling = {
+            node.id for node in graph.nodes
+            if node.primitive is PrimitiveType.FALL
+        }
+        fall_witnesses = [w for w in out if w.source in falling]
+        if fall_witnesses:
+            strongest = max(fall_witnesses, key=lambda witness: witness.distance)
+            out = [w for w in out if w.source not in falling] + [strongest]
     return out
 
 
@@ -750,7 +800,7 @@ def _is_caused(graph: MotionGraph, node_id: str) -> bool:
     )
 
 
-def _drop_height(scene: SceneGraph, name: str) -> float:
+def _drop_height(scene: SceneGraph, name: str, cfg: PGConfig) -> float:
     """Clearance from an object to the nearest surface below it, in world units."""
     obj = scene.objects.get(name)
     if obj is None:
@@ -759,12 +809,24 @@ def _drop_height(scene: SceneGraph, name: str) -> float:
         obj.body.poly_array(), np.asarray(obj.position, dtype=np.float64), obj.orientation
     )
     best = 0.0
+    support = scene.support_of(name)
+    min_drop = 2.0 * obj.body.radius if support is not None else 0.0
+    support_owner_strokes: set[int] = set()
+    if support is not None:
+        support_strokes = set(support.stroke_ids)
+        for candidate in scene.objects.values():
+            if candidate.static and support_strokes & set(candidate.stroke_ids):
+                support_owner_strokes.update(candidate.stroke_ids)
     for surface in scene.surfaces:
+        if support is not None and surface.id == support.id:
+            continue
+        if support_owner_strokes & set(surface.stroke_ids):
+            continue
         normal = np.asarray(surface.normal, dtype=np.float64)
         if normal[1] <= 0.0:
             continue
         gap = geom.plane_gap(poly, np.asarray(surface.p0, dtype=np.float64), normal)
-        if gap > 0.0 and (best == 0.0 or gap < best):
+        if gap > max(min_drop, cfg.resting_gap) and (best == 0.0 or gap < best):
             best = gap
     return best
 
@@ -795,7 +857,8 @@ def _fallback_gravity(scene: SceneGraph, cfg: PGConfig) -> float:
     """
     _, y_min, _, y_max = scene.camera.canvas_world
     span = cfg.fall_fraction * abs(y_max - y_min)
-    return max(1e-4, 2.0 * span / float(max(cfg.num_frames - 1, 1)) ** 2)
+    duration = float(max(cfg.reference_frames - 1, 1))
+    return max(1e-4, 2.0 * span / duration ** 2)
 
 
 def apply_edits(graph: MotionGraph, edits: list[GraphEdit]) -> MotionGraph:

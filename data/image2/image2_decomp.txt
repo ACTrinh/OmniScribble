@@ -1,0 +1,2 @@
+A black block moves downward through the pulley system.	black_box,pulley_wheel,pulley_support
+A smaller block is pulled upward through the pulley system as the black block moves downward.	white_box,pulley_wheel,pulley_support,black_box,string,string_2

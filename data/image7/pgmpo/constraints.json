@@ -1,0 +1,162 @@
+{
+  "gravity": 0.012936509266203502,
+  "constraints": [
+    {
+      "id": "c001_at_rest",
+      "kind": "at_rest",
+      "scope": [
+        "ceiling"
+      ],
+      "reference": null,
+      "support": {
+        "t0": 0,
+        "t1": 39,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "eq",
+      "hardness": "hard",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {},
+      "provenance": {
+        "node": "ceiling#0",
+        "primitive": "rest",
+        "rule": "R_REST_STATIC",
+        "layer": "semantic"
+      },
+      "projectable": true
+    },
+    {
+      "id": "c003_pivot",
+      "kind": "pivot",
+      "scope": [
+        "pendulum"
+      ],
+      "reference": null,
+      "support": {
+        "t0": 0,
+        "t1": 39,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "eq",
+      "hardness": "hard",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {
+        "pivot": [
+          1.1522616965399886,
+          4.129438499395478
+        ],
+        "length": 1.6184343064801654,
+        "align_body": 1.0,
+        "initial_angle": -1.5707963267948966,
+        "initial_orientation": 0.0
+      },
+      "provenance": {
+        "node": "pendulum#0",
+        "primitive": "swing",
+        "rule": "R_SWING_0",
+        "layer": "kinematic"
+      },
+      "projectable": true
+    },
+    {
+      "id": "c004_gravity_load",
+      "kind": "gravity_load",
+      "scope": [
+        "pendulum"
+      ],
+      "reference": null,
+      "support": {
+        "t0": 0,
+        "t1": 39,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "eq",
+      "hardness": "soft",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {},
+      "provenance": {
+        "node": "pendulum#0",
+        "primitive": "swing",
+        "rule": "R_SWING_1",
+        "layer": "dynamic"
+      },
+      "projectable": false
+    },
+    {
+      "id": "c002_energy_non_increase",
+      "kind": "energy_non_increase",
+      "scope": [
+        "pendulum"
+      ],
+      "reference": null,
+      "support": {
+        "t0": 0,
+        "t1": 39,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "geq",
+      "hardness": "soft",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {},
+      "provenance": {
+        "node": "pendulum#0",
+        "primitive": "swing",
+        "rule": "R_SWING_2",
+        "layer": "dynamic"
+      },
+      "projectable": false
+    }
+  ],
+  "parameters": {
+    "specs": [
+      {
+        "name": "scene.gravity",
+        "group": "scene",
+        "node": null,
+        "size": 1,
+        "lower": [
+          -5.347701789346529
+        ],
+        "upper": [
+          -3.3477017893465293
+        ],
+        "prior": [
+          -4.347701789346529
+        ],
+        "sigma": [
+          0.3
+        ]
+      },
+      {
+        "name": "impulse.pendulum#0",
+        "group": "impulse",
+        "node": "pendulum#0",
+        "size": 2,
+        "lower": [
+          -3.0,
+          -3.0
+        ],
+        "upper": [
+          3.0,
+          3.0
+        ],
+        "prior": [
+          0.0,
+          0.0
+        ],
+        "sigma": [
+          1.2000000000000002,
+          1.2000000000000002
+        ]
+      }
+    ]
+  }
+}

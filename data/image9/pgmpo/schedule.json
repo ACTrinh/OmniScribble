@@ -1,0 +1,39 @@
+{
+  "sketch": "image9",
+  "num_frames": 40,
+  "windows": [
+    {
+      "node": "cart#0",
+      "t0": 0,
+      "t1": 39,
+      "t_lo": -0.0,
+      "t_hi": 38.0,
+      "min_frames": 2
+    },
+    {
+      "node": "cart_2#0",
+      "t0": 0,
+      "t1": 39,
+      "t_lo": -0.0,
+      "t_hi": 38.0,
+      "min_frames": 2
+    },
+    {
+      "node": "ground#0",
+      "t0": 0,
+      "t1": 39,
+      "t_lo": -0.0,
+      "t_hi": 38.0,
+      "min_frames": 2
+    }
+  ],
+  "events": [],
+  "gravity": {
+    "g_hat": 0.016660450218481167,
+    "log_spread": 0.0,
+    "confidence": 0.3,
+    "n_witnesses": 0,
+    "consistent": true,
+    "witnesses": []
+  }
+}

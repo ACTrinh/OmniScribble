@@ -1,0 +1,3 @@
+A cart moves toward another cart.	cart,cart_2
+A cart moves toward another cart.	cart,cart_2
+Two carts collide and bounce apart in opposite directions.	cart,cart_2,ground

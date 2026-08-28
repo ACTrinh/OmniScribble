@@ -1,0 +1,135 @@
+{
+  "sketch": "image4",
+  "iteration": 0,
+  "violations": [
+    {
+      "constraint_id": "c001_at_rest",
+      "constraint": "at_rest",
+      "status": "pass",
+      "scope": [
+        "launch_pad"
+      ],
+      "reference": null,
+      "frames": [
+        0
+      ],
+      "worst_frame": 0,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "hard",
+      "projectable": true,
+      "provenance": {
+        "node": "launch_pad#0",
+        "primitive": "rest",
+        "rule": "R_REST_STATIC",
+        "layer": "semantic"
+      }
+    },
+    {
+      "constraint_id": "c002_gravity_load",
+      "constraint": "gravity_load",
+      "status": "pass",
+      "scope": [
+        "rocket"
+      ],
+      "reference": null,
+      "frames": [
+        0
+      ],
+      "worst_frame": 0,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "rocket#0",
+        "primitive": "launch",
+        "rule": "R_LAUNCH_0",
+        "layer": "dynamic"
+      }
+    },
+    {
+      "constraint_id": "c003_airborne",
+      "constraint": "airborne",
+      "status": "fail",
+      "scope": [
+        "rocket"
+      ],
+      "reference": null,
+      "frames": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "worst_frame": 2,
+      "severity": 0.8884259580535447,
+      "residual": 0.3981329091223134,
+      "residual_px_equivalent": 62.471826782930464,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "rocket#0",
+        "primitive": "launch",
+        "rule": "R_LAUNCH_1",
+        "layer": "temporal"
+      }
+    }
+  ],
+  "interaction_discrepancies": [
+    {
+      "type": "edge_spurious",
+      "edge": "launch_pad|rocket",
+      "a": "launch_pad",
+      "b": "rocket",
+      "planned_frame": null,
+      "realized_frame": 0,
+      "delta": 0
+    }
+  ],
+  "confidence": {
+    "rocket": 0.8,
+    "launch_pad": 1.0
+  },
+  "derived_aggregate": {
+    "hard_failures": 0.0,
+    "total_severity": 0.8884259580535447,
+    "score": 0.11157404194645526
+  }
+}

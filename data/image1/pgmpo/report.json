@@ -1,0 +1,366 @@
+{
+  "sketch": "image1",
+  "iteration": 0,
+  "violations": [
+    {
+      "constraint_id": "c001_gravity_load",
+      "constraint": "gravity_load",
+      "status": "pass",
+      "scope": [
+        "ball"
+      ],
+      "reference": null,
+      "frames": [
+        0
+      ],
+      "worst_frame": 0,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "ball#0",
+        "primitive": "fall",
+        "rule": "R_FALL_0",
+        "layer": "dynamic"
+      }
+    },
+    {
+      "constraint_id": "c004_continuous_support",
+      "constraint": "continuous_support",
+      "status": "pass",
+      "scope": [
+        "block"
+      ],
+      "reference": "surf_1",
+      "frames": [
+        0
+      ],
+      "worst_frame": 0,
+      "severity": 0.16653462787962492,
+      "residual": 0.009990494713412807,
+      "residual_px_equivalent": 0.3962795960698478,
+      "hardness": "hard",
+      "projectable": true,
+      "provenance": {
+        "node": "block#0",
+        "primitive": "slide",
+        "rule": "R_SLIDE_0",
+        "layer": "kinematic"
+      }
+    },
+    {
+      "constraint_id": "c005_friction_cone",
+      "constraint": "friction_cone",
+      "status": "pass",
+      "scope": [
+        "block"
+      ],
+      "reference": "surf_1",
+      "frames": [
+        0
+      ],
+      "worst_frame": 0,
+      "severity": 0.0,
+      "residual": -0.0,
+      "residual_px_equivalent": -0.0,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "block#0",
+        "primitive": "slide",
+        "rule": "R_SLIDE_1",
+        "layer": "dynamic"
+      }
+    },
+    {
+      "constraint_id": "c006_gravity_load",
+      "constraint": "gravity_load",
+      "status": "pass",
+      "scope": [
+        "block"
+      ],
+      "reference": null,
+      "frames": [
+        0
+      ],
+      "worst_frame": 0,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "block#0",
+        "primitive": "slide",
+        "rule": "R_SLIDE_2",
+        "layer": "dynamic"
+      }
+    },
+    {
+      "constraint_id": "c007_stay_on_segment",
+      "constraint": "stay_on_segment",
+      "status": "pass",
+      "scope": [
+        "block"
+      ],
+      "reference": "surf_1",
+      "frames": [
+        0
+      ],
+      "worst_frame": 0,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "hard",
+      "projectable": true,
+      "provenance": {
+        "node": "block#0",
+        "primitive": "slide",
+        "rule": "R_SLIDE_3",
+        "layer": "kinematic"
+      }
+    },
+    {
+      "constraint_id": "c008_at_rest",
+      "constraint": "at_rest",
+      "status": "pass",
+      "scope": [
+        "inclined_plane"
+      ],
+      "reference": null,
+      "frames": [
+        0
+      ],
+      "worst_frame": 0,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "hard",
+      "projectable": true,
+      "provenance": {
+        "node": "inclined_plane#0",
+        "primitive": "rest",
+        "rule": "R_REST_STATIC",
+        "layer": "semantic"
+      }
+    },
+    {
+      "constraint_id": "c009_at_rest",
+      "constraint": "at_rest",
+      "status": "pass",
+      "scope": [
+        "pulley"
+      ],
+      "reference": null,
+      "frames": [
+        0
+      ],
+      "worst_frame": 0,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "pulley#0",
+        "primitive": "rest",
+        "rule": "R_REST_0",
+        "layer": "semantic"
+      }
+    },
+    {
+      "constraint_id": "c010_continuous_support",
+      "constraint": "continuous_support",
+      "status": "pass",
+      "scope": [
+        "pulley"
+      ],
+      "reference": "surf_1",
+      "frames": [
+        0
+      ],
+      "worst_frame": 0,
+      "severity": 0.499998775983143,
+      "residual": 0.12240240070812572,
+      "residual_px_equivalent": 4.8551723715417445,
+      "hardness": "hard",
+      "projectable": true,
+      "provenance": {
+        "node": "pulley#0",
+        "primitive": "rest",
+        "rule": "R_REST_1",
+        "layer": "kinematic"
+      }
+    },
+    {
+      "constraint_id": "c011_gravity_load",
+      "constraint": "gravity_load",
+      "status": "pass",
+      "scope": [
+        "pulley"
+      ],
+      "reference": null,
+      "frames": [
+        0
+      ],
+      "worst_frame": 0,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "soft",
+      "projectable": false,
+      "provenance": {
+        "node": "pulley#0",
+        "primitive": "rest",
+        "rule": "R_REST_2",
+        "layer": "dynamic"
+      }
+    },
+    {
+      "constraint_id": "c014_cable",
+      "constraint": "cable",
+      "status": "pass",
+      "scope": [
+        "block",
+        "ball"
+      ],
+      "reference": null,
+      "frames": [
+        39
+      ],
+      "worst_frame": 39,
+      "severity": 0.22757494343873796,
+      "residual": 0.014731198936753336,
+      "residual_px_equivalent": 0.584322771968817,
+      "hardness": "hard",
+      "projectable": true,
+      "provenance": {
+        "node": "mechanism:cable:block|ball",
+        "primitive": "rest",
+        "rule": "R_MECHANISM_CABLE",
+        "layer": "kinematic"
+      }
+    },
+    {
+      "constraint_id": "c015_no_penetrate",
+      "constraint": "no_penetrate",
+      "status": "pass",
+      "scope": [
+        "pulley",
+        "ball"
+      ],
+      "reference": null,
+      "frames": [
+        0
+      ],
+      "worst_frame": 0,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "hard",
+      "projectable": true,
+      "provenance": {
+        "node": "scene:pulley|ball",
+        "primitive": "rest",
+        "rule": "R_SCENE_NOPEN",
+        "layer": "kinematic"
+      }
+    },
+    {
+      "constraint_id": "c016_no_penetrate",
+      "constraint": "no_penetrate",
+      "status": "pass",
+      "scope": [
+        "block",
+        "pulley"
+      ],
+      "reference": null,
+      "frames": [
+        0
+      ],
+      "worst_frame": 0,
+      "severity": 0.0,
+      "residual": 0.0,
+      "residual_px_equivalent": 0.0,
+      "hardness": "hard",
+      "projectable": true,
+      "provenance": {
+        "node": "scene:block|pulley",
+        "primitive": "rest",
+        "rule": "R_SCENE_NOPEN",
+        "layer": "kinematic"
+      }
+    }
+  ],
+  "interaction_discrepancies": [
+    {
+      "type": "edge_spurious",
+      "edge": "ball|string_2",
+      "a": "ball",
+      "b": "string_2",
+      "planned_frame": null,
+      "realized_frame": 0,
+      "delta": 0
+    },
+    {
+      "type": "edge_spurious",
+      "edge": "block|inclined_plane",
+      "a": "block",
+      "b": "inclined_plane",
+      "planned_frame": null,
+      "realized_frame": 0,
+      "delta": 0
+    },
+    {
+      "type": "edge_spurious",
+      "edge": "block|string",
+      "a": "block",
+      "b": "string",
+      "planned_frame": null,
+      "realized_frame": 0,
+      "delta": 0
+    },
+    {
+      "type": "edge_spurious",
+      "edge": "inclined_plane|pulley",
+      "a": "inclined_plane",
+      "b": "pulley",
+      "planned_frame": null,
+      "realized_frame": 0,
+      "delta": 0
+    },
+    {
+      "type": "edge_spurious",
+      "edge": "pulley|string",
+      "a": "pulley",
+      "b": "string",
+      "planned_frame": null,
+      "realized_frame": 0,
+      "delta": 0
+    },
+    {
+      "type": "edge_spurious",
+      "edge": "pulley|string_2",
+      "a": "pulley",
+      "b": "string_2",
+      "planned_frame": null,
+      "realized_frame": 0,
+      "delta": 0
+    }
+  ],
+  "confidence": {
+    "inclined_plane": 1.0,
+    "block": 0.48958159179273775,
+    "pulley": 0.6,
+    "ball": 0.8,
+    "string": 0.9,
+    "string_2": 0.9
+  },
+  "derived_aggregate": {
+    "hard_failures": 0.0,
+    "total_severity": 0.8941083473015059,
+    "score": 1.0
+  }
+}

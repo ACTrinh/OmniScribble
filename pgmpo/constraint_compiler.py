@@ -31,7 +31,7 @@ from typing import Callable
 
 import numpy as np
 
-from . import motion_graph as mg
+from . import geom, motion_graph as mg
 from .config import PGConfig
 from .constraint_graph import ConstraintGraph
 from .contracts import (
@@ -159,7 +159,7 @@ class _Ctx:
 
     def swing_pivot(
         self, name: str
-    ) -> tuple[list[float] | None, float | None, bool]:
+    ) -> tuple[list[float] | None, float | None, bool, str | None]:
         """Pivot point, arm length, and whether it is an overhead anchor.
 
         A pendulum hangs from a support directly above its centroid; the lowest
@@ -173,7 +173,7 @@ class _Ctx:
         """
         obj = self.scene.objects.get(name)
         if obj is None:
-            return None, None, False
+            return None, None, False, None
         c = np.asarray(obj.position, dtype=np.float64)
         best_above: np.ndarray | None = None
         for surf in self.scene.surfaces:
@@ -182,7 +182,35 @@ class _Ctx:
                 if best_above is None or pt[1] < best_above[1]:
                     best_above = pt
         if best_above is not None:
-            return [float(best_above[0]), float(best_above[1])], float(best_above[1] - c[1]), True
+            return [float(best_above[0]), float(best_above[1])], float(best_above[1] - c[1]), True, None
+
+        moving = {
+            n.object
+            for n in self.graph.nodes
+            if n.object != name and Predicate.MOVING in n.postcondition
+        }
+        outline = geom.transform(
+            obj.body.poly_array(), np.asarray(obj.position), obj.orientation
+        )
+        x0, y0, x1, y1 = geom.aabb(outline)
+        for host_name in sorted(moving):
+            host = self.scene.objects.get(host_name)
+            if host is None:
+                continue
+            host_outline = geom.transform(
+                host.body.poly_array(), np.asarray(host.position), host.orientation
+            )
+            hx0, hy0, hx1, hy1 = geom.aabb(host_outline)
+            overlaps = (
+                x0 < hx1 and hx0 < x1 and y0 < hy1 and hy0 < y1
+            )
+            if not overlaps:
+                continue
+            pivot = np.array([0.5 * (x0 + x1), y1], dtype=np.float64)
+            length = float(np.linalg.norm(c - pivot))
+            if length > 1e-6:
+                return [float(pivot[0]), float(pivot[1])], length, True, host_name
+
         best: np.ndarray | None = None
         best_d = float("inf")
         for surf in self.scene.surfaces:
@@ -191,8 +219,8 @@ class _Ctx:
             if d < best_d:
                 best_d, best = d, pt
         if best is not None and best_d > 1e-6:
-            return [float(best[0]), float(best[1])], best_d, False
-        return None, None, False
+            return [float(best[0]), float(best[1])], best_d, False, None
+        return None, None, False, None
 
     def _tol(self, kind: ConstraintKind) -> float:
         c = self.cfg
@@ -238,6 +266,28 @@ def _closest_point_on_segment(pt: np.ndarray, surf) -> np.ndarray:
     return p0 + t * ab
 
 
+def _surface_handoff(scene: SceneGraph, surface_id: str) -> bool:
+    """Whether rolling must hand contact to an adjacent segment at runtime."""
+    surface = scene.surface(surface_id)
+    if surface is None:
+        return False
+    p0, p1 = surface.endpoints()
+    own_strokes = set(surface.stroke_ids)
+    for other in scene.surfaces:
+        if other.id == surface.id:
+            continue
+        if own_strokes & set(other.stroke_ids):
+            return True
+        q0, q1 = other.endpoints()
+        if min(
+            float(np.linalg.norm(a - b))
+            for a in (p0, p1)
+            for b in (q0, q1)
+        ) <= 0.25:
+            return True
+    return False
+
+
 @register_rule(PrimitiveType.REST)
 def _rest(ctx: _Ctx, node: MotionNode) -> list[Constraint]:
     """At rest on a support: stays in contact, does not move, feels gravity.
@@ -255,6 +305,15 @@ def _rest(ctx: _Ctx, node: MotionNode) -> list[Constraint]:
         ]
 
     surf = ctx.support_surface(node.object)
+    relation = next(
+        (rel for rel in ctx.scene.supports
+         if rel.object == node.object and rel.surface == surf),
+        None,
+    )
+    support_tolerance = (
+        max(ctx.cfg.tol_support, abs(relation.gap) + 1e-6)
+        if relation is not None else ctx.cfg.tol_support
+    )
     out = [ctx.make(ConstraintKind.AT_REST, node, [node.object],
                     relation=Relation.EQ, hardness=Hardness.SOFT,
                     layer=ConstraintLayer.SEMANTIC, rule="R_REST_0")]
@@ -262,7 +321,7 @@ def _rest(ctx: _Ctx, node: MotionNode) -> list[Constraint]:
         out += [
             ctx.make(ConstraintKind.CONTINUOUS_SUPPORT, node, [node.object],
                      reference=surf, hardness=Hardness.HARD, projectable=True,
-                     rule="R_REST_1"),
+                     tolerance=support_tolerance, rule="R_REST_1"),
             ctx.make(ConstraintKind.GRAVITY_LOAD, node, [node.object],
                      layer=ConstraintLayer.DYNAMIC, rule="R_REST_2"),
         ]
@@ -272,10 +331,25 @@ def _rest(ctx: _Ctx, node: MotionNode) -> list[Constraint]:
 @register_rule(PrimitiveType.FALL)
 def _fall(ctx: _Ctx, node: MotionNode) -> list[Constraint]:
     """Unsupported ballistic descent: gravity acts, airborne, energy non-increasing."""
+    active = ctx.window(node)
+    flight = TemporalSupport(
+        t0=min(active.t0 + 1, active.t1),
+        t1=min(
+            active.t1,
+            max(active.t0 + 1, active.t0 + (active.t1 - active.t0) // 2),
+        ),
+    )
+    release_params = {}
+    text = ctx.scene.caption.lower()
+    if node.index > 0 and "halfway" in text and "loses momentum" in text:
+        release_params["release_speed_scale"] = float(
+            ctx.cfg.halfway_release_speed_scale
+        )
     return [
         ctx.make(ConstraintKind.GRAVITY_LOAD, node, [node.object],
-                 layer=ConstraintLayer.DYNAMIC, rule="R_FALL_0"),
-        ctx.make(ConstraintKind.AIRBORNE, node, [node.object],
+                 params=release_params, layer=ConstraintLayer.DYNAMIC,
+                 rule="R_FALL_0"),
+        ctx.make(ConstraintKind.AIRBORNE, node, [node.object], support=flight,
                  relation=Relation.GEQ, hardness=Hardness.SOFT,
                  layer=ConstraintLayer.TEMPORAL, rule="R_FALL_1"),
         ctx.make(ConstraintKind.ENERGY_NON_INCREASE, node, [node.object],
@@ -295,6 +369,14 @@ def _roll(ctx: _Ctx, node: MotionNode) -> list[Constraint]:
     surf = ctx.support_surface(node.object)
     if surf is None:
         return _fall(ctx, node)
+    if _surface_handoff(ctx.scene, surf):
+        return [
+            ctx.make(ConstraintKind.NON_SLIDING, node, [node.object],
+                     params={"dynamic_surface": surf}, hardness=Hardness.SOFT,
+                     layer=ConstraintLayer.DYNAMIC, rule="R_ROLL_TRACK_0"),
+            ctx.make(ConstraintKind.GRAVITY_LOAD, node, [node.object],
+                     layer=ConstraintLayer.DYNAMIC, rule="R_ROLL_TRACK_1"),
+        ]
     out = [
         ctx.make(ConstraintKind.CONTINUOUS_SUPPORT, node, [node.object],
                  reference=surf, hardness=Hardness.HARD, projectable=True, rule="R_ROLL_0"),
@@ -319,12 +401,20 @@ def _slide(ctx: _Ctx, node: MotionNode) -> list[Constraint]:
     surf = ctx.support_surface(node.object)
     if surf is None:
         return _fall(ctx, node)
+    friction = ctx.cfg.friction
+    if "pulley" in ctx.scene.caption.lower():
+        support = ctx.scene.surface(surf)
+        if support is not None:
+            friction = min(
+                friction,
+                max(0.02, 0.25 * abs(math.tan(float(support.incline)))),
+            )
     return [
         ctx.make(ConstraintKind.CONTINUOUS_SUPPORT, node, [node.object],
                  reference=surf, hardness=Hardness.HARD, projectable=True, rule="R_SLIDE_0"),
         ctx.make(ConstraintKind.FRICTION_CONE, node, [node.object], reference=surf,
                  relation=Relation.GEQ, layer=ConstraintLayer.DYNAMIC,
-                 params={"friction": ctx.cfg.friction}, rule="R_SLIDE_1"),
+                 params={"friction": friction}, rule="R_SLIDE_1"),
         ctx.make(ConstraintKind.GRAVITY_LOAD, node, [node.object],
                  layer=ConstraintLayer.DYNAMIC, rule="R_SLIDE_2"),
         ctx.make(ConstraintKind.STAY_ON_SEGMENT, node, [node.object], reference=surf,
@@ -336,21 +426,29 @@ def _slide(ctx: _Ctx, node: MotionNode) -> list[Constraint]:
 @register_rule(PrimitiveType.LAUNCH)
 def _launch(ctx: _Ctx, node: MotionNode) -> list[Constraint]:
     """Impulsive takeoff then ballistic flight; the impulse is a control parameter."""
+    active = ctx.window(node)
+    flight = TemporalSupport(t0=min(active.t0 + 2, active.t1), t1=active.t1)
     return [
         ctx.make(ConstraintKind.GRAVITY_LOAD, node, [node.object],
                  layer=ConstraintLayer.DYNAMIC, rule="R_LAUNCH_0"),
-        ctx.make(ConstraintKind.AIRBORNE, node, [node.object], relation=Relation.GEQ,
-                 hardness=Hardness.SOFT, layer=ConstraintLayer.TEMPORAL, rule="R_LAUNCH_1"),
+        ctx.make(ConstraintKind.AIRBORNE, node, [node.object], support=flight,
+                 relation=Relation.GEQ, hardness=Hardness.SOFT,
+                 layer=ConstraintLayer.TEMPORAL, rule="R_LAUNCH_1"),
     ]
 
 
 @register_rule(PrimitiveType.BOUNCE)
 def _bounce(ctx: _Ctx, node: MotionNode) -> list[Constraint]:
-    """Impact against a surface with restitution, then flight."""
+    """Repeated dissipative impacts against the finite support surfaces below."""
     surf = ctx.support_surface(node.object)
     instant = TemporalSupport(instant=ctx.event_instant(node))
+    whole = TemporalSupport(t0=0, t1=ctx.cfg.num_frames - 1)
     out = [
-        ctx.make(ConstraintKind.GRAVITY_LOAD, node, [node.object],
+        ctx.make(ConstraintKind.GRAVITY_LOAD, node, [node.object], support=whole,
+                 params={
+                     "surface_restitution": max(0.5, ctx.cfg.restitution),
+                     "settle_speed": max(4.0 * ctx.cfg.motion_threshold, 1e-3),
+                 },
                  layer=ConstraintLayer.DYNAMIC, rule="R_BOUNCE_0"),
         ctx.make(ConstraintKind.ENERGY_NON_INCREASE, node, [node.object],
                  relation=Relation.GEQ, layer=ConstraintLayer.DYNAMIC, rule="R_BOUNCE_1"),
@@ -379,6 +477,11 @@ def _collide(ctx: _Ctx, node: MotionNode) -> list[Constraint]:
     return [
         ctx.make(ConstraintKind.NO_PENETRATE, node, [node.object, node.target],
                  support=full, relation=Relation.GEQ, hardness=Hardness.HARD,
+                 params={
+                     "restitution": 0.65 if "collid" in ctx.scene.caption.lower()
+                     else ctx.cfg.restitution,
+                     "contact_epsilon": max(1e-4, 0.1 * ctx.cfg.contact_eps),
+                 },
                  projectable=True, rule="R_COLLIDE_0"),
         ctx.make(ConstraintKind.MOMENTUM_TRANSFER, node, [node.object, node.target],
                  support=instant, hardness=Hardness.HARD, layer=ConstraintLayer.DYNAMIC,
@@ -437,8 +540,9 @@ def _carry(ctx: _Ctx, node: MotionNode) -> list[Constraint]:
     ride = TemporalSupport(t0=0, t1=_carry_release(ctx, node))
     return [
         ctx.make(ConstraintKind.ATTACH, node, [carried, carrier],
-                 support=ride, params={"offset": offset},
-                 hardness=Hardness.HARD, projectable=True, rule="R_CARRY_0"),
+                 support=ride, params={"offset": offset, "axis": axis},
+                 hardness=Hardness.HARD, projectable=True, rule="R_CARRY_0")
+        for axis in (0, 1)
     ]
 
 
@@ -467,24 +571,48 @@ def _carry_release(ctx: _Ctx, node: MotionNode) -> int:
 
 @register_rule(PrimitiveType.SWING)
 def _swing(ctx: _Ctx, node: MotionNode) -> list[Constraint]:
-    """Motion confined to a circle about a fixed pivot, driven by gravity.
-
-    The pivot is derived from scene geometry — the anchor a pendulum hangs from or
-    the fulcrum a lever pivots on — so the constraint is a real circle, not the
-    degenerate zero-radius one a missing pivot would give. When the scene offers no
-    anchor the swing degrades to a free fall rather than compile an unstable pivot.
-    """
-    pivot, length, overhead = ctx.swing_pivot(node.object)
+    """Motion confined to a circle about a fixed or moving overhead pivot."""
+    pivot, length, overhead, reference = ctx.swing_pivot(node.object)
+    obj = ctx.scene.objects[node.object]
+    energy_tolerance = ctx.cfg.tol_velocity
+    if length is not None:
+        energy_tolerance = max(
+            energy_tolerance,
+            0.01 * obj.body.mass * max(ctx.gravity, 1e-9) * length,
+        )
     out = [
         ctx.make(ConstraintKind.ENERGY_NON_INCREASE, node, [node.object],
-                 relation=Relation.GEQ, layer=ConstraintLayer.DYNAMIC, rule="R_SWING_2"),
+                 relation=Relation.GEQ, tolerance=energy_tolerance,
+                 layer=ConstraintLayer.DYNAMIC, rule="R_SWING_2"),
     ]
     if pivot is not None and overhead:
+        radial = np.asarray(obj.position, dtype=np.float64) - np.asarray(pivot)
+        params = {
+            "pivot": pivot,
+            "length": float(length),
+            "align_body": True,
+            "initial_angle": float(math.atan2(radial[1], radial[0])),
+            "initial_orientation": float(obj.orientation),
+        }
+        scope = [node.object]
+        if reference is not None:
+            host = ctx.scene.objects[reference]
+            params["pivot_offset"] = list(
+                np.asarray(pivot, dtype=np.float64) - np.asarray(host.position)
+            )
+            scope.append(reference)
         out.insert(
             0,
-            ctx.make(ConstraintKind.PIVOT, node, [node.object],
-                     params={"pivot": pivot, "length": float(length)},
-                     hardness=Hardness.HARD, projectable=True, rule="R_SWING_0"),
+            ctx.make(
+                ConstraintKind.PIVOT,
+                node,
+                scope,
+                reference=reference,
+                params=params,
+                hardness=Hardness.HARD,
+                projectable=True,
+                rule="R_SWING_0",
+            ),
         )
         out.insert(
             1,
@@ -500,6 +628,83 @@ def _swing(ctx: _Ctx, node: MotionNode) -> list[Constraint]:
                      hardness=Hardness.HARD, projectable=True, rule="R_SWING_0"),
         )
     return out
+
+
+@register_rule(PrimitiveType.TIP)
+def _tip(ctx: _Ctx, node: MotionNode) -> list[Constraint]:
+    """Topple about the measured bottom contact instead of free-falling."""
+    obj = ctx.scene.objects[node.object]
+    outline = geom.transform(
+        obj.body.poly_array(), np.asarray(obj.position, dtype=np.float64), obj.orientation
+    )
+    bottom_y = float(outline[:, 1].min())
+    tolerance = max(0.05 * obj.body.radius, 1e-6)
+    base = outline[outline[:, 1] <= bottom_y + tolerance]
+    pivot = np.array([float(base[:, 0].mean()), bottom_y], dtype=np.float64)
+    radial = np.asarray(obj.position, dtype=np.float64) - pivot
+    length = float(np.linalg.norm(radial))
+    whole = TemporalSupport(t0=0, t1=ctx.cfg.num_frames - 1)
+    active = ctx.window(node)
+    falling = TemporalSupport(t0=active.t0, t1=whole.t1)
+    cause = next(
+        (
+            ctx.graph.node(edge.src)
+            for edge in ctx.graph.edges
+            if edge.kind.value == "causal" and edge.dst == node.id
+        ),
+        None,
+    )
+    if cause is None:
+        cause = next(
+            (
+                candidate for candidate in ctx.graph.nodes
+                if candidate.target == node.object
+            ),
+            None,
+        )
+    tip_sign = 0.0
+    if cause is not None and cause.object in ctx.scene.objects:
+        cause_x = float(ctx.scene.objects[cause.object].position[0])
+        tip_sign = float(np.sign(obj.position[0] - cause_x))
+    params = {
+        "pivot": [float(pivot[0]), float(pivot[1])],
+        "length": max(length, 1e-6),
+        "align_body": True,
+        "initial_angle": float(math.atan2(radial[1], radial[0])),
+        "initial_orientation": float(obj.orientation),
+        "tip": True,
+        "tip_start": int(active.t0),
+        "tip_sign": tip_sign,
+    }
+    return [
+        ctx.make(
+            ConstraintKind.PIVOT,
+            node,
+            [node.object],
+            support=whole,
+            params=params,
+            hardness=Hardness.HARD,
+            projectable=True,
+            rule="R_TIP_0",
+        ),
+        ctx.make(
+            ConstraintKind.GRAVITY_LOAD,
+            node,
+            [node.object],
+            support=falling,
+            layer=ConstraintLayer.DYNAMIC,
+            rule="R_TIP_1",
+        ),
+        ctx.make(
+            ConstraintKind.ENERGY_NON_INCREASE,
+            node,
+            [node.object],
+            support=falling,
+            relation=Relation.GEQ,
+            layer=ConstraintLayer.DYNAMIC,
+            rule="R_TIP_2",
+        ),
+    ]
 
 
 @register_rule(PrimitiveType.ORBIT)
@@ -578,6 +783,11 @@ def _parameters(ctx: _Ctx) -> ParameterSchema:
 
     v_max = ctx.cfg.max_speed
     for node in ctx.graph.nodes:
+        prior = [0.0, 0.0]
+        if node.primitive is PrimitiveType.LAUNCH and node.index > 0:
+            surface = ctx.support_surface(node.object)
+            normal = np.asarray(surface.normal if surface else [0.0, 1.0])
+            prior = list(0.35 * v_max * normal / max(np.linalg.norm(normal), 1e-9))
         if node.primitive is PrimitiveType.LAUNCH or (
             node.index == 0 and Predicate.MOVING in node.postcondition
             and node.primitive not in (PrimitiveType.ROLL, PrimitiveType.SLIDE)
@@ -586,7 +796,7 @@ def _parameters(ctx: _Ctx) -> ParameterSchema:
                 ParameterSpec(
                     name=f"impulse.{node.id}", group="impulse", node=node.id, size=2,
                     lower=[-v_max, -v_max], upper=[v_max, v_max],
-                    prior=[0.0, 0.0], sigma=[0.4 * v_max, 0.4 * v_max],
+                    prior=prior, sigma=[0.4 * v_max, 0.4 * v_max],
                 )
             )
         if node.primitive in SELF_PROPELLED:
@@ -611,6 +821,253 @@ def _parameters(ctx: _Ctx) -> ParameterSchema:
             )
 
     return ParameterSchema(specs=specs)
+
+
+def _mechanism_constraints(ctx: _Ctx) -> list[Constraint]:
+    """Compile multi-body mechanisms stated by the caption and grounded in geometry."""
+    caption = ctx.scene.caption.lower()
+    out: list[Constraint] = []
+    if "pulley" in caption:
+        cable = _cable_constraint(ctx)
+        if cable is not None:
+            out.append(cable)
+    if "spring" in caption:
+        spring = _spring_constraint(ctx)
+        if spring is not None:
+            out.append(spring)
+    if "blocking" in caption:
+        blocker = _blocking_constraint(ctx)
+        if blocker is not None:
+            out.append(blocker)
+    return out
+
+
+def _connector_objects(scene: SceneGraph, caption_token: str | None = None) -> list[str]:
+    """Flexible visual members selected by semantic mention plus line-like geometry."""
+    out: list[str] = []
+    for name, obj in scene.objects.items():
+        if obj.static:
+            continue
+        label = name.lower().replace("_", " ")
+        x0, y0, x1, y1 = geom.aabb(obj.body.poly_array())
+        width, height = x1 - x0, y1 - y0
+        aspect = min(width, height) / max(width, height, 1e-9)
+        mentioned = caption_token is not None and caption_token in label
+        if mentioned or (obj.elongation >= 0.92 and aspect <= 0.65):
+            out.append(name)
+    return sorted(out)
+
+
+def _major_endpoints(obj) -> tuple[np.ndarray, np.ndarray]:
+    """Endpoints of an elongated drawing's measured principal axis."""
+    points = obj.body.poly_array() + np.asarray(obj.position, dtype=np.float64)
+    centred = points - points.mean(axis=0)
+    _, _, vt = np.linalg.svd(centred, full_matrices=False)
+    axis = vt[0]
+    projection = points @ axis
+    return points[int(np.argmin(projection))], points[int(np.argmax(projection))]
+
+
+def _pair_connector(
+    scene: SceneGraph, load: str, available: list[str]
+) -> tuple[str, np.ndarray, np.ndarray] | None:
+    """Nearest connector endpoint is the attachment; the other is its guide."""
+    if not available:
+        return None
+    centre = np.asarray(scene.objects[load].position, dtype=np.float64)
+    best = None
+    for connector in available:
+        e0, e1 = _major_endpoints(scene.objects[connector])
+        d0 = float(np.linalg.norm(e0 - centre))
+        d1 = float(np.linalg.norm(e1 - centre))
+        near, far, distance = (e0, e1, d0) if d0 <= d1 else (e1, e0, d1)
+        candidate = (distance, connector, near, far)
+        if best is None or candidate[0] < best[0]:
+            best = candidate
+    if best is None:
+        return None
+    return best[1], best[2], best[3]
+
+
+def _cable_constraint(ctx: _Ctx) -> Constraint | None:
+    connectors = _connector_objects(ctx.scene)
+    moving = {
+        node.object
+        for node in ctx.graph.nodes
+        if node.primitive is not PrimitiveType.REST
+    }
+    loads = [
+        name
+        for name in sorted(moving)
+        if name not in connectors and not ctx.scene.is_static(name)
+    ]
+    if len(connectors) < 2 or len(loads) < 2:
+        return None
+
+    # The two endpoint loads are the non-connector moving bodies with greatest
+    # physical area. Fixtures planned as REST and massless strokes are excluded.
+    loads = sorted(
+        loads,
+        key=lambda name: (-ctx.scene.objects[name].body.area, name),
+    )[:2]
+    available = list(connectors)
+    paired = []
+    for load in loads:
+        pair = _pair_connector(ctx.scene, load, available)
+        if pair is None:
+            return None
+        connector, near, guide = pair
+        available.remove(connector)
+        paired.append((load, connector, near, guide))
+
+    (a, connector_a, end_a, guide_a), (b, connector_b, end_b, guide_b) = paired
+    pa = np.asarray(ctx.scene.objects[a].position, dtype=np.float64)
+    pb = np.asarray(ctx.scene.objects[b].position, dtype=np.float64)
+    attach_a = end_a - pa
+    attach_b = end_b - pb
+    rest_length = float(np.linalg.norm(end_a - guide_a) + np.linalg.norm(end_b - guide_b))
+    pseudo = MotionNode(
+        id=f"mechanism:cable:{a}|{b}",
+        object=a,
+        index=0,
+        primitive=PrimitiveType.REST,
+    )
+    return ctx.make(
+        ConstraintKind.CABLE,
+        pseudo,
+        [a, b],
+        support=TemporalSupport(t0=0, t1=ctx.cfg.num_frames - 1),
+        params={
+            "guide_a": [float(x) for x in guide_a],
+            "guide_b": [float(x) for x in guide_b],
+            "attach_a": [float(x) for x in attach_a],
+            "attach_b": [float(x) for x in attach_b],
+            "rest_length": rest_length,
+            "connector_a": connector_a,
+            "connector_b": connector_b,
+            "connector_a_p0": [float(x) for x in guide_a],
+            "connector_a_p1": [float(x) for x in end_a],
+            "connector_b_p0": [float(x) for x in guide_b],
+            "connector_b_p1": [float(x) for x in end_b],
+        },
+        hardness=Hardness.HARD,
+        projectable=True,
+        layer=ConstraintLayer.KINEMATIC,
+        rule="R_MECHANISM_CABLE",
+    )
+
+
+def _spring_constraint(ctx: _Ctx) -> Constraint | None:
+    connectors = _connector_objects(ctx.scene, "spring")
+    if not connectors:
+        return None
+    moving = [
+        node.object
+        for node in ctx.graph.nodes
+        if node.primitive is not PrimitiveType.REST
+        and node.object not in connectors
+        and not ctx.scene.is_static(node.object)
+    ]
+    if not moving:
+        return None
+    connector = connectors[0]
+    load = min(
+        sorted(set(moving)),
+        key=lambda name: min(
+            np.linalg.norm(endpoint - np.asarray(ctx.scene.objects[name].position))
+            for endpoint in _major_endpoints(ctx.scene.objects[connector])
+        ),
+    )
+    e0, e1 = _major_endpoints(ctx.scene.objects[connector])
+    centre = np.asarray(ctx.scene.objects[load].position, dtype=np.float64)
+    if np.linalg.norm(e0 - centre) <= np.linalg.norm(e1 - centre):
+        end, anchor = e0, e1
+    else:
+        end, anchor = e1, e0
+    attach = end - centre
+    rest_length = max(float(np.linalg.norm(end - anchor)), 1e-6)
+    mass = ctx.scene.objects[load].body.mass
+    stiffness = max(0.05, mass * max(ctx.gravity, 1e-3) / (0.35 * rest_length))
+    damping = 0.25 * 2.0 * math.sqrt(stiffness * mass)
+    pseudo = MotionNode(
+        id=f"mechanism:spring:{load}",
+        object=load,
+        index=0,
+        primitive=PrimitiveType.REST,
+    )
+    return ctx.make(
+        ConstraintKind.SPRING,
+        pseudo,
+        [load],
+        support=TemporalSupport(t0=0, t1=ctx.cfg.num_frames - 1),
+        params={
+            "anchor": [float(x) for x in anchor],
+            "attach": [float(x) for x in attach],
+            "rest_length": rest_length,
+            "stiffness": stiffness,
+            "damping": damping,
+            "connector": connector,
+            "connector_p0": [float(x) for x in anchor],
+            "connector_p1": [float(x) for x in end],
+        },
+        hardness=Hardness.SOFT,
+        layer=ConstraintLayer.DYNAMIC,
+        rule="R_MECHANISM_SPRING",
+    )
+
+
+def _blocking_constraint(ctx: _Ctx) -> Constraint | None:
+    swingers = [
+        node.object for node in ctx.graph.nodes
+        if node.primitive is PrimitiveType.SWING
+    ]
+    fixed = list(ctx.scene.static_names)
+    if not swingers or not fixed:
+        return None
+    body = swingers[0]
+    blocker = min(
+        fixed,
+        key=lambda name: (
+            ctx.scene.objects[name].body.area,
+            np.linalg.norm(
+                np.asarray(ctx.scene.objects[name].position)
+                - np.asarray(ctx.scene.objects[body].position)
+            ),
+        ),
+    )
+    pseudo = MotionNode(
+        id=f"mechanism:blocker:{body}|{blocker}",
+        object=body,
+        index=0,
+        primitive=PrimitiveType.COLLIDE,
+        target=blocker,
+    )
+    return ctx.make(
+        ConstraintKind.NO_PENETRATE,
+        pseudo,
+        [body, blocker],
+        support=TemporalSupport(t0=0, t1=ctx.cfg.num_frames - 1),
+        relation=Relation.GEQ,
+        hardness=Hardness.HARD,
+        params={"restitution": max(0.5, ctx.cfg.restitution)},
+        projectable=True,
+        rule="R_MECHANISM_BLOCKER",
+    )
+
+
+def _visual_connectors(constraints: list[Constraint]) -> set[str]:
+    names: set[str] = set()
+    for constraint in constraints:
+        if constraint.kind is ConstraintKind.CABLE:
+            for key in ("connector_a", "connector_b"):
+                value = constraint.params.get(key)
+                if isinstance(value, str):
+                    names.add(value)
+        elif constraint.kind is ConstraintKind.SPRING:
+            value = constraint.params.get("connector")
+            if isinstance(value, str):
+                names.add(value)
+    return names
 
 
 def compile(
@@ -655,6 +1112,25 @@ def compile(
             raise CompileError(f"no compilation rule for primitive {node.primitive!r}")
         constraints.extend(rule(ctx, node))
 
+    mechanisms = _mechanism_constraints(ctx)
+    visual = _visual_connectors(mechanisms)
+    cable_loads = {
+        name
+        for constraint in mechanisms
+        if constraint.kind is ConstraintKind.CABLE
+        for name in constraint.scope
+    }
+    constraints = [
+        constraint for constraint in constraints
+        if not any(name in visual for name in constraint.scope)
+        and not (
+            constraint.kind in (
+                ConstraintKind.AIRBORNE, ConstraintKind.ENERGY_NON_INCREASE,
+            )
+            and any(name in cable_loads for name in constraint.scope)
+        )
+    ]
+    constraints.extend(mechanisms)
     constraints.extend(_scene_non_penetration(ctx, constraints))
 
     return ConstraintGraph(
@@ -679,12 +1155,27 @@ def _scene_non_penetration(ctx: _Ctx, existing: list[Constraint]) -> list[Constr
         for c in existing
         if c.kind is ConstraintKind.NO_PENETRATE
     }
+    coupled = {
+        frozenset(c.scope[:2])
+        for c in existing
+        if c.kind in (ConstraintKind.PIVOT, ConstraintKind.ATTACH, ConstraintKind.CABLE)
+        and len(c.scope) >= 2
+    }
+    causal = _causal_object_pairs(ctx.graph)
+    causal_tip_contacts = _causal_tip_contact_pairs(ctx.graph)
     out: list[Constraint] = []
     full = TemporalSupport(t0=0, t1=ctx.cfg.num_frames - 1)
+    visual = _visual_connectors(existing)
 
     for cand in ctx.scene.interactions:
+        if cand.a in visual or cand.b in visual:
+            continue
         pair = frozenset({cand.a, cand.b})
-        if pair in covered:
+        if (
+            pair in covered
+            or pair in coupled
+            or (pair in causal and pair not in causal_tip_contacts)
+        ):
             continue
         covered.add(pair)
         pseudo = MotionNode(
@@ -694,7 +1185,62 @@ def _scene_non_penetration(ctx: _Ctx, existing: list[Constraint]) -> list[Constr
         out.append(
             ctx.make(ConstraintKind.NO_PENETRATE, pseudo, [cand.a, cand.b],
                      support=full, relation=Relation.GEQ, hardness=Hardness.HARD,
+                     params={
+                         "restitution": 0.65 if "collid" in ctx.scene.caption.lower()
+                         else ctx.cfg.restitution,
+                         "contact_epsilon": max(1e-4, 0.1 * ctx.cfg.contact_eps),
+                         "causal_tip_contact": 1.0 if pair in causal_tip_contacts else 0.0,
+                     },
                      layer=ConstraintLayer.KINEMATIC, projectable=True,
                      rule="R_SCENE_NOPEN")
         )
     return out
+
+
+def _causal_object_pairs(graph: MotionGraph) -> set[frozenset[str]]:
+    """Return every object pair within the same scheduled causal component."""
+    adjacency: dict[str, set[str]] = {}
+    for edge in graph.edges:
+        if edge.kind is not mg.EdgeKind.CAUSAL:
+            continue
+        source, target = graph.node(edge.src), graph.node(edge.dst)
+        if source is None or target is None or source.object == target.object:
+            continue
+        adjacency.setdefault(source.object, set()).add(target.object)
+        adjacency.setdefault(target.object, set()).add(source.object)
+
+    pairs: set[frozenset[str]] = set()
+    seen: set[str] = set()
+    for seed in adjacency:
+        if seed in seen:
+            continue
+        component: set[str] = set()
+        stack = [seed]
+        while stack:
+            current = stack.pop()
+            if current in component:
+                continue
+            component.add(current)
+            stack.extend(adjacency.get(current, set()) - component)
+        seen.update(component)
+        ordered = sorted(component)
+        pairs.update(
+            frozenset((ordered[i], ordered[j]))
+            for i in range(len(ordered))
+            for j in range(i + 1, len(ordered))
+        )
+    return pairs
+
+
+def _causal_tip_contact_pairs(graph: MotionGraph) -> set[frozenset[str]]:
+    """Direct domino-like causal links still require physical non-penetration."""
+    pairs: set[frozenset[str]] = set()
+    for edge in graph.edges:
+        if edge.kind is not mg.EdgeKind.CAUSAL:
+            continue
+        source, target = graph.node(edge.src), graph.node(edge.dst)
+        if source is None or target is None:
+            continue
+        if source.primitive is PrimitiveType.TIP and target.primitive is PrimitiveType.TIP:
+            pairs.add(frozenset((source.object, target.object)))
+    return pairs

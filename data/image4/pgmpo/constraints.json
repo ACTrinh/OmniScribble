@@ -1,0 +1,127 @@
+{
+  "gravity": 0.004971292538305352,
+  "constraints": [
+    {
+      "id": "c001_at_rest",
+      "kind": "at_rest",
+      "scope": [
+        "launch_pad"
+      ],
+      "reference": null,
+      "support": {
+        "t0": 0,
+        "t1": 39,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "eq",
+      "hardness": "hard",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {},
+      "provenance": {
+        "node": "launch_pad#0",
+        "primitive": "rest",
+        "rule": "R_REST_STATIC",
+        "layer": "semantic"
+      },
+      "projectable": true
+    },
+    {
+      "id": "c002_gravity_load",
+      "kind": "gravity_load",
+      "scope": [
+        "rocket"
+      ],
+      "reference": null,
+      "support": {
+        "t0": 0,
+        "t1": 39,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "eq",
+      "hardness": "soft",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {},
+      "provenance": {
+        "node": "rocket#0",
+        "primitive": "launch",
+        "rule": "R_LAUNCH_0",
+        "layer": "dynamic"
+      },
+      "projectable": false
+    },
+    {
+      "id": "c003_airborne",
+      "kind": "airborne",
+      "scope": [
+        "rocket"
+      ],
+      "reference": null,
+      "support": {
+        "t0": 2,
+        "t1": 39,
+        "at_event": null,
+        "instant": null
+      },
+      "relation": "geq",
+      "hardness": "soft",
+      "weight": 1.0,
+      "tolerance": 0.05,
+      "params": {},
+      "provenance": {
+        "node": "rocket#0",
+        "primitive": "launch",
+        "rule": "R_LAUNCH_1",
+        "layer": "temporal"
+      },
+      "projectable": false
+    }
+  ],
+  "parameters": {
+    "specs": [
+      {
+        "name": "scene.gravity",
+        "group": "scene",
+        "node": null,
+        "size": 1,
+        "lower": [
+          -6.304075404615951
+        ],
+        "upper": [
+          -4.304075404615951
+        ],
+        "prior": [
+          -5.304075404615951
+        ],
+        "sigma": [
+          0.3
+        ]
+      },
+      {
+        "name": "impulse.rocket#0",
+        "group": "impulse",
+        "node": "rocket#0",
+        "size": 2,
+        "lower": [
+          -3.0,
+          -3.0
+        ],
+        "upper": [
+          3.0,
+          3.0
+        ],
+        "prior": [
+          0.0,
+          0.0
+        ],
+        "sigma": [
+          1.2000000000000002,
+          1.2000000000000002
+        ]
+      }
+    ]
+  }
+}

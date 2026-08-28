@@ -1,0 +1,38 @@
+{
+  "sketch": "image1",
+  "stages": {
+    "scene": {
+      "status": "ok",
+      "objects": 6,
+      "surfaces": 28,
+      "static": [
+        "inclined_plane"
+      ]
+    },
+    "plan": {
+      "status": "geometry",
+      "nodes": 6,
+      "chosen": 0
+    },
+    "schedule": {
+      "status": "ok",
+      "gravity": 0.007
+    },
+    "compile": {
+      "status": "ok",
+      "constraints": 12,
+      "params": 3
+    },
+    "initialize": {
+      "status": "ok"
+    },
+    "rollout": {
+      "status": "ok",
+      "events": 0
+    },
+    "project": {
+      "status": "ok"
+    }
+  },
+  "stop_after": 6
+}

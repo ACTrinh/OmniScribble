@@ -1,0 +1,72 @@
+{
+  "time": 0.0,
+  "bodies": {
+    "ceiling": {
+      "object": "ceiling",
+      "position": [
+        1.9184576975629886,
+        3.7384968566095655
+      ],
+      "velocity": [
+        0.0,
+        0.0
+      ],
+      "orientation": 0.0,
+      "angular_velocity": 0.0,
+      "mode": "supported",
+      "support_ref": null,
+      "contacts": [],
+      "confidence": 1.0,
+      "acceleration": [
+        0.0,
+        0.0
+      ],
+      "angular_acceleration": 0.0
+    },
+    "block": {
+      "object": "block",
+      "position": [
+        1.865650560260924,
+        1.5267880380563417
+      ],
+      "velocity": [
+        0.0,
+        -0.01
+      ],
+      "orientation": 0.0,
+      "angular_velocity": 0.0,
+      "mode": "free",
+      "support_ref": null,
+      "contacts": [],
+      "confidence": 0.8,
+      "acceleration": [
+        0.0,
+        0.0
+      ],
+      "angular_acceleration": 0.0
+    },
+    "spring": {
+      "object": "spring",
+      "position": [
+        1.8723859871925836,
+        2.614525841823186
+      ],
+      "velocity": [
+        0.0,
+        0.0
+      ],
+      "orientation": 0.0,
+      "angular_velocity": 0.0,
+      "mode": "free",
+      "support_ref": null,
+      "contacts": [],
+      "confidence": 0.9,
+      "acceleration": [
+        0.0,
+        0.0
+      ],
+      "angular_acceleration": 0.0
+    }
+  },
+  "gravity": 0.012953100378736664
+}
