@@ -6,6 +6,7 @@
   <meta name="description" content="OmniScribble reconstructs occluded vector objects and choreographs coherent multi-object sketch animation.">
   <meta name="theme-color" content="#10152d">
   <title>OmniScribble — Multi-Object Vector Sketch Animation</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -19,7 +20,11 @@
   <header class="site-header" data-header>
     <a class="wordmark" href="#top" aria-label="OmniScribble home">
       <span class="wordmark-mark" aria-hidden="true">
-        <svg viewBox="0 0 40 40" role="img"><path d="M7 27c4-13 9-19 15-17 7 2-8 21 1 22 7 1 7-17 12-21"/><circle cx="8" cy="28" r="2.5"/></svg>
+        <svg viewBox="0 0 48 48" role="img">
+          <path d="M7 27 9 14l9 6a17 17 0 0 1 12 0l9-6 2 13c0 9-7 15-17 15S7 36 7 27Z"/>
+          <path d="m14 29 5 1m15-1-5 1M20 34c3 2 5 2 8 0"/>
+          <path class="wordmark-pen" d="m30 35 12-12 3 3-12 12-5 2Z"/>
+        </svg>
       </span>
       <span>OmniScribble</span>
     </a>
@@ -39,17 +44,32 @@
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero-grid" aria-hidden="true"></div>
 
-      <img src="assets/sketches/coffee.png" class="hero-cat hero-cat-coffee" alt="" aria-hidden="true">
-      <img src="assets/sketches/headphones.png" class="hero-cat hero-cat-music" alt="" aria-hidden="true">
-      <img src="assets/sketches/tall.png" class="hero-cat hero-cat-tall" alt="" aria-hidden="true">
+      <div class="hero-cat-scene hero-cat-scene-coffee" aria-hidden="true">
+        <img src="assets/sketches/coffee.png" class="hero-cat hero-cat-coffee" alt="">
+      </div>
+      <div class="hero-cat-scene hero-cat-scene-music" aria-hidden="true">
+        <img src="assets/sketches/headphones.png" class="hero-cat hero-cat-music" alt="">
+      </div>
+      <div class="hero-cat-scene hero-cat-scene-tall" aria-hidden="true">
+        <img src="assets/sketches/tall.png" class="hero-cat hero-cat-tall" alt="">
+      </div>
 
       <div class="hero-copy">
         <p class="eyebrow reveal">Vector sketch animation · Occlusion-aware · Multi-object</p>
         <h1 id="hero-title" class="reveal">Multi-Object Vector<br>Sketch Animation <em>via</em><br><span>Occlusion Resolution</span><br>&amp; Motion Planning Choreography</h1>
-        <p class="authors reveal"><span>Hien Trinh</span><i></i><span>Trung-Nghia Le</span></p>
+        <div class="author-block reveal">
+          <p class="authors"><strong>Hien Trinh</strong><sup>1,2</sup><span class="author-separator" aria-hidden="true">·</span><strong><a href="https://ltnghia.github.io/" target="_blank" rel="noreferrer">Trung-Nghia Le</a></strong><sup>1,2,*</sup></p>
+          <div class="affiliations">
+            <p><sup>1</sup> University of Science, Ho Chi Minh City, Vietnam</p>
+            <p><sup>2</sup> Vietnam National University, Ho Chi Minh City, Vietnam</p>
+            <p><sup>*</sup> Corresponding author</p>
+          </div>
+        </div>
         <div class="hero-actions reveal">
           <a class="button button-primary" href="#comparisons">Explore results <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></a>
           <a class="button button-secondary" href="https://github.com/ACTrinh/OmniScribble" target="_blank" rel="noreferrer">View source</a>
+          <button class="button button-disabled" type="button" disabled>Paper <span>Coming soon</span></button>
+          <button class="button button-disabled" type="button" disabled>Supplementary <span>Coming soon</span></button>
         </div>
       </div>
       <div class="hero-note reveal" aria-label="Project summary"><span class="note-index">01</span><p>From one layered drawing and one motion prompt to a coordinated, editable vector animation.</p></div>
