@@ -1,0 +1,11 @@
+{
+  "generatedAt": "2026-10-15T08:13:49.785Z",
+  "samples": [
+    {
+      "id": "mock-study",
+      "title": "Mock Study",
+      "input": "comparisons/mock-study/input.svg",
+      "results": []
+    }
+  ]
+}

@@ -163,17 +163,6 @@ def save_hq_video(path_to_outputs, iter_=1000):
     gif_dest_path = f"{path_to_outputs}/HQ_gif.gif"
     save_gif_from_pngs(dest_path_png, gif_dest_path)
     print(f"GIF saved to [{gif_dest_path}]")
-    
-def save_hq_video2(path_to_outputs, iter_=1000):
-    dest_path_png = f"{path_to_outputs}/png_files_ite{iter_}"
-    os.makedirs(dest_path_png, exist_ok=True)
-
-    svg_to_png(f"{path_to_outputs}/svg_logs/svg_step{iter_}", dest_path_png)
-
-    gif_dest_path = f"{path_to_outputs}/HQ_gif2.gif"
-    save_gif_from_pngs(dest_path_png, gif_dest_path)
-    print(f"GIF saved to [{gif_dest_path}]")
-
 
 def parse_semantic_txt(txt_path):
     """Analyze the semantic txt file to create a mapping from stroke indices to object names and a list of unique object names."""
@@ -236,8 +225,6 @@ def save_semantic_gif_from_svgs(path_to_svg_files, semantic_txt_path, output_gif
     
     ET.register_namespace('', "http://www.w3.org/2000/svg")
     shape_tags = {'path', 'line', 'polyline', 'polygon', 'circle', 'ellipse', 'rect'}
-
-    print(f"Processing {len(svgs)} SVG frames to semantic colors...")
     
     for filename in svgs:
         in_path = os.path.join(path_to_svg_files, filename)
@@ -274,7 +261,6 @@ def save_semantic_gif_from_svgs(path_to_svg_files, semantic_txt_path, output_gif
         except Exception as e:
             print(f"Error handling {filename}: {e}")
 
-    print("Generating raster semantic PNGs (scale=4)...")
     svg_to_png(temp_svg_dir, temp_png_dir)
     save_gif_from_pngs(temp_png_dir, output_gif_path)
 

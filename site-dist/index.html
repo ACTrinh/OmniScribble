@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="OmniScribble reconstructs occluded vector objects and choreographs coherent multi-object sketch animation.">
+  <meta name="theme-color" content="#10152d">
+  <title>OmniScribble — Multi-Object Vector Sketch Animation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <div class="pointer-glow" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <a class="wordmark" href="#top" aria-label="OmniScribble home">
+      <span class="wordmark-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" role="img"><path d="M7 27c4-13 9-19 15-17 7 2-8 21 1 22 7 1 7-17 12-21"/><circle cx="8" cy="28" r="2.5"/></svg>
+      </span>
+      <span>OmniScribble</span>
+    </a>
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      <a href="#abstract">Abstract</a>
+      <a href="#method">Method</a>
+      <a href="#highlights">Highlights</a>
+      <a href="#comparisons">Comparisons</a>
+    </nav>
+    <a class="header-code" href="https://github.com/ACTrinh/OmniScribble" target="_blank" rel="noreferrer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7A11.5 11.5 0 0 0 8.4 23c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.6.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.1 4.7 18.1 5 18.1 5c.6 1.5.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.8 5.4-5.5 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6A11.5 11.5 0 0 0 12 .7Z"/></svg>
+      Code
+    </a>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="orb orb-one" data-parallax="-0.035"></div>
+      <div class="orb orb-two" data-parallax="0.055"></div>
+      <div class="hero-copy">
+        <p class="eyebrow reveal">Vector sketch animation · Occlusion-aware · Multi-object</p>
+        <h1 id="hero-title" class="reveal">
+          Multi-Object Vector<br>
+          Sketch Animation <em>via</em><br>
+          <span>Occlusion Resolution</span><br>
+          &amp; Motion Planning Choreography
+        </h1>
+        <p class="authors reveal"><span>Hien Trinh</span><i></i><span>Trung-Nghia Le</span></p>
+        <div class="hero-actions reveal">
+          <a class="button button-primary" href="#comparisons">Explore results <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></a>
+          <a class="button button-secondary" href="https://github.com/ACTrinh/OmniScribble" target="_blank" rel="noreferrer">View source</a>
+        </div>
+      </div>
+      <div class="hero-note reveal" aria-label="Project summary"><span class="note-index">01</span><p>From one layered drawing and one motion prompt to a coordinated, editable vector animation.</p></div>
+    </section>
+
+    <section class="teaser-section section-shell" aria-label="Teaser results">
+      <div class="section-kicker reveal"><span>Selected results</span><span>One sketch · many moving parts</span></div>
+      <figure class="teaser-frame reveal" data-tilt>
+        <img src="figure/teaser.png" alt="Qualitative comparisons for lighthouse, wedding, parachute, and boat sketch animations">
+        <figcaption>OmniScribble preserves object identity and scene relationships across diverse multi-object prompts.</figcaption>
+      </figure>
+    </section>
+
+    <section class="abstract-section section-shell" id="abstract" aria-labelledby="abstract-title">
+      <div class="section-number reveal">02 / Abstract</div>
+      <div class="abstract-layout">
+        <h2 id="abstract-title" class="display-heading reveal">A static drawing already contains a world.<br><em>We set it in motion.</em></h2>
+        <div class="abstract-copy reveal">
+          <p>Automatically animating multi-object vector sketches requires simultaneously understanding scene structure, resolving occlusions, and coordinating the motion of multiple interacting elements.</p>
+          <p>We present <strong>OmniScribble</strong>, a framework that reconstructs complete, layer-wise vector objects from a single sketch and choreographs their motion from a natural-language instruction. Our approach combines instruction-conditioned scene reasoning and occlusion-aware completion with object-level trajectory planning and a hybrid rigid/non-rigid motion representation.</p>
+          <p>Reference-based drift control, trajectory smoothing, and acceleration regularization preserve the sparse, expressive character of the original drawing while producing coherent and temporally stable animation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="method-section" id="method" aria-labelledby="method-title">
+      <div class="section-shell">
+        <div class="section-number section-number-light reveal">03 / Methodology</div>
+        <div class="method-heading-row">
+          <h2 id="method-title" class="display-heading reveal">Reconstruct first.<br><em>Choreograph second.</em></h2>
+          <p class="method-intro reveal">The system separates understanding what is present from deciding how every object should move.</p>
+        </div>
+        <div class="stage-tabs reveal" role="tablist" aria-label="Method stages">
+          <button class="stage-tab is-active" role="tab" aria-selected="true" data-stage="reconstruct"><span>Stage 01</span> Layer-wise reconstruction</button>
+          <button class="stage-tab" role="tab" aria-selected="false" data-stage="motion"><span>Stage 02</span> Motion generation</button>
+        </div>
+        <div class="pipeline-frame reveal"><img src="figure/pipeline.png" alt="Two-stage OmniScribble methodology: object reconstruction followed by instruction-conditioned motion generation"></div>
+        <div class="stage-detail reveal" data-stage-detail><span class="stage-detail-index">A—C</span><h3>Recover complete, animation-ready objects</h3><p>Instruction-conditioned reasoning localizes each object, decomposes the sketch into ordered layers, and completes geometry hidden behind occlusions.</p></div>
+      </div>
+    </section>
+
+    <section class="highlights-section section-shell" id="highlights" aria-labelledby="highlights-title">
+      <div class="section-number reveal">04 / Highlights</div>
+      <h2 id="highlights-title" class="display-heading reveal">Built for drawings that<br><em>move together.</em></h2>
+      <div class="highlight-list">
+        <article class="highlight-item reveal"><span class="highlight-num">01</span><div class="highlight-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 14h23v23H10z"/><path d="M16 8h23v23"/><path d="m15 28 7-8 6 5 6-8"/></svg></div><h3>Occlusion-aware reconstruction</h3><p>Recover complete vector layers instead of animating only the visible fragments of overlapping objects.</p></article>
+        <article class="highlight-item reveal"><span class="highlight-num">02</span><div class="highlight-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="12" cy="34" r="4"/><circle cx="25" cy="13" r="4"/><circle cx="38" cy="29" r="4"/><path d="M15 31c8-12 13-18 20-5"/><path d="m31 23 6 3 1-7"/></svg></div><h3>Motion planning choreography</h3><p>Translate one language instruction into coordinated object trajectories with meaningful timing and interactions.</p></article>
+        <article class="highlight-item reveal"><span class="highlight-num">03</span><div class="highlight-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 30c6-17 12-17 18 0s11 17 16 0"/><path d="M9 39h30"/><path d="M14 9v9m20-9v9"/></svg></div><h3>Hybrid vector motion</h3><p>Pair rigid transforms for whole objects with frequency-aware stroke deformation for expressive local motion.</p></article>
+        <article class="highlight-item reveal"><span class="highlight-num">04</span><div class="highlight-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 25h7l4-11 8 23 5-17 4 5h5"/><path d="M8 41h33"/></svg></div><h3>Stable, sketch-faithful output</h3><p>Limit reference drift and acceleration so the result remains recognizable, smooth, and visually coherent.</p></article>
+      </div>
+    </section>
+
+    <section class="comparisons-section" id="comparisons" aria-labelledby="comparisons-title">
+      <div class="section-shell comparison-shell">
+        <div class="section-number section-number-light reveal">05 / Comparisons to Prior Work</div>
+        <div class="comparison-heading-row">
+          <h2 id="comparisons-title" class="display-heading reveal">Same drawing.<br><em>Different motion.</em></h2>
+          <p class="comparison-intro reveal">Explore the same input across CogVideoX, DynamiCrafter, FlipSketch, Live-Sketch, MoSketch, GroupSketch, and Ours.</p>
+        </div>
+        <div class="sample-picker reveal" data-sample-picker aria-label="Comparison samples"></div>
+        <div class="comparison-stage reveal" data-comparison-stage aria-live="polite">
+          <aside class="input-panel">
+            <div class="media-label"><span>Input</span><span data-sample-name>Loading…</span></div>
+            <div class="input-media" data-input-media><div class="media-skeleton"></div></div>
+            <p>The exact same source sketch is supplied to each method.</p>
+          </aside>
+          <div class="carousel" data-carousel tabindex="0" aria-label="Method result carousel">
+            <div class="carousel-topline">
+              <div><span class="carousel-overline">Animated outputs</span><strong data-result-count>— methods</strong></div>
+              <div class="carousel-controls"><button type="button" data-prev aria-label="Previous method"><svg viewBox="0 0 20 20"><path d="m12.5 4-6 6 6 6"/></svg></button><button type="button" data-next aria-label="Next method"><svg viewBox="0 0 20 20"><path d="m7.5 4 6 6-6 6"/></svg></button></div>
+            </div>
+            <div class="carousel-viewport" data-carousel-viewport><div class="carousel-track" data-carousel-track></div></div>
+            <div class="carousel-footer"><div class="carousel-dots" data-carousel-dots aria-label="Choose method"></div><span class="drag-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M8 9l-3 3 3 3m8-6 3 3-3 3"/></svg> Drag or use arrow keys</span></div>
+          </div>
+        </div>
+        <p class="mock-notice reveal"><span></span> Mock previews are shown until the official comparison GIFs are released. The gallery discovers new sample folders and media automatically at build time.</p>
+      </div>
+    </section>
+
+    <section class="cta-section section-shell" aria-labelledby="cta-title">
+      <div class="cta-card reveal"><span class="cta-orbit" aria-hidden="true"></span><p class="eyebrow">Open implementation</p><h2 id="cta-title">Turn your sketch into<br><em>a moving scene.</em></h2><a class="button button-primary" href="https://github.com/ACTrinh/OmniScribble" target="_blank" rel="noreferrer">Explore the code <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></a></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="wordmark footer-wordmark" href="#top"><span class="wordmark-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M7 27c4-13 9-19 15-17 7 2-8 21 1 22 7 1 7-17 12-21"/><circle cx="8" cy="28" r="2.5"/></svg></span><span>OmniScribble</span></a>
+    <p>Multi-Object Vector Sketch Animation via Occlusion Resolution and Motion Planning Choreography</p>
+    <p>© <span data-year></span> Hien Trinh &amp; Trung-Nghia Le</p>
+  </footer>
+</body>
+</html>

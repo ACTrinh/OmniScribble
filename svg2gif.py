@@ -1,14 +1,11 @@
 import os
+import json
 import numpy as np
-import torch
-import shutil
-import pydiffvg
 import cairosvg
 import argparse
-import imageio.v2 as imageio
-import tempfile
 
 def read_traj(traj_txt, all_point, semantic_index_dict, frame_num):
+    import torch
     points_allframe = all_point.unsqueeze(0).repeat(frame_num, 1, 1, 1)
     with open(traj_txt, 'r') as file:
         for line in file:
@@ -19,16 +16,16 @@ def read_traj(traj_txt, all_point, semantic_index_dict, frame_num):
                 object_xywh_list = line_list[1][1:-1].replace(' ', '').replace('\n', '').split('],[')
                 origin_object_w = float(object_xywh_list[0].split(',')[2])
                 origin_object_h = float(object_xywh_list[0].split(',')[3])
-                origin_object_x = float(object_xywh_list[0].split(',')[0])  # already center_x
-                origin_object_y = float(object_xywh_list[0].split(',')[1])  # already center_y
+                origin_object_x = float(object_xywh_list[0].split(',')[0]) + origin_object_w / 2  # trajectory uses top-left x
+                origin_object_y = float(object_xywh_list[0].split(',')[1]) + origin_object_h / 2  # trajectory uses top-left y
                 object_origin_center = torch.tensor([origin_object_x, origin_object_y]).unsqueeze(0)  # 1, 2
                 obj_centers = []
                 obj_scales = []
                 for i in range(frame_num):
                     object_w = float(object_xywh_list[i].split(',')[2])
                     object_h = float(object_xywh_list[i].split(',')[3])
-                    object_x = float(object_xywh_list[i].split(',')[0])  # already center_x
-                    object_y = float(object_xywh_list[i].split(',')[1])  # already center_y
+                    object_x = float(object_xywh_list[i].split(',')[0]) + object_w / 2
+                    object_y = float(object_xywh_list[i].split(',')[1]) + object_h / 2
                     obj_centers.append(torch.Tensor([object_x, object_y]).unsqueeze(0))
                     obj_scale_w = object_w / origin_object_w
                     obj_scale_h = object_h / origin_object_h
@@ -46,119 +43,108 @@ def read_traj(traj_txt, all_point, semantic_index_dict, frame_num):
 
 
 def render_animation(sketch_dir, sketch_name, frame_num=40):
-    start_svg_path = os.path.join(sketch_dir, sketch_name + '_color.svg')
-    semantic_index_txt = os.path.join(sketch_dir, sketch_name + '_semantic.txt')
-    traj_txt = os.path.join(sketch_dir, sketch_name + '_traj.txt')
+    """Render the native top-left xywh trajectory by moving SVG cubic paths."""
+    import io
+    import re
+    import xml.etree.ElementTree as ET
+    from PIL import Image
 
-    if not os.path.exists(start_svg_path):
-        raise FileNotFoundError(f"SVG file not found: {start_svg_path}")
-    if not os.path.exists(semantic_index_txt):
-        raise FileNotFoundError(f"Semantic file not found: {semantic_index_txt}")
-    if not os.path.exists(traj_txt):
-        raise FileNotFoundError(f"Trajectory file not found: {traj_txt}")
-
-    semantic_index_dict = {}
-    with open(semantic_index_txt, 'r') as file:
+    sketch_dir = os.fspath(sketch_dir)
+    svg_path = os.path.join(sketch_dir, sketch_name + '_color.svg')
+    semantic_path = os.path.join(sketch_dir, sketch_name + '_semantic.txt')
+    traj_path = os.path.join(sketch_dir, sketch_name + '_traj.txt')
+    for path in (svg_path, semantic_path, traj_path):
+        if not os.path.isfile(path):
+            raise FileNotFoundError(path)
+    semantic = read_semantic_file(semantic_path)
+    trajectories = {}
+    box_pattern = re.compile(r'\[([^]\n]+)\]')
+    with open(traj_path, encoding='utf-8') as file:
         for line in file:
-            if len(line.strip()) != 0:
-                semantic = line.strip().split('\t')[0]
-                index = line.strip().split('\t')[1].split(',')
-                semantic_index_dict[semantic] = []
-                for i in index:
-                    semantic_index_dict[semantic].append(int(i))
+            if not line.strip():
+                continue
+            name, boxes = line.rstrip('\n').split('\t', 1)
+            trajectory = np.array([[float(v) for v in box.split(',')]
+                                   for box in box_pattern.findall(boxes)], dtype=float)
+            if trajectory.shape != (frame_num, 4):
+                raise ValueError(f'{name}: expected {frame_num} xywh boxes, got {trajectory.shape}')
+            trajectories[name] = trajectory
+    if set(semantic) != set(trajectories):
+        raise ValueError('trajectory and semantic object names differ')
 
-    # init the canvas_width, canvas_height
-    canvas_width, canvas_height, shapes_init_, shape_groups_init = pydiffvg.svg_to_scene(start_svg_path)
+    root = ET.parse(svg_path).getroot()
+    paths = [node for node in root.iter() if node.tag.rsplit('}', 1)[-1] == 'path']
+    number_pattern = re.compile(r'[-+]?\d*\.?\d+(?:[eE][-+]?\d+)?')
+    original_points = []
+    for path in paths:
+        numbers = [float(v) for v in number_pattern.findall(path.get('d', ''))]
+        if len(numbers) != 8:
+            raise ValueError('GIF renderer requires one cubic segment per path')
+        original_points.append(np.array(numbers).reshape(4, 2))
+    for name, ids in semantic.items():
+        if any(i < 0 or i >= len(paths) for i in ids):
+            raise ValueError(f'{name}: semantic stroke index outside SVG')
 
-    # init the canvas_width, canvas_height
-    canvas_width, canvas_height, shapes_init_, shape_groups_init = pydiffvg.svg_to_scene(start_svg_path)
-    
-    stroke_num = len(shapes_init_)
-    all_points_ = []
-    
-    for idx, s_ in enumerate(shapes_init_):
-        pts = s_.points 
-        num_pts = pts.shape[0]
-        
-        if num_pts == 4:
-            all_points_.append(pts)
-        else:
-            pts_np = pts.detach().cpu().numpy()
-            
-            dx = np.diff(pts_np[:, 0])
-            dy = np.diff(pts_np[:, 1])
-            dist = np.sqrt(dx**2 + dy**2)
-            cumulative_dist = np.concatenate(([0], np.cumsum(dist)))
-            
-            total_dist = cumulative_dist[-1]
-            if total_dist == 0: 
-                resampled_pts = np.repeat(pts_np[:1, :], 4, axis=0)
-            else:
-                target_dist = np.linspace(0, total_dist, 4)
-                
-                new_x = np.interp(target_dist, cumulative_dist, pts_np[:, 0])
-                new_y = np.interp(target_dist, cumulative_dist, pts_np[:, 1])
-                resampled_pts = np.stack((new_x, new_y), axis=1)
-            
-            s_.points = torch.from_numpy(resampled_pts).to(pts.device).float()
-            s_.num_control_points = torch.tensor([2], dtype=torch.int32) 
-            
-            all_points_.append(s_.points)
+    attachment_path = os.path.join(sketch_dir, 'rope_attachments.json')
+    rope_attachments = (json.loads(open(attachment_path, encoding='utf-8').read())
+                        if os.path.isfile(attachment_path) else {})
+    rope_warps = {}
+    for connector, load in rope_attachments.items():
+        if connector not in semantic or load not in trajectories:
+            raise ValueError(f'invalid rope attachment: {connector} to {load}')
+        x0, y0, w0, h0 = trajectories[load][0]
+        load_center = np.array([x0 + w0 / 2, y0 + h0 / 2])
+        endpoints = [original_points[i][j] for i in semantic[connector] for j in (0, 3)]
+        attached = min(endpoints, key=lambda point: np.linalg.norm(point - load_center))
+        guide = max(endpoints, key=lambda point: np.linalg.norm(point - load_center))
+        direction = attached - guide
+        denominator = max(float(direction @ direction), 1e-9)
+        for i in semantic[connector]:
+            offsets = original_points[i] - guide
+            weights = np.clip((offsets @ direction) / denominator, 0.0, 1.0)
+            rope_warps[i] = (load, attached, weights)
 
-
-    all_points_ = torch.vstack(all_points_).reshape(-1, 4, 2) 
-
-    # read traj
-    points_allframe = read_traj(traj_txt, all_points_, semantic_index_dict, frame_num)  # frame, num, 4, 2
-    frames_init, frames_svg = [], []
-    for i in range(frame_num):
-        new_shapes, new_shape_groups = [], []
-        for j in range(len(shapes_init_)):
-            shape, shapes_group = shapes_init_[j], shape_groups_init[j]
-            path = pydiffvg.Path(
-                num_control_points=shape.num_control_points, points=points_allframe[i, j],
-                stroke_width=shape.stroke_width, is_closed=shape.is_closed)
-            new_shapes.append(path)
-            path_group = pydiffvg.ShapeGroup(
-                shape_ids=torch.tensor([len(new_shapes) - 1]),
-                fill_color=shapes_group.fill_color,
-                stroke_color=shapes_group.stroke_color)
-            new_shape_groups.append(path_group)
-        scene_args = pydiffvg.RenderFunction.serialize_scene(canvas_width, canvas_height, new_shapes,
-                                                             new_shape_groups)
-        cur_im = pydiffvg.RenderFunction.apply(canvas_width, canvas_height, 2, 2, 0, None, *scene_args)
-        cur_im = cur_im[:, :, 3:4] * cur_im[:, :, :3] + \
-                 torch.ones(cur_im.shape[0], cur_im.shape[1], 3).type_as(cur_im) * (1 - cur_im[:, :, 3:4])
-        cur_im = cur_im[:, :, :3]
-        frames_init.append(cur_im)
-        frames_svg.append((new_shapes, new_shape_groups))
-    frames_output = []
-    for i in range(frame_num):
-        cur_im = frames_init[i]
-        cur_im = cur_im[:, :, :3].detach().cpu().numpy()
-        cur_im = (cur_im * 255).astype(np.uint8)
-        frames_output.append(cur_im)
-
-    # save
-    temp_dir = tempfile.mkdtemp(prefix='render_', dir=sketch_dir)
-    try:
-        for i in range(len(frames_svg)):
-            svg_path = os.path.join(temp_dir, f"frame{i:03d}.svg")
-            png_path = os.path.join(temp_dir, f"frame{i:03d}.png")
-            pydiffvg.save_svg(svg_path, canvas_width, canvas_height, frames_svg[i][0], frames_svg[i][1])
-            cairosvg.svg2png(url=svg_path, write_to=png_path, scale=1, background_color="white")
-
-        gif_dest_path = os.path.join(sketch_dir, sketch_name + '_color.gif')
-        png_filenames = sorted([k for k in os.listdir(temp_dir) if k.endswith('.png')])
-        images = []
-        for filename in png_filenames:
-            im = imageio.imread(os.path.join(temp_dir, filename))
-            images.append(im)
-        imageio.mimsave(gif_dest_path, images, 'GIF', loop=0, fps=8)
-    finally:
-        shutil.rmtree(temp_dir, ignore_errors=True)
-
-    return gif_dest_path
+    images = []
+    for frame in range(frame_num):
+        for name, ids in semantic.items():
+            x0, y0, w0, h0 = trajectories[name][0]
+            x, y, w, h = trajectories[name][frame]
+            if w0 <= 0 or h0 <= 0:
+                raise ValueError(f'{name}: invalid initial bbox')
+            origin = np.array([x0 + w0 / 2, y0 + h0 / 2])
+            center = np.array([x + w / 2, y + h / 2])
+            scales = np.array([w / w0, h / h0])
+            for i in ids:
+                if i in rope_warps:
+                    load, attached, weights = rope_warps[i]
+                    load_x0, load_y0, load_w0, load_h0 = trajectories[load][0]
+                    load_x, load_y, load_w, load_h = trajectories[load][frame]
+                    load_origin = np.array([load_x0 + load_w0 / 2, load_y0 + load_h0 / 2])
+                    load_center = np.array([load_x + load_w / 2, load_y + load_h / 2])
+                    load_scales = np.array([load_w / load_w0, load_h / load_h0])
+                    new_attachment = load_center + (attached - load_origin) * load_scales
+                    p = original_points[i] + weights[:, None] * (new_attachment - attached)
+                else:
+                    p = center + (original_points[i] - origin) * scales
+                paths[i].set('d', f'M{p[0,0]:.4f} {p[0,1]:.4f}C{p[1,0]:.4f} {p[1,1]:.4f} {p[2,0]:.4f} {p[2,1]:.4f} {p[3,0]:.4f} {p[3,1]:.4f}')
+        png = cairosvg.svg2png(bytestring=ET.tostring(root, encoding='utf-8'),
+                               background_color='white')
+        images.append(Image.open(io.BytesIO(png)).convert('RGB'))
+    gif_path = os.path.join(sketch_dir, sketch_name + '_color.gif')
+    # Pillow's high-level GIF save coalesces identical frames. Write each
+    # trajectory sample explicitly, including stationary poses.
+    from PIL import GifImagePlugin
+    indexed = [im.convert('P', palette=Image.Palette.ADAPTIVE) for im in images]
+    with open(gif_path, 'wb') as output:
+        for block in GifImagePlugin.getheader(indexed[0])[0]:
+            output.write(block)
+        for frame in indexed:
+            for block in GifImagePlugin.getdata(
+                frame, duration=125, disposal=2, include_color_table=True
+            ):
+                output.write(block)
+        output.write(b';')
+    return gif_path
 
 import re
 
@@ -217,79 +203,16 @@ def colorize_svg(svg_in, semantic_txt, svg_out):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Colorize SVG and render animation GIF.")
-    
-    parser.add_argument(
-        "--name", 
-        type=str, 
-        required=True, 
-        help="Name of the object/sketch folder"
-    )
-
+    parser = argparse.ArgumentParser(description="Colorize a sketch SVG and animate its trajectory as a GIF.")
+    parser.add_argument("--name", required=True, help="Sketch/question ID and filename stem")
+    parser.add_argument("--sketch-dir", help="Directory containing the modified SVG, semantic file, and trajectory")
+    parser.add_argument("--num-frames", type=int, default=40, help="Frames to render (default: legacy 40)")
     args = parser.parse_args()
     name = args.name
-
-    base_dir = f"/workspace/Animation/data/{name}"
+    base_dir = args.sketch_dir or f"/workspace/Animation/data/{name}"
     svg_in = os.path.join(base_dir, f"{name}.svg")
     semantic_txt = os.path.join(base_dir, f"{name}_semantic.txt")
     svg_out = os.path.join(base_dir, f"{name}_color.svg")
-
     colorize_svg(svg_in, semantic_txt, svg_out)
-    
-    gif_path = render_animation(base_dir, name, frame_num=40)
+    gif_path = render_animation(base_dir, name, frame_num=args.num_frames)
     print(f"Generated GIF: {gif_path}")
-
-# if __name__ == "__main__":
-#     data_dir = "/workspace/Animation/data"
-
-#     for name in sorted(os.listdir(data_dir)):
-#         base_dir = os.path.join(data_dir, name)
-
-#         # Chỉ xử lý folder
-#         if not os.path.isdir(base_dir):
-#             continue
-
-#         svg_in = os.path.join(base_dir, f"{name}.svg")
-#         semantic_txt = os.path.join(base_dir, f"{name}_semantic.txt")
-#         svg_out = os.path.join(base_dir, f"{name}_color.svg")
-
-#         print("=" * 80)
-#         print(f"Processing: {name}")
-#         print(f"SVG:      {svg_in}")
-#         print(f"Semantic: {semantic_txt}")
-#         print("=" * 80)
-
-#         # Kiểm tra input
-#         if not os.path.exists(svg_in):
-#             print(f"[SKIP] SVG not found: {svg_in}")
-#             continue
-
-#         if not os.path.exists(semantic_txt):
-#             print(f"[SKIP] Semantic file not found: {semantic_txt}")
-#             continue
-
-#         try:
-#             # Colorize SVG
-#             colorize_svg(
-#                 svg_in,
-#                 semantic_txt,
-#                 svg_out
-#             )
-
-#             # Render GIF
-#             gif_path = render_animation(
-#                 base_dir,
-#                 name,
-#                 frame_num=30
-#             )
-
-#             print(f"[DONE] {name}")
-#             print(f"Generated GIF: {gif_path}")
-
-#         except Exception as e:
-#             print(f"[ERROR] Failed to process {name}: {e}")
-#             continue
-
-#     print("=" * 80)
-#     print("All folders processed.")
-#     print("=" * 80)

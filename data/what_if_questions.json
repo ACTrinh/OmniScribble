@@ -1,0 +1,1167 @@
+[
+  {
+    "question_id": "image1_q01",
+    "sample_id": "image1",
+    "image": "data/image1/image1.png",
+    "svg_file": "data/image1/image1.svg",
+    "semantic_file": "data/image1/image1_semantic.txt",
+    "question": "What if the ball disappears?",
+    "question_type": "object_removal",
+    "target_object": "ball",
+    "intervention": {
+      "kind": "remove"
+    }
+  },
+  {
+    "question_id": "image1_q02",
+    "sample_id": "image1",
+    "image": "data/image1/image1.png",
+    "svg_file": "data/image1/image1.svg",
+    "semantic_file": "data/image1/image1_semantic.txt",
+    "question": "What if the entire sketch is turned upside down while gravity still points downward?",
+    "question_type": "object_spatial_transformation",
+    "target_object": null,
+    "intervention": {
+      "kind": "rotate_scene",
+      "angle_degrees": 180,
+      "gravity": "world_down"
+    }
+  },
+  {
+    "question_id": "image1_q03",
+    "sample_id": "image1",
+    "image": "data/image1/image1.png",
+    "svg_file": "data/image1/image1.svg",
+    "semantic_file": "data/image1/image1_semantic.txt",
+    "question": "What if the hanging ball is twice as large?",
+    "question_type": "object_spatial_transformation",
+    "target_object": "ball",
+    "intervention": {
+      "kind": "scale",
+      "factor": 2.0
+    }
+  },
+  {
+    "question_id": "image1_q04",
+    "sample_id": "image1",
+    "image": "data/image1/image1.png",
+    "svg_file": "data/image1/image1.svg",
+    "semantic_file": "data/image1/image1_semantic.txt",
+    "question": "What if the ball detaches from the string?",
+    "question_type": "relational_change",
+    "target_object": "ball",
+    "intervention": {
+      "kind": "set_relation",
+      "reference_object": "string_2",
+      "from_relation": "attached",
+      "to_relation": "detached"
+    }
+  },
+  {
+    "question_id": "image2_q01",
+    "sample_id": "image2",
+    "image": "data/image2/image2.png",
+    "svg_file": "data/image2/image2.svg",
+    "semantic_file": "data/image2/image2_semantic.txt",
+    "question": "What if the black box disappears?",
+    "question_type": "object_removal",
+    "target_object": "black_box",
+    "intervention": {
+      "kind": "remove"
+    }
+  },
+  {
+    "question_id": "image2_q02",
+    "sample_id": "image2",
+    "image": "data/image2/image2.png",
+    "svg_file": "data/image2/image2.svg",
+    "semantic_file": "data/image2/image2_semantic.txt",
+    "question": "What if the black box and white box exchange positions?",
+    "question_type": "object_spatial_transformation",
+    "target_object": "black_box",
+    "intervention": {
+      "kind": "swap_positions",
+      "reference_object": "white_box"
+    }
+  },
+  {
+    "question_id": "image2_q03",
+    "sample_id": "image2",
+    "image": "data/image2/image2.png",
+    "svg_file": "data/image2/image2.svg",
+    "semantic_file": "data/image2/image2_semantic.txt",
+    "question": "What if the white box becomes as large as the black box?",
+    "question_type": "object_spatial_transformation",
+    "target_object": "white_box",
+    "intervention": {
+      "kind": "match_size",
+      "reference_object": "black_box"
+    }
+  },
+  {
+    "question_id": "image2_q04",
+    "sample_id": "image2",
+    "image": "data/image2/image2.png",
+    "svg_file": "data/image2/image2.svg",
+    "semantic_file": "data/image2/image2_semantic.txt",
+    "question": "What if the white box detaches from the string?",
+    "question_type": "relational_change",
+    "target_object": "white_box",
+    "intervention": {
+      "kind": "set_relation",
+      "reference_object": "string_2",
+      "from_relation": "attached",
+      "to_relation": "detached"
+    }
+  },
+  {
+    "question_id": "image3_q01",
+    "sample_id": "image3",
+    "image": "data/image3/image3.png",
+    "svg_file": "data/image3/image3.svg",
+    "semantic_file": "data/image3/image3_semantic.txt",
+    "question": "What if the two-sided slope is removed beneath the balls?",
+    "question_type": "object_removal",
+    "target_object": "slope",
+    "intervention": {
+      "kind": "remove"
+    }
+  },
+  {
+    "question_id": "image3_q02",
+    "sample_id": "image3",
+    "image": "data/image3/image3.png",
+    "svg_file": "data/image3/image3.svg",
+    "semantic_file": "data/image3/image3_semantic.txt",
+    "question": "What if the right ball is placed to the left of the left ball?",
+    "question_type": "object_spatial_transformation",
+    "target_object": "ball_2",
+    "intervention": {
+      "kind": "set_horizontal_order",
+      "reference_object": "ball",
+      "relation": "left_of"
+    }
+  },
+  {
+    "question_id": "image3_q03",
+    "sample_id": "image3",
+    "image": "data/image3/image3.png",
+    "svg_file": "data/image3/image3.svg",
+    "semantic_file": "data/image3/image3_semantic.txt",
+    "question": "What if the left ball is placed to the right of the right ball?",
+    "question_type": "object_spatial_transformation",
+    "target_object": "ball",
+    "intervention": {
+      "kind": "set_horizontal_order",
+      "reference_object": "ball_2",
+      "relation": "right_of"
+    }
+  },
+  {
+    "question_id": "image3_q04",
+    "sample_id": "image3",
+    "image": "data/image3/image3.png",
+    "svg_file": "data/image3/image3.svg",
+    "semantic_file": "data/image3/image3_semantic.txt",
+    "question": "What if the two balls start touching at the bottom of the valley instead of rolling toward each other from opposite sides?",
+    "question_type": "relational_change",
+    "target_object": "ball",
+    "intervention": {
+      "kind": "set_relation",
+      "reference_object": "ball_2",
+      "from_relation": "separated",
+      "to_relation": "in_contact"
+    }
+  },
+  {
+    "question_id": "image4_q01",
+    "sample_id": "image4",
+    "image": "data/image4/image4.png",
+    "svg_file": "data/image4/image4.svg",
+    "semantic_file": "data/image4/image4_semantic.txt",
+    "question": "What if the launch pad is removed from beneath the rocket?",
+    "question_type": "object_removal",
+    "target_object": "launch_pad",
+    "intervention": {
+      "kind": "remove"
+    }
+  },
+  {
+    "question_id": "image4_q02",
+    "sample_id": "image4",
+    "image": "data/image4/image4.png",
+    "svg_file": "data/image4/image4.svg",
+    "semantic_file": "data/image4/image4_semantic.txt",
+    "question": "What if the rocket starts just above the launch pad with a gap beneath it?",
+    "question_type": "object_spatial_transformation",
+    "target_object": "rocket",
+    "intervention": {
+      "kind": "translate",
+      "direction": "up_off_launch_pad"
+    }
+  },
+  {
+    "question_id": "image4_q03",
+    "sample_id": "image4",
+    "image": "data/image4/image4.png",
+    "svg_file": "data/image4/image4.svg",
+    "semantic_file": "data/image4/image4_semantic.txt",
+    "question": "What if the entire rocket and launch-pad scene is turned upside down while world gravity remains downward?",
+    "question_type": "object_spatial_transformation",
+    "target_object": null,
+    "intervention": {
+      "kind": "rotate_scene",
+      "angle_degrees": 180,
+      "gravity": "world_down"
+    }
+  },
+  {
+    "question_id": "image4_q04",
+    "sample_id": "image4",
+    "image": "data/image4/image4.png",
+    "svg_file": "data/image4/image4.svg",
+    "semantic_file": "data/image4/image4_semantic.txt",
+    "question": "What if the rocket starts touching the side of the launch pad instead of standing on top of it?",
+    "question_type": "relational_change",
+    "target_object": "rocket",
+    "intervention": {
+      "kind": "set_relation",
+      "reference_object": "launch_pad",
+      "from_relation": "supported_on_top",
+      "to_relation": "side_contact"
+    }
+  },
+  {
+    "question_id": "image5_q01",
+    "sample_id": "image5",
+    "image": "data/image5/image5.png",
+    "svg_file": "data/image5/image5.svg",
+    "semantic_file": "data/image5/image5_semantic.txt",
+    "question": "What if the ground beneath the car is removed?",
+    "question_type": "object_removal",
+    "target_object": "ground",
+    "intervention": {
+      "kind": "remove"
+    }
+  },
+  {
+    "question_id": "image5_q02",
+    "sample_id": "image5",
+    "image": "data/image5/image5.png",
+    "svg_file": "data/image5/image5.svg",
+    "semantic_file": "data/image5/image5_semantic.txt",
+    "question": "What if the car starts a short distance above the ground instead of resting on it?",
+    "question_type": "object_spatial_transformation",
+    "target_object": "car",
+    "intervention": {
+      "kind": "translate",
+      "direction": "up_off_ground"
+    }
+  },
+  {
+    "question_id": "image5_q03",
+    "sample_id": "image5",
+    "image": "data/image5/image5.png",
+    "svg_file": "data/image5/image5.svg",
+    "semantic_file": "data/image5/image5_semantic.txt",
+    "question": "What if the pendulum hanging inside the car is 50 percent longer?",
+    "question_type": "object_spatial_transformation",
+    "target_object": "pendulum",
+    "intervention": {
+      "kind": "lengthen",
+      "factor": 1.5,
+      "anchor": "car_roof"
+    }
+  },
+  {
+    "question_id": "image5_q04",
+    "sample_id": "image5",
+    "image": "data/image5/image5.png",
+    "svg_file": "data/image5/image5.svg",
+    "semantic_file": "data/image5/image5_semantic.txt",
+    "question": "What if the pendulum is detached from the car roof as the car moves?",
+    "question_type": "relational_change",
+    "target_object": "pendulum",
+    "intervention": {
+      "kind": "set_relation",
+      "reference_object": "car",
+      "from_relation": "attached_to_roof",
+      "to_relation": "detached"
+    }
+  },
+  {
+    "question_id": "image6_q01",
+    "sample_id": "image6",
+    "image": "data/image6/image6.png",
+    "svg_file": "data/image6/image6.svg",
+    "semantic_file": "data/image6/image6_semantic.txt",
+    "question": "What if the third domino in the chain is removed, leaving a gap?",
+    "question_type": "object_removal",
+    "target_object": "domino_3",
+    "intervention": {
+      "kind": "remove"
+    }
+  },
+  {
+    "question_id": "image6_q02",
+    "sample_id": "image6",
+    "image": "data/image6/image6.png",
+    "svg_file": "data/image6/image6.svg",
+    "semantic_file": "data/image6/image6_semantic.txt",
+    "question": "What if the rightmost domino is moved farther right, away from the next domino?",
+    "question_type": "object_spatial_transformation",
+    "target_object": "domino_1",
+    "intervention": {
+      "kind": "translate",
+      "direction": "right"
+    }
+  },
+  {
+    "question_id": "image6_q03",
+    "sample_id": "image6",
+    "image": "data/image6/image6.png",
+    "svg_file": "data/image6/image6.svg",
+    "semantic_file": "data/image6/image6_semantic.txt",
+    "question": "What if the fourth domino is already tilted toward the next domino before the hand pushes?",
+    "question_type": "object_spatial_transformation",
+    "target_object": "domino_4",
+    "intervention": {
+      "kind": "rotate",
+      "angle_degrees": 15,
+      "direction": "toward_domino_5",
+      "pivot": "base"
+    }
+  },
+  {
+    "question_id": "image6_q04",
+    "sample_id": "image6",
+    "image": "data/image6/image6.png",
+    "svg_file": "data/image6/image6.svg",
+    "semantic_file": "data/image6/image6_semantic.txt",
+    "question": "What if the hand pushes domino_3 directly instead of domino_1?",
+    "question_type": "relational_change",
+    "target_object": "hand",
+    "intervention": {
+      "kind": "set_relation",
+      "reference_object": "domino_3",
+      "instead_of_object": "domino_1",
+      "from_relation": "pushes_domino_1",
+      "to_relation": "pushes_domino_3"
+    }
+  },
+  {
+    "question_id": "image7_q01",
+    "sample_id": "image7",
+    "image": "data/image7/image7.png",
+    "svg_file": "data/image7/image7.svg",
+    "semantic_file": "data/image7/image7_semantic.txt",
+    "question": "What if the ceiling supporting the pendulum is removed?",
+    "question_type": "object_removal",
+    "target_object": "ceiling",
+    "intervention": {
+      "kind": "remove"
+    }
+  },
+  {
+    "question_id": "image7_q02",
+    "sample_id": "image7",
+    "image": "data/image7/image7.png",
+    "svg_file": "data/image7/image7.svg",
+    "semantic_file": "data/image7/image7_semantic.txt",
+    "question": "What if the pendulum starts at a larger angle to the left while its ceiling pivot stays fixed?",
+    "question_type": "object_spatial_transformation",
+    "target_object": "pendulum",
+    "intervention": {
+      "kind": "rotate",
+      "angle_degrees": 30,
+      "direction": "farther_left",
+      "pivot": "ceiling_attachment"
+    }
+  },
+  {
+    "question_id": "image7_q03",
+    "sample_id": "image7",
+    "image": "data/image7/image7.png",
+    "svg_file": "data/image7/image7.svg",
+    "semantic_file": "data/image7/image7_semantic.txt",
+    "question": "What if the pendulum string is 50 percent longer while its ceiling pivot stays fixed?",
+    "question_type": "object_spatial_transformation",
+    "target_object": "pendulum",
+    "intervention": {
+      "kind": "lengthen",
+      "factor": 1.5,
+      "anchor": "ceiling_attachment"
+    }
+  },
+  {
+    "question_id": "image7_q04",
+    "sample_id": "image7",
+    "image": "data/image7/image7.png",
+    "svg_file": "data/image7/image7.svg",
+    "semantic_file": "data/image7/image7_semantic.txt",
+    "question": "What if the pendulum is attached at the far right end of the ceiling instead of its current attachment point?",
+    "question_type": "relational_change",
+    "target_object": "pendulum",
+    "intervention": {
+      "kind": "set_relation",
+      "reference_object": "ceiling",
+      "from_relation": "attached_near_center",
+      "to_relation": "attached_at_right_end"
+    }
+  },
+  {
+    "question_id": "image8_q01",
+    "sample_id": "image8",
+    "image": "data/image8/image8.png",
+    "svg_file": "data/image8/image8.svg",
+    "semantic_file": "data/image8/image8_semantic.txt",
+    "question": "What if the spring holding the block is removed?",
+    "question_type": "object_removal",
+    "target_object": "spring",
+    "intervention": {
+      "kind": "remove"
+    }
+  },
+  {
+    "question_id": "image8_q02",
+    "sample_id": "image8",
+    "image": "data/image8/image8.png",
+    "svg_file": "data/image8/image8.svg",
+    "semantic_file": "data/image8/image8_semantic.txt",
+    "question": "What if the block is pulled farther downward while the spring stays attached?",
+    "question_type": "object_spatial_transformation",
+    "target_object": "block",
+    "intervention": {
+      "kind": "translate",
+      "direction": "down"
+    }
+  },
+  {
+    "question_id": "image8_q03",
+    "sample_id": "image8",
+    "image": "data/image8/image8.png",
+    "svg_file": "data/image8/image8.svg",
+    "semantic_file": "data/image8/image8_semantic.txt",
+    "question": "What if the hanging block is twice as large?",
+    "question_type": "object_spatial_transformation",
+    "target_object": "block",
+    "intervention": {
+      "kind": "scale",
+      "factor": 2.0
+    }
+  },
+  {
+    "question_id": "image8_q04",
+    "sample_id": "image8",
+    "image": "data/image8/image8.png",
+    "svg_file": "data/image8/image8.svg",
+    "semantic_file": "data/image8/image8_semantic.txt",
+    "question": "What if the spring is attached to the side of the block instead of its top?",
+    "question_type": "relational_change",
+    "target_object": "spring",
+    "intervention": {
+      "kind": "set_relation",
+      "reference_object": "block",
+      "from_relation": "attached_at_top",
+      "to_relation": "attached_at_side"
+    }
+  },
+  {
+    "question_id": "image9_q01",
+    "sample_id": "image9",
+    "image": "data/image9/image9.png",
+    "svg_file": "data/image9/image9.svg",
+    "semantic_file": "data/image9/image9_semantic.txt",
+    "question": "What if the left cart is removed before the right cart moves?",
+    "question_type": "object_removal",
+    "target_object": "cart_2",
+    "intervention": {
+      "kind": "remove"
+    }
+  },
+  {
+    "question_id": "image9_q02",
+    "sample_id": "image9",
+    "image": "data/image9/image9.png",
+    "svg_file": "data/image9/image9.svg",
+    "semantic_file": "data/image9/image9_semantic.txt",
+    "question": "What if the left cart starts much closer to the right cart?",
+    "question_type": "object_spatial_transformation",
+    "target_object": "cart_2",
+    "intervention": {
+      "kind": "translate",
+      "direction": "right"
+    }
+  },
+  {
+    "question_id": "image9_q03",
+    "sample_id": "image9",
+    "image": "data/image9/image9.png",
+    "svg_file": "data/image9/image9.svg",
+    "semantic_file": "data/image9/image9_semantic.txt",
+    "question": "What if the left cart is 50 percent larger than it is now?",
+    "question_type": "object_spatial_transformation",
+    "target_object": "cart_2",
+    "intervention": {
+      "kind": "scale",
+      "factor": 1.5
+    }
+  },
+  {
+    "question_id": "image9_q04",
+    "sample_id": "image9",
+    "image": "data/image9/image9.png",
+    "svg_file": "data/image9/image9.svg",
+    "semantic_file": "data/image9/image9_semantic.txt",
+    "question": "What if the left cart is placed on top of the right cart instead of beside it on the ground?",
+    "question_type": "relational_change",
+    "target_object": "cart_2",
+    "intervention": {
+      "kind": "set_relation",
+      "reference_object": "cart",
+      "from_relation": "beside_on_ground",
+      "to_relation": "supported_on_top"
+    }
+  },
+  {
+    "question_id": "image10_q01",
+    "sample_id": "image10",
+    "image": "data/image10/image10.png",
+    "svg_file": "data/image10/image10.svg",
+    "semantic_file": "data/image10/image10_semantic.txt",
+    "question": "What if the table beneath the ball is removed?",
+    "question_type": "object_removal",
+    "target_object": "table",
+    "intervention": {
+      "kind": "remove"
+    }
+  },
+  {
+    "question_id": "image10_q02",
+    "sample_id": "image10",
+    "image": "data/image10/image10.png",
+    "svg_file": "data/image10/image10.svg",
+    "semantic_file": "data/image10/image10_semantic.txt",
+    "question": "What if the ball starts just beyond the right edge of the table?",
+    "question_type": "object_spatial_transformation",
+    "target_object": "ball",
+    "intervention": {
+      "kind": "translate",
+      "direction": "right_past_table_edge"
+    }
+  },
+  {
+    "question_id": "image10_q03",
+    "sample_id": "image10",
+    "image": "data/image10/image10.png",
+    "svg_file": "data/image10/image10.svg",
+    "semantic_file": "data/image10/image10_semantic.txt",
+    "question": "What if the entire table, ball, and ground scene is turned upside down while world gravity remains downward?",
+    "question_type": "object_spatial_transformation",
+    "target_object": null,
+    "intervention": {
+      "kind": "rotate_scene",
+      "angle_degrees": 180,
+      "gravity": "world_down"
+    }
+  },
+  {
+    "question_id": "image10_q04",
+    "sample_id": "image10",
+    "image": "data/image10/image10.png",
+    "svg_file": "data/image10/image10.svg",
+    "semantic_file": "data/image10/image10_semantic.txt",
+    "question": "What if the ball is placed on the ground beneath the table instead of on the tabletop?",
+    "question_type": "relational_change",
+    "target_object": "ball",
+    "intervention": {
+      "kind": "set_relation",
+      "reference_object": "ground",
+      "instead_of_object": "table",
+      "from_relation": "supported_by_table",
+      "to_relation": "supported_by_ground"
+    }
+  },
+  {
+    "question_id": "image11_q01",
+    "sample_id": "image11",
+    "image": "data/image11/image11.png",
+    "svg_file": "data/image11/image11.svg",
+    "semantic_file": "data/image11/image11_semantic.txt",
+    "question": "What if the ground beneath the four balls is removed?",
+    "question_type": "object_removal",
+    "target_object": "ground",
+    "intervention": {
+      "kind": "remove"
+    }
+  },
+  {
+    "question_id": "image11_q02",
+    "sample_id": "image11",
+    "image": "data/image11/image11.png",
+    "svg_file": "data/image11/image11.svg",
+    "semantic_file": "data/image11/image11_semantic.txt",
+    "question": "What if the highest ball starts even farther above the ground?",
+    "question_type": "object_spatial_transformation",
+    "target_object": "ball",
+    "intervention": {
+      "kind": "translate",
+      "direction": "up"
+    }
+  },
+  {
+    "question_id": "image11_q03",
+    "sample_id": "image11",
+    "image": "data/image11/image11.png",
+    "svg_file": "data/image11/image11.svg",
+    "semantic_file": "data/image11/image11_semantic.txt",
+    "question": "What if ball_2 is twice as large as the other balls?",
+    "question_type": "object_spatial_transformation",
+    "target_object": "ball_2",
+    "intervention": {
+      "kind": "scale",
+      "factor": 2.0
+    }
+  },
+  {
+    "question_id": "image11_q04",
+    "sample_id": "image11",
+    "image": "data/image11/image11.png",
+    "svg_file": "data/image11/image11.svg",
+    "semantic_file": "data/image11/image11_semantic.txt",
+    "question": "What if the highest ball begins directly above ball_2 instead of over empty ground?",
+    "question_type": "relational_change",
+    "target_object": "ball",
+    "intervention": {
+      "kind": "set_relation",
+      "reference_object": "ball_2",
+      "from_relation": "offset_above",
+      "to_relation": "aligned_above"
+    }
+  },
+  {
+    "question_id": "image12_q01",
+    "sample_id": "image12",
+    "image": "data/image12/image12.png",
+    "svg_file": "data/image12/image12.svg",
+    "semantic_file": "data/image12/image12_semantic.txt",
+    "question": "What if the cannon is removed while the projectile remains?",
+    "question_type": "object_removal",
+    "target_object": "cannon",
+    "intervention": {
+      "kind": "remove"
+    }
+  },
+  {
+    "question_id": "image12_q02",
+    "sample_id": "image12",
+    "image": "data/image12/image12.png",
+    "svg_file": "data/image12/image12.svg",
+    "semantic_file": "data/image12/image12_semantic.txt",
+    "question": "What if the cannon barrel is aimed 30 degrees higher before firing?",
+    "question_type": "object_spatial_transformation",
+    "target_object": "cannon",
+    "intervention": {
+      "kind": "rotate",
+      "angle_degrees": 30,
+      "direction": "up",
+      "pivot": "wheel_axle"
+    }
+  },
+  {
+    "question_id": "image12_q03",
+    "sample_id": "image12",
+    "image": "data/image12/image12.png",
+    "svg_file": "data/image12/image12.svg",
+    "semantic_file": "data/image12/image12_semantic.txt",
+    "question": "What if the entire cannon scene is turned upside down while world gravity remains downward?",
+    "question_type": "object_spatial_transformation",
+    "target_object": null,
+    "intervention": {
+      "kind": "rotate_scene",
+      "angle_degrees": 180,
+      "gravity": "world_down"
+    }
+  },
+  {
+    "question_id": "image12_q04",
+    "sample_id": "image12",
+    "image": "data/image12/image12.png",
+    "svg_file": "data/image12/image12.svg",
+    "semantic_file": "data/image12/image12_semantic.txt",
+    "question": "What if the projectile rests on the ground in front of the cannon instead of at its muzzle?",
+    "question_type": "relational_change",
+    "target_object": "projectile",
+    "intervention": {
+      "kind": "set_relation",
+      "reference_object": "ground",
+      "instead_of_object": "cannon",
+      "from_relation": "at_muzzle",
+      "to_relation": "supported_by_ground"
+    }
+  },
+  {
+    "question_id": "image13_q01",
+    "sample_id": "image13",
+    "image": "data/image13/image13.png",
+    "svg_file": "data/image13/image13.svg",
+    "semantic_file": "data/image13/image13_semantic.txt",
+    "question": "What if the nail in the pendulum's path is removed?",
+    "question_type": "object_removal",
+    "target_object": "nail",
+    "intervention": {
+      "kind": "remove"
+    }
+  },
+  {
+    "question_id": "image13_q02",
+    "sample_id": "image13",
+    "image": "data/image13/image13.png",
+    "svg_file": "data/image13/image13.svg",
+    "semantic_file": "data/image13/image13_semantic.txt",
+    "question": "What if the nail is moved closer to the hanging pendulum's starting position?",
+    "question_type": "object_spatial_transformation",
+    "target_object": "nail",
+    "intervention": {
+      "kind": "translate",
+      "direction": "left_toward_pendulum"
+    }
+  },
+  {
+    "question_id": "image13_q03",
+    "sample_id": "image13",
+    "image": "data/image13/image13.png",
+    "svg_file": "data/image13/image13.svg",
+    "semantic_file": "data/image13/image13_semantic.txt",
+    "question": "What if the pendulum string is 25 percent longer while the nail stays in place?",
+    "question_type": "object_spatial_transformation",
+    "target_object": "pendulum",
+    "intervention": {
+      "kind": "lengthen",
+      "factor": 1.25,
+      "anchor": "ceiling_attachment"
+    }
+  },
+  {
+    "question_id": "image13_q04",
+    "sample_id": "image13",
+    "image": "data/image13/image13.png",
+    "svg_file": "data/image13/image13.svg",
+    "semantic_file": "data/image13/image13_semantic.txt",
+    "question": "What if the pendulum string is attached to the nail instead of the ceiling?",
+    "question_type": "relational_change",
+    "target_object": "pendulum",
+    "intervention": {
+      "kind": "set_relation",
+      "reference_object": "nail",
+      "instead_of_object": "ceiling",
+      "from_relation": "attached_to_ceiling",
+      "to_relation": "attached_to_nail"
+    }
+  },
+  {
+    "question_id": "image14_q01",
+    "sample_id": "image14",
+    "image": "data/image14/image14.png",
+    "svg_file": "data/image14/image14.svg",
+    "semantic_file": "data/image14/image14_semantic.txt",
+    "question": "What if the curved track beneath the ball is removed?",
+    "question_type": "object_removal",
+    "target_object": "track",
+    "intervention": {
+      "kind": "remove"
+    }
+  },
+  {
+    "question_id": "image14_q02",
+    "sample_id": "image14",
+    "image": "data/image14/image14.png",
+    "svg_file": "data/image14/image14.svg",
+    "semantic_file": "data/image14/image14_semantic.txt",
+    "question": "What if the ball starts farther down the curved track, past its first crest?",
+    "question_type": "object_spatial_transformation",
+    "target_object": "ball",
+    "intervention": {
+      "kind": "translate",
+      "direction": "down_track"
+    }
+  },
+  {
+    "question_id": "image14_q03",
+    "sample_id": "image14",
+    "image": "data/image14/image14.png",
+    "svg_file": "data/image14/image14.svg",
+    "semantic_file": "data/image14/image14_semantic.txt",
+    "question": "What if the entire ball-and-track scene is turned upside down while world gravity remains downward?",
+    "question_type": "object_spatial_transformation",
+    "target_object": null,
+    "intervention": {
+      "kind": "rotate_scene",
+      "angle_degrees": 180,
+      "gravity": "world_down"
+    }
+  },
+  {
+    "question_id": "image14_q04",
+    "sample_id": "image14",
+    "image": "data/image14/image14.png",
+    "svg_file": "data/image14/image14.svg",
+    "semantic_file": "data/image14/image14_semantic.txt",
+    "question": "What if the ball starts below the curved track instead of resting on its upper surface?",
+    "question_type": "relational_change",
+    "target_object": "ball",
+    "intervention": {
+      "kind": "set_relation",
+      "reference_object": "track",
+      "from_relation": "supported_above",
+      "to_relation": "below_without_support"
+    }
+  },
+  {
+    "question_id": "image15_q01",
+    "sample_id": "image15",
+    "image": "data/image15/image15.png",
+    "svg_file": "data/image15/image15.svg",
+    "semantic_file": "data/image15/image15_semantic.txt",
+    "question": "What if the curved ramp is removed from the ball's path?",
+    "question_type": "object_removal",
+    "target_object": "ramp",
+    "intervention": {
+      "kind": "remove"
+    }
+  },
+  {
+    "question_id": "image15_q02",
+    "sample_id": "image15",
+    "image": "data/image15/image15.png",
+    "svg_file": "data/image15/image15.svg",
+    "semantic_file": "data/image15/image15_semantic.txt",
+    "question": "What if the ball starts much closer to the foot of the curved ramp?",
+    "question_type": "object_spatial_transformation",
+    "target_object": "ball",
+    "intervention": {
+      "kind": "translate",
+      "direction": "right_toward_ramp"
+    }
+  },
+  {
+    "question_id": "image15_q03",
+    "sample_id": "image15",
+    "image": "data/image15/image15.png",
+    "svg_file": "data/image15/image15.svg",
+    "semantic_file": "data/image15/image15_semantic.txt",
+    "question": "What if the ball is twice as large before it rolls toward the ramp?",
+    "question_type": "object_spatial_transformation",
+    "target_object": "ball",
+    "intervention": {
+      "kind": "scale",
+      "factor": 2.0
+    }
+  },
+  {
+    "question_id": "image15_q04",
+    "sample_id": "image15",
+    "image": "data/image15/image15.png",
+    "svg_file": "data/image15/image15.svg",
+    "semantic_file": "data/image15/image15_semantic.txt",
+    "question": "What if the ball starts halfway up the curved ramp instead of on the flat ground?",
+    "question_type": "relational_change",
+    "target_object": "ball",
+    "intervention": {
+      "kind": "set_relation",
+      "reference_object": "ramp",
+      "from_relation": "supported_on_flat_section",
+      "to_relation": "supported_on_ramp"
+    }
+  },
+  {
+    "question_id": "physic_q01",
+    "sample_id": "physic",
+    "image": "data/physic/physic.png",
+    "svg_file": "data/physic/physic.svg",
+    "semantic_file": "data/physic/physic_semantic.txt",
+    "question": "What if the box at the foot of the ramp is removed?",
+    "question_type": "object_removal",
+    "target_object": "box",
+    "intervention": {
+      "kind": "remove"
+    }
+  },
+  {
+    "question_id": "physic_q02",
+    "sample_id": "physic",
+    "image": "data/physic/physic.png",
+    "svg_file": "data/physic/physic.svg",
+    "semantic_file": "data/physic/physic_semantic.txt",
+    "question": "What if the box starts closer to the foot of the ramp?",
+    "question_type": "object_spatial_transformation",
+    "target_object": "box",
+    "intervention": {
+      "kind": "translate",
+      "direction": "left_toward_ramp"
+    }
+  },
+  {
+    "question_id": "physic_q03",
+    "sample_id": "physic",
+    "image": "data/physic/physic.png",
+    "svg_file": "data/physic/physic.svg",
+    "semantic_file": "data/physic/physic_semantic.txt",
+    "question": "What if the entire ball, box, and surface scene is turned upside down while world gravity remains downward?",
+    "question_type": "object_spatial_transformation",
+    "target_object": null,
+    "intervention": {
+      "kind": "rotate_scene",
+      "angle_degrees": 180,
+      "gravity": "world_down"
+    }
+  },
+  {
+    "question_id": "physic_q04",
+    "sample_id": "physic",
+    "image": "data/physic/physic.png",
+    "svg_file": "data/physic/physic.svg",
+    "semantic_file": "data/physic/physic_semantic.txt",
+    "question": "What if the box rests on the ramp in front of the ball instead of on the flat section?",
+    "question_type": "relational_change",
+    "target_object": "box",
+    "intervention": {
+      "kind": "set_relation",
+      "reference_object": "surface",
+      "from_relation": "supported_on_flat_section",
+      "to_relation": "supported_on_ramp"
+    }
+  },
+  {
+    "question_id": "physic2_q01",
+    "sample_id": "physic2",
+    "image": "data/physic2/physic2.png",
+    "svg_file": "data/physic2/physic2.svg",
+    "semantic_file": "data/physic2/physic2_semantic.txt",
+    "question": "What if the skateboard beneath the ball is removed?",
+    "question_type": "object_removal",
+    "target_object": "skateboard",
+    "intervention": {
+      "kind": "remove"
+    }
+  },
+  {
+    "question_id": "physic2_q02",
+    "sample_id": "physic2",
+    "image": "data/physic2/physic2.png",
+    "svg_file": "data/physic2/physic2.svg",
+    "semantic_file": "data/physic2/physic2_semantic.txt",
+    "question": "What if the ball starts closer to the downhill end of the skateboard?",
+    "question_type": "object_spatial_transformation",
+    "target_object": "ball",
+    "intervention": {
+      "kind": "translate",
+      "direction": "downhill_along_skateboard"
+    }
+  },
+  {
+    "question_id": "physic2_q03",
+    "sample_id": "physic2",
+    "image": "data/physic2/physic2.png",
+    "svg_file": "data/physic2/physic2.svg",
+    "semantic_file": "data/physic2/physic2_semantic.txt",
+    "question": "What if the ball on the skateboard is twice as large?",
+    "question_type": "object_spatial_transformation",
+    "target_object": "ball",
+    "intervention": {
+      "kind": "scale",
+      "factor": 2.0
+    }
+  },
+  {
+    "question_id": "physic2_q04",
+    "sample_id": "physic2",
+    "image": "data/physic2/physic2.png",
+    "svg_file": "data/physic2/physic2.svg",
+    "semantic_file": "data/physic2/physic2_semantic.txt",
+    "question": "What if the ball starts on the slope beside the skateboard instead of riding on it?",
+    "question_type": "relational_change",
+    "target_object": "ball",
+    "intervention": {
+      "kind": "set_relation",
+      "reference_object": "surface",
+      "instead_of_object": "skateboard",
+      "from_relation": "supported_by_skateboard",
+      "to_relation": "supported_by_slope"
+    }
+  },
+  {
+    "question_id": "physic3_q01",
+    "sample_id": "physic3",
+    "image": "data/physic3/physic3.png",
+    "svg_file": "data/physic3/physic3.svg",
+    "semantic_file": "data/physic3/physic3_semantic.txt",
+    "question": "What if the cart beneath the ball is removed?",
+    "question_type": "object_removal",
+    "target_object": "cart",
+    "intervention": {
+      "kind": "remove"
+    }
+  },
+  {
+    "question_id": "physic3_q02",
+    "sample_id": "physic3",
+    "image": "data/physic3/physic3.png",
+    "svg_file": "data/physic3/physic3.svg",
+    "semantic_file": "data/physic3/physic3_semantic.txt",
+    "question": "What if the ball starts at the right edge of the cart instead of near its middle?",
+    "question_type": "object_spatial_transformation",
+    "target_object": "ball",
+    "intervention": {
+      "kind": "translate",
+      "direction": "right_to_cart_edge"
+    }
+  },
+  {
+    "question_id": "physic3_q03",
+    "sample_id": "physic3",
+    "image": "data/physic3/physic3.png",
+    "svg_file": "data/physic3/physic3.svg",
+    "semantic_file": "data/physic3/physic3_semantic.txt",
+    "question": "What if the ball on the cart is 50 percent larger?",
+    "question_type": "object_spatial_transformation",
+    "target_object": "ball",
+    "intervention": {
+      "kind": "scale",
+      "factor": 1.5
+    }
+  },
+  {
+    "question_id": "physic3_q04",
+    "sample_id": "physic3",
+    "image": "data/physic3/physic3.png",
+    "svg_file": "data/physic3/physic3.svg",
+    "semantic_file": "data/physic3/physic3_semantic.txt",
+    "question": "What if the ball starts on the ground beside the cart instead of resting on it?",
+    "question_type": "relational_change",
+    "target_object": "ball",
+    "intervention": {
+      "kind": "set_relation",
+      "reference_object": "surface",
+      "instead_of_object": "cart",
+      "from_relation": "supported_by_cart",
+      "to_relation": "supported_by_ground"
+    }
+  },
+  {
+    "question_id": "physic4_q01",
+    "sample_id": "physic4",
+    "image": "data/physic4/physic4.png",
+    "svg_file": "data/physic4/physic4.svg",
+    "semantic_file": "data/physic4/physic4_semantic.txt",
+    "question": "What if the wall in front of the thrown ball is removed?",
+    "question_type": "object_removal",
+    "target_object": "wall",
+    "intervention": {
+      "kind": "remove"
+    }
+  },
+  {
+    "question_id": "physic4_q02",
+    "sample_id": "physic4",
+    "image": "data/physic4/physic4.png",
+    "svg_file": "data/physic4/physic4.svg",
+    "semantic_file": "data/physic4/physic4_semantic.txt",
+    "question": "What if the wall is moved closer to the person?",
+    "question_type": "object_spatial_transformation",
+    "target_object": "wall",
+    "intervention": {
+      "kind": "translate",
+      "direction": "left_toward_person"
+    }
+  },
+  {
+    "question_id": "physic4_q03",
+    "sample_id": "physic4",
+    "image": "data/physic4/physic4.png",
+    "svg_file": "data/physic4/physic4.svg",
+    "semantic_file": "data/physic4/physic4_semantic.txt",
+    "question": "What if the wall is tilted 30 degrees while its base stays on the ground?",
+    "question_type": "object_spatial_transformation",
+    "target_object": "wall",
+    "intervention": {
+      "kind": "rotate",
+      "angle_degrees": 30,
+      "pivot": "base"
+    }
+  },
+  {
+    "question_id": "physic4_q04",
+    "sample_id": "physic4",
+    "image": "data/physic4/physic4.png",
+    "svg_file": "data/physic4/physic4.svg",
+    "semantic_file": "data/physic4/physic4_semantic.txt",
+    "question": "What if the ball starts against the wall instead of near the person's hand?",
+    "question_type": "relational_change",
+    "target_object": "ball",
+    "intervention": {
+      "kind": "set_relation",
+      "reference_object": "wall",
+      "instead_of_object": "person",
+      "from_relation": "near_person",
+      "to_relation": "touching_wall"
+    }
+  },
+  {
+    "question_id": "physic5_q01",
+    "sample_id": "physic5",
+    "image": "data/physic5/physic5.png",
+    "svg_file": "data/physic5/physic5.svg",
+    "semantic_file": "data/physic5/physic5_semantic.txt",
+    "question": "What if the larger resting ball is removed before the high ball falls?",
+    "question_type": "object_removal",
+    "target_object": "ball_2",
+    "intervention": {
+      "kind": "remove"
+    }
+  },
+  {
+    "question_id": "physic5_q02",
+    "sample_id": "physic5",
+    "image": "data/physic5/physic5.png",
+    "svg_file": "data/physic5/physic5.svg",
+    "semantic_file": "data/physic5/physic5_semantic.txt",
+    "question": "What if the high ball starts directly above ball_3 instead of between the two resting balls?",
+    "question_type": "object_spatial_transformation",
+    "target_object": "ball_1",
+    "intervention": {
+      "kind": "translate",
+      "direction": "right_above_ball_3"
+    }
+  },
+  {
+    "question_id": "physic5_q03",
+    "sample_id": "physic5",
+    "image": "data/physic5/physic5.png",
+    "svg_file": "data/physic5/physic5.svg",
+    "semantic_file": "data/physic5/physic5_semantic.txt",
+    "question": "What if the high ball is twice as large before it falls?",
+    "question_type": "object_spatial_transformation",
+    "target_object": "ball_1",
+    "intervention": {
+      "kind": "scale",
+      "factor": 2.0
+    }
+  },
+  {
+    "question_id": "physic5_q04",
+    "sample_id": "physic5",
+    "image": "data/physic5/physic5.png",
+    "svg_file": "data/physic5/physic5.svg",
+    "semantic_file": "data/physic5/physic5_semantic.txt",
+    "question": "What if the high ball starts touching ball_2 instead of beginning far above it?",
+    "question_type": "relational_change",
+    "target_object": "ball_1",
+    "intervention": {
+      "kind": "set_relation",
+      "reference_object": "ball_2",
+      "from_relation": "separated_above",
+      "to_relation": "in_contact"
+    }
+  }
+]
