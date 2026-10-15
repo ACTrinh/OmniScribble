@@ -40,13 +40,20 @@ OmniScribble has two stages. Stage 1 reasons about the scene, decomposes it into
 Clone the repository and create a dedicated **conda environment**:
 
 ```bash
-git clone [https://github.com/ACTrinh/OmniScribble.git](https://github.com/ACTrinh/OmniScribble.git)
+git clone https://github.com/ACTrinh/OmniScribble.git
 cd OmniScribble
 
 conda create -n omniscribble python=3.10 -y
 conda activate omniscribble
 pip install -r requirements.txt
+```
+### Install PyDiffVG
 
+```bash
+git clone https://github.com/BachiLi/diffvg.git
+cd diffvg
+git submodule update --init --recursive
+python setup.py install
 ```
 
 ### Download Checkpoint
@@ -54,9 +61,8 @@ pip install -r requirements.txt
 Download the pre-trained model weights from Hugging Face before running the pipeline:
 
 ```bash
-pip install huggingface_hub
+pip install -U "huggingface_hub[cli]"
 hf download ali-vilab/text-to-video-ms-1.7b --local-dir ./text-to-video-ms-1.7b
-
 ```
 
 ## Quick Start
@@ -65,17 +71,16 @@ Launch the interactive interface:
 
 ```bash
 uvicorn app:app --host 0.0.0.0 --port 8000 --reload
-
 ```
 
-Then open [http://localhost:8000](http://localhost:8000). To run the command-line pipeline on a bundled example:
+Then open [http://localhost:8000](http://localhost:8000). 
+Run this command to get the animation of one sketch:
 
 ```bash
 python animate_omniscribble.py \
     --sketch 'physic' \
     --caption 'A ball rolls down the ramp, strikes the box and pushes it along the ground before both stop.' \
     --num_frames 20
-
 ```
 
 ## Acknowledgements
