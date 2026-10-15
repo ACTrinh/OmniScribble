@@ -142,7 +142,6 @@ const initializeGalleries = async () => {
 };
 
 const initPage = () => {
-  document.querySelector("[data-year]").textContent = new Date().getFullYear();
   const header = document.querySelector("[data-header]");
   const glow = document.querySelector(".pointer-glow");
 

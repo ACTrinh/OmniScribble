@@ -178,17 +178,14 @@ body:hover .pointer-glow { opacity: 1; }
 .mock-notice { display: flex; gap: 10px; align-items: center; margin: 20px 0 0; color: rgba(255,255,255,.48); font-size: 11px; }
 .mock-notice span { width: 7px; height: 7px; background: var(--coral); border-radius: 50%; }
 
-.site-footer { display: grid; grid-template-columns: 1fr minmax(300px, 1.2fr) 1fr; gap: 30px; align-items: center; padding: 35px 32px; color: rgba(255,255,255,.66); background: var(--ink); font-size: 11px; }
+.site-footer { display: flex; justify-content: center; align-items: center; padding: 35px 32px; color: rgba(255,255,255,.66); background: var(--ink); font-size: 11px; text-align: center; }
 .site-footer p { margin: 0; line-height: 1.5; }
-.site-footer p:nth-child(2) { text-align: center; }
-.site-footer p:last-child { text-align: right; }
-.footer-wordmark { color: white; }
 
 .bibtex-section { padding: 25px 0 145px; }
 .bibtex-layout { display: grid; grid-template-columns: minmax(220px, .42fr) minmax(0, 1fr); gap: 70px; align-items: start; margin-top: 58px; }
 .bibtex-layout .eyebrow { margin-bottom: 18px; color: var(--purple-dark); }
 .bibtex-layout .display-heading { font-size: clamp(46px, 5vw, 72px); }
-.bibtex-code { margin: 0; padding: 30px 32px; overflow-x: auto; color: #edf0ff; background: var(--ink); border-left: 6px solid var(--lime); box-shadow: 0 20px 55px rgba(18,22,44,.14); font: 12px/1.75 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.bibtex-code { margin: 0; padding: 30px 32px; overflow-x: auto; color: var(--ink); background: var(--paper-bright); border: 1px solid rgba(18,22,44,.12); border-left: 6px solid var(--purple); box-shadow: 0 20px 55px rgba(18,22,44,.1); font: 12px/1.75 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
 
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.22,.8,.3,1); }
 .reveal.is-visible { opacity: 1; transform: none; }
@@ -206,8 +203,6 @@ body:hover .pointer-glow { opacity: 1; }
   .highlight-item p { grid-column: 3; }
   .comparison-stage { grid-template-columns: 230px minmax(0, 1fr); }
   .result-card { flex-basis: 100%; }
-  .site-footer { grid-template-columns: 1fr 1fr; }
-  .site-footer p:nth-child(2) { display: none; }
 }
 
 @media (max-width: 700px) {
@@ -244,8 +239,7 @@ body:hover .pointer-glow { opacity: 1; }
   .carousel { padding: 13px; }
   .carousel-topline > div:first-child { display: grid; gap: 4px; }
   .drag-hint { display: none; }
-  .site-footer { grid-template-columns: 1fr; padding-inline: 20px; }
-  .site-footer p:last-child { text-align: left; }
+  .site-footer { padding-inline: 20px; }
   .bibtex-section { padding-bottom: 90px; }
   .bibtex-layout { grid-template-columns: 1fr; gap: 32px; margin-top: 42px; }
   .bibtex-code { padding: 22px 20px; font-size: 10px; }
