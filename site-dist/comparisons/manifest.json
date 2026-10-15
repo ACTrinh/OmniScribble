@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-15T09:12:58.972Z",
+  "generatedAt": "2026-10-15T09:43:26.290Z",
   "groups": {
     "sketch": [
       {
@@ -50,7 +50,7 @@
         "id": "snail",
         "title": "Snail",
         "caption": "Coming soon",
-        "input": null,
+        "input": "comparisons/snail.svg",
         "results": [
           {
             "method": "Live-Sketch",
@@ -59,6 +59,10 @@
           {
             "method": "FlipSketch",
             "src": "comparisons/snail_flipsketch.gif"
+          },
+          {
+            "method": "GroupSketch",
+            "src": "comparisons/snail_groupsketch.gif"
           },
           {
             "method": "Ours",
