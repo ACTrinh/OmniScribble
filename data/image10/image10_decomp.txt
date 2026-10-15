@@ -1,2 +1,0 @@
-A ball rolls along the table toward its edge.	ball,table
-A ball reaches the edge of the table and is about to fall toward the ground.	ball,table,ground

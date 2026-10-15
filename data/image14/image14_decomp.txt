@@ -1,3 +1,0 @@
-A ball rolls down the curved track at high speed.	track,ball
-A ball follows the ramp through the curve.	track,ball
-A ball leaves the ramp and follows a ballistic arc through the air.	track,ball

@@ -1,3 +1,0 @@
-A hand pushes the first domino.	ground,hand,domino_1
-A domino falls and knocks down the next domino.	domino_1,domino_2
-The falling dominoes knock down the remaining dominoes one after another.	domino_2,domino_3,domino_4,domino_5,domino_6

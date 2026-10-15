@@ -1,3 +1,0 @@
-A ball rolls along the ground toward a steep curved ramp.	ball,ramp
-A ball climbs halfway up the steep curved ramp and loses momentum.	ball,ramp
-A ball falls back down the curved ramp.	ball,ramp

@@ -1,3 +1,0 @@
-A ball rolls down a slope toward the center.	ball,slope
-A ball rolls down the opposite slope toward the center.	ball_2,slope
-Two balls collide and bounce away from each other in opposite directions.	ball,ball_2

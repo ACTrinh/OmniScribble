@@ -1,2 +1,0 @@
-A block moves downward while stretching a spring.	block,spring
-A spring attached to the ceiling stretches downward.	spring,ceiling

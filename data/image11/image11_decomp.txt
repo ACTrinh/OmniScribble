@@ -1,4 +1,0 @@
-A ball falls to the ground and bounces repeatedly with smaller rebounds until coming to rest.	ball,ground
-A ball falls to the ground and bounces repeatedly with smaller rebounds until coming to rest.	ball_2,ground
-A ball falls to the ground and bounces repeatedly with smaller rebounds until coming to rest.	ball_3,ground
-A ball falls to the ground and bounces repeatedly with smaller rebounds until coming to rest.	ball_4,ground
