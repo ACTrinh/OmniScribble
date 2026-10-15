@@ -1,11 +1,127 @@
 {
-  "generatedAt": "2026-10-15T08:13:49.785Z",
-  "samples": [
-    {
-      "id": "mock-study",
-      "title": "Mock Study",
-      "input": "comparisons/mock-study/input.svg",
-      "results": []
-    }
-  ]
+  "generatedAt": "2026-10-15T09:12:58.972Z",
+  "groups": {
+    "sketch": [
+      {
+        "id": "park",
+        "title": "Park",
+        "caption": "A man swinging rhythmically on a swing set. In the foreground, a playful dog runs in energetic circles on the grass in front of him.",
+        "input": "comparisons/park.svg",
+        "results": [
+          {
+            "method": "Live-Sketch",
+            "src": "comparisons/park_livesketch.gif"
+          },
+          {
+            "method": "FlipSketch",
+            "src": "comparisons/park_flipsketch.gif"
+          },
+          {
+            "method": "GroupSketch",
+            "src": "comparisons/park_groupsketch.gif"
+          },
+          {
+            "method": "MoSketch",
+            "src": "comparisons/park_mosketch.gif"
+          },
+          {
+            "method": "Ours",
+            "src": "comparisons/park_ours.gif"
+          }
+        ]
+      },
+      {
+        "id": "cook",
+        "title": "Cook",
+        "caption": "Coming soon",
+        "input": null,
+        "results": [
+          {
+            "method": "Live-Sketch",
+            "src": "comparisons/cook_livesketch.gif"
+          },
+          {
+            "method": "Ours",
+            "src": "comparisons/cook_ours.gif"
+          }
+        ]
+      },
+      {
+        "id": "snail",
+        "title": "Snail",
+        "caption": "Coming soon",
+        "input": null,
+        "results": [
+          {
+            "method": "Live-Sketch",
+            "src": "comparisons/snail_livesketch.gif"
+          },
+          {
+            "method": "FlipSketch",
+            "src": "comparisons/snail_flipsketch.gif"
+          },
+          {
+            "method": "Ours",
+            "src": "comparisons/snail_ours.gif"
+          }
+        ]
+      }
+    ],
+    "video": [
+      {
+        "id": "balloon",
+        "title": "Balloon",
+        "caption": "Coming soon",
+        "input": "comparisons_video/balloon.svg",
+        "results": [
+          {
+            "method": "DynamiCrafter",
+            "src": "comparisons_video/balloon_dynami.mp4"
+          },
+          {
+            "method": "CogVideoX",
+            "src": "comparisons_video/balloon_cogvideo.mp4"
+          },
+          {
+            "method": "Ours",
+            "src": "comparisons_video/balloon_ours.gif"
+          }
+        ]
+      }
+    ],
+    "occlusion": [
+      {
+        "id": "traffic",
+        "title": "Traffic",
+        "caption": "Coming soon",
+        "input": "occlusion/traffic.svg",
+        "results": [
+          {
+            "method": "MoSketch",
+            "src": "occlusion/traffic_mosketch.gif"
+          },
+          {
+            "method": "Ours",
+            "src": "occlusion/traffic_ours.gif"
+          }
+        ]
+      },
+      {
+        "id": "train",
+        "title": "Train",
+        "caption": "Coming soon",
+        "input": "occlusion/train.svg",
+        "results": [
+          {
+            "method": "MoSketch",
+            "src": "occlusion/train_mosketch.gif"
+          },
+          {
+            "method": "Ours",
+            "src": "occlusion/train_ours.gif"
+          }
+        ]
+      }
+    ]
+  }
 }

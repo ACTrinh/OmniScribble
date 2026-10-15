@@ -1,18 +1,25 @@
 # Comparison media
 
-The project page discovers comparison samples at build time. Create one folder per input and use `input.png`, `input.jpg`, `input.webp`, or `input.svg` for the common source sketch. Add any number of result GIFs beside it:
+The build script discovers samples from filename prefixes. No sample count is fixed.
 
 ```text
-comparisons/
-└── ferris-wheel/
-    ├── input.png
-    ├── CogVideoX.gif
-    ├── DynamiCrafter.gif
-    ├── FlipSketch.gif
-    ├── Live-Sketch.gif
-    ├── MoSketch.gif
-    ├── GroupSketch.gif
-    └── Ours.gif
+project-site/
+├── comparisons/                 # sketch-based models
+│   ├── park.svg                 # common input
+│   ├── park_livesketch.gif
+│   ├── park_flipsketch.gif
+│   ├── park_groupsketch.gif
+│   ├── park_mosketch.gif
+│   └── park_ours.gif
+├── comparisons_video/           # video generation models
+│   ├── balloon.svg
+│   ├── balloon_dynami.mp4
+│   ├── balloon_cogvideo.mp4
+│   └── balloon_ours.gif
+└── occlusion/                   # occluded-object examples
+    ├── traffic.svg
+    ├── traffic_mosketch.gif
+    └── traffic_ours.gif
 ```
 
-Folder and file counts are not fixed. `node scripts/build-project-page.mjs` scans every sample directory and writes the deployed `manifest.json`; the GitHub Pages workflow runs this automatically.
+Run `node scripts/build-project-page.mjs` after adding media. The script writes `site-dist/comparisons/manifest.json`, and the page displays every discovered result for each sample.

@@ -76,22 +76,27 @@ Use `--skip_animate` to stop after scene decomposition and trajectory generation
 
 ## Project Page & Comparison Gallery
 
-The project page is published at **[actrinh.github.io/OmniScribble](https://actrinh.github.io/OmniScribble/)**. Its comparison carousel is data-driven: every sample directory and result GIF discovered under `project-site/comparisons/` is added to the site at build time.
+The project page is published at **[actrinh.github.io/OmniScribble](https://actrinh.github.io/OmniScribble/)**. Its galleries are data-driven: media is grouped by filename prefix and added to the site at build time.
 
 ```text
-project-site/comparisons/
-└── sample-name/
-    ├── input.png
-    ├── CogVideoX.gif
-    ├── DynamiCrafter.gif
-    ├── FlipSketch.gif
-    ├── Live-Sketch.gif
-    ├── MoSketch.gif
-    ├── GroupSketch.gif
-    └── Ours.gif
+project-site/
+├── comparisons/          # sketch-based models
+│   ├── park.svg
+│   ├── park_livesketch.gif
+│   ├── park_flipsketch.gif
+│   └── park_ours.gif
+├── comparisons_video/    # video generation models
+│   ├── balloon.svg
+│   ├── balloon_dynami.mp4
+│   ├── balloon_cogvideo.mp4
+│   └── balloon_ours.gif
+└── occlusion/            # occluded-object comparisons
+    ├── traffic.svg
+    ├── traffic_mosketch.gif
+    └── traffic_ours.gif
 ```
 
-The checked-in page uses clearly labeled mock previews until the comparison GIFs are added. New sample folders and additional method files require no HTML changes.
+Run `node scripts/build-project-page.mjs` after adding media. New filename prefixes create new samples, and every discovered result is displayed without HTML changes.
 
 ## Acknowledgements
 

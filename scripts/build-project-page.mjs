@@ -4,38 +4,92 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const source = path.join(root, "project-site");
-const comparisons = path.join(source, "comparisons");
 const output = path.join(root, "site-dist");
-const imageExtensions = new Set([".png", ".jpg", ".jpeg", ".webp", ".svg"]);
-const resultExtensions = new Set([".gif", ".webp"]);
+const inputExtensions = new Set([".png", ".jpg", ".jpeg", ".webp", ".svg"]);
+const resultExtensions = new Set([".gif", ".webp", ".mp4", ".webm"]);
+const resultPattern = /^(.+)_(livesketch|flipsketch|groupsketch|mosketch|ours|cogvideo|cogvideox|dynami|dynamicrafter)$/i;
+
+const methodNames = {
+  livesketch: "Live-Sketch",
+  flipsketch: "FlipSketch",
+  groupsketch: "GroupSketch",
+  mosketch: "MoSketch",
+  ours: "Ours",
+  cogvideo: "CogVideoX",
+  cogvideox: "CogVideoX",
+  dynami: "DynamiCrafter",
+  dynamicrafter: "DynamiCrafter",
+};
+
+const groupConfigs = [
+  {
+    key: "sketch",
+    directory: "comparisons",
+    order: ["park", "cook", "snail"],
+    methods: ["Live-Sketch", "FlipSketch", "GroupSketch", "MoSketch", "Ours"],
+  },
+  {
+    key: "video",
+    directory: "comparisons_video",
+    order: ["balloon"],
+    methods: ["DynamiCrafter", "CogVideoX", "Ours"],
+  },
+  {
+    key: "occlusion",
+    directory: "occlusion",
+    order: ["traffic", "train"],
+    methods: ["MoSketch", "Ours"],
+  },
+];
+
+const captions = {
+  park: "A man swinging rhythmically on a swing set. In the foreground, a playful dog runs in energetic circles on the grass in front of him.",
+};
 
 const displayName = (value) => value
   .replace(/[_-]+/g, " ")
-  .replace(/\b\w/g, (letter) => letter.toUpperCase())
-  .replace(/Cogvideox/i, "CogVideoX")
-  .replace(/Dynamicrafter/i, "DynamiCrafter")
-  .replace(/Flipsketch/i, "FlipSketch")
-  .replace(/Live Sketch/i, "Live-Sketch")
-  .replace(/Mosketch/i, "MoSketch")
-  .replace(/Groupsketch/i, "GroupSketch");
+  .replace(/\b\w/g, (letter) => letter.toUpperCase());
 
-async function buildManifest() {
-  const entries = await readdir(comparisons, { withFileTypes: true });
-  const samples = [];
+async function scanGroup(config) {
+  const directory = path.join(source, config.directory);
+  const entries = (await readdir(directory, { withFileTypes: true })).filter((entry) => entry.isFile());
+  const samples = new Map();
 
-  for (const entry of entries.filter((item) => item.isDirectory()).sort((a, b) => a.name.localeCompare(b.name))) {
-    const directory = path.join(comparisons, entry.name);
-    const files = (await readdir(directory, { withFileTypes: true })).filter((item) => item.isFile());
-    const input = files.find((file) => file.name.toLowerCase().startsWith("input.") && imageExtensions.has(path.extname(file.name).toLowerCase()));
-    const results = files
-      .filter((file) => resultExtensions.has(path.extname(file.name).toLowerCase()) && !file.name.toLowerCase().startsWith("input."))
-      .sort((a, b) => a.name.localeCompare(b.name))
-      .map((file) => ({ method: displayName(path.basename(file.name, path.extname(file.name))), src: `comparisons/${entry.name}/${file.name}` }));
+  const ensureSample = (id) => {
+    if (!samples.has(id)) samples.set(id, { id, title: displayName(id), caption: captions[id] || "Coming soon", input: null, results: [] });
+    return samples.get(id);
+  };
 
-    samples.push({ id: entry.name, title: displayName(entry.name), input: input ? `comparisons/${entry.name}/${input.name}` : null, results });
+  for (const entry of entries) {
+    const extension = path.extname(entry.name).toLowerCase();
+    const basename = path.basename(entry.name, extension);
+    const match = basename.match(resultPattern);
+
+    if (match && resultExtensions.has(extension)) {
+      const sample = ensureSample(match[1]);
+      const method = methodNames[match[2].toLowerCase()] || displayName(match[2]);
+      sample.results.push({ method, src: `${config.directory}/${entry.name}` });
+    } else if (inputExtensions.has(extension)) {
+      const sample = ensureSample(basename);
+      sample.input = `${config.directory}/${entry.name}`;
+    }
   }
 
-  return { generatedAt: new Date().toISOString(), samples };
+  const sampleOrder = new Map(config.order.map((id, index) => [id, index]));
+  const methodOrder = new Map(config.methods.map((method, index) => [method, index]));
+  return [...samples.values()]
+    .filter((sample) => sample.input || sample.results.length)
+    .map((sample) => ({
+      ...sample,
+      results: sample.results.sort((a, b) => (methodOrder.get(a.method) ?? 99) - (methodOrder.get(b.method) ?? 99)),
+    }))
+    .sort((a, b) => (sampleOrder.get(a.id) ?? 99) - (sampleOrder.get(b.id) ?? 99) || a.id.localeCompare(b.id));
+}
+
+async function buildManifest() {
+  const groups = {};
+  for (const config of groupConfigs) groups[config.key] = await scanGroup(config);
+  return { generatedAt: new Date().toISOString(), groups };
 }
 
 await rm(output, { recursive: true, force: true });
@@ -45,4 +99,5 @@ await cp(path.join(root, "figure"), path.join(output, "figure"), { recursive: tr
 const manifest = await buildManifest();
 await writeFile(path.join(output, "comparisons", "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
 await writeFile(path.join(output, ".nojekyll"), "", "utf8");
-console.log(`Built project page with ${manifest.samples.length} comparison sample(s) at ${output}`);
+const counts = Object.entries(manifest.groups).map(([group, samples]) => `${group}: ${samples.length}`).join(", ");
+console.log(`Built project page (${counts}) at ${output}`);
