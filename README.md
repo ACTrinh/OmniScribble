@@ -30,33 +30,30 @@ Automatically animating multi-object vector sketches requires simultaneously und
 
 OmniScribble has two stages. Stage 1 reasons about the scene, decomposes it into layers, and completes regions hidden by occlusion. Stage 2 initializes object trajectories, models rigid and non-rigid motion, then optimizes the full animation with composition-aware and temporal objectives.
 
+
 ## Installation
 
 Clone the repository and create a dedicated **conda environment**:
 
 ```bash
-git clone https://github.com/ACTrinh/OmniScribble.git
+git clone [https://github.com/ACTrinh/OmniScribble.git](https://github.com/ACTrinh/OmniScribble.git)
 cd OmniScribble
 
 conda create -n omniscribble python=3.10 -y
 conda activate omniscribble
 pip install -r requirements.txt
+
 ```
 
-For GPU acceleration, install the PyTorch build that matches your CUDA driver. The current development setup uses CUDA 12.4:
+### Download Checkpoint
+
+Download the pre-trained model weights from Hugging Face before running the pipeline:
 
 ```bash
-pip install torch==2.6.0 torchvision==0.21.0 torchaudio==2.6.0 \
-  --index-url https://download.pytorch.org/whl/cu124
+pip install huggingface_hub
+hf download ali-vilab/text-to-video-ms-1.7b --local-dir ./text-to-video-ms-1.7b
+
 ```
-
-Live scene reasoning requires a Gemini API key. Place it in your environment before running a non-cached pipeline:
-
-```bash
-export GEMINI_API_KEY="your_api_key"
-```
-
-On Windows PowerShell, use `$env:GEMINI_API_KEY="your_api_key"` instead.
 
 ## Quick Start
 
@@ -64,41 +61,26 @@ Launch the interactive interface:
 
 ```bash
 uvicorn app:app --host 0.0.0.0 --port 8000 --reload
+
 ```
 
 Then open [http://localhost:8000](http://localhost:8000). To run the command-line pipeline on a bundled example:
 
 ```bash
-python auto_pipeline.py --sketch image1 --num_frames 20 --num_iter 500
+python animate_omniscribble.py \
+    --sketch 'physic' \
+    --caption 'A ball rolls down the ramp, strikes the box and pushes it along the ground before both stop.' \
+    --num_frames 20
+
 ```
-
-Use `--skip_animate` to stop after scene decomposition and trajectory generation, or `--use_mock` when matching cached model responses are available.
-
-## Project Page & Comparison Gallery
-
-The project page is published at **[actrinh.github.io/OmniScribble](https://actrinh.github.io/OmniScribble/)**. Its galleries are data-driven: media is grouped by filename prefix and added to the site at build time.
-
-```text
-project-site/
-├── comparisons/          # sketch-based models
-│   ├── park.svg
-│   ├── park_livesketch.gif
-│   ├── park_flipsketch.gif
-│   └── park_ours.gif
-├── comparisons_video/    # video generation models
-│   ├── balloon.svg
-│   ├── balloon_dynami.mp4
-│   ├── balloon_cogvideo.mp4
-│   └── balloon_ours.gif
-└── occlusion/            # occluded-object comparisons
-    ├── traffic.svg
-    ├── traffic_mosketch.gif
-    └── traffic_ours.gif
-```
-
-Run `node scripts/build-project-page.mjs` after adding media. New filename prefixes create new samples, and every discovered result is displayed without HTML changes.
 
 ## Acknowledgements
 
-This repository contains the reference implementation and project page for OmniScribble. More pretrained assets, comparison animations, and evaluation material will be released here.
+This project builds upon and takes inspiration from wonderful open-source works in vector sketch reasoning and generation:
 
+* [MoSketch](https://www.google.com/search?q=https://github.com/example/mosketch)
+* [Live-Sketch](https://www.google.com/search?q=https://github.com/example/live-sketch)
+* [FlipSketch](https://www.google.com/search?q=https://github.com/example/flipsketch)
+* [ModelScope Text-to-Video](https://huggingface.co/ali-vilab/text-to-video-ms-1.7b) for providing the foundational video model checkpoint.
+
+We thank all authors for sharing their open-source implementations and model weights.
