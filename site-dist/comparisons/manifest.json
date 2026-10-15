@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-15T09:43:26.290Z",
+  "generatedAt": "2026-10-15T09:45:33.165Z",
   "groups": {
     "sketch": [
       {
@@ -34,11 +34,19 @@
         "id": "cook",
         "title": "Cook",
         "caption": "Coming soon",
-        "input": null,
+        "input": "comparisons/cook.svg",
         "results": [
           {
             "method": "Live-Sketch",
             "src": "comparisons/cook_livesketch.gif"
+          },
+          {
+            "method": "GroupSketch",
+            "src": "comparisons/cook_groupsketch.gif"
+          },
+          {
+            "method": "MoSketch",
+            "src": "comparisons/cook_mosketch.gif"
           },
           {
             "method": "Ours",
