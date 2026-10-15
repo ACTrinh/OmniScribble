@@ -2,7 +2,11 @@
 
 # Multi-Object Vector Sketch Animation via Occlusion Resolution and Motion Planning Choreography
 
-**Hien Trinh** · **Trung-Nghia Le**
+**Hien Trinh**<sup>1,2</sup> · **[Trung-Nghia Le](https://ltnghia.github.io/)**<sup>1,2,*</sup>
+
+<sup>1</sup> University of Science, Ho Chi Minh City, Vietnam
+<sup>2</sup> Vietnam National University, Ho Chi Minh City, Vietnam  
+<sup>*</sup> Corresponding author
 
 [![Project Page](https://img.shields.io/badge/Project_Page-Visit-6C5CE7?style=for-the-badge&logo=githubpages&logoColor=white)](https://actrinh.github.io/OmniScribble/)
 [![Code](https://img.shields.io/badge/Code-GitHub-111827?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ACTrinh/OmniScribble)
