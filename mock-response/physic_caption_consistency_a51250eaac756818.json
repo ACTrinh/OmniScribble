@@ -1,7 +1,0 @@
-{
-  "response": "{\"score\": 0.85, \"matches\": true, \"mismatches\": [\"The description does not explicitly mention a \\\"ramp\\\".\", \"The description does not explicitly state that the ball \\\"rolls\\\", only that it \\\"moves\\\".\", \"The description does not explicitly state that both objects \\\"come to rest\\\".\"]}",
-  "meta": {
-    "temperature": 0.0,
-    "seed": 19
-  }
-}

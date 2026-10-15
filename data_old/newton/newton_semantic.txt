@@ -1,2 +1,0 @@
-leftmost_ball	2,4,11,28,42,6
-rightmost_ball	0,5,8,10,18,25,32,33,34,43
