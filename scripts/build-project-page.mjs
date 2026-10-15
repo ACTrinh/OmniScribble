@@ -25,7 +25,7 @@ const groupConfigs = [
   {
     key: "sketch",
     directory: "comparisons",
-    order: ["park", "cook", "snail"],
+    order: ["bird", "skydive"],
     methods: ["Live-Sketch", "FlipSketch", "GroupSketch", "MoSketch", "Ours"],
   },
   {
@@ -44,6 +44,11 @@ const groupConfigs = [
 
 const captions = {
   park: "A man swinging rhythmically on a swing set. In the foreground, a playful dog runs in energetic circles on the grass in front of him.",
+  bird: "Flocks of swallows fly south to escape the cold.",
+  skydive: "A skydiver with a plane flying past in the background, amidst drifting clouds.",
+  traffic: "A woman walks across the zebra crossing. Behind her, a man walks a small dog on a leash. After they finish crossing, a car on the left starts moving forward.",
+  train: "A subway train passing by on the tracks.",
+  balloon: "The hot air balloon gently rises as clouds float lazily by.",
 };
 
 const displayName = (value) => value

@@ -67,9 +67,9 @@
         </div>
         <div class="hero-actions reveal">
           <a class="button button-primary" href="#comparisons">Explore results <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></a>
-          <a class="button button-secondary" href="https://github.com/ACTrinh/OmniScribble" target="_blank" rel="noreferrer">View source</a>
+          <button class="button button-disabled" type="button" disabled>Source code <span>Coming soon</span></button>
           <button class="button button-disabled" type="button" disabled>Paper <span>Coming soon</span></button>
-          <button class="button button-disabled" type="button" disabled>Supplementary <span>Coming soon</span></button>
+          <button class="button button-disabled" type="button" disabled>Dataset <span>Coming soon</span></button>
         </div>
       </div>
       <div class="hero-note reveal" aria-label="Project summary"><span class="note-index">01</span><p>From one layered drawing and one motion prompt to a coordinated, editable vector animation.</p></div>
@@ -78,7 +78,7 @@
     <section class="teaser-section section-shell" id="overview" aria-labelledby="overview-title">
       <div class="section-number reveal">01 / Overview</div>
       <div class="overview-heading-row">
-        <h2 id="overview-title" class="display-heading reveal">A static drawing already contains a world.<br><em>We set it in motion.</em></h2>
+        <h2 id="overview-title" class="display-heading reveal"><span class="overview-title-line">A static drawing already contains a world.</span><br><em>We set it in motion.</em></h2>
         <div class="overview-abstract reveal">
           <span class="overview-abstract-label">Abstract</span>
           <p>Automatically animating multi-object vector sketches requires understanding scene structure, resolving occlusions, and coordinating interacting elements. <strong>OmniScribble</strong> reconstructs complete layer-wise vector objects, then combines instruction-conditioned trajectory planning with rigid and non-rigid motion. Sketch-preserving and temporal objectives produce coherent animation while retaining the sparse, expressive character of the original drawing.</p>
@@ -98,10 +98,16 @@
           <p class="method-intro reveal">The system separates understanding what is present from deciding how every object should move.</p>
         </div>
         <div class="stage-tabs reveal" role="tablist" aria-label="Method stages">
-          <button class="stage-tab is-active" role="tab" aria-selected="true" data-stage="reconstruct"><span>Stage 01</span> Layer-wise reconstruction</button>
-          <button class="stage-tab" role="tab" aria-selected="false" data-stage="motion"><span>Stage 02</span> Motion generation</button>
+          <button class="stage-tab is-active" id="stage-reconstruct-tab" role="tab" aria-selected="true" aria-controls="pipeline-visual" data-stage="reconstruct"><span>Stage 01</span> Layer-wise reconstruction</button>
+          <button class="stage-tab" id="stage-motion-tab" role="tab" aria-selected="false" aria-controls="pipeline-visual" data-stage="motion"><span>Stage 02</span> Motion generation</button>
         </div>
-        <div class="pipeline-frame reveal"><img src="figure/pipeline.png" alt="Two-stage OmniScribble methodology: object reconstruction followed by instruction-conditioned motion generation"></div>
+        <div class="pipeline-frame reveal" id="pipeline-visual" role="tabpanel" aria-labelledby="stage-reconstruct-tab" data-stage-visual="reconstruct">
+          <div class="pipeline-image-stack">
+            <img class="pipeline-image-muted" src="figure/pipeline.png" alt="" aria-hidden="true">
+            <img class="pipeline-image-focus" src="figure/pipeline.png" alt="Two-stage OmniScribble methodology: object reconstruction followed by instruction-conditioned motion generation">
+            <span class="pipeline-focus-line" aria-hidden="true"></span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -171,6 +177,22 @@
 
     <section class="cta-section section-shell" aria-labelledby="cta-title">
       <div class="cta-card reveal"><span class="cta-orbit" aria-hidden="true"></span><p class="eyebrow">Open implementation</p><h2 id="cta-title">Turn your sketch into<br><em>a moving scene.</em></h2><a class="button button-primary" href="https://github.com/ACTrinh/OmniScribble" target="_blank" rel="noreferrer">Explore the code <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></a></div>
+    </section>
+
+    <section class="bibtex-section section-shell" aria-labelledby="bibtex-title">
+      <div class="section-number reveal">05 / Citation</div>
+      <div class="bibtex-layout">
+        <div class="reveal">
+          <p class="eyebrow">BibTeX</p>
+          <h2 id="bibtex-title" class="display-heading">Cite this<br><em>work.</em></h2>
+        </div>
+        <pre class="bibtex-code reveal"><code>@inproceedings{TrinhWACV2027,
+  title = {Multi-Object Vector Sketch Animation via Occlusion Resolution and Motion Planning Choreography},
+  author = {Trinh, Hien and Le, Trung-Nghia},
+  booktitle = {Winter Conference on Applications of Computer Vision (WACV)},
+  year = {2027},
+}</code></pre>
+      </div>
     </section>
   </main>
 

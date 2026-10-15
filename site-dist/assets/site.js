@@ -181,6 +181,7 @@ const initPage = () => {
     if (section) sectionObserver.observe(section);
   });
 
+  const stageVisual = document.querySelector("[data-stage-visual]");
   document.querySelectorAll("[data-stage]").forEach((button) => {
     button.addEventListener("click", () => {
       document.querySelectorAll("[data-stage]").forEach((item) => {
@@ -188,6 +189,10 @@ const initPage = () => {
         item.classList.toggle("is-active", selected);
         item.setAttribute("aria-selected", String(selected));
       });
+      if (stageVisual) {
+        stageVisual.dataset.stageVisual = button.dataset.stage;
+        stageVisual.setAttribute("aria-labelledby", button.id);
+      }
     });
   });
 

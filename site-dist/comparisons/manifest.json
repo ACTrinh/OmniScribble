@@ -1,7 +1,63 @@
 {
-  "generatedAt": "2026-10-15T10:39:09.868Z",
+  "generatedAt": "2026-10-15T15:28:45.118Z",
   "groups": {
     "sketch": [
+      {
+        "id": "bird",
+        "title": "Bird",
+        "caption": "Flocks of swallows fly south to escape the cold.",
+        "input": "comparisons/bird.svg",
+        "results": [
+          {
+            "method": "Live-Sketch",
+            "src": "comparisons/bird_livesketch.gif"
+          },
+          {
+            "method": "FlipSketch",
+            "src": "comparisons/bird_flipsketch.gif"
+          },
+          {
+            "method": "GroupSketch",
+            "src": "comparisons/bird_groupsketch.gif"
+          },
+          {
+            "method": "MoSketch",
+            "src": "comparisons/bird_mosketch.gif"
+          },
+          {
+            "method": "Ours",
+            "src": "comparisons/bird_ours.gif"
+          }
+        ]
+      },
+      {
+        "id": "skydive",
+        "title": "Skydive",
+        "caption": "A skydiver with a plane flying past in the background, amidst drifting clouds.",
+        "input": "comparisons/skydive.svg",
+        "results": [
+          {
+            "method": "Live-Sketch",
+            "src": "comparisons/skydive_livesketch.gif"
+          },
+          {
+            "method": "FlipSketch",
+            "src": "comparisons/skydive_flipsketch.gif"
+          },
+          {
+            "method": "GroupSketch",
+            "src": "comparisons/skydive_groupsketch.gif"
+          },
+          {
+            "method": "MoSketch",
+            "src": "comparisons/skydive_mosketch.gif"
+          },
+          {
+            "method": "Ours",
+            "src": "comparisons/skydive_ours.gif"
+          }
+        ]
+      },
       {
         "id": "park",
         "title": "Park",
@@ -29,61 +85,13 @@
             "src": "comparisons/park_ours.gif"
           }
         ]
-      },
-      {
-        "id": "cook",
-        "title": "Cook",
-        "caption": "Coming soon",
-        "input": "comparisons/cook.svg",
-        "results": [
-          {
-            "method": "Live-Sketch",
-            "src": "comparisons/cook_livesketch.gif"
-          },
-          {
-            "method": "GroupSketch",
-            "src": "comparisons/cook_groupsketch.gif"
-          },
-          {
-            "method": "MoSketch",
-            "src": "comparisons/cook_mosketch.gif"
-          },
-          {
-            "method": "Ours",
-            "src": "comparisons/cook_ours.gif"
-          }
-        ]
-      },
-      {
-        "id": "snail",
-        "title": "Snail",
-        "caption": "Coming soon",
-        "input": "comparisons/snail.svg",
-        "results": [
-          {
-            "method": "Live-Sketch",
-            "src": "comparisons/snail_livesketch.gif"
-          },
-          {
-            "method": "FlipSketch",
-            "src": "comparisons/snail_flipsketch.gif"
-          },
-          {
-            "method": "GroupSketch",
-            "src": "comparisons/snail_groupsketch.gif"
-          },
-          {
-            "method": "Ours",
-            "src": "comparisons/snail_ours.gif"
-          }
-        ]
       }
     ],
     "video": [
       {
         "id": "balloon",
         "title": "Balloon",
-        "caption": "Coming soon",
+        "caption": "The hot air balloon gently rises as clouds float lazily by.",
         "input": "comparisons_video/balloon.svg",
         "results": [
           {
@@ -105,7 +113,7 @@
       {
         "id": "traffic",
         "title": "Traffic",
-        "caption": "Coming soon",
+        "caption": "A woman walks across the zebra crossing. Behind her, a man walks a small dog on a leash. After they finish crossing, a car on the left starts moving forward.",
         "input": "occlusion/traffic.svg",
         "results": [
           {
@@ -121,7 +129,7 @@
       {
         "id": "train",
         "title": "Train",
-        "caption": "Coming soon",
+        "caption": "A subway train passing by on the tracks.",
         "input": "occlusion/train.svg",
         "results": [
           {
