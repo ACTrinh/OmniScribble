@@ -2,7 +2,10 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from contextlib import asynccontextmanager
-
+import os
+_gtk_bin = r"C:\Program Files\GTK3-Runtime Win64\bin"
+if os.name == "nt" and os.path.isdir(_gtk_bin):
+    os.add_dll_directory(_gtk_bin)
 from config import ASSETS_DIR, OMNISCRIBBLE_PROCESSED_DIR, OUTPUT_DIR
 from routers import views, data, pipeline, animate
 

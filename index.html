@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,214 +8,208 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Comic+Neue:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="/assets/style.css?v=3">
+<link rel="stylesheet" href="/assets/style.css?v=8">
 </head>
 <body>
 
 <header>
-  <div class="logo">
-    <div class="logo-icon">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFD54F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+  <div class="brand-lockup">
+    <div class="logo">
+      <div class="logo-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFD54F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+      </div>
+      Omni <span>Scribble</span>
     </div>
-    Omni<span>Scribble</span>
+    <div class="brand-tagline">Motion Sketch Studio</div>
   </div>
   <div class="hsp"></div>
-  <button class="hbtn" onclick="showInstModal()">⚙ AI Instructions</button>
-  <button class="hbtn" onclick="expBBox()">↓ bbox</button>
-  <button class="hbtn" onclick="expSemantic()">↓ semantic</button>
-  <button class="hbtn" onclick="expTraj()">↓ traj</button>
-  <button class="hbtn pri" onclick="saveAll()">✦ Save &amp; Render</button>
+  <div class="language-switch" role="group" aria-label="Language">
+    <button type="button" class="language-option" data-language="en" onclick="setLanguage('en')">English</button>
+    <button type="button" class="language-option" data-language="vi" onclick="setLanguage('vi')">Tiếng Việt</button>
+  </div>
+  <div class="settings-wrap">
+    <button class="settings-btn" id="settingsButton" type="button" aria-label="Settings" aria-expanded="false" onclick="toggleSettings()">⚙</button>
+    <div class="settings-popover" id="settingsPopover" hidden>
+      <div class="settings-title">Settings</div>
+      <label class="setting-row">
+        <span><strong>Notifications</strong><small>Show status messages while the workflow runs.</small></span>
+        <input id="notificationsToggle" type="checkbox" onchange="setNotifications(this.checked)">
+        <span class="switch-track"><span></span></span>
+      </label>
+      <button class="hbtn" type="button" style="width:100%;margin-top:8px" onclick="showInstModal();toggleSettings(false)">AI Instructions</button>
+    </div>
+  </div>
 </header>
 
-<div class="ws">
+<main class="ws">
+  <aside class="panel left-panel" id="leftPanel">
+    <div id="skList" hidden></div>
 
-<!-- LEFT -->
-<div class="panel">
-  <div id="skList" style="display:none"></div>
-  <div class="sdiv" style="padding:8px 0">
-    <div class="create-new-btn" onclick="showCreateModal()">
-      <div class="cn-icon">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFD54F" stroke-width="3" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+    <section class="left-view active" id="sketchPickerView">
+      <div class="shdr">
+        <span><span class="eyebrow">Stage 1</span><span class="stitle" id="pickerTitle">Choose a sketch</span></span>
+        <span class="sbadge" id="preBadge">0</span>
       </div>
-      <span class="cn-label">Create new sketch</span>
-    </div>
-    <label>
-      <input type="file" id="fl" multiple style="display:none" onchange="handleFileUpload(this.files)">
-      <div class="upzone" onclick="document.getElementById('fl').click()">
-        <strong>↑ Upload existing</strong>
-        <span style="color:var(--yellow-dark)">name.svg</span> + <span style="color:var(--green)">name.png</span>
+      <div class="pre-gallery sketch-picker" id="preGallery"><div class="pre-empty">Scanning…</div></div>
+      <div class="sketch-confirm" id="sketchConfirm" hidden>
+        <div><span>Selected sketch</span><strong id="confirmSketchName">—</strong></div>
+        <button class="primary-action" type="button" onclick="confirmSketchSelection()">Continue <span aria-hidden="true">→</span></button>
       </div>
-    </label>
-  </div>
-  <div style="display:flex;flex-direction:column;flex:1;overflow:hidden;min-height:0">
-    <div class="shdr" style="flex-shrink:0">
-      <span class="stitle">Processed Folders</span>
-      <span class="sbadge" id="preBadge">0</span>
-    </div>
+    </section>
 
-    <div class="pre-gallery" id="preGallery"><div class="pre-empty">Scanning…</div></div>
-  </div>
-  <!-- <div class="sdiv" style="max-height:160px;overflow-y:auto;flex-shrink:0">
-    <div class="shdr"><span class="stitle">Motion Prompts</span><span class="sbadge" id="pcount">0</span></div>
-    <div id="plist"><div class="empty">No prompts yet</div></div>
-  </div> -->
-</div>
-
-<!-- CENTER -->
-<div class="ccol">
-  <div class="prompt-bar">
-    <div class="pb-row">
-      <span class="pb-lbl">Motion Prompt</span>
-      <div class="pb-wrap">
-        <textarea id="aiPrompt" rows="1"
-          placeholder='Describe the motion — e.g. "A butterfly flaps its wings approaching a flower"'
-          oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,90)+'px'"></textarea>
-        <div class="pb-actions">
-          <button class="pb-run" id="runAiBtn" onclick="runAIPipeline()" style="display:none;">✦ Decomp</button>
-          <button class="pb-manual" id="addDecompBtn" onclick="openDecompEditModal()" style="display:none; font-weight:700; color:var(--txt);">+ Add</button>
+    <section class="left-view" id="captionView" hidden>
+      <div class="shdr caption-heading">
+        <span><span class="eyebrow">Stage 2</span><span class="stitle">Describe the motion</span></span>
+      </div>
+      <div class="caption-scroll">
+        <div class="selected-sketch-card">
+          <img id="selectedSketchThumb" alt="Selected sketch">
+          <div><span>Selected sketch</span><strong id="selectedSketchName">—</strong></div>
         </div>
+        <span class="panel-section-heading">Suggested motions</span>
+        <div class="motion-suggestions" id="motionSuggestions"><div class="motion-card">Gemini is preparing suggestions…</div></div>
+        <label class="custom-caption">
+          <span>Or write your own</span>
+          <textarea id="aiPrompt" rows="4" placeholder="Describe how the sketch should move" oninput="handleCaptionInput()"></textarea>
+        </label>
       </div>
-    </div>
-    <div class="pb-status">
-      <span class="ai-badge" id="aiBadge" style="display:none">AI Ready</span>
-      <div class="prog-track" id="progTrack"><div class="prog-fill" id="progFill"></div></div>
-      <span class="prog-lbl" id="progLbl"></span>
-    </div>
-  </div>
-
-  <div class="step-bar">
-    <div class="step act" id="step-draw" onclick="goStep('draw')"><div class="snum">1</div>Draw</div>
-    <div class="sarr">›</div>
-    <div class="step" id="step-sketch" onclick="goStep('sketch')"><div class="snum">2</div>Decompose</div>
-    <div class="sarr">›</div>
-    <div class="step" id="step-segment" onclick="goStep('segment')"><div class="snum">3</div>Segment</div>
-    <div class="sarr">›</div>
-    <div class="step" id="step-traj" onclick="goStep('traj')"><div class="snum">4</div>Trajectory</div>
-    <div class="sarr">›</div>
-    <div class="step" id="step-anim" onclick="goStep('anim')"><div class="snum">5</div>Animate</div>
-  </div>
-
-  <div class="draw-area" id="drawArea">
-    <div class="draw-toolbar">
-      <button class="dtbtn act" id="toolPen" onclick="setDrawTool('pen')">✏ Pen</button>
-      <button class="dtbtn" id="toolErase" onclick="setDrawTool('erase')">◻ Erase</button>
-      <button class="dtbtn" onclick="clearDrawCanvas()">✕ Clear</button>
-      <div style="display:flex;align-items:center;gap:6px;font-family:var(--font-hand);font-size:14px;color:var(--txt3)">
-        Size <input type="range" id="brushSize" min="1" max="30" value="5" style="width:70px">
-        <span id="brushSizeVal">5</span>
-      </div>
-      <div style="width:2px;height:28px;background:var(--border);border-radius:2px;flex-shrink:0"></div>
-      <div class="num-strokes-row">
-        CLIPasso strokes:
-        <input type="number" id="numStrokes" value="32" min="4" max="128">
-      </div>
-      <button class="convert-svg-btn" id="convertSvgBtn" onclick="runCLIPasso()" title="Convert your drawing to SVG using CLIPasso">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12 19 12"/><polyline points="13 6 19 12 13 18"/></svg>
-        Convert to SVG
-      </button>
-    </div>
-    <div class="draw-canvas-wrap" style="position:relative">
-      <canvas id="drawCanvas" width="512" height="512"></canvas>
-      <div class="clipasso-overlay" id="clipassoOverlay">
-        <div class="clip-label" style="margin-bottom:8px">This may take a few minutes.</div>
-        <div class="clip-bar-wrap" style="width:220px;height:10px"><div class="clip-bar" id="clipBar"></div></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="canvas-area" id="canvasArea" style="display:none">
-    <div class="canvas-wrap"><canvas id="mc"></canvas></div>
-    <div class="frame-badge" id="frameBadge">Frame 0</div>
-  </div>
-</div>
-
-<!-- RIGHT -->
-<div class="panel right">
-  <div class="tabbar">
-    <button class="tab act" onclick="switchRP('objects')">Objects</button>
-    <button class="tab" onclick="switchRP('trajectory')">Trajectory</button>
-    <button class="tab" onclick="switchRP('strokes')">Strokes</button>
-  </div>
-
-  <div class="tpane act" id="rp-objects">
-    <div class="seg-box">
-      <div class="seg-row"><span class="lblx">Segmentation</span></div>
-      <input class="seg-input" id="segPrompt" type="text" placeholder="butterfly, flower, tree">
-      <div class="seg-actions">
-        <button class="btn sm btn-yellow" id="segRunBtn" onclick="runSegmentation()">✦ Segment</button>
-      </div>
-      <div class="seg-prog" id="segProg">
-        <div class="seg-prog-track"><div class="seg-prog-fill" id="segProgFill"></div></div>
-        <div class="seg-prog-label" id="segProgLabel">0%</div>
-      </div>
-      <div class="seg-preview" id="segPreview">
-        <img id="segPreviewImg" alt="Grounded-SAM output preview">
-        <div class="seg-preview-cap">Grounded-DINO + SAM output preview</div>
-      </div>
-      <div class="seg-status" id="segStatus"></div>
-    </div>
-    <div class="obj-tools">
-      <span class="lblx">Objects</span>
-      <div style="display:flex;gap:5px">
-        <button class="icon-btn" onclick="createObject()" title="New object">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
-        </button>
-      </div>
-    </div>
-    <div class="tscroll"><div id="objList"></div></div>
-  </div>
-
-  <div class="tpane" id="rp-trajectory">
-    <div style="padding:10px 13px;border-bottom:1.5px solid var(--border);flex-shrink:0">
-      <div style="font-family:var(--font-hand);font-size:13px;color:var(--txt3);margin-bottom:2px;text-transform:uppercase;letter-spacing:1px;font-weight:700">Object</div>
-      <select id="trajObjSelect" style="width:100%;padding:8px;border:2px solid var(--border);border-radius:var(--r);font-family:var(--font-hand);font-size:15px;background:var(--bg);color:var(--txt);cursor:pointer;margin-bottom:8px" onchange="selObject(this.value==='__none__'?null:this.value)">
-        <option value="__none__">— select an object —</option>
-      </select>
-    </div>
-    <div class="tscroll" style="flex:1">
-
-      <div style="padding:0 10px 10px" id="tflist"></div>
-    </div>
-    <div class="traj-edit-bottom">
-      <div class="lbl">Edit waypoint</div>
-      <div class="wp-row">
-        <span class="wp-lbl">cx</span><input type="number" id="wpx" style="flex:1;max-width:80px">
-        <span class="wp-lbl">cy</span><input type="number" id="wpy" style="flex:1;max-width:80px">
-        <button class="btn sm btn-gray traj-action-btn" onclick="saveTrajectoryToProcessed()">Save</button>
-        <button class="btn sm btn-gray traj-action-btn" onclick="resetTrajectoryForObject()" title="Reset trajectory" aria-label="Reset trajectory">↺</button>
-      </div>
-      <button class="btn sm btn-green" style="width:100%" onclick="genTraj()">✦ Generate Trajectory</button>
-    </div>
-  </div>
-
-  <div class="tpane" id="rp-strokes">
-    <div class="tscroll" style="padding:10px 13px">
-      <div class="reassign-panel" id="reassignPanel">
-        <div class="lbl">Reassign stroke to</div>
-        <div class="rrow" style="margin-bottom:8px">
-          <select id="rtgt" style="flex:1"></select>
-          <button class="btn sm" onclick="doReassign()">Move</button>
+      <div class="caption-footer">
+        <p class="auto-fixture-message" id="autoFixtureMessage" hidden></p>
+        <div class="prompt-revision" id="promptRevisionControls" hidden>
+          <textarea id="promptRevisionFeedback" rows="2" placeholder="Tell AI how to improve the suggestions"></textarea>
+          <button class="auto-review-button" id="promptRevisionButton" type="button" onclick="regenerateMotionSuggestions()">Ask AI to revise</button>
         </div>
-        <button class="btn sm" style="width:100%" onclick="doMarkBG()">Set as Background</button>
+        <button class="primary-action" id="continueObjectsBtn" type="button" onclick="continueToObjects()">Continue to objects <span aria-hidden="true">→</span></button>
       </div>
-      <div style="padding:0 0 10px">
-        <button class="btn sm btn-green" style="width:100%" onclick="saveStrokeAssignments()">✦ Save</button>
-      </div>
-      <div class="sgrid" id="sgrid"></div>
-    </div>
-  </div>
+    </section>
 
-  <div class="rp-footer">
-    <button class="play-btn" id="playbtn" onclick="togglePlay()">▶</button>
-    <div class="tlo">
-      <div class="tlticks" id="tlticks"></div>
-      <div class="tlbg"><div class="tlfill" id="tlfill" style="width:0%"></div></div>
-      <input type="range" id="fs" min="0" max="19" value="0" oninput="seekFrame(+this.value)">
+    <section class="left-view" id="workflowSummaryView" hidden>
+      <div class="shdr summary-heading">
+        <span><span class="eyebrow" id="summaryStage">Stage 3</span><span class="stitle" id="summaryPanelTitle">Objects</span></span>
+      </div>
+      <div class="summary-scroll">
+        <section class="summary-section">
+          <h3 class="summary-label">Selected sketch</h3>
+          <div class="summary-sketch-card"><img id="summarySketchThumb" alt="Selected sketch"><strong id="summarySketchName">—</strong></div>
+        </section>
+        <section class="summary-section">
+          <h3 class="summary-label">Selected caption</h3>
+          <p class="summary-caption" id="summaryCaption">—</p>
+        </section>
+      </div>
+      <div class="caption-footer" id="manualReturnControls" hidden>
+        <button class="primary-action" type="button" onclick="returnToAutoContinue()">Return to auto &amp; continue</button>
+      </div>
+    </section>
+  </aside>
+
+  <section class="ccol">
+    <div class="workspace-heading">
+      <div><span class="workspace-kicker" id="workspaceKicker">Stage 1 · Sketch</span><h1 id="workspaceTitle">Choose your starting sketch</h1></div>
+      <p id="workspaceDescription">Select a sketch to preview it here. You’ll confirm before moving on.</p>
     </div>
-    <div class="fdis" id="fdis">0 / 19</div>
+    <div class="workflow-status"><div class="prog-track" id="progTrack"><div class="prog-fill" id="progFill"></div></div><span id="progLbl" hidden></span><span id="aiBadge" hidden></span></div>
+
+    <div class="draw-area" id="drawArea">
+      <div class="draw-toolbar">
+        <button class="dtbtn act" id="toolPen" onclick="setDrawTool('pen')">✏ Pen</button>
+        <button class="dtbtn" id="toolErase" onclick="setDrawTool('erase')">◻ Erase</button>
+        <button class="dtbtn" onclick="clearDrawCanvas()">✕ Clear</button>
+        <label style="display:flex;align-items:center;gap:6px">Size <input type="range" id="brushSize" min="1" max="30" value="5"><span id="brushSizeVal">5</span></label>
+        <label class="num-strokes-row">CLIPasso strokes <input type="number" id="numStrokes" value="32" min="4" max="128"></label>
+        <button class="convert-svg-btn" id="convertSvgBtn" onclick="runCLIPasso()">Convert to SVG →</button>
+      </div>
+      <div class="draw-canvas-wrap"><canvas id="drawCanvas" width="512" height="512"></canvas><div class="clipasso-overlay" id="clipassoOverlay"><div class="clip-label">This may take a few minutes.</div><div class="clip-bar-wrap"><div class="clip-bar" id="clipBar"></div></div></div></div>
+    </div>
+
+    <div class="canvas-area" id="canvasArea">
+      <div class="canvas-empty" id="canvasEmpty">
+        <div class="empty-scribble"><svg viewBox="0 0 120 80" fill="none"><path d="M10 56c15-31 21 22 39-13s23 28 38-8 19 8 23-17"/></svg></div>
+        <strong>Choose a sketch to begin</strong><span>Your selected sketch will appear here.</span>
+      </div>
+      <div class="canvas-viewport" id="canvasViewport" style="display:none"><div class="canvas-wrap" style="display:none"><canvas id="mc"></canvas></div></div>
+      <div class="frame-badge" id="frameBadge">Frame 1</div>
+      <div class="zoom-controls"><button id="zoomOutBtn" type="button" onclick="adjustCanvasZoom(-.1)">−</button><button class="zoom-level" id="zoomLevelBtn" type="button" onclick="resetCanvasZoom()">100%</button><button id="zoomInBtn" type="button" onclick="adjustCanvasZoom(.1)">＋</button></div>
+      <div class="assign-chip" id="assignChip" hidden><span class="ac-label">Assign <strong id="acCount">0</strong> stroke(s) to</span><div class="ac-objs" id="acObjs"></div><button class="ac-new" id="acNewObjectBtn" type="button" onclick="assignChipNewObject()">+ New object</button><button class="ac-x" type="button" onclick="clearStrokeSelection()">✕</button></div>
+      <div class="gen-overlay" id="genOverlay" hidden><div class="gen-pulse"></div><div class="gen-label" id="genLabel">AI is working…</div></div>
+      <div class="render-overlay" id="renderOverlay" hidden><div class="ro-inner"><div class="ro-label">Rendering…</div><div class="ro-track"><div class="ro-fill" id="roFill"></div></div></div></div>
+      <div class="render-wait-overlay" id="renderWaitOverlay" hidden data-state="loading"><div class="render-wait-pulse"></div><div class="render-wait-label">Rendering your animation…</div><p class="render-wait-sublabel">This may take about a minute.</p></div>
+      <img class="final-video" id="finalImg" alt="Final animation" hidden>
+      <video class="final-video" id="finalVideo" controls loop hidden></video>
+      <div class="render-frame-bar rp-footer" id="rpFooter" hidden>
+        <button class="trajectory-playback-button" id="playbtn" type="button" onclick="togglePlay()">▶</button>
+        <div class="trajectory-frame-main"><div class="tlticks" id="tlticks"></div><input class="frame-slider" type="range" id="fs" min="0" max="19" value="0" oninput="seekFrame(+this.value)"><output id="fdis">01 / 20</output></div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="panel right" id="rightPanel" aria-hidden="true">
+    <section class="auto-agent-panel" id="autoAgentPanel" data-phase="idle" hidden>
+      <div class="auto-agent-heading"><span>AUTO AGENT</span><span class="auto-agent-badge">AI</span></div>
+      <div class="auto-agent-status-row"><span class="auto-agent-indicator"></span><span id="autoAgentStatus">Analysis ready</span><span class="auto-agent-dots" id="autoAgentDots" hidden><i></i><i></i><i></i></span></div>
+      <p class="auto-agent-detail" id="autoAgentDetail"></p>
+      <div class="auto-agent-analysis" id="autoAgentAnalysis"><h2>AGENT ANALYSIS</h2><p><span id="autoReviewRationale"></span><span class="typewriter-cursor" id="autoTypewriterCursor" hidden></span></p></div>
+    </section>
+
+    <div class="tabbar" data-active="objects" role="tablist"><button class="tab act" type="button" data-panel="objects" onclick="switchRP('objects')">Objects</button><button class="tab" type="button" data-panel="strokes" onclick="switchRP('strokes')">Strokes</button></div>
+
+    <section class="tpane act" id="rp-objects">
+      <div class="auto-object-skeleton" id="autoObjectSkeleton" hidden><span class="auto-skeleton-label">Preparing objects</span><i></i><i></i><i></i></div>
+      <div class="object-result-content" id="objectResultContent">
+        <div class="obj-tools"><span class="lblx">Objects <span class="ai-pill" id="objAiPill" hidden>AI</span></span><button class="create-object-btn" id="showObjectCreateBtn" type="button" onclick="showObjectCreateForm()">+ New object</button></div>
+        <form class="object-create-form" id="objectCreateForm" hidden onsubmit="event.preventDefault();confirmObjectCreate()"><label for="newObjectName">Object name</label><input id="newObjectName" autocomplete="off"><div class="object-create-error" id="objectCreateError"></div><div class="object-create-actions"><button class="object-cancel-btn" type="button" onclick="hideObjectCreateForm()">Cancel</button><button class="object-confirm-btn" type="submit">Create</button></div></form>
+        <div class="object-assignment-status" id="objectAssignmentStatus" hidden><span class="assignment-status-dot" id="assignmentStatusDot"></span><span>Assigning strokes to <strong id="assignmentStatusName"></strong></span><button type="button" onclick="clearObjectAssignmentTarget()">Done</button></div>
+        <div class="tscroll"><div id="objList"></div></div>
+      </div>
+    </section>
+
+    <section class="tpane" id="rp-trajectory">
+      <div class="trajectory-result-content" id="trajectoryResultContent">
+        <div class="trajectory-panel-head"><div class="trajectory-panel-title-row"><div><span class="eyebrow">Stage 4</span><h2>Trajectory <span class="ai-pill" id="trajAiPill" hidden>AI</span></h2></div><button class="save-results-button" id="saveResultsBtn" type="button" onclick="saveTrajectoryToProcessed()">Save</button></div><p>Choose an object, then inspect its motion path.</p></div>
+        <div class="trajectory-object-select"><label for="trajObjSelect">Object</label><select id="trajObjSelect" onchange="selObject(this.value==='__none__'?null:this.value)"><option value="__none__">— select an object —</option></select></div>
+        <div class="tscroll"><div id="tflist"></div></div>
+        <div class="traj-edit-bottom"><h3 class="trajectory-section-heading">Edit waypoint</h3><div class="wp-row"><span class="wp-lbl">cx</span><input type="number" id="wpx"><span class="wp-lbl">cy</span><input type="number" id="wpy"><button class="trajectory-edit-button trajectory-save-button" onclick="saveTrajectoryToProcessed()">Save</button><button class="trajectory-edit-button trajectory-reset-button" onclick="resetTrajectoryForObject()" aria-label="Reset trajectory">↺</button></div></div>
+        <div class="trajectory-frame-control"><div class="trajectory-frame-heading"><span>Frame</span><output id="trajFrameCount">01 / 20</output></div><div class="trajectory-frame-main"><button class="trajectory-playback-button" id="trajectoryPlayBtn" type="button" onclick="toggleTrajectoryPlayback()">▶</button><input class="frame-slider" type="range" id="trajFrameSlider" min="0" max="19" value="0" oninput="manualSeekFrame(+this.value)"></div></div>
+      </div>
+    </section>
+
+    <section class="tpane" id="rp-strokes">
+      <div class="stroke-panel-head"><span class="lblx">Stroke assignments</span></div>
+      <div class="strokes-scroll tscroll">
+        <div class="reassign-panel" id="reassignPanel"><div class="lbl">Reassign stroke to</div><div class="reassign-row"><select id="rtgt"></select><button class="stroke-secondary-btn stroke-move-btn" onclick="doReassign()">Move</button></div><button class="stroke-secondary-btn background-btn" onclick="doMarkBG()">Set as background</button></div>
+        <div class="stroke-grid-heading"><span>Stroke IDs</span><span id="strokeGridCount">0 total</span></div><div class="sgrid" id="sgrid"></div>
+      </div>
+    </section>
+
+    <div class="right-panel-continue" id="rightPanelContinue">
+      <button class="primary-action" type="button" onclick="continueFromRightPanel()">Continue <span aria-hidden="true">→</span></button>
+    </div>
+
+    <div class="auto-review-controls" id="autoReviewControls" hidden>
+      <div class="auto-review-feedback" id="autoReviewFeedback"><label for="autoReviewRequest">What should AI change?</label><textarea id="autoReviewRequest" placeholder="Describe the changes you want"></textarea><p class="auto-review-note" id="autoReviewNote"></p></div>
+      <div class="auto-review-actions"><button class="auto-review-button" type="button" onclick="autoReviewEdit()">Edit manually</button><button class="auto-review-button" id="autoReviewRerun" type="button" onclick="autoReviewRevise()">Ask AI to revise</button><button class="auto-review-button primary" type="button" onclick="autoReviewAccept()">Accept &amp; continue</button></div>
+    </div>
+
+    <section class="auto-revision-chat" id="autoRevisionChatPanel" aria-hidden="true" hidden><header class="auto-revision-chat-header"><div><span class="auto-revision-chat-kicker">AUTO AGENT</span><h3>Revise trajectory</h3><p id="autoRevisionChatRevision">Trajectory revision 1</p></div><button class="auto-revision-chat-close" type="button" onclick="closeAutoRevisionChat()">×</button></header><div class="auto-revision-chat-messages" id="autoRevisionChatMessages"></div><form class="auto-revision-chat-composer" onsubmit="submitAutoRevisionChat(event)"><textarea id="autoRevisionChatInput" placeholder="Tell AI what to change" onkeydown="handleAutoRevisionChatKeydown(event)"></textarea><button id="autoRevisionChatSend" type="submit">Send →</button><small>Enter to send · Shift+Enter for a new line</small></form></section>
+  </aside>
+</main>
+
+<nav class="stage-rail" aria-label="Workflow stages">
+  <div class="stage-navigation">
+    <button class="stage-arrow" id="stagePrevious" type="button" aria-label="Previous stage" onclick="navigateStage(-1)"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+    <div class="rail-steps">
+      <span class="rail-indicator" id="railIndicator"></span>
+      <button class="step act" id="step-draw" type="button" onclick="goStep('draw')"><span class="snum">1</span><span>Sketch</span></button><span class="sconn"></span>
+      <button class="step" id="step-sketch" type="button" onclick="goStep('sketch')"><span class="snum">2</span><span>Caption</span></button><span class="sconn"></span>
+      <button class="step" id="step-segment" type="button" onclick="goStep('segment')"><span class="snum">3</span><span>Objects</span></button><span class="sconn"></span>
+      <button class="step" id="step-traj" type="button" onclick="goStep('traj')"><span class="snum">4</span><span>Trajectory</span></button><span class="sconn"></span>
+      <button class="step" id="step-anim" type="button" onclick="goStep('anim')"><span class="snum">5</span><span>Render</span></button>
+      <button class="render-stage-action" id="renderAction" type="button" hidden onclick="renderCurrentStage()">Render</button>
+    </div>
+    <button class="stage-arrow" id="stageNext" type="button" aria-label="Next stage" onclick="navigateStage(1)"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
   </div>
-</div>
-</div>
+  <div class="mode-toggle" id="modeToggle" role="group" aria-label="Workflow mode"><span class="mt-slider"></span><button class="mt-btn" type="button" data-mode="manual" onclick="setMode('manual')">Manual</button><button class="mt-btn" type="button" data-mode="auto" onclick="setMode('auto')">Auto</button></div>
+</nav>
 
 <!-- ══ SEGMENTATION REVIEW MODAL ══ -->
 <div class="seg-review-overlay" id="segReviewOverlay">
@@ -445,6 +439,7 @@
 <div class="toast-container" id="toastContainer"></div>
 
 <script id="processedFoldersData" type="application/json">{{ processed_folders | tojson }}</script>
-<script src="/assets/main.js?v=3"></script>
+<script id="uiTestData" type="application/json">{{ ui_test | tojson }}</script>
+<script src="/assets/main.js?v=16"></script>
 </body>
 </html>

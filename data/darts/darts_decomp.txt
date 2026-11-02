@@ -1,0 +1,3 @@
+A man carefully aims a dart.	man
+He extends his arm, launching the dart forward.	man,dart
+The dart soars directly toward the board, and embedding perfectly into the exact center of the bullseye.	dart,board

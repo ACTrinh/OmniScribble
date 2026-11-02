@@ -1,9 +1,9 @@
-from __future__ import annotations
-
 from fastapi import APIRouter, Request, HTTPException, Response
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
 import shutil
+import json
+import os
 
 from config import INDEX_HTML, BASE_DIR, VALID_SKETCH, OMNISCRIBBLE_PROCESSED_DIR
 from utils.files import _scan_processed_folders
@@ -17,9 +17,22 @@ templates = Jinja2Templates(directory=str(BASE_DIR))
 def serve_index(request: Request):
     if not INDEX_HTML.exists():
         raise HTTPException(status_code=404, detail="index.html not found")
+    fixture = os.getenv("OMNISCRIBBLE_UI_TEST", "").strip()
+    ui_test = None
+    if fixture and VALID_SKETCH.match(fixture):
+        suggestion_path = (
+            OMNISCRIBBLE_PROCESSED_DIR / fixture /
+            f"{fixture}_prompt_suggestions.json"
+        )
+        try:
+            suggestions = json.loads(suggestion_path.read_text(encoding="utf-8"))["suggestions"]
+        except (OSError, KeyError, TypeError, json.JSONDecodeError):
+            suggestions = []
+        ui_test = {"fixture": fixture, "suggestions": suggestions}
+
     return templates.TemplateResponse(
         request=request, name="index.html",
-        context={"processed_folders": _scan_processed_folders()},
+        context={"processed_folders": _scan_processed_folders(), "ui_test": ui_test},
     )
 
 @router.get("/health")

@@ -1,24 +1,37 @@
 from __future__ import annotations
 
-import torch
-try:
-    import pydiffvg
-except ImportError:
-    pydiffvg = None
-import numpy as np
-import imageio
+import importlib
 import os
-import matplotlib.pyplot as plt
-import matplotlib.patches as patches
 from pathlib import Path
-try:
-    import cairosvg
-except ImportError:
-    cairosvg = None
-from torchvision import transforms
 import xml.etree.ElementTree as ET
 import re
 import shutil
+
+
+class _LazyModule:
+    """Delay ML/render imports until the animation worker actually uses them."""
+
+    def __init__(self, module_name):
+        self.module_name = module_name
+        self._module = None
+
+    def _load(self):
+        if self._module is None:
+            self._module = importlib.import_module(self.module_name)
+        return self._module
+
+    def __getattr__(self, name):
+        return getattr(self._load(), name)
+
+
+torch = _LazyModule("torch")
+pydiffvg = _LazyModule("pydiffvg")
+np = _LazyModule("numpy")
+imageio = _LazyModule("imageio")
+plt = _LazyModule("matplotlib.pyplot")
+patches = _LazyModule("matplotlib.patches")
+cairosvg = _LazyModule("cairosvg")
+transforms = _LazyModule("torchvision.transforms")
 
 __path__ = [str(Path(__file__).with_name("utils"))]
 
@@ -33,7 +46,7 @@ def get_ln_rpe_check(alpha, beta, gamma, regionum):
     return node_rpe_check
 
 
-def read_traj(traj_str):
+def read_traj(traj_str, return_angles=False):
     object_xywh_list = traj_str[1:-1].replace(' ', '').split('],[')
     frame_num = len(object_xywh_list)
     origin_object_w = float(object_xywh_list[0].split(',')[2])
@@ -55,7 +68,10 @@ def read_traj(traj_str):
     obj_scales = torch.cat(obj_scales, dim=0)
     obj_whs = torch.cat(obj_whs, dim=0)
 
-    return torch.cat((obj_centers, obj_scales, obj_whs), dim=1)
+    trajectory = torch.cat((obj_centers, obj_scales, obj_whs), dim=1)
+    if return_angles:
+        return trajectory, torch.zeros(frame_num, dtype=trajectory.dtype)
+    return trajectory
 
 
 def get_polar_rpe(src_nodes, tgt_nodes, rpr_dis_alpha, rpr_dis_beta, rpr_dis_gamma, rpr_dis_regionnum, rpr_angle):

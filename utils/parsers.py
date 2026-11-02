@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+import math
 import xml.etree.ElementTree as ET
 
 def _parse_svg(content: str) -> tuple[int, int, list[dict]]:
@@ -75,11 +76,11 @@ def _parse_traj(content: str) -> dict[str, list[dict]]:
             try:
                 vals = [float(v.strip()) for v in m.group(1).split(",")]
                 if len(vals) >= 4:
-                    cx, cy, w, h = vals[0], vals[1], vals[2], vals[3]
+                    x, y, w, h = vals[0], vals[1], vals[2], vals[3]
                     frames.append({
                         "frame": fi,
-                        "x": cx - w / 2, "y": cy - h / 2,
-                        "w": w, "h": h, "cx": cx, "cy": cy,
+                        "x": x, "y": y,
+                        "w": w, "h": h, "cx": x + w / 2, "cy": y + h / 2,
                     })
             except ValueError:
                 continue
@@ -139,3 +140,158 @@ def _parse_bbox_text(content: str) -> dict[str, list[float]]:
         if len(vals) >= 4:
             result[name] = [round(vals[0], 2), round(vals[1], 2), round(vals[2], 2), round(vals[3], 2)]
     return result
+
+def parse_segment_output(content: str, image_size: float = 256.0) -> dict[str, dict]:
+    """Parse segment_instruction output into cells and pixel-space [x, y, w, h]."""
+    text = content or ""
+    result: dict[str, dict] = {}
+
+    cells_match = re.search(
+        r"identified\s+cells\s*:\s*(.*?)(?=\n\s*bounding[_ ]?box\s*:|\Z)",
+        text,
+        re.IGNORECASE | re.DOTALL,
+    )
+    if cells_match:
+        for line in cells_match.group(1).splitlines():
+            match = re.match(r"\s*[-*]?\s*([^:\[]+?)\s*:?[\s]*(\[.*\])\s*[,.]?\s*$", line)
+            if not match:
+                continue
+            name = match.group(1).strip().strip("()")
+            cells = [(int(x), int(y)) for x, y in re.findall(r"\(\s*(\d+)\s*,\s*(\d+)\s*\)", match.group(2))]
+            if name and cells:
+                result.setdefault(name, {})["cells"] = cells
+
+    bbox_match = re.search(r"bounding[_ ]?box\s*:\s*(.*)", text, re.IGNORECASE | re.DOTALL)
+    if bbox_match:
+        for line in bbox_match.group(1).splitlines():
+            match = re.match(r"\s*[-*]?\s*([^:\[]+?)\s*:?[\s]*\[([^\]]+)\]", line)
+            if not match:
+                continue
+            name = match.group(1).strip().strip("()")
+            values = [float(value) for value in re.findall(r"-?(?:\d*\.\d+|\d+)", match.group(2))]
+            if not name or len(values) < 4:
+                continue
+
+            # The supplied examples use [y_min, x_min, y_max, x_max], while the prose
+            # names x first. Identified grid cells disambiguate the two conventions.
+            a, b, c, d = values[:4]
+            candidates = [
+                [b, a, d, c],  # example convention: y, x, y, x
+                [a, b, c, d],  # documented convention: x, y, x, y
+            ]
+            cells = result.get(name, {}).get("cells", [])
+            if cells:
+                cell_box = [
+                    min(x for x, _ in cells) / 16 * 1000,
+                    min(y for _, y in cells) / 16 * 1000,
+                    (max(x for x, _ in cells) + 1) / 16 * 1000,
+                    (max(y for _, y in cells) + 1) / 16 * 1000,
+                ]
+                xyxy = min(candidates, key=lambda box: sum(abs(box[i] - cell_box[i]) for i in range(4)))
+            else:
+                xyxy = candidates[0]
+
+            x0, y0, x1, y1 = [max(0.0, min(1000.0, value)) for value in xyxy]
+            if x1 < x0:
+                x0, x1 = x1, x0
+            if y1 < y0:
+                y0, y1 = y1, y0
+            scale = image_size / 1000.0
+            result.setdefault(name, {})["bbox"] = [
+                round(x0 * scale, 2),
+                round(y0 * scale, 2),
+                round(max(1.0, (x1 - x0) * scale), 2),
+                round(max(1.0, (y1 - y0) * scale), 2),
+            ]
+
+    # A cell-only answer is still useful and can be converted to a bounding box.
+    for data in result.values():
+        if "bbox" in data or not data.get("cells"):
+            continue
+        cells = data["cells"]
+        x0 = min(x for x, _ in cells) * image_size / 16
+        y0 = min(y for _, y in cells) * image_size / 16
+        x1 = (max(x for x, _ in cells) + 1) * image_size / 16
+        y1 = (max(y for _, y in cells) + 1) * image_size / 16
+        data["bbox"] = [round(x0, 2), round(y0, 2), round(x1 - x0, 2), round(y1 - y0, 2)]
+
+    return {name: data for name, data in result.items() if data.get("bbox")}
+
+def _stroke_geometry(svg_content: str, image_size: float = 256.0) -> list[dict]:
+    view_box = re.search(r'viewBox="([^\"]+)"', svg_content)
+    width = height = image_size
+    if view_box:
+        values = [float(value) for value in view_box.group(1).split()[:4]]
+        if len(values) == 4:
+            width, height = values[2] or image_size, values[3] or image_size
+
+    clean = re.sub(r'\s+xmlns(?::\w+)?="[^"]*"', "", svg_content)
+    paths: list[str] = []
+    try:
+        root = ET.fromstring(clean)
+        paths = [path.get("d", "") for path in root.iter("path")]
+    except ET.ParseError:
+        paths = [match.group(1) for match in re.finditer(r'<path[^>]+\bd="([^"]*)"', svg_content)]
+
+    geometry: list[dict] = []
+    for stroke_id, path_data in enumerate(paths):
+        numbers = [float(value) for value in re.findall(r"-?(?:\d*\.\d+|\d+)(?:e[-+]?\d+)?", path_data, re.IGNORECASE)]
+        if len(numbers) < 2:
+            continue
+        xs = [numbers[index] * image_size / width for index in range(0, len(numbers) - 1, 2)]
+        ys = [numbers[index] * image_size / height for index in range(1, len(numbers), 2)]
+        if not xs or not ys:
+            continue
+        geometry.append({
+            "id": stroke_id,
+            "bbox": [min(xs), min(ys), max(xs), max(ys)],
+            "center": [sum(xs) / len(xs), sum(ys) / len(ys)],
+        })
+    return geometry
+
+def assign_strokes_to_segment_boxes(svg_content: str, boxes: dict[str, list[float]]) -> dict[str, list[int]]:
+    """Assign each SVG stroke to at most one Gemini-localized object."""
+    strokes = _stroke_geometry(svg_content)
+    assignments = {name: [] for name in boxes}
+    if not strokes or not boxes:
+        return assignments
+
+    def score(stroke: dict, box: list[float]) -> float:
+        bx, by, bw, bh = box
+        bx1, by1 = bx + bw, by + bh
+        sx0, sy0, sx1, sy1 = stroke["bbox"]
+        overlap_w = max(0.0, min(sx1, bx1) - max(sx0, bx))
+        overlap_h = max(0.0, min(sy1, by1) - max(sy0, by))
+        stroke_area = max(1.0, (sx1 - sx0) * (sy1 - sy0))
+        overlap = overlap_w * overlap_h / stroke_area
+        cx, cy = stroke["center"]
+        inside = bx <= cx <= bx1 and by <= cy <= by1
+        distance = math.hypot(cx - (bx + bw / 2), cy - (by + bh / 2)) / max(1.0, image_size_diagonal)
+        return (2.0 if inside else 0.0) + overlap - 0.15 * distance
+
+    image_size_diagonal = math.hypot(256.0, 256.0)
+    unassigned: set[int] = set()
+    for stroke in strokes:
+        ranked = sorted(((score(stroke, box), name) for name, box in boxes.items()), reverse=True)
+        best_score, best_name = ranked[0]
+        if best_score > 0.0:
+            assignments[best_name].append(stroke["id"])
+        else:
+            unassigned.add(stroke["id"])
+
+    # Guarantee a usable semantic group for each localized object when possible.
+    for name, ids in assignments.items():
+        if ids:
+            continue
+        candidates = [stroke for stroke in strokes if stroke["id"] in unassigned]
+        if not candidates:
+            continue
+        bx, by, bw, bh = boxes[name]
+        nearest = min(candidates, key=lambda stroke: math.hypot(
+            stroke["center"][0] - (bx + bw / 2),
+            stroke["center"][1] - (by + bh / 2),
+        ))
+        ids.append(nearest["id"])
+        unassigned.discard(nearest["id"])
+
+    return assignments

@@ -2,6 +2,7 @@ from __future__ import annotations
 import re
 import json
 import mimetypes
+import os
 
 try:
     from google import genai
@@ -10,9 +11,39 @@ except ImportError:
     genai = None
     types = None
 
-from config import PROMPTS_DIR
+from config import BASE_DIR, PROMPTS_DIR
 
-gemini_client = genai.Client() if genai is not None else None
+gemini_client = None
+
+def _gemini_api_key() -> str:
+    for key_name in ("GEMINI_API_KEY", "GEMINI_API_KEY_1", "GEMINI_API_KEY_2"):
+        value = os.environ.get(key_name, "").strip()
+        if value:
+            return value
+
+    env_path = BASE_DIR / ".env"
+    if env_path.exists():
+        for raw_line in env_path.read_text(encoding="utf-8", errors="ignore").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            name, value = line.split("=", 1)
+            if name.strip() in {"GEMINI_API_KEY", "GEMINI_API_KEY_1", "GEMINI_API_KEY_2"}:
+                value = value.strip().strip('"').strip("'")
+                if value:
+                    return value
+    return ""
+
+def _get_gemini_client():
+    global gemini_client
+    if genai is None or types is None:
+        raise RuntimeError("google-genai is not installed in the active environment")
+    if gemini_client is None:
+        api_key = _gemini_api_key()
+        if not api_key:
+            raise RuntimeError("GEMINI_API_KEY is not configured")
+        gemini_client = genai.Client(api_key=api_key)
+    return gemini_client
 
 def get_instruction(task: str) -> str:
     path = PROMPTS_DIR / f"{task}_instruction.txt"
@@ -69,8 +100,7 @@ def _normalize_decomp_output(raw_text: str, original_prompt: str) -> str:
     return "\n".join(deduped)
 
 def _run_gemini(image_path: str, prompt: str, system_prompt: str, max_tokens: int = 1024) -> str:
-    if gemini_client is None or types is None:
-        raise RuntimeError("google-genai is not installed in the active environment")
+    client = _get_gemini_client()
 
     with open(image_path, "rb") as f:
         image_bytes = f.read()
@@ -87,12 +117,87 @@ def _run_gemini(image_path: str, prompt: str, system_prompt: str, max_tokens: in
         temperature=0.2,
     )
 
-    response = gemini_client.models.generate_content(
-        model='gemini-3.7-flash',
+    response = client.models.generate_content(
+        model=os.environ.get("GEMINI_MODEL", "gemini-3.7-flash"),
         contents=[image_part, prompt],
         config=config
     )
+    if not response.text:
+        raise RuntimeError("Gemini returned an empty response")
     return response.text
+
+def extract_reasoning(raw_text: str) -> str:
+    match = re.search(
+        r"(?:the\s+)?reasoning\s+process\s*:\s*(.*?)(?=\n\s*(?:suggested\s+prompts?|instruction|objects?|decompose\s+instructions?|identified\s+cells|bounding[_ ]?box|motion\s+plan)\s*:|\Z)",
+        raw_text or "",
+        re.IGNORECASE | re.DOTALL,
+    )
+    return re.sub(r"\s+", " ", match.group(1)).strip() if match else ""
+
+def parse_prompt_suggestions(raw_text: str) -> list[str]:
+    """Parse Stage 2 motion suggestions from Gemini's text response."""
+    text = raw_text or ""
+    candidates: list[str] = []
+
+    section = re.search(
+        r"suggested\s+prompts?\s*:\s*(.*?)(?=\n\s*(?:objects?|decompose\s+instructions?)\s*:|\Z)",
+        text,
+        re.IGNORECASE | re.DOTALL,
+    )
+    if section:
+        for line in section.group(1).splitlines():
+            value = re.sub(r"^\s*(?:[-*•]|\d+[.)])\s*", "", line).strip()
+            value = re.sub(r"^instruction\s*:\s*", "", value, flags=re.IGNORECASE)
+            if value:
+                candidates.append(value)
+
+    if not candidates:
+        candidates.extend(
+            re.sub(r"\s+", " ", value).strip()
+            for value in re.findall(
+                r"^\s*instruction\s*:\s*(.+?)(?=\n\s*(?:instruction|objects?|decompose\s+instructions?)\s*:|\Z)",
+                text,
+                re.IGNORECASE | re.MULTILINE | re.DOTALL,
+            )
+        )
+
+    if not candidates:
+        decomp = _normalize_decomp_output(text, "")
+        candidates.extend(line.split("\t", 1)[0].strip() for line in decomp.splitlines() if "\t" in line)
+
+    clean: list[str] = []
+    for candidate in candidates:
+        value = re.sub(r"\s+", " ", candidate).strip().strip('"')
+        if value and value.lower() not in {item.lower() for item in clean}:
+            clean.append(value)
+    return clean[:3]
+
+def _run_gemini_prompt_suggestions(
+    image_path: str, sketch_name: str, feedback: str = ""
+) -> tuple[str, list[str]]:
+    system_prompt = get_instruction("prompt")
+    user_text = (
+        f'Input:\nsketch: "{sketch_name}.png"\n\n'
+        "Analyze the sketch, then propose exactly three distinct, globally coherent animation prompts. "
+        "Each prompt must describe physically plausible motion for the complete scene.\n"
+        "Return the reasoning followed by this exact section:\n"
+        "suggested prompts:\n"
+        "1. <first prompt>\n"
+        "2. <second prompt>\n"
+        "3. <third prompt>\n"
+        "Do not put objects or decomposed instructions inside the suggested prompts section."
+    )
+    if feedback.strip():
+        user_text += (
+            "\n\nThe user rejected the previous suggestions and requested this correction: "
+            + feedback.strip()
+            + "\nCreate three new suggestions that directly address it."
+        )
+    raw = _run_gemini(image_path, user_text, system_prompt, 4096)
+    suggestions = parse_prompt_suggestions(raw)
+    if not suggestions:
+        raise RuntimeError("Could not parse motion suggestions from Gemini")
+    return raw, suggestions
 
 def _run_gemini_decomp(image_path: str, prompt: str) -> str:
     system_prompt = get_instruction("decomp")

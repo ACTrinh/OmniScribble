@@ -205,7 +205,10 @@ def _load_sketch_data_v2(
     cW, cH, strokes = _parse_svg(svg_text)
 
     semantic = _parse_semantic(_read_file("semantic.txt"))
-    trajectories = _parse_traj(_read_file("traj.txt"))
+    traj_text = _read_file("traj.txt")
+    if not traj_text:
+        traj_text = _read_file("traj_1.txt")
+    trajectories = _parse_traj(traj_text)
     decomp = _parse_decomp(_read_file("decomp.txt"))
 
     base_root = f"/omniscribble_processed/{sketch_name}"

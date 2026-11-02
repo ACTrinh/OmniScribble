@@ -5,7 +5,7 @@ import os
 import shutil
 import subprocess
 from pathlib import Path
-from config import CLIPASSO_RUN, CLIPASSO_DIR, STROKE_ASSIGN, GSA_DIR, GDINO_CONFIG, GDINO_CHECKPOINT, SAM_CHECKPOINT, MOSKETCH_PROCESSED_DIR
+from config import CLIPASSO_RUN, CLIPASSO_DIR, STROKE_ASSIGN, GSA_DIR, GDINO_CONFIG, GDINO_CHECKPOINT, SAM_CHECKPOINT, OMNISCRIBBLE_PROCESSED_DIR
 
 def _cuda_available() -> bool:
     try:
@@ -98,7 +98,7 @@ def _run_stroke_assignment(
         err_msg = r.stderr[-2000:] if r.stderr else r.stdout[-2000:] if r.stdout else "stroke_assignment.py failed"
         raise RuntimeError(err_msg)
 
-    produced_dir = MOSKETCH_PROCESSED_DIR / sketch_name
+    produced_dir = OMNISCRIBBLE_PROCESSED_DIR / sketch_name
     produced_sem  = produced_dir / f"{sketch_name}_semantic.txt"
     produced_bbox = produced_dir / f"{sketch_name}_bbox.txt"
 
@@ -136,7 +136,7 @@ def _run_segment_on_processed(folder_id: str, image_name: str, text_prompt: str)
     if image_ext and image_ext.lower() not in {"png", "jpg", "jpeg", "webp"}:
         raise ValueError("Unsupported image extension")
 
-    processed_dir = MOSKETCH_PROCESSED_DIR / folder_id
+    processed_dir = OMNISCRIBBLE_PROCESSED_DIR / folder_id
     if not processed_dir.is_dir():
         raise FileNotFoundError(f"Processed folder not found: {folder_id}")
     image_path = processed_dir / image_file

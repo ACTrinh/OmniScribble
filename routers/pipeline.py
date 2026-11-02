@@ -12,12 +12,281 @@ from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
 from config import VALID_SKETCH, VALID_PROMPT_ID, OMNISCRIBBLE_PROCESSED_DIR, BASE_DIR
-from utils.parsers import _parse_svg, _parse_semantic, _parse_decomp, parse_decomp_objects, _parse_bbox_text, _parse_traj
+from utils.parsers import (
+    _parse_svg, _parse_semantic, _parse_decomp, parse_decomp_objects,
+    _parse_bbox_text, _parse_traj, parse_segment_output,
+    assign_strokes_to_segment_boxes,
+)
 from utils.files import _svg_to_png, _recompute_bbox
 from utils.models import _run_clipasso, _run_segment_on_processed
-from utils.llm import _run_gemini_decomp, _run_gemini, get_instruction, TRAJ_SYSTEM
+from utils.llm import (
+    _run_gemini_decomp, _run_gemini, _run_gemini_prompt_suggestions,
+    extract_reasoning, get_instruction, parse_traj_output, traj_to_txt,
+    TRAJ_SYSTEM,
+)
 
 router = APIRouter()
+
+def _auto_sketch_paths(sketch_name: str) -> tuple[Path, Path, Path]:
+    if not VALID_SKETCH.match(sketch_name):
+        raise HTTPException(status_code=400, detail="Invalid sketch_name")
+    sketch_dir = OMNISCRIBBLE_PROCESSED_DIR / sketch_name
+    if not sketch_dir.is_dir():
+        raise HTTPException(status_code=404, detail="Sketch directory not found")
+    svg_path = sketch_dir / f"{sketch_name}.svg"
+    png_path = sketch_dir / f"{sketch_name}.png"
+    if not svg_path.exists():
+        raise HTTPException(status_code=404, detail="Sketch SVG not found")
+    if not png_path.exists():
+        try:
+            _svg_to_png(str(svg_path), str(png_path))
+        except Exception as exc:
+            raise HTTPException(status_code=500, detail=f"Could not create sketch PNG: {exc}") from exc
+    return sketch_dir, svg_path, png_path
+
+def _normalized_object_name(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "", name.lower())
+
+class AutoPromptsRequest(BaseModel):
+    sketch_name: str
+    feedback: str = ""
+
+class AutoObjectsRequest(BaseModel):
+    sketch_name: str
+    prompt: str = Field(..., min_length=1)
+    revision: int = Field(default=1, ge=1, le=20)
+    feedback: str = ""
+    use_fixture: bool = False
+
+class AutoTrajectoryRequest(BaseModel):
+    sketch_name: str
+    prompt: str = Field(..., min_length=1)
+    revision: int = Field(default=1, ge=1, le=20)
+    feedback: str = ""
+    use_fixture: bool = False
+
+@router.post("/api/auto/prompts")
+async def auto_prompts(payload: AutoPromptsRequest):
+    sketch_dir, _, png_path = _auto_sketch_paths(payload.sketch_name)
+    try:
+        raw_output, suggestions = await run_in_threadpool(
+            _run_gemini_prompt_suggestions,
+            str(png_path), payload.sketch_name, payload.feedback.strip()
+        )
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"Gemini prompt generation failed: {exc}") from exc
+
+    (sketch_dir / f"{payload.sketch_name}_stage2_prompt_raw.txt").write_text(raw_output, encoding="utf-8")
+    (sketch_dir / f"{payload.sketch_name}_prompt_suggestions.json").write_text(
+        json.dumps({"suggestions": suggestions}, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    return {
+        "status": "ok",
+        "suggestions": suggestions,
+        "reasoning": extract_reasoning(raw_output),
+    }
+
+@router.post("/api/auto/objects")
+async def auto_objects(payload: AutoObjectsRequest):
+    sketch_dir, svg_path, png_path = _auto_sketch_paths(payload.sketch_name)
+    prompt = payload.prompt.strip()
+    if payload.use_fixture:
+        semantic_path = sketch_dir / f"{payload.sketch_name}_semantic.txt"
+        bbox_path = sketch_dir / f"{payload.sketch_name}_bbox.txt"
+        decomp_path = sketch_dir / f"{payload.sketch_name}_decomp.txt"
+        if not all(path.is_file() for path in (semantic_path, bbox_path, decomp_path)):
+            raise HTTPException(status_code=404, detail="Prepared Stage 3 fixture files are missing")
+        assignments = _parse_semantic(semantic_path.read_text(encoding="utf-8"))
+        bbox_text = bbox_path.read_text(encoding="utf-8").strip()
+        boxes = _parse_bbox_text(bbox_text)
+        decomp_text = decomp_path.read_text(encoding="utf-8").strip()
+        return {
+            "status": "ok",
+            "revision": payload.revision,
+            "objects": [{"name": name, "strokeIds": ids} for name, ids in assignments.items()],
+            "assignments": assignments,
+            "bbox_data": boxes,
+            "bbox_text": bbox_text,
+            "decomp_text": decomp_text,
+            "prompts": _parse_decomp(decomp_text),
+            "reasoning": "AI đã nhận diện người ném, chiếc phi tiêu và bảng mục tiêu, đồng thời gán các nét tương ứng cho từng đối tượng.",
+        }
+    feedback = payload.feedback.strip()
+    decomposition_prompt = prompt
+    if feedback:
+        decomposition_prompt += (
+            "\n\nRevise the object decomposition using this user feedback: " + feedback
+        )
+    try:
+        decomp_text = await run_in_threadpool(
+            _run_gemini_decomp, str(png_path), decomposition_prompt
+        )
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"Gemini decomposition failed: {exc}") from exc
+
+    objects = list(dict.fromkeys(parse_decomp_objects(decomp_text)))
+    if not objects:
+        raise HTTPException(status_code=502, detail="Gemini decomposition did not contain any objects")
+
+    segment_prompt = (
+        f'Input:\nsketch: "{payload.sketch_name}.png"\n'
+        f"objects: [{', '.join(objects)}].\nOutput:\n\n"
+        "Use the requested objects exactly as written. For bounding box coordinates, use "
+        "[y_min, x_min, y_max, x_max], normalized to [0, 1000]."
+    )
+    if feedback:
+        segment_prompt += f"\nUser correction for this revision: {feedback}"
+    try:
+        segment_raw = await run_in_threadpool(
+            _run_gemini, str(png_path), segment_prompt, get_instruction("segment"), 16384
+        )
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"Gemini segmentation failed: {exc}") from exc
+
+    parsed_segment = parse_segment_output(segment_raw)
+    if not parsed_segment:
+        raise HTTPException(status_code=502, detail="Could not parse object boxes from Gemini segmentation")
+
+    parsed_by_name = {_normalized_object_name(name): data for name, data in parsed_segment.items()}
+    unused_segment = list(parsed_segment.values())
+    boxes: dict[str, list[float]] = {}
+    for index, object_name in enumerate(objects):
+        data = parsed_by_name.get(_normalized_object_name(object_name))
+        if data is None and index < len(unused_segment):
+            data = unused_segment[index]
+        if data and data.get("bbox"):
+            boxes[object_name] = data["bbox"]
+
+    if not boxes:
+        raise HTTPException(status_code=502, detail="Gemini segmentation returned no usable bounding boxes")
+
+    svg_text = svg_path.read_text(encoding="utf-8", errors="replace")
+    assignments = assign_strokes_to_segment_boxes(svg_text, boxes)
+    assignments = {name: ids for name, ids in assignments.items() if ids}
+    boxes = {name: box for name, box in boxes.items() if name in assignments}
+    if not assignments:
+        raise HTTPException(status_code=502, detail="No SVG strokes matched the Gemini object boxes")
+
+    semantic_text = "\n".join(
+        f"{name}\t{','.join(str(stroke_id) for stroke_id in ids)}"
+        for name, ids in assignments.items()
+    )
+    bbox_text = "\n".join(
+        f"{name}\t[{','.join(f'{value:.2f}' for value in boxes[name])}]"
+        for name in assignments
+    )
+    # Drop decomposed rows that only reference objects which could not be assigned.
+    accepted_names = set(assignments)
+    decomp_rows = []
+    for item in _parse_decomp(decomp_text):
+        names = [name for name in item["names"] if name in accepted_names]
+        if names:
+            decomp_rows.append(f"{item['text']}\t{','.join(names)}")
+    if not decomp_rows:
+        decomp_rows = [f"{prompt}\t{','.join(assignments)}"]
+    decomp_text = "\n".join(decomp_rows)
+
+    (sketch_dir / f"{payload.sketch_name}_selected_prompt.txt").write_text(prompt + "\n", encoding="utf-8")
+    (sketch_dir / f"{payload.sketch_name}_decomp.txt").write_text(decomp_text + "\n", encoding="utf-8")
+    (sketch_dir / f"{payload.sketch_name}_semantic.txt").write_text(semantic_text + "\n", encoding="utf-8")
+    (sketch_dir / f"{payload.sketch_name}_bbox.txt").write_text(bbox_text + "\n", encoding="utf-8")
+    (sketch_dir / f"{payload.sketch_name}_stage3_segment_raw_r{payload.revision}.txt").write_text(
+        segment_raw, encoding="utf-8"
+    )
+
+    return {
+        "status": "ok",
+        "revision": payload.revision,
+        "objects": [{"name": name, "strokeIds": ids} for name, ids in assignments.items()],
+        "assignments": assignments,
+        "bbox_data": boxes,
+        "bbox_text": bbox_text,
+        "decomp_text": decomp_text,
+        "prompts": _parse_decomp(decomp_text),
+        "reasoning": extract_reasoning(segment_raw),
+    }
+
+@router.post("/api/auto/trajectory")
+async def auto_trajectory(payload: AutoTrajectoryRequest):
+    sketch_dir, _, png_path = _auto_sketch_paths(payload.sketch_name)
+    bbox_path = sketch_dir / f"{payload.sketch_name}_bbox.txt"
+    semantic_path = sketch_dir / f"{payload.sketch_name}_semantic.txt"
+    if not bbox_path.exists() or not semantic_path.exists():
+        raise HTTPException(status_code=400, detail="Run Stage 3 object segmentation first")
+
+    if payload.use_fixture:
+        traj_path = sketch_dir / f"{payload.sketch_name}_traj.txt"
+        if not traj_path.is_file():
+            traj_path = sketch_dir / f"{payload.sketch_name}_traj_1.txt"
+        if not traj_path.is_file():
+            raise HTTPException(status_code=404, detail="Prepared Stage 4 fixture file is missing")
+        traj_text = traj_path.read_text(encoding="utf-8").strip()
+        trajectories = _parse_traj(traj_text)
+        return {
+            "status": "ok",
+            "revision": payload.revision,
+            "trajectories": trajectories,
+            "total_frames": max((len(frames) for frames in trajectories.values()), default=20),
+            "traj_txt": traj_text,
+            "reasoning": "AI đã tạo chuyển động ném tay và quỹ đạo chiếc phi tiêu bay thẳng đến hồng tâm; bảng mục tiêu được giữ cố định.",
+        }
+
+    bbox_text = bbox_path.read_text(encoding="utf-8")
+    boxes = _parse_bbox_text(bbox_text)
+    if not boxes:
+        raise HTTPException(status_code=400, detail="Stage 3 bounding boxes are empty")
+    bbox_lines = "\n".join(f"{name}: [{','.join(str(value) for value in box)}]" for name, box in boxes.items())
+    feedback = payload.feedback.strip()
+    feedback_text = f"\nRevision request: {feedback}" if feedback else ""
+    user_text = (
+        f'Input:\nsketch: "{payload.sketch_name}.png"\n'
+        f"instruction: {payload.prompt.strip()}{feedback_text}\n"
+        f"objects with bounding boxes:\n{bbox_lines}\nOutput:\n"
+        "Return exactly 20 [x, y, w, h] frames for every listed object."
+    )
+    try:
+        raw_output = await run_in_threadpool(
+            _run_gemini, str(png_path), user_text, get_instruction("traj") or TRAJ_SYSTEM, 16384
+        )
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"Gemini trajectory generation failed: {exc}") from exc
+
+    parsed_plan = parse_traj_output(raw_output)
+    parsed_by_name = {_normalized_object_name(name): frames for name, frames in parsed_plan.items()}
+    motion_plan: dict[str, list[list[float]]] = {}
+    for name, box in boxes.items():
+        frames = parsed_by_name.get(_normalized_object_name(name), [])
+        frames = [list(map(float, frame[:4])) for frame in frames if len(frame) >= 4]
+        if not frames:
+            frames = [box.copy()]
+        while len(frames) < 20:
+            frames.append(frames[-1].copy())
+        motion_plan[name] = frames[:20]
+
+    traj_text = traj_to_txt(motion_plan)
+    traj_path = sketch_dir / f"{payload.sketch_name}_traj.txt"
+    traj_path.write_text(traj_text + "\n", encoding="utf-8")
+    (sketch_dir / f"{payload.sketch_name}_stage4_traj_raw_r{payload.revision}.txt").write_text(raw_output, encoding="utf-8")
+
+    trajectories = {
+        name: [
+            {
+                "frame": index, "cx": frame[0] + frame[2] / 2, "cy": frame[1] + frame[3] / 2,
+                "w": frame[2], "h": frame[3],
+                "x": frame[0], "y": frame[1],
+            }
+            for index, frame in enumerate(frames)
+        ]
+        for name, frames in motion_plan.items()
+    }
+    return {
+        "status": "ok",
+        "revision": payload.revision,
+        "trajectories": trajectories,
+        "total_frames": 20,
+        "traj_txt": traj_text,
+        "reasoning": extract_reasoning(raw_output),
+    }
 
 class CreateSketchRequest(BaseModel):
     name:        str
@@ -430,7 +699,9 @@ async def save_traj(payload: SaveTrajRequest):
         for obj_name, frames in payload.trajectories.items():
             frames_sorted = sorted(frames, key=lambda f: f.get("frame", 0))
             pts = ",".join([
-                f"[{f.get('cx', 0):.2f},{f.get('cy', 0):.2f},{f.get('w', 0):.2f},{f.get('h', 0):.2f}]"
+                f"[{f.get('x', f.get('cx', 0) - f.get('w', 0) / 2):.2f},"
+                f"{f.get('y', f.get('cy', 0) - f.get('h', 0) / 2):.2f},"
+                f"{f.get('w', 0):.2f},{f.get('h', 0):.2f}]"
                 for f in frames_sorted
             ])
             lines.append(f"{obj_name}\t{pts}")
@@ -581,12 +852,12 @@ async def gen_traj(
         trajectories[name] = [
             {
                 "frame": i,
-                "cx": f[0], 
-                "cy": f[1],
+                "cx": f[0] + f[2] / 2,
+                "cy": f[1] + f[3] / 2,
                 "w":  f[2], 
                 "h":  f[3],
-                "x":  f[0] - f[2] / 2,
-                "y":  f[1] - f[3] / 2,
+                "x":  f[0],
+                "y":  f[1],
             }
             for i, f in enumerate(frames)
         ]

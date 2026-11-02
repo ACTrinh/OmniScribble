@@ -11,6 +11,7 @@ from tqdm import tqdm
 from pytorch_lightning import seed_everything
 import argparse
 import shutil
+import json
 from bernstein_smooth import (
     arap_loss, endpoint_preservation_loss, get_lambda_arap,
     shape_preservation_loss, trajectory_preservation_loss,
@@ -27,7 +28,7 @@ def parse_arguments():
     parser.add_argument("--caption", type=str, default="A ball rolls down the ramp, strikes the box and pushes it along the ground before both stop.")
     parser.add_argument("--seed", type=int, default=1000)
     parser.add_argument("--num_frames", type=int, default=20)
-    parser.add_argument("--num_iter", type=int, default=1000, help="Number of training iterations")
+    parser.add_argument("--num_iter", type=int, default=500, help="Number of training iterations")
     parser.add_argument("--prompt_id", type=str, default="", help="Prompt variant subfolder (e.g. p1, p2).")
 
     # Motion Refinement Network
@@ -68,7 +69,11 @@ def parse_arguments():
     parser.add_argument("--move_scale", type=float, default=1, help="Scale factor for glob")
 
     # Diffusion related & Losses
-    parser.add_argument("--model_name", type=str, default="/workspace/MoSketch/text-to-video-ms-1.7b")
+    parser.add_argument(
+        "--model_name",
+        type=str,
+        default=os.environ.get("OMNISCRIBBLE_MODEL_PATH", "./text-to-video-ms-1.7b"),
+    )
     parser.add_argument("--guidance_scale", type=float, default=30)
     parser.add_argument("--batch_size", type=int, default=1)
     parser.add_argument("--render_size_h", type=int, default=256)
@@ -131,6 +136,18 @@ def parse_arguments():
 
 if __name__ == "__main__":
     cfg = parse_arguments()
+
+    def write_progress(progress, status):
+        if not cfg.progress_file:
+            return
+        progress_path = os.path.abspath(cfg.progress_file)
+        os.makedirs(os.path.dirname(progress_path), exist_ok=True)
+        temp_path = progress_path + ".tmp"
+        with open(temp_path, "w", encoding="utf-8") as progress_file:
+            json.dump({"progress": int(progress), "status": status}, progress_file)
+        os.replace(temp_path, progress_path)
+
+    write_progress(1, "Loading animation model and Stage 2-4 results...")
     sketch_name = cfg.sketch
     cfg.input_folder = os.path.join(cfg.input_dir, sketch_name)
     # ── Resolve prompt variant subfolder ──────────────────────────────
@@ -300,6 +317,10 @@ if __name__ == "__main__":
         logs.update({loss: loss.detach().cpu().item()})
         optimizer.update_lr()
         logs.update({"lr_points": optimizer.get_lr("points"), "step": step})
+        write_progress(
+            min(98, 2 + round(96 * step / max(1, cfg.num_iter))),
+            f"Optimizing animation ({step}/{cfg.num_iter})...",
+        )
 
         if step % cfg.save_vid_iter == 0:
             utils.save_mp4_from_tensor(vid_tensor_g, f"{cfg.output_folder}/mp4_logs/{step}.mp4")
@@ -311,3 +332,4 @@ if __name__ == "__main__":
     # Saves a high quality .gif from the final SVG frames
     shutil.rmtree(f"{cfg.output_folder}/models")
     utils.save_hq_video(cfg.output_folder, iter_=cfg.num_iter)
+    write_progress(100, "Animation complete")

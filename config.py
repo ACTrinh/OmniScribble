@@ -15,7 +15,7 @@ PROMPTS_DIR            = BASE_DIR / "prompts"
 GDINO_CONFIG           = GSA_DIR / "GroundingDINO" / "groundingdino" / "config" / "GroundingDINO_SwinT_OGC.py"
 GDINO_CHECKPOINT       = GSA_DIR / "groundingdino_swint_ogc.pth"
 SAM_CHECKPOINT         = GSA_DIR / "sam_vit_h_4b8939.pth"
-OUTPUT_DIR             = BASE_DIR / "OmniScribble" / "output"
+OUTPUT_DIR             = BASE_DIR / "output"
 
 VALID_SKETCH   = re.compile(r"^[A-Za-z0-9_-]+$")
 VALID_PROMPT_ID = re.compile(r"^[A-Za-z0-9_-]+$")
