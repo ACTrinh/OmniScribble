@@ -5,7 +5,7 @@ import re
 import xml.etree.ElementTree as ET
 import subprocess
 from pathlib import Path
-from config import MOSKETCH_PROCESSED_DIR
+from config import OMNISCRIBBLE_PROCESSED_DIR
 from utils.parsers import _parse_svg, _parse_semantic, _parse_traj, _parse_decomp
 
 def _prompts_json_path(sketch_dir: Path) -> Path:
@@ -110,16 +110,16 @@ def _recompute_bbox(svg_content: str, semantic: dict[str, list[int]]) -> dict[st
 
 def _scan_processed_folders() -> list[dict]:
     folders: list[dict] = []
-    if not MOSKETCH_PROCESSED_DIR.exists():
+    if not OMNISCRIBBLE_PROCESSED_DIR.exists():
         return folders
-    for subdir in sorted(MOSKETCH_PROCESSED_DIR.iterdir()):
+    for subdir in sorted(OMNISCRIBBLE_PROCESSED_DIR.iterdir()):
         if not subdir.is_dir():
             continue
         name = subdir.name
         thumb = subdir / f"{name}.png"
         folders.append({
             "name": name,
-            "thumbnail_path": f"/mosketch_processed/{name}/{name}.png"
+            "thumbnail_path": f"/omniscribble_processed/{name}/{name}.png"
                                if thumb.exists() else None,
         })
     return folders
@@ -208,7 +208,7 @@ def _load_sketch_data_v2(
     trajectories = _parse_traj(_read_file("traj.txt"))
     decomp = _parse_decomp(_read_file("decomp.txt"))
 
-    base_root = f"/mosketch_processed/{sketch_name}"
+    base_root = f"/omniscribble_processed/{sketch_name}"
     base_url = base_root
 
     bbox_pref = target_path / f"{prefix}bbox.txt"

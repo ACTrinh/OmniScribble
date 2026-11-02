@@ -618,10 +618,10 @@ async function saveStrokeAssignments(){if(!cur){toast('Load sketch first');retur
 
 /* Gallery */
 let _activePreName=null;
-function renderPreFolderList(items){const g=document.getElementById('preGallery');document.getElementById('preBadge').textContent=items.length;g.innerHTML=items.length?items.map(renderPreItem).join(''):'<div class="pre-empty">No subfolders in<br>MoSketch/data/processed/</div>';}
+function renderPreFolderList(items){const g=document.getElementById('preGallery');document.getElementById('preBadge').textContent=items.length;g.innerHTML=items.length?items.map(renderPreItem).join(''):'<div class="pre-empty">No subfolders in<br>OmniScribble/data/</div>';}
 async function loadPreprocessed(){document.getElementById('preGallery').innerHTML='<div class="pre-empty">Loading…</div>';try{const data=await fetch('/api/processed_folders').then(r=>r.json());renderPreFolderList(data.folders||[]);}catch{renderPreFolderList(Array.isArray(SERVER_PROCESSED_FOLDERS)?SERVER_PROCESSED_FOLDERS:[]);}}
 function renderPreItem(it){const isAct=it.name===_activePreName;const thumb=it.thumbnail_path?`<img class="pre-thumb" src="${it.thumbnail_path}" alt="${it.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="pre-thumb-ph" style="display:none">PNG</div>`:'<div class="pre-thumb-ph">PNG</div>';const vcnt=it.variants?.length||0;return `<div class="pre-item ${isAct?'act':''}" id="pre-${it.name}" onclick="loadProcessedSketch('${it.name}')">${thumb}<div class="pre-info"><div class="pre-name" title="${it.name}">${it.name}</div>${vcnt?`<div class="pre-vcnt">${vcnt} variant${vcnt>1?'s':''}</div>`:''}</div><div class="pre-actions"><button class="pre-load" onclick="event.stopPropagation();loadProcessedSketch('${it.name}')" title="Load"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="5 12 19 12"/><polyline points="13 6 19 12 13 18"/></svg></button><button class="pre-del" onclick="event.stopPropagation();deleteProcessedFolder('${it.name}')" title="Delete folder"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button></div></div>`;}
-async function deleteProcessedFolder(name){if(!confirm(`Delete folder "${name}" from MoSketch/data/processed?`)) return;try{const resp=await fetch(`/api/processed_delete?name=${encodeURIComponent(name)}`,{method:'DELETE'});const data=await resp.json();if(!resp.ok) throw new Error(data.detail||'Delete failed');if(_activePreName===name) _activePreName=null;toast(`Deleted "${name}"`);await loadPreprocessed();}catch(err){toast(`Delete failed: ${err.message}`);}}
+async function deleteProcessedFolder(name){if(!confirm(`Delete folder "${name}" from OmniScribble/data?`)) return;try{const resp=await fetch(`/api/processed_delete?name=${encodeURIComponent(name)}`,{method:'DELETE'});const data=await resp.json();if(!resp.ok) throw new Error(data.detail||'Delete failed');if(_activePreName===name) _activePreName=null;toast(`Deleted "${name}"`);await loadPreprocessed();}catch(err){toast(`Delete failed: ${err.message}`);}}
 async function loadProcessedSketch(name){_activePreName=name;document.querySelectorAll('.pre-item').forEach(el=>el.classList.toggle('act',el.id===`pre-${name}`));toast(`Loading "${name}"…`);try{const resp=await fetch(`/api/processed_load?name=${encodeURIComponent(name)}`);const data=await resp.json();if(!resp.ok) throw new Error(data.detail||'Load failed');showMainCanvas();await _initSketchFromServer(data);setStep('sketch');toast(`Loaded "${name}" · ${data.parsed_data?.strokes?.length||0} strokes`);await checkAndShowAutoButton();}catch(err){toast(`Load failed: ${err.message}`);}}
 async function _initSketchFromServer(data){const{sketch_name,parsed_data:pd,variants=[],active_prompt}=data;curVariants=variants;curPromptId=active_prompt||null;resetSegmentationState();const{canvasW:cW,canvasH:cH,totalFrames,strokes}=pd;const sid='sk_'+uid();await dbP('sketches',{id:sid,name:sketch_name,canvasW:cW,canvasH:cH,strokes,totalFrames,createdAt:Date.now()});await _applyVariantData(pd);await loadSketches();cur=sketches.find(s=>s.id===sid)||sketches[sketches.length-1];fitCanvasToSketch(cW,cH);document.getElementById('fs').max=totalF-1;buildTicks();renderSkList();renderVariantBar();renderObjList();renderSGrid();renderPList();seekFrame(0);}
 
@@ -1069,7 +1069,7 @@ function downloadCelebrationGif() {
   a.href = _currentGifUrl;
   
   // Đặt tên file tải về (dùng tên sketch nếu có, hoặc tên mặc định)
-  const fileName = (typeof tpSketchName !== 'undefined' && tpSketchName) ? tpSketchName : "mosketch";
+  const fileName = (typeof tpSketchName !== 'undefined' && tpSketchName) ? tpSketchName : "omniscribble";
   a.download = fileName + "_animation.gif";
   
   document.body.appendChild(a);
@@ -1311,7 +1311,7 @@ async function saveTrajectoryToProcessed(){
 
     renderTF();
     redraw();
-    toast(`Saved trajectories to MoSketch/data/processed/${cur.name}/${cur.name}_traj.txt`);
+    toast(`Saved trajectories to OmniScribble/data/${cur.name}/${cur.name}_traj.txt`);
   }catch(err){
     console.error('[saveTrajectoryToProcessed]',err);
     toast(`Save failed: ${err?.message||err}`);
@@ -1917,7 +1917,7 @@ async function runAuto() {
       trajData,
       canvasW:  cur.canvasW || 512,
       canvasH:  cur.canvasH || 512,
-      svgUrl:   cur.parsed?.urls?.svg || `/mosketch_processed/${name}/${name}.svg`,
+      svgUrl:   cur.parsed?.urls?.svg || `/omniscribble_processed/${name}/${name}.svg`,
     });
 
     if(result){

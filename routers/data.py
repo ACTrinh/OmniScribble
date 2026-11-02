@@ -7,7 +7,7 @@ from pathlib import Path
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import FileResponse
 
-from config import VALID_SKETCH, MOSKETCH_PROCESSED_DIR
+from config import VALID_SKETCH, OMNISCRIBBLE_PROCESSED_DIR
 from utils.parsers import _parse_semantic, _parse_traj
 from utils.files import _load_sketch_data_v2, _build_sketch_response, _load_variant_data
 
@@ -18,7 +18,7 @@ def check_auto(sketch_name: str):
     if not VALID_SKETCH.match(sketch_name):
         raise HTTPException(status_code=400, detail="Invalid sketch_name")
 
-    sketch_dir = MOSKETCH_PROCESSED_DIR / sketch_name
+    sketch_dir = OMNISCRIBBLE_PROCESSED_DIR / sketch_name
     if not sketch_dir.is_dir():
         raise HTTPException(status_code=404, detail=f"Not found: {sketch_name}")
 
@@ -47,7 +47,7 @@ def check_auto(sketch_name: str):
 
     gif_url = None
     if gif_path:
-        gif_rel = gif_path.resolve().relative_to(MOSKETCH_PROCESSED_DIR.resolve())
+        gif_rel = gif_path.resolve().relative_to(OMNISCRIBBLE_PROCESSED_DIR.resolve())
         gif_url = f"/static/processed/{gif_rel.as_posix()}"
 
     has_auto = bool(auto_dir.is_dir() and prompts_path and sem_path and traj_path)
@@ -65,7 +65,7 @@ def auto_file(sketch_name: str, file: str):
     if not VALID_SKETCH.match(sketch_name):
         raise HTTPException(status_code=400, detail="Invalid sketch_name")
 
-    sketch_dir = MOSKETCH_PROCESSED_DIR / sketch_name
+    sketch_dir = OMNISCRIBBLE_PROCESSED_DIR / sketch_name
     if not sketch_dir.is_dir():
         raise HTTPException(status_code=404, detail=f"Not found: {sketch_name}")
 
@@ -138,7 +138,7 @@ def processed_load(name: str, prompt_id: str | None = None):
     if not VALID_SKETCH.match(name):
         raise HTTPException(status_code=400, detail="Invalid sketch name")
 
-    sketch_dir = MOSKETCH_PROCESSED_DIR / name
+    sketch_dir = OMNISCRIBBLE_PROCESSED_DIR / name
     if not sketch_dir.is_dir():
         raise HTTPException(status_code=404, detail=f"Not found: {name}")
 
@@ -161,10 +161,10 @@ def processed_load(name: str, prompt_id: str | None = None):
 def load_variant(sketch_name: str, prompt_id: str):
     if not VALID_SKETCH.match(sketch_name):
         raise HTTPException(status_code=400, detail="Invalid sketch_name")
-    sketch_dir = MOSKETCH_PROCESSED_DIR / sketch_name
+    sketch_dir = OMNISCRIBBLE_PROCESSED_DIR / sketch_name
     if not sketch_dir.is_dir():
         raise HTTPException(status_code=404, detail="Sketch not found")
-    base_url = f"/mosketch_processed/{sketch_name}"
+    base_url = f"/omniscribble_processed/{sketch_name}"
 
     pd = _load_variant_data(sketch_dir, sketch_name, None, base_url)
 

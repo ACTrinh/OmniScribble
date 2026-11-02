@@ -11,7 +11,7 @@ from fastapi import APIRouter, HTTPException, Form, File, UploadFile
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
-from config import VALID_SKETCH, VALID_PROMPT_ID, MOSKETCH_PROCESSED_DIR, BASE_DIR
+from config import VALID_SKETCH, VALID_PROMPT_ID, OMNISCRIBBLE_PROCESSED_DIR, BASE_DIR
 from utils.parsers import _parse_svg, _parse_semantic, _parse_decomp, parse_decomp_objects, _parse_bbox_text, _parse_traj
 from utils.files import _svg_to_png, _recompute_bbox
 from utils.models import _run_clipasso, _run_segment_on_processed
@@ -31,7 +31,7 @@ async def create_sketch(payload: CreateSketchRequest):
     if not VALID_SKETCH.match(name):
         raise HTTPException(status_code=400, detail="Invalid sketch name")
 
-    sketch_dir = MOSKETCH_PROCESSED_DIR / name
+    sketch_dir = OMNISCRIBBLE_PROCESSED_DIR / name
     sketch_dir.mkdir(parents=True, exist_ok=True)
 
     b64 = payload.image_b64
@@ -69,8 +69,8 @@ async def create_sketch(payload: CreateSketchRequest):
             "strokes": strokes, "objects": [], "assignments": {},
             "trajectories": {}, "prompts": [],
             "urls": {
-                "svg": f"/mosketch_processed/{name}/{name}.svg",
-                "png": f"/mosketch_processed/{name}/{name}.png",
+                "svg": f"/omniscribble_processed/{name}/{name}.svg",
+                "png": f"/omniscribble_processed/{name}/{name}.png",
                 "bbox": None,
             },
         },
@@ -85,7 +85,7 @@ async def gen_decomp(
     if not VALID_SKETCH.match(sketch_name):
         raise HTTPException(status_code=400, detail="Invalid sketch_name")
 
-    sketch_dir = MOSKETCH_PROCESSED_DIR / sketch_name
+    sketch_dir = OMNISCRIBBLE_PROCESSED_DIR / sketch_name
     png_path   = sketch_dir / f"{sketch_name}.png"
         
     if not png_path.exists():
@@ -139,7 +139,7 @@ async def gen_bbox_semantic(
     if not VALID_PROMPT_ID.match(prompt_id):
         raise HTTPException(status_code=400, detail="Invalid prompt_id")
 
-    sketch_dir = MOSKETCH_PROCESSED_DIR / sketch_name
+    sketch_dir = OMNISCRIBBLE_PROCESSED_DIR / sketch_name
 
     decomp_path = sketch_dir / f"{sketch_name}_decomp.txt"
     if not decomp_path.exists():
@@ -196,7 +196,7 @@ async def update_decomp_objects(payload: UpdateDecompObjectsRequest):
     if not VALID_PROMPT_ID.match(payload.prompt_id):
         raise HTTPException(status_code=400, detail="Invalid prompt_id")
 
-    sketch_dir = MOSKETCH_PROCESSED_DIR / payload.sketch_name
+    sketch_dir = OMNISCRIBBLE_PROCESSED_DIR / payload.sketch_name
     if not sketch_dir.exists():
         raise HTTPException(status_code=404, detail="Sketch not found")
 
@@ -252,7 +252,7 @@ async def save_decomp_prompts(payload: SaveDecompPromptsRequest):
     if not VALID_SKETCH.match(payload.sketch_name):
         raise HTTPException(status_code=400, detail="Invalid sketch_name")
 
-    sketch_dir = MOSKETCH_PROCESSED_DIR / payload.sketch_name
+    sketch_dir = OMNISCRIBBLE_PROCESSED_DIR / payload.sketch_name
     if not sketch_dir.exists():
         sketch_dir.mkdir(parents=True, exist_ok=True)
 
@@ -305,11 +305,11 @@ async def run_segment(payload: SegmentRunRequest):
     bbox_data = _parse_bbox_text(bbox_text)
 
     preview_filename = f"{payload.folder_id}_gdino_sam_output.jpg"
-    preview_path = (MOSKETCH_PROCESSED_DIR / payload.folder_id / preview_filename)
+    preview_path = (OMNISCRIBBLE_PROCESSED_DIR / payload.folder_id / preview_filename)
     preview_url = None
     if preview_path.exists():
         cache_bust = int(preview_path.stat().st_mtime)
-        preview_url = f"/mosketch_processed/{payload.folder_id}/{preview_filename}?v={cache_bust}"
+        preview_url = f"/omniscribble_processed/{payload.folder_id}/{preview_filename}?v={cache_bust}"
 
     return {
         "status": "ok",
@@ -330,7 +330,7 @@ async def accept_segment(payload: SegmentAcceptRequest):
     if not VALID_SKETCH.match(payload.folder_id):
         raise HTTPException(status_code=400, detail="Invalid folder_id")
 
-    processed_dir = MOSKETCH_PROCESSED_DIR / payload.folder_id
+    processed_dir = OMNISCRIBBLE_PROCESSED_DIR / payload.folder_id
     if not processed_dir.is_dir():
         raise HTTPException(status_code=404, detail=f"Processed folder not found: {payload.folder_id}")
 
@@ -343,7 +343,7 @@ async def accept_segment(payload: SegmentAcceptRequest):
     if not sem_path.exists() or not bbox_path.exists():
         raise HTTPException(status_code=404, detail="Run segmentation first to generate semantic.txt and bbox.txt")
 
-    sketch_dir = MOSKETCH_PROCESSED_DIR / payload.sketch_name
+    sketch_dir = OMNISCRIBBLE_PROCESSED_DIR / payload.sketch_name
     sketch_dir.mkdir(parents=True, exist_ok=True)
 
     sem_text = sem_path.read_text(encoding="utf-8").strip()
@@ -375,7 +375,7 @@ async def save_semantic(payload: SaveSemanticRequest):
     if payload.prompt_id != "__legacy__" and not VALID_PROMPT_ID.match(payload.prompt_id):
         raise HTTPException(status_code=400, detail="Invalid prompt_id")
 
-    sketch_dir = MOSKETCH_PROCESSED_DIR / payload.sketch_name
+    sketch_dir = OMNISCRIBBLE_PROCESSED_DIR / payload.sketch_name
     svg_path   = sketch_dir / f"{payload.sketch_name}.svg"
     
     sem_out = sketch_dir / f"{payload.sketch_name}_semantic.txt"
@@ -417,7 +417,7 @@ async def save_traj(payload: SaveTrajRequest):
     if payload.prompt_id != "__legacy__" and not VALID_PROMPT_ID.match(payload.prompt_id):
         raise HTTPException(status_code=400, detail="Invalid prompt_id")
 
-    sketch_dir = MOSKETCH_PROCESSED_DIR / payload.sketch_name
+    sketch_dir = OMNISCRIBBLE_PROCESSED_DIR / payload.sketch_name
 
     traj_out = sketch_dir / f"{payload.sketch_name}_traj.txt"
     traj_out.parent.mkdir(parents=True, exist_ok=True)
@@ -448,7 +448,7 @@ async def gen_traj(
     if not VALID_SKETCH.match(sketch_name):
         raise HTTPException(400, "Invalid sketch_name")
 
-    sketch_dir = MOSKETCH_PROCESSED_DIR / sketch_name
+    sketch_dir = OMNISCRIBBLE_PROCESSED_DIR / sketch_name
 
     if prompt_id and prompt_id not in {"__new__", "default", "__legacy__"} and not VALID_PROMPT_ID.match(prompt_id):
         raise HTTPException(400, "Invalid prompt_id")
@@ -623,7 +623,7 @@ async def upload_folder(files: List[UploadFile] = File(...), prompt: str = Form(
     if f"{sketch_name}.png" not in file_map:
         raise HTTPException(status_code=400, detail=f"Missing: {sketch_name}.png")
 
-    sketch_dir = MOSKETCH_PROCESSED_DIR / sketch_name
+    sketch_dir = OMNISCRIBBLE_PROCESSED_DIR / sketch_name
     sketch_dir.mkdir(parents=True, exist_ok=True)
 
     async def _save(fname: str) -> str:
@@ -650,8 +650,8 @@ async def upload_folder(files: List[UploadFile] = File(...), prompt: str = Form(
             "strokes": strokes, "objects": [], "assignments": {},
             "trajectories": {}, "prompts": [],
             "urls": {
-                "svg": f"/mosketch_processed/{sketch_name}/{sketch_name}.svg",
-                "png": f"/mosketch_processed/{sketch_name}/{sketch_name}.png",
+                "svg": f"/omniscribble_processed/{sketch_name}/{sketch_name}.svg",
+                "png": f"/omniscribble_processed/{sketch_name}/{sketch_name}.png",
                 "bbox": None,
             },
         },

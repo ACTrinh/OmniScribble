@@ -5,7 +5,7 @@ from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
 import shutil
 
-from config import INDEX_HTML, BASE_DIR, VALID_SKETCH, MOSKETCH_PROCESSED_DIR
+from config import INDEX_HTML, BASE_DIR, VALID_SKETCH, OMNISCRIBBLE_PROCESSED_DIR
 from utils.files import _scan_processed_folders
 from utils.llm import get_instruction
 from config import PROMPTS_DIR
@@ -38,7 +38,7 @@ def processed_folders():
 async def processed_delete(name: str):
     if not VALID_SKETCH.match(name):
         raise HTTPException(status_code=400, detail="Invalid sketch name")
-    folder = MOSKETCH_PROCESSED_DIR / name
+    folder = OMNISCRIBBLE_PROCESSED_DIR / name
     if not folder.is_dir():
         raise HTTPException(status_code=404, detail=f"Not found: {name}")
     shutil.rmtree(folder)
