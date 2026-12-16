@@ -10,6 +10,7 @@
 
 [![Project Page](https://img.shields.io/badge/Project_Page-Visit-6C5CE7?style=for-the-badge&logo=githubpages&logoColor=white)](https://actrinh.github.io/OmniScribble/)
 [![Code](https://img.shields.io/badge/Code-GitHub-111827?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ACTrinh/OmniScribble)
+[![Paper](https://img.shields.io/badge/Paper-arXiv-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.05301)
 
 <img src="figure/teaser.png" alt="OmniScribble teaser showing multi-object vector sketch animations" width="100%">
 
